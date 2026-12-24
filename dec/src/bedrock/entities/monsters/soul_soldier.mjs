@@ -1,0 +1,205 @@
+/** dec:soul_soldier 的基岩组件。组名与事件引用一一对应，序列按声明顺序执行。 */
+export default {
+  id: "dec:soul_soldier",
+  version: "1.16.0",
+  egg: true,
+  summon: true,
+  experimental: false,
+  settings: {},
+  base: {
+    target_nearby_sensor: {
+      inside_range: 5,
+      outside_range: 8,
+      must_see: true,
+      on_inside_range: {"event":"minecraft:become_soul","target":"self"},
+      on_outside_range: {"event":"minecraft:become_entity","target":"self"},
+      on_vision_lost_inside_range: {"event":"minecraft:become_entity","target":"self"}
+    },
+    health: {"value":{"range_min":40,"range_max":50}},
+    knockback_resistance: {"value":1},
+    nameable: {},
+    type_family: {"family":["soul","soul_soilder","monster","mob"]},
+    equip_item: {},
+    collision_box: {"width":0.6,"height":1.9},
+    "movement.basic": {},
+    "navigation.walk": {"is_amphibious":true,"can_pass_doors":true,"can_walk":true,"can_break_doors":true},
+    "annotation.break_door": {},
+    "jump.static": {},
+    can_climb: {},
+    hurt_on_condition: {
+      damage_conditions: [{"filters":{"test":"in_lava","subject":"self","operator":"==","value":true},"cause":"lava","damage_per_tick":4}]
+    },
+    breathable: {"total_supply":15,"suffocate_time":0,"breathes_air":true,"breathes_water":true},
+    attack: {"damage":3},
+    loot: {"table":"loot_tables/entities/soul_soldier.json"},
+    despawn: {"despawn_from_distance":{}},
+    "behavior.equip_item": {"priority":2},
+    "behavior.random_stroll": {"priority":7,"speed_multiplier":1},
+    "behavior.look_at_player": {"priority":8,"look_distance":6,"probability":0.02},
+    "behavior.random_look_around": {"priority":9},
+    "behavior.hurt_by_target": {"priority":1},
+    "behavior.nearest_attackable_target": {
+      priority: 2,
+      must_see: true,
+      reselect_targets: true,
+      within_radius: 25,
+      must_see_forget_duration: 17,
+      entity_types: [
+        {
+          filters: {
+            any_of: [
+              {"test":"is_family","subject":"other","value":"player"},
+              {"test":"is_family","subject":"other","value":"snowgolem"},
+              {"test":"is_family","subject":"other","value":"irongolem"}
+            ]
+          },
+          max_dist: 35
+        },
+        {
+          filters: {
+            any_of: [
+              {"test":"is_family","subject":"other","value":"villager"},
+              {"test":"is_family","subject":"other","value":"wandering_trader"}
+            ]
+          },
+          max_dist: 35,
+          must_see: false
+        },
+        {
+          filters: {
+            all_of: [
+              {"test":"is_family","subject":"other","value":"baby_turtle"},
+              {"test":"in_water","subject":"other","operator":"!=","value":true}
+            ]
+          },
+          max_dist: 35
+        }
+      ]
+    },
+    physics: {},
+    pushable: {"is_pushable":true,"is_pushable_by_piston":true}
+  },
+  groups: {
+    "minecraft:summon_by_boss_last": {
+      type_family: {"family":["soul","soul_soilder","monster","mob","soul_soilder_by_boss_last"]},
+      health: {"value":{"range_min":120,"range_max":150}},
+      explode: {"fuse_length":40,"fuse_lit":true,"power":0,"causes_fire":false,"destroy_affected_by_griefing":true},
+      loot: {"table":"loot_tables/empty.json"},
+      damage_sensor: {
+        triggers: [{"on_damage":{"filters":{"test":"is_family","subject":"other","value":"soul"}},"deals_damage":false}]
+      }
+    },
+    "minecraft:summon_by_boss": {
+      health: {"value":{"range_min":80,"range_max":100}},
+      explode: {"fuse_length":60,"fuse_lit":true,"power":0,"causes_fire":false,"destroy_affected_by_griefing":true},
+      loot: {"table":"loot_tables/empty.json"},
+      damage_sensor: {
+        triggers: [
+          {"on_damage":{"filters":{"test":"is_family","subject":"other","value":"soul"}},"deals_damage":false},
+          {
+            on_damage: {"filters":{"all_of":[{"test":"has_damage","value":"fatal"}]},"event":"minecraft:attack_boss"},
+            deals_damage: true
+          }
+        ]
+      }
+    },
+    "minecraft:despawn": {"instant_despawn":{}},
+    "minecraft:from_night_event": {
+      loot: {"table":"loot_tables/empty.json"},
+      environment_sensor: {
+        triggers: {"filters":{"test":"is_daytime","subject":"self","operator":"==","value":true},"event":"minecraft:despawn"}
+      }
+    },
+    "minecraft:summon_attack": {
+      movement: {"value":0.27},
+      "behavior.summon_entity": {
+        priority: 2,
+        summon_choices: [
+          {
+            min_activation_range: 3,
+            weight: 1,
+            cooldown_time: 3,
+            cast_duration: 2,
+            particle_color: "#FF664D59",
+            start_sound_event: "cast.spell",
+            sequence: [
+              {
+                shape: "line",
+                target: "self",
+                base_delay: 1,
+                delay_per_summon: 0.05,
+                num_entities_spawned: 2,
+                entity_type: "dec:litte_soul",
+                size: 4,
+                entity_lifespan: 10
+              }
+            ]
+          }
+        ]
+      },
+      equipment: {
+        table: "loot_tables/entities/soul_soldier_summon_equipment.json",
+        slot_drop_chance: [{"slot":"slot.weapon.mainhand","drop_chance":0}]
+      }
+    },
+    "minecraft:dagger_attack": {
+      movement: {"value":0.2},
+      attack: {"cooldown_time":2,"damage":7},
+      "behavior.melee_attack": {"priority":3},
+      equipment: {
+        table: "loot_tables/entities/soul_soldier_dagger_equipment.json",
+        slot_drop_chance: [{"slot":"slot.weapon.mainhand","drop_chance":0}]
+      }
+    },
+    "minecraft:sickle_or_sword_attack": {
+      movement: {"value":0.25},
+      attack: {"damage":3},
+      "behavior.melee_attack": {"priority":3},
+      equipment: {
+        table: "loot_tables/entities/soul_soldier_sickle_or_sword_equipment.json",
+        slot_drop_chance: [{"slot":"slot.weapon.mainhand","drop_chance":0}]
+      }
+    },
+    "minecraft:staff_attack": {
+      movement: {"value":0.3},
+      shooter: {"def":"dec:concentrated_soul_bullet"},
+      "behavior.ranged_attack": {"attack_interval_min":2,"attack_interval_max":3,"attack_radius":32},
+      equipment: {
+        table: "loot_tables/entities/soul_soldier_staff_equipment.json",
+        slot_drop_chance: [{"slot":"slot.weapon.mainhand","drop_chance":0}]
+      }
+    },
+    "minecraft:entity": {"variant":{"value":0},"knockback_resistance":{"value":0.1}},
+    "minecraft:soul": {"variant":{"value":1},"knockback_resistance":{"value":1}}
+  },
+  events: {
+    "minecraft:despawn": {"add":{"component_groups":["minecraft:despawn"]}},
+    "minecraft:from_night_event": {"trigger":"minecraft:entity_spawned","add":{"component_groups":["minecraft:from_night_event"]}},
+    "minecraft:become_soul": {"remove":{"component_groups":["minecraft:entity"]},"add":{"component_groups":["minecraft:soul"]}},
+    "minecraft:become_entity": {"remove":{"component_groups":["minecraft:soul"]},"add":{"component_groups":["minecraft:entity"]}},
+    "minecraft:attack_boss": {"queue_command":{"command":["damage @e[c=1,r=64,type=dec:escaped_soul] 5000 magic entity @s"],"target":"self"}},
+    "minecraft:summon_by_boss": {
+      queue_command: {"command":["particle dec:ghost_spurt_particle ~~1~"],"target":"self"},
+      add: {"component_groups":["minecraft:summon_by_boss"]},
+      trigger: "minecraft:entity_spawned"
+    },
+    "minecraft:summon_by_boss_last": {
+      queue_command: {"command":["particle dec:ghost_spurt_particle ~~1~"],"target":"self"},
+      add: {"component_groups":["minecraft:summon_by_boss_last"]},
+      trigger: "minecraft:entity_spawned"
+    },
+    "minecraft:entity_spawned": {
+      sequence: [
+        {"trigger":"minecraft:become_entity"},
+        {
+          randomize: [
+            {"weight":1,"add":{"component_groups":["minecraft:dagger_attack"]}},
+            {"weight":4,"add":{"component_groups":["minecraft:sickle_or_sword_attack"]}},
+            {"weight":1,"add":{"component_groups":["minecraft:staff_attack"]}},
+            {"weight":1,"add":{"component_groups":["minecraft:summon_attack"]}}
+          ]
+        }
+      ]
+    }
+  }
+};

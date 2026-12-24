@@ -1,0 +1,10 @@
+{
+  "id": "dec",
+  "name": "DecIsland",
+  "version": "1.10.1",
+  "mode": "runtime",
+  "minecraft": { "bedrock": "1.26.32" },
+  "compilerModules": ["./tools/platforms.mjs"],
+  "entry": "src/main.mts",
+  "targets": ["fabric", "neoforge", "forge", "bedrock", "levilamina", "netease"]
+}

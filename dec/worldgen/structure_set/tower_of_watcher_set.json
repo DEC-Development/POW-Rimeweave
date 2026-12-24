@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 10528532,
+    "separation": 120,
+    "spacing": 256,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "dec:tower_of_watcher",
+      "weight": 1
+    }
+  ]
+}

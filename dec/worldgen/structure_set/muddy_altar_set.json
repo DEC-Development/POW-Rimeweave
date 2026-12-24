@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 72511111,
+    "separation": 20,
+    "spacing": 48,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "dec:muddy_altar",
+      "weight": 1
+    }
+  ]
+}

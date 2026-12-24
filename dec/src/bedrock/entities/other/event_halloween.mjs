@@ -1,0 +1,215 @@
+/** dec:event_halloween 的基岩组件。组名与事件引用一一对应，序列按声明顺序执行。 */
+export default {
+  id: "dec:event_halloween",
+  version: "1.13.0",
+  egg: false,
+  summon: true,
+  experimental: false,
+  settings: {},
+  base: {
+    timer: {"looping":true,"time":2,"time_down_event":{"event":"minecraft:summon"}},
+    health: {"value":100000,"max":100000},
+    knockback_resistance: {"value":1},
+    physics: {"has_gravity":false,"has_collision":false},
+    collision_box: {"width":0,"height":0}
+  },
+  groups: {"minecraft:despawn":{"instant_despawn":{}}},
+  events: {
+    "minecraft:entity_spawned": {"queue_command":{"command":["spreadplayers ~~ 16 32 @s"],"target":"self"}},
+    "minecraft:summon": {
+      sequence: [
+        {"add":{"component_groups":["minecraft:despawn"]}},
+        {
+          randomize: [
+            {
+              weight: 3,
+              sequence: [
+                {
+                  queue_command: {
+                    command: [
+                      "summon dec:zombie_summoner ~~~ 0 0 minecraft:entity_spawned",
+                      "replaceitem entity @e[r=2,c=1,type=dec:zombie_summoner] slot.armor.head 0 carved_pumpkin"
+                    ],
+                    target: "self"
+                  }
+                },
+                {
+                  randomize: [
+                    {
+                      weight: 1,
+                      queue_command: {
+                        command: ["replaceitem entity @e[r=2,c=1,type=dec:zombie_summoner] slot.weapon.mainhand 0 dec:sword_of_halloween"],
+                        target: "self"
+                      }
+                    },
+                    {
+                      weight: 1,
+                      queue_command: {
+                        command: ["replaceitem entity @e[r=2,c=1,type=dec:zombie_summoner] slot.weapon.mainhand 0 dec:pumpkin_candy 3"],
+                        target: "self"
+                      }
+                    },
+                    {"weight":3}
+                  ]
+                }
+              ]
+            },
+            {
+              weight: 10,
+              sequence: [
+                {
+                  queue_command: {
+                    command: [
+                      "summon dec:zombie_warrior ~~~ 0 0 minecraft:entity_spawned",
+                      "replaceitem entity @e[r=2,c=1,type=dec:zombie_warrior] slot.armor.head 0 carved_pumpkin"
+                    ],
+                    target: "self"
+                  }
+                },
+                {
+                  randomize: [
+                    {
+                      weight: 1,
+                      queue_command: {
+                        command: ["replaceitem entity @e[r=2,c=1,type=dec:zombie_warrior] slot.weapon.mainhand 0 dec:sword_of_halloween"],
+                        target: "self"
+                      }
+                    },
+                    {
+                      weight: 1,
+                      queue_command: {
+                        command: ["replaceitem entity @e[r=2,c=1,type=dec:zombie_warrior] slot.weapon.mainhand 0 dec:pumpkin_candy 3"],
+                        target: "self"
+                      }
+                    },
+                    {"weight":3}
+                  ]
+                }
+              ]
+            },
+            {
+              weight: 10,
+              sequence: [
+                {
+                  queue_command: {
+                    command: [
+                      "summon zombie ~~~ 0 0 minecraft:entity_spawned",
+                      "replaceitem entity @e[r=2,c=1,type=zombie] slot.armor.head 0 carved_pumpkin"
+                    ],
+                    target: "self"
+                  }
+                },
+                {
+                  randomize: [
+                    {
+                      weight: 1,
+                      queue_command: {
+                        command: ["replaceitem entity @e[r=2,c=1,type=zombie] slot.weapon.mainhand 0 dec:sword_of_halloween"],
+                        target: "self"
+                      }
+                    },
+                    {
+                      weight: 1,
+                      queue_command: {
+                        command: ["replaceitem entity @e[r=2,c=1,type=dec:zombie] slot.weapon.mainhand 0 dec:pumpkin_candy 3"],
+                        target: "self"
+                      }
+                    },
+                    {"weight":3}
+                  ]
+                }
+              ]
+            },
+            {
+              weight: 10,
+              queue_command: {
+                command: [
+                  "summon dec:skeleton_knight ~~~ 0 0 minecraft:entity_spawned",
+                  "replaceitem entity @e[r=2,c=1,type=dec:skeleton_knight] slot.armor.head 0 carved_pumpkin"
+                ],
+                target: "self"
+              }
+            },
+            {
+              weight: 5,
+              sequence: [
+                {
+                  queue_command: {
+                    command: [
+                      "summon dec:skeleton_warrior ~~~ 0 0 minecraft:entity_spawned",
+                      "replaceitem entity @e[r=2,c=1,type=dec:skeleton_warrior] slot.armor.head 0 carved_pumpkin"
+                    ],
+                    target: "self"
+                  }
+                },
+                {
+                  randomize: [
+                    {
+                      weight: 1,
+                      queue_command: {
+                        command: ["replaceitem entity @e[r=2,c=1,type=dec:skeleton_warrior] slot.weapon.mainhand 0 dec:sword_of_halloween"],
+                        target: "self"
+                      }
+                    },
+                    {
+                      weight: 1,
+                      queue_command: {
+                        command: ["replaceitem entity @e[r=2,c=1,type=dec:skeleton_warrior] slot.weapon.mainhand 0 dec:pumpkin_candy 3"],
+                        target: "self"
+                      }
+                    },
+                    {"weight":3}
+                  ]
+                }
+              ]
+            },
+            {
+              weight: 5,
+              queue_command: {
+                command: [
+                  "summon dec:skeleton_wizard ~~~ 0 0 minecraft:entity_spawned",
+                  "replaceitem entity @e[r=2,c=1,type=dec:skeleton_wizard] slot.armor.head 0 carved_pumpkin"
+                ],
+                target: "self"
+              }
+            },
+            {
+              weight: 10,
+              queue_command: {
+                command: [
+                  "summon skeleton ~~~ 0 0 minecraft:entity_spawned",
+                  "replaceitem entity @e[r=2,c=1,type=skeleton] slot.armor.head 0 carved_pumpkin"
+                ],
+                target: "self"
+              }
+            },
+            {
+              weight: 10,
+              queue_command: {"command":["summon dec:pumpkin_slime ~~~ 0 0 minecraft:from_night_event"],"target":"self"}
+            },
+            {
+              weight: 20,
+              queue_command: {"command":["summon dec:player_ghost ~~~ 0 0 minecraft:from_night_event"],"target":"self"}
+            },
+            {
+              weight: 2,
+              queue_command: {"command":["summon dec:vengeful_ghost ~~~ 0 0 minecraft:from_night_event"],"target":"self"}
+            },
+            {
+              weight: 20,
+              queue_command: {"command":["summon dec:rumorer ~~~ 0 0 minecraft:from_night_event"],"target":"self"}
+            },
+            {
+              weight: 3,
+              queue_command: {"command":["summon dec:werewolf ~~~ 0 0 minecraft:from_night_event"],"target":"self"}
+            },
+            {
+              weight: 1,
+              queue_command: {"command":["summon dec:dark_werewolf ~~~ 0 0 minecraft:from_night_event"],"target":"self"}
+            }
+          ]
+        }
+      ]
+    }
+  }
+};

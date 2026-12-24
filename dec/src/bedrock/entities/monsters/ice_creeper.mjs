@@ -1,0 +1,158 @@
+/** dec:ice_creeper 的基岩组件。组名与事件引用一一对应，序列按声明顺序执行。 */
+export default {
+  id: "dec:ice_creeper",
+  version: "1.13.0",
+  egg: true,
+  summon: true,
+  experimental: false,
+  settings: {"runtime_identifier":"minecraft:creeper"},
+  base: {
+    despawn: {"despawn_from_distance":{}},
+    experience_reward: {"on_death":"query.last_hit_by_player ? 9 : 0"},
+    fire_immune: true,
+    type_family: {"family":["creeper","monster","ice_creeper","frozen"]},
+    breathable: {"total_supply":15,"suffocate_time":0},
+    nameable: {},
+    collision_box: {"width":0.6,"height":1.8},
+    movement: {"value":0.2},
+    "navigation.walk": {"can_path_over_water":true},
+    "movement.basic": {},
+    "jump.static": {},
+    can_climb: {},
+    loot: {"table":"loot_tables/entities/ice_creeper.json"},
+    health: {"value":{"range_min":30,"range_max":40}},
+    hurt_on_condition: {
+      damage_conditions: [{"filters":{"test":"in_lava","subject":"self","operator":"==","value":true},"cause":"lava","damage_per_tick":4}]
+    },
+    attack: {"damage":7},
+    damage_sensor: {
+      triggers: {
+        on_damage: {"filters":{"test":"is_family","subject":"other","value":"lightning"},"event":"minecraft:become_charged"},
+        deals_damage: false
+      }
+    },
+    target_nearby_sensor: {
+      inside_range: 1.5,
+      outside_range: 4,
+      must_see: true,
+      on_inside_range: {"event":"minecraft:start_exploding","target":"self"},
+      on_outside_range: {"event":"minecraft:stop_exploding","target":"self"},
+      on_vision_lost_inside_range: {"event":"minecraft:stop_exploding","target":"self"}
+    },
+    interact: {
+      interactions: {
+        on_interact: {
+          filters: {
+            all_of: [
+              {"test":"is_family","subject":"other","value":"player"},
+              {"test":"has_equipment","domain":"hand","subject":"other","value":"flint_and_steel"},
+              {"test":"has_component","operator":"!=","value":"minecraft:explode"}
+            ]
+          },
+          event: "minecraft:start_exploding_forced",
+          target: "self"
+        },
+        hurt_item: 1,
+        swing: true,
+        play_sounds: "ignite",
+        interact_text: "action.interact.creeper"
+      }
+    },
+    "behavior.float": {"priority":0},
+    "behavior.swell": {"start_distance":2.5,"stop_distance":6,"priority":2},
+    "behavior.melee_attack": {"priority":4,"speed_multiplier":1.25,"track_target":false,"reach_multiplier":0},
+    "behavior.avoid_mob_type": {
+      priority: 3,
+      entity_types: [
+        {
+          filters: {
+            any_of: [{"test":"is_family","subject":"other","value":"ocelot"},{"test":"is_family","subject":"other","value":"cat"}]
+          },
+          max_dist: 6,
+          walk_speed_multiplier: 1,
+          sprint_speed_multiplier: 1.2
+        }
+      ]
+    },
+    "behavior.random_stroll": {"priority":5,"speed_multiplier":1},
+    "behavior.look_at_player": {"priority":6,"look_distance":8},
+    "behavior.random_look_around": {"priority":6},
+    "behavior.nearest_attackable_target": {
+      priority: 1,
+      entity_types: [{"filters":{"test":"is_family","subject":"other","value":"player"},"max_dist":16}],
+      must_see: true,
+      must_see_forget_duration: 0
+    },
+    "behavior.hurt_by_target": {"priority":2},
+    physics: {},
+    pushable: {"is_pushable":true,"is_pushable_by_piston":true},
+    on_target_escape: {"event":"minecraft:stop_exploding","target":"self"}
+  },
+  groups: {
+    "minecraft:despawn": {"instant_despawn":{}},
+    "minecraft:exploding": {
+      timer: {"looping":true,"time":3,"time_down_event":{"event":"minecraft:explode"}},
+      explode: {"fuse_length":3.3,"fuse_lit":true,"power":0,"causes_fire":false,"destroy_affected_by_griefing":true}
+    },
+    "minecraft:charged_creeper": {"is_charged":{}},
+    "minecraft:charged_exploding": {
+      timer: {"looping":true,"time":3,"time_down_event":{"event":"minecraft:charged_explode"}},
+      explode: {"fuse_length":3.3,"fuse_lit":true,"power":0,"causes_fire":false,"destroy_affected_by_griefing":true}
+    },
+    "minecraft:forced_exploding": {
+      timer: {"looping":true,"time":3,"time_down_event":{"event":"minecraft:explode"}},
+      target_nearby_sensor: {},
+      explode: {"fuse_length":3.3,"fuse_lit":true,"power":0,"causes_fire":false,"destroy_affected_by_griefing":true},
+      on_target_escape: {}
+    },
+    "minecraft:forced_charged_exploding": {
+      timer: {"looping":true,"time":3,"time_down_event":{"event":"minecraft:charged_explode"}},
+      target_nearby_sensor: {},
+      explode: {"fuse_length":3.3,"fuse_lit":true,"power":0,"causes_fire":false,"destroy_affected_by_griefing":true},
+      on_target_escape: {}
+    }
+  },
+  events: {
+    "minecraft:charged_explode": {
+      queue_command: {
+        command: ["damage @e[r=4] 21 entity_explosion entity @s","fill ~-4~-4~-4~4~4~4 dec:ghost_ice [] replace air []"]
+      },
+      add: {"component_groups":["minecraft:despawn"]}
+    },
+    "minecraft:explode": {
+      queue_command: {
+        command: [
+          "damage @e[r=2.5] 14 entity_explosion entity @s",
+          "fill ~-2.5~-2.5~-2.5~2.5~2.5~2.5 dec:ghost_ice [] replace air []"
+        ]
+      },
+      add: {"component_groups":["minecraft:despawn"]}
+    },
+    "minecraft:start_exploding_forced": {
+      sequence: [
+        {
+          filters: {"test":"has_component","operator":"!=","value":"minecraft:is_charged"},
+          add: {"component_groups":["minecraft:forced_exploding"]}
+        },
+        {
+          filters: {"test":"has_component","value":"minecraft:is_charged"},
+          add: {"component_groups":["minecraft:forced_charged_exploding"]}
+        }
+      ]
+    },
+    "minecraft:start_exploding": {
+      sequence: [
+        {
+          filters: {"test":"has_component","operator":"!=","value":"minecraft:is_charged"},
+          add: {"component_groups":["minecraft:exploding"]}
+        },
+        {
+          filters: {"test":"has_component","value":"minecraft:is_charged"},
+          add: {"component_groups":["minecraft:charged_exploding"]}
+        }
+      ]
+    },
+    "minecraft:stop_exploding": {"remove":{"component_groups":["minecraft:exploding"]}},
+    "minecraft:become_charged": {"remove":{"component_groups":["minecraft:exploding"]},"add":{"component_groups":["minecraft:charged_creeper"]}}
+  }
+};

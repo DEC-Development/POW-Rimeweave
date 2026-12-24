@@ -1,0 +1,5680 @@
+{
+  "jigsaws": [
+    [
+      "cemetery/buried_1",
+      "dec:cemetery/grave_2_pool",
+      "minecraft:empty",
+      "dec:cemetery/buried",
+      "minecraft:dirt"
+    ],
+    [
+      "cemetery/buried_2",
+      "dec:cemetery/grave_2_pool",
+      "minecraft:empty",
+      "dec:cemetery/buried",
+      "minecraft:dirt"
+    ],
+    [
+      "cemetery/buried_3",
+      "dec:cemetery/grave_2_pool",
+      "minecraft:empty",
+      "dec:cemetery/buried",
+      "minecraft:dirt"
+    ],
+    [
+      "cemetery/buried_empty",
+      "dec:cemetery/grave_2_pool",
+      "minecraft:empty",
+      "dec:cemetery/buried",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_1",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_1",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_1",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_1",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_1",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/building",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/cemetery_1",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_1",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_1",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_1",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/building",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_2",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_3",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_3",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_3",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_3",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_3",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_3",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_3",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/building",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/cemetery_4",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_4",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_4",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_4",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/building",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/cemetery_4",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_4",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_4",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_5",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_5",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/building",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/cemetery_5",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_5",
+      "dec:cemetery/grave_2_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_6",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_6",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_6",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_6",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_6",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/building",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/cemetery_6",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_6",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_6",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/cemetery_6",
+      "dec:cemetery/grave_3_pool",
+      "dec:cemetery/grave",
+      "dec:cemetery/building",
+      "minecraft:air"
+    ],
+    [
+      "cemetery/grave_2_1",
+      "dec:cemetery/building_pool",
+      "minecraft:empty",
+      "dec:cemetery/grave",
+      "minecraft:stone_bricks"
+    ],
+    [
+      "cemetery/grave_2_1",
+      "dec:cemetery/buried_pool",
+      "dec:cemetery/buried",
+      "minecraft:empty",
+      "minecraft:stone_brick_slab"
+    ],
+    [
+      "cemetery/grave_2_2",
+      "dec:cemetery/building_pool",
+      "minecraft:empty",
+      "dec:cemetery/grave",
+      "minecraft:stone_bricks"
+    ],
+    [
+      "cemetery/grave_2_2",
+      "dec:cemetery/buried_pool",
+      "dec:cemetery/buried",
+      "minecraft:empty",
+      "minecraft:smooth_stone_slab"
+    ],
+    [
+      "cemetery/grave_3_1",
+      "dec:cemetery/buried_pool",
+      "dec:cemetery/buried",
+      "minecraft:empty",
+      "minecraft:dirt"
+    ],
+    [
+      "cemetery/grave_3_1",
+      "dec:cemetery/building_pool",
+      "minecraft:empty",
+      "dec:cemetery/grave",
+      "minecraft:smooth_stone_slab[type=double]"
+    ],
+    [
+      "cemetery/grave_3_2",
+      "dec:cemetery/buried_pool",
+      "dec:cemetery/buried",
+      "minecraft:empty",
+      "minecraft:dirt"
+    ],
+    [
+      "cemetery/grave_3_2",
+      "dec:cemetery/building_pool",
+      "minecraft:empty",
+      "dec:cemetery/grave",
+      "minecraft:stone_bricks"
+    ],
+    [
+      "cemetery/road_1",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/road_1",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/road_1",
+      "dec:cemetery/building_pool",
+      "dec:cemetery/building",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/road_2",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/road_2",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/road_2",
+      "dec:cemetery/building_pool",
+      "dec:cemetery/building",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/road_3",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/road_3",
+      "dec:cemetery/building_pool",
+      "dec:cemetery/building",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/road_4",
+      "dec:cemetery/building_pool",
+      "dec:cemetery/building",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/road_4",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/road_4",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/road_cross_1",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/road_cross_1",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/road_cross_1",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/road",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/street_lamp_1",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/building",
+      "minecraft:grass_block"
+    ],
+    [
+      "cemetery/street_lamp_2",
+      "dec:cemetery/road_pool",
+      "dec:cemetery/road",
+      "dec:cemetery/building",
+      "minecraft:grass_block"
+    ],
+    [
+      "entity/archer",
+      "dec:entity/random_villager",
+      "minecraft:empty",
+      "dec:entity",
+      "minecraft:air"
+    ],
+    [
+      "entity/doctor",
+      "dec:entity/random_villager",
+      "minecraft:empty",
+      "dec:entity",
+      "minecraft:air"
+    ],
+    [
+      "entity/soldier",
+      "dec:entity/random_villager",
+      "minecraft:empty",
+      "dec:entity",
+      "minecraft:air"
+    ],
+    [
+      "entity/villager",
+      "dec:entity/random_villager",
+      "minecraft:empty",
+      "dec:entity",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/beard",
+      "dec:everlasting_winter_city/tower_pool",
+      "dec:everlasting_winter_city/tower",
+      "dec:everlasting_winter_city/tower_beard",
+      "minecraft:obsidian"
+    ],
+    [
+      "everlasting_winter_city/empty",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/empty",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/beard_pool",
+      "dec:everlasting_winter_city/tower_beard",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:blue_ice"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/everlasting_winter_tower",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/tower",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/ice_crystal_1",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/ice_crystal_1",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/ice_crystal_1",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/ice_crystal_1",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/ice_crystal_2",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/ice_crystal_2",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/ice_crystal_2",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/ice_crystal_2",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/ice_crystal_3",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/ice_crystal_3",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/ice_crystal_3",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/ice_crystal_3",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/snow_beacon",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/snow_beacon",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/snow_beacon",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/snow_beacon",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/snow_torch",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/snow_torch",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/snow_torch",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/snow_torch",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/top_1_monster_1",
+      "dec:everlasting_winter_city/float_pool",
+      "minecraft:empty",
+      "dec:everlasting_winter_city/top_1",
+      "minecraft:quartz_pillar"
+    ],
+    [
+      "everlasting_winter_city/top_1_monster_2",
+      "dec:everlasting_winter_city/float_pool",
+      "minecraft:empty",
+      "dec:everlasting_winter_city/top_1",
+      "minecraft:quartz_pillar"
+    ],
+    [
+      "everlasting_winter_city/top_1_reward_1",
+      "dec:everlasting_winter_city/float_pool",
+      "minecraft:empty",
+      "dec:everlasting_winter_city/top_1",
+      "minecraft:quartz_pillar"
+    ],
+    [
+      "everlasting_winter_city/top_1_reward_2",
+      "dec:everlasting_winter_city/float_pool",
+      "minecraft:empty",
+      "dec:everlasting_winter_city/top_1",
+      "dec:ice_brick_block"
+    ],
+    [
+      "everlasting_winter_city/top_2_monster_1",
+      "dec:everlasting_winter_city/float_pool",
+      "minecraft:empty",
+      "dec:everlasting_winter_city/top_2",
+      "dec:chiseled_ice_brick"
+    ],
+    [
+      "everlasting_winter_city/top_2_monster_2",
+      "dec:everlasting_winter_city/float_pool",
+      "minecraft:empty",
+      "dec:everlasting_winter_city/top_2",
+      "dec:chiseled_ice_brick"
+    ],
+    [
+      "everlasting_winter_city/top_2_reward_1",
+      "dec:everlasting_winter_city/float_pool",
+      "minecraft:empty",
+      "dec:everlasting_winter_city/top_2",
+      "dec:chiseled_ice_brick"
+    ],
+    [
+      "everlasting_winter_city/top_2_reward_2",
+      "dec:everlasting_winter_city/float_pool",
+      "minecraft:empty",
+      "dec:everlasting_winter_city/top_2",
+      "dec:chiseled_ice_brick"
+    ],
+    [
+      "everlasting_winter_city/tower_1",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_1",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_1",
+      "dec:everlasting_winter_city/top_1_pool",
+      "dec:everlasting_winter_city/top_1",
+      "minecraft:empty",
+      "minecraft:quartz_pillar"
+    ],
+    [
+      "everlasting_winter_city/tower_1",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_1",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_2",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_2",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_2",
+      "dec:everlasting_winter_city/top_2_pool",
+      "dec:everlasting_winter_city/top_2",
+      "minecraft:empty",
+      "dec:chiseled_ice_brick"
+    ],
+    [
+      "everlasting_winter_city/tower_2",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_2",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_3",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_3",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_3",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_3",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_4",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_4",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_4",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "everlasting_winter_city/tower_4",
+      "dec:everlasting_winter_city/float_pool",
+      "dec:everlasting_winter_city/float",
+      "dec:everlasting_winter_city/float",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_1",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_1",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_1",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_1",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_1",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_2",
+      "dec:entity/random_guard",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_2",
+      "dec:entity/random_guard",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_2",
+      "dec:entity/random_guard",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_2",
+      "dec:entity/random_guard",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_2",
+      "dec:entity/random_guard",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_2",
+      "dec:entity/random_guard",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_2",
+      "dec:entity/random_guard",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_3",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_3",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_3",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_3",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_3",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_3",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "guard_tower/guard_tower_3",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "magic_forest/giant_tree",
+      "dec:magic_forest/root_pool",
+      "dec:magic_forest/root",
+      "dec:magic_forest/tree",
+      "minecraft:oak_wood"
+    ],
+    [
+      "magic_forest/giant_tree",
+      "dec:magic_forest/root_pool",
+      "dec:magic_forest/root",
+      "dec:magic_forest/tree",
+      "minecraft:oak_wood"
+    ],
+    [
+      "magic_forest/giant_tree",
+      "dec:magic_forest/root_pool",
+      "dec:magic_forest/root",
+      "dec:magic_forest/tree",
+      "minecraft:oak_wood"
+    ],
+    [
+      "magic_forest/magic_tree",
+      "dec:magic_forest/root_pool",
+      "dec:magic_forest/root",
+      "dec:magic_forest/tree",
+      "minecraft:oak_wood"
+    ],
+    [
+      "magic_forest/magic_tree",
+      "dec:magic_forest/root_pool",
+      "dec:magic_forest/root",
+      "dec:magic_forest/tree",
+      "minecraft:oak_wood"
+    ],
+    [
+      "magic_forest/magic_tree",
+      "dec:magic_forest/root_pool",
+      "dec:magic_forest/root",
+      "dec:magic_forest/tree",
+      "minecraft:oak_wood"
+    ],
+    [
+      "magic_forest/magic_tree",
+      "dec:magic_forest/root_pool",
+      "dec:magic_forest/root",
+      "dec:magic_forest/tree",
+      "minecraft:oak_wood"
+    ],
+    [
+      "magic_forest/root_1",
+      "dec:magic_forest/tree_pool",
+      "dec:magic_forest/tree",
+      "dec:magic_forest/root",
+      "minecraft:oak_wood"
+    ],
+    [
+      "magic_forest/root_1",
+      "dec:magic_forest/tree_pool",
+      "dec:magic_forest/tree",
+      "dec:magic_forest/root",
+      "minecraft:oak_wood"
+    ],
+    [
+      "magic_forest/root_2",
+      "dec:magic_forest/tree_pool",
+      "dec:magic_forest/tree",
+      "dec:magic_forest/root",
+      "minecraft:oak_wood"
+    ],
+    [
+      "magic_forest/root_2",
+      "dec:magic_forest/tree_pool",
+      "dec:magic_forest/tree",
+      "dec:magic_forest/root",
+      "minecraft:oak_wood"
+    ],
+    [
+      "magic_forest/root_3",
+      "dec:magic_forest/tree_pool",
+      "dec:magic_forest/tree",
+      "dec:magic_forest/root",
+      "minecraft:oak_wood"
+    ],
+    [
+      "magic_forest/root_3",
+      "dec:magic_forest/tree_pool",
+      "dec:magic_forest/tree",
+      "dec:magic_forest/root",
+      "minecraft:oak_wood"
+    ],
+    [
+      "pirate_fleet_dark_oak/empty_dark_oak",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_dark_oak/empty_dark_oak",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_dark_oak/empty_dark_oak",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_dark_oak/empty_dark_oak",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_dark_oak/ship_dark_oak_1",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_dark_oak/ship_dark_oak_1",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_dark_oak/ship_dark_oak_1",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_dark_oak/ship_dark_oak_1",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_dark_oak/ship_dark_oak_1",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_dark_oak/ship_dark_oak_2",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_dark_oak/ship_dark_oak_2",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_dark_oak/ship_dark_oak_2",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_dark_oak/ship_dark_oak_2",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_dark_oak/ship_dark_oak_2",
+      "dec:pirate_fleet/ship_dark_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/empty_oak",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/empty_oak",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/empty_oak",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/empty_oak",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/goods_3x4_1",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/goods_3x4",
+      "dec:pirate_fleet/goods_3x4",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_oak/goods_3x4_2",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/goods_3x4",
+      "dec:pirate_fleet/goods_3x4",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_oak/goods_3x4_3",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/goods_3x4",
+      "dec:pirate_fleet/goods_3x4",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_oak/goods_3x4_4",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/goods_3x4",
+      "dec:pirate_fleet/goods_3x4",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_oak/goods_3x4_5",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/goods_3x4",
+      "dec:pirate_fleet/goods_3x4",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_oak/goods_3x4_6",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/goods_3x4",
+      "dec:pirate_fleet/goods_3x4",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_1",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_1",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_1",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_1",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_1",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_1",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_1",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_1",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_2",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_2",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_2",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_2",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_2",
+      "dec:pirate_fleet/goods_3x4_pool",
+      "dec:pirate_fleet/goods_3x4",
+      "dec:pirate_fleet/goods_3x4",
+      "minecraft:oak_planks"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_2",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_oak/ship_oak_2",
+      "dec:pirate_fleet/ship_oak_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/empty_spruce",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/empty_spruce",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/empty_spruce",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/empty_spruce",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_1",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_1",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_1",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_1",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_1",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_1",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_1",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_2",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_2",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_2",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_2",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_2",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_2",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_2",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_2",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_2",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_2",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_2",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_2",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_3",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_3",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_3",
+      "dec:entity/random_villager",
+      "dec:entity",
+      "minecraft:empty",
+      "minecraft:air"
+    ],
+    [
+      "pirate_fleet_spruce/ship_spruce_3",
+      "dec:pirate_fleet/ship_spruce_pool",
+      "dec:pirate_fleet/ship",
+      "dec:pirate_fleet/ship",
+      "minecraft:water"
+    ],
+    [
+      "soul_room/cap",
+      "minecraft:empty",
+      "minecraft:empty",
+      "dec:soul_room/way",
+      "minecraft:blackstone"
+    ],
+    [
+      "soul_room/room_boss",
+      "dec:soul_room/room_boss_up_pool",
+      "dec:soul_room/room_boss_up",
+      "dec:soul_room/room_boss",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_boss_up",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_boss_up",
+      "dec:soul_room/room_boss_pool",
+      "dec:soul_room/room_boss",
+      "dec:soul_room/room_boss_up",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_boss_up",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_boss_up",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_boss_up",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_har_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_har_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_har_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_har_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_har_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_har_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_har_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_har_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_har_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_har_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_har_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_har_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_ladder_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_ladder_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_ladder_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_ladder_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_ladder_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_ladder_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_ladder_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_10",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_10",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_10",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_6",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_6",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_6",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_6",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_7",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_7",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_7",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_7",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_8",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_8",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_8",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_8",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_9",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_9",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_9",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_nor_9",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_small_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_small_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_small_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_small_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_small_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_small_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_small_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_small_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_small_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_small_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_small_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_1",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_2",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_3",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_4",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/room_stair_5",
+      "dec:soul_room/way_pool",
+      "dec:soul_room/way",
+      "dec:soul_room/room",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/way_1",
+      "dec:soul_room/room_pool",
+      "dec:soul_room/room",
+      "dec:soul_room/way",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/way_1",
+      "dec:soul_room/room_pool",
+      "dec:soul_room/room",
+      "dec:soul_room/way",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/way_2",
+      "dec:soul_room/room_pool",
+      "dec:soul_room/room",
+      "dec:soul_room/way",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/way_2",
+      "dec:soul_room/room_pool",
+      "dec:soul_room/room",
+      "dec:soul_room/way",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/way_3",
+      "dec:soul_room/room_pool",
+      "dec:soul_room/room",
+      "dec:soul_room/way",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/way_3",
+      "dec:soul_room/room_pool",
+      "dec:soul_room/room",
+      "dec:soul_room/way",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/way_4",
+      "dec:soul_room/room_pool",
+      "dec:soul_room/room",
+      "dec:soul_room/way",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/way_4",
+      "dec:soul_room/room_pool",
+      "dec:soul_room/room",
+      "dec:soul_room/way",
+      "minecraft:air"
+    ],
+    [
+      "soul_room/way_blocked_1",
+      "dec:soul_room/room_pool",
+      "dec:soul_room/room",
+      "dec:soul_room/way",
+      "minecraft:blackstone"
+    ],
+    [
+      "soul_room/way_blocked_1",
+      "dec:soul_room/room_pool",
+      "dec:soul_room/room",
+      "dec:soul_room/way",
+      "minecraft:blackstone"
+    ],
+    [
+      "soul_room/way_blocked_2",
+      "dec:soul_room/room_pool",
+      "dec:soul_room/room",
+      "dec:soul_room/way",
+      "minecraft:blackstone"
+    ],
+    [
+      "soul_room/way_blocked_2",
+      "dec:soul_room/room_pool",
+      "dec:soul_room/room",
+      "dec:soul_room/way",
+      "minecraft:blackstone"
+    ]
+  ],
+  "spawners": {
+    "dec:murloc": 3,
+    "dec:murloc_wizard": 1,
+    "minecraft:guardian": 1,
+    "minecraft:drowned": 2,
+    "dec:lava_lizard": 5,
+    "dec:player_ghost": 4,
+    "dec:enchant_armor": 4,
+    "dec:watcher": 24,
+    "minecraft:zombie": 6,
+    "dec:gargoyle": 7,
+    "dec:vampire_bat": 5,
+    "minecraft:cave_spider": 4,
+    "minecraft:skeleton": 3,
+    "dec:nether_skeleton": 2,
+    "dec:nether_skeleton_wizard": 2,
+    "dec:nether_phantom": 4,
+    "dec:shadow_of_deep": 1,
+    "dec:ghost_wooden_staff": 3,
+    "dec:ghost_iron_axe": 2,
+    "dec:ghost_iron_sword": 2,
+    "dec:end_stone_golem": 1,
+    "dec:ender_witch": 1,
+    "dec:ice_bat": 3,
+    "dec:ice_monster": 3,
+    "dec:ice_wizard": 3,
+    "dec:frozen_spider": 4,
+    "dec:ice_blaze": 5,
+    "dec:ice_spirit": 6,
+    "dec:ice_creeper": 3,
+    "dec:ice_zombie": 1,
+    "dec:goblin": 4,
+    "dec:goblin_wizard": 1,
+    "minecraft:creeper": 1,
+    "dec:illusioner": 1,
+    "dec:pirate": 7,
+    "minecraft:vindicator": 8,
+    "minecraft:pillager": 8,
+    "dec:soul_soldier": 11,
+    "dec:soul_zombie": 9,
+    "dec:soul_blaze": 4,
+    "dec:soul_skeleton": 5,
+    "minecraft:enderman": 2,
+    "dec:soul_insect": 1,
+    "dec:skeleton_assassin": 12,
+    "dec:skeleton_wizard": 2,
+    "dec:zombie_warrior": 1,
+    "dec:zombie_summoner": 1
+  },
+  "blocks": {
+    "minecraft:prismarine": 1,
+    "minecraft:water": 18,
+    "minecraft:air": 132,
+    "minecraft:spawner": 38,
+    "dec:scale_block": 1,
+    "dec:abyssal_summoner": 1,
+    "minecraft:soul_lantern": 13,
+    "minecraft:chain": 17,
+    "minecraft:dirt": 47,
+    "minecraft:grass_block": 53,
+    "minecraft:mossy_stone_brick_stairs": 11,
+    "minecraft:cobblestone_stairs": 28,
+    "minecraft:stone_bricks": 22,
+    "minecraft:mossy_cobblestone_stairs": 7,
+    "minecraft:stone_brick_stairs": 50,
+    "minecraft:chiseled_stone_bricks": 6,
+    "minecraft:mossy_stone_bricks": 6,
+    "dec:summoner": 1,
+    "minecraft:polished_basalt": 5,
+    "minecraft:blackstone": 35,
+    "minecraft:smooth_basalt": 2,
+    "minecraft:blackstone_wall": 52,
+    "minecraft:blackstone_slab": 18,
+    "minecraft:basalt": 3,
+    "minecraft:blackstone_stairs": 30,
+    "minecraft:lava": 7,
+    "minecraft:polished_blackstone_brick_stairs": 19,
+    "minecraft:glowstone": 4,
+    "dec:ash": 1,
+    "minecraft:magma_block": 1,
+    "minecraft:ancient_debris": 1,
+    "minecraft:crying_obsidian": 2,
+    "minecraft:polished_blackstone_bricks": 14,
+    "minecraft:cracked_polished_blackstone_bricks": 3,
+    "minecraft:gold_block": 4,
+    "minecraft:ochre_froglight": 1,
+    "minecraft:polished_blackstone_brick_slab": 12,
+    "minecraft:gilded_blackstone": 6,
+    "minecraft:chest": 69,
+    "minecraft:pearlescent_froglight": 1,
+    "minecraft:polished_blackstone_slab": 11,
+    "minecraft:netherite_block": 2,
+    "minecraft:obsidian": 7,
+    "minecraft:barrel": 65,
+    "dec:ash_cage": 1,
+    "minecraft:lantern": 24,
+    "dec:ash_summoner": 1,
+    "minecraft:nether_portal": 1,
+    "minecraft:shroomlight": 1,
+    "minecraft:soul_sand": 5,
+    "minecraft:bamboo_slab": 1,
+    "minecraft:bamboo_stairs": 4,
+    "minecraft:lime_wool": 1,
+    "minecraft:bamboo_planks": 1,
+    "minecraft:bamboo_trapdoor": 2,
+    "minecraft:bamboo_fence": 1,
+    "minecraft:red_sandstone": 1,
+    "minecraft:red_sand": 1,
+    "minecraft:dead_bush": 2,
+    "dec:rotten_flesh_block": 1,
+    "minecraft:acacia_log": 1,
+    "minecraft:stripped_acacia_log": 1,
+    "minecraft:stripped_jungle_log": 4,
+    "minecraft:raw_copper_block": 1,
+    "minecraft:carved_pumpkin": 6,
+    "minecraft:red_sandstone_stairs": 4,
+    "minecraft:smooth_red_sandstone_stairs": 4,
+    "minecraft:cut_red_sandstone_slab": 1,
+    "dec:bat_summoner": 1,
+    "minecraft:red_sandstone_slab": 1,
+    "minecraft:player_head": 4,
+    "minecraft:raw_gold_block": 1,
+    "minecraft:oak_log": 22,
+    "minecraft:stone": 3,
+    "minecraft:sweet_berry_bush": 2,
+    "minecraft:gravel": 6,
+    "minecraft:campfire": 10,
+    "minecraft:podzol": 2,
+    "minecraft:jigsaw": 274,
+    "minecraft:iron_bars": 13,
+    "minecraft:cobblestone_wall": 128,
+    "minecraft:tall_grass": 22,
+    "minecraft:large_fern": 14,
+    "minecraft:peony": 6,
+    "minecraft:rose_bush": 10,
+    "minecraft:stone_brick_slab": 17,
+    "minecraft:moss_carpet": 3,
+    "minecraft:cracked_stone_bricks": 5,
+    "minecraft:cobblestone": 13,
+    "minecraft:spruce_trapdoor": 42,
+    "minecraft:smooth_stone_slab": 13,
+    "minecraft:candle": 7,
+    "minecraft:stone_brick_wall": 36,
+    "minecraft:mud_brick_wall": 2,
+    "minecraft:oak_fence": 16,
+    "minecraft:mossy_stone_brick_wall": 2,
+    "minecraft:polished_blackstone": 11,
+    "minecraft:polished_blackstone_stairs": 15,
+    "minecraft:polished_blackstone_brick_wall": 31,
+    "minecraft:polished_blackstone_wall": 26,
+    "minecraft:diamond_block": 2,
+    "minecraft:red_nether_bricks": 2,
+    "minecraft:crimson_nylium": 1,
+    "minecraft:crimson_roots": 1,
+    "minecraft:netherrack": 2,
+    "minecraft:crimson_fungus": 1,
+    "minecraft:warped_fungus": 1,
+    "minecraft:nether_wart_block": 1,
+    "minecraft:crimson_hyphae": 3,
+    "minecraft:weeping_vines": 1,
+    "minecraft:chiseled_polished_blackstone": 16,
+    "minecraft:red_nether_brick_stairs": 4,
+    "dec:deep_summoner": 1,
+    "minecraft:crimson_fence": 1,
+    "minecraft:black_candle": 4,
+    "minecraft:fire": 2,
+    "minecraft:fern": 22,
+    "minecraft:short_grass": 27,
+    "minecraft:green_wool": 2,
+    "minecraft:glass_pane": 8,
+    "minecraft:spruce_log": 11,
+    "minecraft:red_bed": 26,
+    "minecraft:crafting_table": 8,
+    "minecraft:rail": 3,
+    "minecraft:furnace": 10,
+    "minecraft:cartography_table": 7,
+    "dec:crate": 6,
+    "minecraft:spruce_door": 15,
+    "minecraft:azure_bluet": 9,
+    "minecraft:spruce_stairs": 78,
+    "minecraft:green_bed": 6,
+    "minecraft:spruce_slab": 33,
+    "minecraft:stripped_spruce_log": 16,
+    "minecraft:deepslate_tile_stairs": 7,
+    "minecraft:red_terracotta": 1,
+    "minecraft:white_terracotta": 1,
+    "minecraft:light_blue_terracotta": 1,
+    "minecraft:calcite": 4,
+    "minecraft:bookshelf": 12,
+    "minecraft:white_stained_glass_pane": 3,
+    "minecraft:white_stained_glass": 1,
+    "minecraft:spruce_planks": 13,
+    "minecraft:deepslate_tiles": 3,
+    "minecraft:deepslate_tile_wall": 8,
+    "minecraft:polished_deepslate_stairs": 15,
+    "minecraft:deepslate_tile_slab": 1,
+    "minecraft:spruce_fence": 11,
+    "minecraft:chiseled_deepslate": 3,
+    "minecraft:light_gray_candle": 1,
+    "minecraft:gray_candle": 2,
+    "minecraft:birch_fence_gate": 1,
+    "minecraft:birch_fence": 1,
+    "minecraft:brown_stained_glass": 1,
+    "minecraft:dandelion": 13,
+    "minecraft:yellow_terracotta": 1,
+    "minecraft:oxeye_daisy": 7,
+    "minecraft:lilac": 4,
+    "dec:stone_road": 2,
+    "minecraft:poppy": 8,
+    "minecraft:diorite_wall": 20,
+    "minecraft:oak_door": 8,
+    "minecraft:lectern": 14,
+    "minecraft:dark_oak_trapdoor": 11,
+    "dec:enchanted_summoner": 1,
+    "minecraft:cornflower": 8,
+    "minecraft:end_stone_bricks": 2,
+    "minecraft:end_stone": 1,
+    "minecraft:end_stone_brick_stairs": 6,
+    "minecraft:end_stone_brick_wall": 18,
+    "minecraft:purpur_pillar": 1,
+    "minecraft:shulker_box": 1,
+    "minecraft:end_stone_brick_slab": 3,
+    "minecraft:brewing_stand": 5,
+    "minecraft:water_cauldron": 6,
+    "minecraft:ice": 11,
+    "minecraft:blue_ice": 3,
+    "minecraft:packed_ice": 2,
+    "minecraft:quartz_stairs": 44,
+    "minecraft:smooth_quartz_slab": 7,
+    "minecraft:quartz_pillar": 14,
+    "minecraft:quartz_block": 4,
+    "minecraft:chiseled_quartz_block": 4,
+    "minecraft:light_blue_concrete": 1,
+    "minecraft:quartz_bricks": 5,
+    "dec:ice_brick_block": 8,
+    "minecraft:blue_stained_glass_pane": 5,
+    "minecraft:blue_candle": 3,
+    "minecraft:light_blue_carpet": 1,
+    "dec:blue_ice_brick_block": 4,
+    "minecraft:light_blue_candle": 3,
+    "minecraft:light_blue_stained_glass_pane": 6,
+    "minecraft:black_wall_banner": 15,
+    "dec:compressed_ice": 3,
+    "minecraft:quartz_slab": 11,
+    "minecraft:snow_block": 2,
+    "dec:ice_bookshelf": 4,
+    "dec:ice_lantern": 3,
+    "minecraft:tinted_glass": 1,
+    "minecraft:redstone_wire": 16,
+    "minecraft:repeater": 5,
+    "dec:chiseled_ice_brick": 6,
+    "dec:ice_mixed_brick": 1,
+    "minecraft:lever": 4,
+    "dec:snow_brick_block": 1,
+    "minecraft:redstone_wall_torch": 6,
+    "minecraft:sticky_piston": 3,
+    "minecraft:piston_head": 3,
+    "dec:ancient_ice": 1,
+    "minecraft:powder_snow": 1,
+    "minecraft:snow": 2,
+    "minecraft:tripwire_hook": 3,
+    "minecraft:black_stained_glass_pane": 3,
+    "minecraft:cracked_nether_bricks": 1,
+    "minecraft:light_blue_stained_glass": 2,
+    "minecraft:dispenser": 3,
+    "minecraft:glow_lichen": 1,
+    "minecraft:tripwire": 2,
+    "minecraft:redstone_torch": 1,
+    "minecraft:anvil": 10,
+    "minecraft:smooth_quartz_stairs": 35,
+    "minecraft:white_concrete_powder": 1,
+    "minecraft:reinforced_deepslate": 3,
+    "minecraft:grindstone": 8,
+    "minecraft:skeleton_skull": 17,
+    "minecraft:skeleton_wall_skull": 2,
+    "minecraft:damaged_anvil": 2,
+    "minecraft:observer": 1,
+    "dec:stone_heap": 2,
+    "minecraft:cyan_stained_glass_pane": 2,
+    "minecraft:zombie_head": 2,
+    "minecraft:creeper_head": 2,
+    "minecraft:nether_bricks": 2,
+    "minecraft:mangrove_roots": 2,
+    "minecraft:loom": 8,
+    "minecraft:vine": 25,
+    "minecraft:smithing_table": 5,
+    "minecraft:coal_block": 1,
+    "minecraft:nether_brick_slab": 4,
+    "minecraft:white_wool": 5,
+    "minecraft:white_carpet": 4,
+    "minecraft:polished_diorite_stairs": 20,
+    "minecraft:flower_pot": 4,
+    "minecraft:cyan_carpet": 1,
+    "minecraft:light_blue_wool": 1,
+    "minecraft:white_candle": 2,
+    "minecraft:iron_block": 1,
+    "dec:frozen_cage": 1,
+    "minecraft:enchanting_table": 5,
+    "dec:everlasting_winter_summoner": 1,
+    "minecraft:blue_carpet": 2,
+    "minecraft:cauldron": 3,
+    "minecraft:black_carpet": 2,
+    "minecraft:purple_carpet": 1,
+    "minecraft:black_banner": 8,
+    "minecraft:brown_carpet": 1,
+    "minecraft:jukebox": 4,
+    "minecraft:ladder": 22,
+    "minecraft:powder_snow_cauldron": 1,
+    "minecraft:blue_orchid": 1,
+    "minecraft:brown_candle": 3,
+    "dec:candy_block": 1,
+    "minecraft:note_block": 2,
+    "minecraft:mangrove_stairs": 4,
+    "minecraft:dark_oak_stairs": 56,
+    "minecraft:dark_oak_slab": 19,
+    "minecraft:farmland": 3,
+    "minecraft:allium": 1,
+    "minecraft:pink_tulip": 1,
+    "minecraft:amethyst_block": 1,
+    "minecraft:mangrove_slab": 4,
+    "dec:bizarre_chilli_crop": 5,
+    "minecraft:hay_block": 6,
+    "minecraft:budding_amethyst": 1,
+    "minecraft:amethyst_cluster": 1,
+    "minecraft:soul_campfire": 6,
+    "minecraft:cobweb": 2,
+    "minecraft:lapis_block": 1,
+    "minecraft:cyan_candle": 1,
+    "minecraft:lodestone": 1,
+    "minecraft:light_blue_wall_banner": 4,
+    "minecraft:potted_cornflower": 3,
+    "minecraft:blue_wall_banner": 7,
+    "minecraft:white_banner": 2,
+    "minecraft:cyan_wall_banner": 4,
+    "minecraft:blue_banner": 4,
+    "minecraft:light_blue_banner": 1,
+    "minecraft:white_wall_banner": 4,
+    "minecraft:potted_blue_orchid": 2,
+    "minecraft:potted_allium": 2,
+    "minecraft:cyan_banner": 1,
+    "minecraft:blue_stained_glass": 1,
+    "minecraft:polished_diorite_slab": 5,
+    "minecraft:polished_diorite": 2,
+    "minecraft:end_rod": 2,
+    "minecraft:bone_block": 2,
+    "minecraft:smooth_quartz": 4,
+    "minecraft:spruce_wall_sign": 8,
+    "minecraft:oak_planks": 12,
+    "minecraft:polished_andesite": 3,
+    "minecraft:blast_furnace": 6,
+    "minecraft:birch_planks": 6,
+    "minecraft:dark_oak_planks": 7,
+    "minecraft:lava_cauldron": 1,
+    "minecraft:wall_torch": 8,
+    "minecraft:bell": 6,
+    "minecraft:gray_carpet": 1,
+    "minecraft:fletching_table": 6,
+    "minecraft:smoker": 7,
+    "minecraft:sand": 6,
+    "minecraft:smooth_sandstone_slab": 4,
+    "minecraft:smooth_sandstone_stairs": 10,
+    "minecraft:stonecutter": 4,
+    "minecraft:white_bed": 8,
+    "minecraft:oak_slab": 26,
+    "minecraft:stripped_oak_log": 8,
+    "minecraft:stone_stairs": 3,
+    "minecraft:stone_slab": 5,
+    "minecraft:glass": 2,
+    "minecraft:chiseled_sandstone": 2,
+    "minecraft:light_gray_bed": 2,
+    "minecraft:oak_stairs": 62,
+    "minecraft:oak_trapdoor": 15,
+    "minecraft:stone_button": 12,
+    "minecraft:oak_leaves": 9,
+    "minecraft:jack_o_lantern": 4,
+    "minecraft:gray_bed": 2,
+    "minecraft:dark_oak_fence": 4,
+    "minecraft:dark_oak_fence_gate": 3,
+    "minecraft:birch_slab": 6,
+    "minecraft:dark_oak_door": 7,
+    "minecraft:potted_dead_bush": 2,
+    "minecraft:potted_lily_of_the_valley": 1,
+    "minecraft:dark_oak_wall_sign": 8,
+    "minecraft:birch_wall_sign": 6,
+    "minecraft:stripped_dark_oak_log": 10,
+    "minecraft:bricks": 3,
+    "minecraft:cut_sandstone": 2,
+    "minecraft:smooth_sandstone": 2,
+    "minecraft:stripped_birch_log": 6,
+    "minecraft:brick_stairs": 7,
+    "minecraft:spruce_leaves": 2,
+    "minecraft:cracked_deepslate_tiles": 1,
+    "minecraft:deepslate": 3,
+    "minecraft:polished_deepslate_slab": 5,
+    "minecraft:deepslate_brick_wall": 1,
+    "minecraft:moss_block": 1,
+    "minecraft:birch_stairs": 11,
+    "minecraft:jungle_leaves": 24,
+    "minecraft:jungle_log": 22,
+    "minecraft:brown_mushroom": 14,
+    "minecraft:red_mushroom": 13,
+    "minecraft:lily_of_the_valley": 3,
+    "dec:rice_crop": 1,
+    "dec:soybean_crop": 1,
+    "minecraft:wheat": 1,
+    "minecraft:mossy_cobblestone": 4,
+    "dec:cave_crate": 4,
+    "minecraft:oak_wood": 21,
+    "dec:eye_of_nature_log": 2,
+    "minecraft:brown_stained_glass_pane": 1,
+    "minecraft:lime_stained_glass_pane": 1,
+    "minecraft:green_stained_glass_pane": 1,
+    "minecraft:polished_granite_slab": 1,
+    "minecraft:granite_slab": 2,
+    "dec:forest_summoner": 1,
+    "minecraft:packed_mud": 11,
+    "minecraft:granite_stairs": 12,
+    "minecraft:polished_granite_stairs": 6,
+    "minecraft:exposed_cut_copper_slab": 3,
+    "minecraft:weathered_cut_copper_slab": 3,
+    "minecraft:mangrove_log": 6,
+    "minecraft:mud_bricks": 11,
+    "minecraft:rooted_dirt": 4,
+    "minecraft:muddy_mangrove_roots": 11,
+    "minecraft:oxidized_cut_copper_slab": 1,
+    "minecraft:suspicious_gravel": 9,
+    "minecraft:dripstone_block": 1,
+    "minecraft:cobbled_deepslate": 1,
+    "minecraft:nether_brick_fence": 1,
+    "minecraft:light_gray_concrete": 1,
+    "minecraft:cobblestone_slab": 6,
+    "minecraft:andesite": 2,
+    "minecraft:dark_oak_log": 4,
+    "dec:light_obsidian": 1,
+    "minecraft:nether_brick_stairs": 6,
+    "minecraft:wither_skeleton_skull": 4,
+    "minecraft:wither_skeleton_wall_skull": 1,
+    "minecraft:black_wool": 6,
+    "minecraft:stripped_jungle_wood": 2,
+    "minecraft:dropper": 2,
+    "minecraft:jungle_trapdoor": 4,
+    "minecraft:red_carpet": 2,
+    "minecraft:light_gray_carpet": 2,
+    "minecraft:iron_ore": 1,
+    "minecraft:birch_door": 2,
+    "minecraft:scaffolding": 2,
+    "minecraft:chipped_anvil": 2,
+    "minecraft:brown_bed": 14,
+    "minecraft:potted_oak_sapling": 1,
+    "minecraft:birch_button": 3,
+    "minecraft:dried_kelp_block": 1,
+    "minecraft:light_gray_wool": 2,
+    "minecraft:light_gray_concrete_powder": 1,
+    "minecraft:white_concrete": 3,
+    "minecraft:gray_wool": 1,
+    "minecraft:diorite": 2,
+    "minecraft:polished_deepslate": 1,
+    "minecraft:cyan_concrete_powder": 1,
+    "minecraft:emerald_block": 1,
+    "dec:plain_tower_summoner": 1,
+    "minecraft:mud_brick_slab": 2,
+    "minecraft:mangrove_leaves": 3,
+    "minecraft:jungle_slab": 2,
+    "minecraft:brick_slab": 3,
+    "minecraft:mangrove_wood": 6,
+    "minecraft:mangrove_fence": 2,
+    "minecraft:suspicious_sand": 6,
+    "minecraft:tnt": 1,
+    "minecraft:purple_candle": 1,
+    "minecraft:mud": 3,
+    "minecraft:dead_fire_coral_fan": 1,
+    "minecraft:mossy_cobblestone_slab": 1,
+    "minecraft:mossy_stone_brick_slab": 1,
+    "minecraft:polished_andesite_slab": 2,
+    "minecraft:dirt_path": 1,
+    "minecraft:composter": 2,
+    "minecraft:purpur_stairs": 4,
+    "dec:purpur_summoner": 1,
+    "minecraft:soul_soil": 5,
+    "minecraft:soul_torch": 1,
+    "dec:soul_summoner": 1,
+    "minecraft:soul_fire": 1,
+    "minecraft:nether_wart": 1,
+    "minecraft:light_gray_stained_glass": 1,
+    "minecraft:respawn_anchor": 1,
+    "minecraft:melon": 1,
+    "minecraft:pumpkin": 1,
+    "minecraft:blue_wool": 1,
+    "minecraft:beehive": 3,
+    "minecraft:stripped_dark_oak_wood": 3,
+    "minecraft:spruce_fence_gate": 4,
+    "minecraft:sea_pickle": 1,
+    "minecraft:conduit": 1,
+    "minecraft:birch_trapdoor": 1,
+    "minecraft:prismarine_wall": 1,
+    "minecraft:blue_concrete": 1,
+    "minecraft:cake": 1,
+    "minecraft:acacia_wall_sign": 2,
+    "minecraft:smooth_stone": 1,
+    "minecraft:bamboo": 1,
+    "minecraft:sugar_cane": 1,
+    "minecraft:daylight_detector": 1,
+    "minecraft:brick_wall": 4,
+    "minecraft:potted_dandelion": 1,
+    "minecraft:potted_bamboo": 1,
+    "minecraft:cyan_bed": 4,
+    "minecraft:potted_fern": 1,
+    "minecraft:potted_cactus": 1,
+    "minecraft:potted_jungle_sapling": 1,
+    "minecraft:black_terracotta": 1,
+    "minecraft:gray_terracotta": 1,
+    "minecraft:oak_pressure_plate": 1
+  },
+  "templates": {
+    "abyssal_tower": {
+      "size": [
+        19,
+        154,
+        19
+      ],
+      "blocks": 10435,
+      "entities": 0,
+      "palette": 8
+    },
+    "altar": {
+      "size": [
+        9,
+        4,
+        9
+      ],
+      "blocks": 144,
+      "entities": 0,
+      "palette": 28
+    },
+    "ash_castle": {
+      "size": [
+        64,
+        82,
+        64
+      ],
+      "blocks": 190841,
+      "entities": 0,
+      "palette": 99
+    },
+    "bamboo_raft": {
+      "size": [
+        5,
+        6,
+        8
+      ],
+      "blocks": 54,
+      "entities": 0,
+      "palette": 10
+    },
+    "bat_cave": {
+      "size": [
+        42,
+        31,
+        41
+      ],
+      "blocks": 35776,
+      "entities": 0,
+      "palette": 27
+    },
+    "camp_fire": {
+      "size": [
+        6,
+        2,
+        6
+      ],
+      "blocks": 72,
+      "entities": 0,
+      "palette": 11
+    },
+    "cemetery/buried_1": {
+      "size": [
+        1,
+        1,
+        2
+      ],
+      "blocks": 2,
+      "entities": 0,
+      "palette": 2
+    },
+    "cemetery/buried_2": {
+      "size": [
+        1,
+        1,
+        2
+      ],
+      "blocks": 2,
+      "entities": 0,
+      "palette": 2
+    },
+    "cemetery/buried_3": {
+      "size": [
+        1,
+        1,
+        2
+      ],
+      "blocks": 2,
+      "entities": 0,
+      "palette": 2
+    },
+    "cemetery/buried_empty": {
+      "size": [
+        1,
+        1,
+        2
+      ],
+      "blocks": 1,
+      "entities": 0,
+      "palette": 1
+    },
+    "cemetery/cemetery_1": {
+      "size": [
+        15,
+        8,
+        13
+      ],
+      "blocks": 1560,
+      "entities": 0,
+      "palette": 26
+    },
+    "cemetery/cemetery_2": {
+      "size": [
+        20,
+        4,
+        18
+      ],
+      "blocks": 1312,
+      "entities": 0,
+      "palette": 16
+    },
+    "cemetery/cemetery_3": {
+      "size": [
+        10,
+        6,
+        12
+      ],
+      "blocks": 720,
+      "entities": 0,
+      "palette": 25
+    },
+    "cemetery/cemetery_4": {
+      "size": [
+        18,
+        7,
+        16
+      ],
+      "blocks": 2016,
+      "entities": 0,
+      "palette": 43
+    },
+    "cemetery/cemetery_5": {
+      "size": [
+        9,
+        6,
+        6
+      ],
+      "blocks": 324,
+      "entities": 0,
+      "palette": 17
+    },
+    "cemetery/cemetery_6": {
+      "size": [
+        13,
+        6,
+        23
+      ],
+      "blocks": 1676,
+      "entities": 0,
+      "palette": 27
+    },
+    "cemetery/grave_2_1": {
+      "size": [
+        1,
+        2,
+        2
+      ],
+      "blocks": 4,
+      "entities": 0,
+      "palette": 4
+    },
+    "cemetery/grave_2_2": {
+      "size": [
+        1,
+        2,
+        2
+      ],
+      "blocks": 4,
+      "entities": 0,
+      "palette": 4
+    },
+    "cemetery/grave_3_1": {
+      "size": [
+        1,
+        3,
+        3
+      ],
+      "blocks": 9,
+      "entities": 0,
+      "palette": 4
+    },
+    "cemetery/grave_3_2": {
+      "size": [
+        1,
+        3,
+        3
+      ],
+      "blocks": 9,
+      "entities": 0,
+      "palette": 4
+    },
+    "cemetery/road_1": {
+      "size": [
+        13,
+        1,
+        11
+      ],
+      "blocks": 56,
+      "entities": 0,
+      "palette": 5
+    },
+    "cemetery/road_2": {
+      "size": [
+        7,
+        1,
+        11
+      ],
+      "blocks": 42,
+      "entities": 0,
+      "palette": 4
+    },
+    "cemetery/road_3": {
+      "size": [
+        3,
+        1,
+        9
+      ],
+      "blocks": 22,
+      "entities": 0,
+      "palette": 3
+    },
+    "cemetery/road_4": {
+      "size": [
+        12,
+        1,
+        12
+      ],
+      "blocks": 58,
+      "entities": 0,
+      "palette": 4
+    },
+    "cemetery/road_cross_1": {
+      "size": [
+        11,
+        1,
+        12
+      ],
+      "blocks": 51,
+      "entities": 0,
+      "palette": 3
+    },
+    "cemetery/street_lamp_1": {
+      "size": [
+        1,
+        4,
+        2
+      ],
+      "blocks": 5,
+      "entities": 0,
+      "palette": 5
+    },
+    "cemetery/street_lamp_2": {
+      "size": [
+        3,
+        6,
+        3
+      ],
+      "blocks": 15,
+      "entities": 0,
+      "palette": 6
+    },
+    "challenger_tower": {
+      "size": [
+        11,
+        73,
+        11
+      ],
+      "blocks": 7081,
+      "entities": 0,
+      "palette": 23
+    },
+    "deep_garden": {
+      "size": [
+        61,
+        45,
+        61
+      ],
+      "blocks": 117857,
+      "entities": 0,
+      "palette": 98
+    },
+    "draftsman_camp": {
+      "size": [
+        11,
+        5,
+        12
+      ],
+      "blocks": 660,
+      "entities": 1,
+      "palette": 24
+    },
+    "enchanted_house": {
+      "size": [
+        33,
+        28,
+        25
+      ],
+      "blocks": 9072,
+      "entities": 0,
+      "palette": 108
+    },
+    "end_vestiges": {
+      "size": [
+        23,
+        6,
+        23
+      ],
+      "blocks": 2766,
+      "entities": 0,
+      "palette": 16
+    },
+    "end_witch_house": {
+      "size": [
+        10,
+        10,
+        8
+      ],
+      "blocks": 254,
+      "entities": 0,
+      "palette": 22
+    },
+    "entity/angry_chicken": {
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "blocks": 0,
+      "entities": 1,
+      "palette": 1
+    },
+    "entity/archer": {
+      "size": [
+        1,
+        1,
+        2
+      ],
+      "blocks": 2,
+      "entities": 1,
+      "palette": 2
+    },
+    "entity/doctor": {
+      "size": [
+        1,
+        1,
+        2
+      ],
+      "blocks": 2,
+      "entities": 1,
+      "palette": 2
+    },
+    "entity/elf_of_dust": {
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "blocks": 0,
+      "entities": 1,
+      "palette": 1
+    },
+    "entity/fire_storm": {
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "blocks": 0,
+      "entities": 1,
+      "palette": 1
+    },
+    "entity/friendly_little_soul": {
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "blocks": 0,
+      "entities": 1,
+      "palette": 1
+    },
+    "entity/friendly_spider": {
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "blocks": 0,
+      "entities": 1,
+      "palette": 1
+    },
+    "entity/ghost_wooden_sword": {
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "blocks": 0,
+      "entities": 1,
+      "palette": 1
+    },
+    "entity/little_bat": {
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "blocks": 0,
+      "entities": 1,
+      "palette": 1
+    },
+    "entity/soldier": {
+      "size": [
+        1,
+        1,
+        2
+      ],
+      "blocks": 2,
+      "entities": 1,
+      "palette": 2
+    },
+    "entity/son_of_chaos": {
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "blocks": 0,
+      "entities": 1,
+      "palette": 1
+    },
+    "entity/son_of_nature": {
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "blocks": 0,
+      "entities": 1,
+      "palette": 1
+    },
+    "entity/villager": {
+      "size": [
+        1,
+        1,
+        2
+      ],
+      "blocks": 2,
+      "entities": 1,
+      "palette": 2
+    },
+    "everlasting_winter_city/beard": {
+      "size": [
+        52,
+        10,
+        54
+      ],
+      "blocks": 19500,
+      "entities": 0,
+      "palette": 3
+    },
+    "everlasting_winter_city/empty": {
+      "size": [
+        9,
+        1,
+        9
+      ],
+      "blocks": 2,
+      "entities": 0,
+      "palette": 2
+    },
+    "everlasting_winter_city/everlasting_winter_tower": {
+      "size": [
+        64,
+        236,
+        64
+      ],
+      "blocks": 800706,
+      "entities": 10,
+      "palette": 295
+    },
+    "everlasting_winter_city/ice_crystal_1": {
+      "size": [
+        15,
+        21,
+        15
+      ],
+      "blocks": 56,
+      "entities": 0,
+      "palette": 5
+    },
+    "everlasting_winter_city/ice_crystal_2": {
+      "size": [
+        15,
+        25,
+        15
+      ],
+      "blocks": 113,
+      "entities": 0,
+      "palette": 5
+    },
+    "everlasting_winter_city/ice_crystal_3": {
+      "size": [
+        15,
+        23,
+        15
+      ],
+      "blocks": 76,
+      "entities": 0,
+      "palette": 5
+    },
+    "everlasting_winter_city/snow_beacon": {
+      "size": [
+        25,
+        69,
+        25
+      ],
+      "blocks": 1158,
+      "entities": 0,
+      "palette": 46
+    },
+    "everlasting_winter_city/snow_torch": {
+      "size": [
+        16,
+        41,
+        16
+      ],
+      "blocks": 219,
+      "entities": 0,
+      "palette": 31
+    },
+    "everlasting_winter_city/top_1_monster_1": {
+      "size": [
+        5,
+        8,
+        5
+      ],
+      "blocks": 200,
+      "entities": 0,
+      "palette": 4
+    },
+    "everlasting_winter_city/top_1_monster_2": {
+      "size": [
+        5,
+        8,
+        5
+      ],
+      "blocks": 200,
+      "entities": 0,
+      "palette": 4
+    },
+    "everlasting_winter_city/top_1_reward_1": {
+      "size": [
+        5,
+        8,
+        5
+      ],
+      "blocks": 200,
+      "entities": 0,
+      "palette": 4
+    },
+    "everlasting_winter_city/top_1_reward_2": {
+      "size": [
+        5,
+        8,
+        5
+      ],
+      "blocks": 200,
+      "entities": 0,
+      "palette": 6
+    },
+    "everlasting_winter_city/top_2_monster_1": {
+      "size": [
+        5,
+        6,
+        5
+      ],
+      "blocks": 150,
+      "entities": 0,
+      "palette": 5
+    },
+    "everlasting_winter_city/top_2_monster_2": {
+      "size": [
+        5,
+        6,
+        5
+      ],
+      "blocks": 150,
+      "entities": 0,
+      "palette": 5
+    },
+    "everlasting_winter_city/top_2_reward_1": {
+      "size": [
+        5,
+        6,
+        5
+      ],
+      "blocks": 150,
+      "entities": 0,
+      "palette": 7
+    },
+    "everlasting_winter_city/top_2_reward_2": {
+      "size": [
+        5,
+        6,
+        5
+      ],
+      "blocks": 150,
+      "entities": 0,
+      "palette": 8
+    },
+    "everlasting_winter_city/tower_1": {
+      "size": [
+        27,
+        67,
+        27
+      ],
+      "blocks": 3144,
+      "entities": 0,
+      "palette": 37
+    },
+    "everlasting_winter_city/tower_2": {
+      "size": [
+        27,
+        37,
+        27
+      ],
+      "blocks": 1305,
+      "entities": 0,
+      "palette": 19
+    },
+    "everlasting_winter_city/tower_3": {
+      "size": [
+        24,
+        46,
+        24
+      ],
+      "blocks": 1336,
+      "entities": 0,
+      "palette": 19
+    },
+    "everlasting_winter_city/tower_4": {
+      "size": [
+        25,
+        88,
+        25
+      ],
+      "blocks": 7333,
+      "entities": 0,
+      "palette": 32
+    },
+    "goblin_house_1": {
+      "size": [
+        19,
+        22,
+        21
+      ],
+      "blocks": 8146,
+      "entities": 0,
+      "palette": 91
+    },
+    "grave_1": {
+      "size": [
+        3,
+        3,
+        3
+      ],
+      "blocks": 27,
+      "entities": 0,
+      "palette": 10
+    },
+    "guard_tower/guard_tower_1": {
+      "size": [
+        14,
+        15,
+        9
+      ],
+      "blocks": 792,
+      "entities": 0,
+      "palette": 38
+    },
+    "guard_tower/guard_tower_2": {
+      "size": [
+        7,
+        17,
+        7
+      ],
+      "blocks": 425,
+      "entities": 0,
+      "palette": 26
+    },
+    "guard_tower/guard_tower_3": {
+      "size": [
+        11,
+        42,
+        18
+      ],
+      "blocks": 2112,
+      "entities": 0,
+      "palette": 104
+    },
+    "haunted_house/haunted_house_1": {
+      "size": [
+        15,
+        12,
+        11
+      ],
+      "blocks": 1980,
+      "entities": 1,
+      "palette": 44
+    },
+    "haunted_house/haunted_house_2": {
+      "size": [
+        18,
+        18,
+        19
+      ],
+      "blocks": 5954,
+      "entities": 0,
+      "palette": 46
+    },
+    "hunter_house_1": {
+      "size": [
+        10,
+        8,
+        12
+      ],
+      "blocks": 548,
+      "entities": 0,
+      "palette": 33
+    },
+    "illusioner_house_1": {
+      "size": [
+        9,
+        12,
+        11
+      ],
+      "blocks": 623,
+      "entities": 0,
+      "palette": 40
+    },
+    "jungle_cave_1": {
+      "size": [
+        8,
+        11,
+        11
+      ],
+      "blocks": 756,
+      "entities": 0,
+      "palette": 13
+    },
+    "jungle_cave_10": {
+      "size": [
+        11,
+        13,
+        10
+      ],
+      "blocks": 1037,
+      "entities": 0,
+      "palette": 15
+    },
+    "jungle_cave_11": {
+      "size": [
+        10,
+        6,
+        11
+      ],
+      "blocks": 370,
+      "entities": 0,
+      "palette": 13
+    },
+    "jungle_cave_12": {
+      "size": [
+        6,
+        6,
+        6
+      ],
+      "blocks": 129,
+      "entities": 0,
+      "palette": 9
+    },
+    "jungle_cave_13": {
+      "size": [
+        7,
+        6,
+        6
+      ],
+      "blocks": 157,
+      "entities": 0,
+      "palette": 10
+    },
+    "jungle_cave_14": {
+      "size": [
+        6,
+        6,
+        5
+      ],
+      "blocks": 99,
+      "entities": 0,
+      "palette": 11
+    },
+    "jungle_cave_15": {
+      "size": [
+        6,
+        7,
+        5
+      ],
+      "blocks": 142,
+      "entities": 0,
+      "palette": 5
+    },
+    "jungle_cave_16": {
+      "size": [
+        5,
+        5,
+        6
+      ],
+      "blocks": 86,
+      "entities": 0,
+      "palette": 10
+    },
+    "jungle_cave_17": {
+      "size": [
+        11,
+        14,
+        11
+      ],
+      "blocks": 1161,
+      "entities": 0,
+      "palette": 16
+    },
+    "jungle_cave_18": {
+      "size": [
+        9,
+        14,
+        9
+      ],
+      "blocks": 895,
+      "entities": 0,
+      "palette": 11
+    },
+    "jungle_cave_2": {
+      "size": [
+        8,
+        9,
+        7
+      ],
+      "blocks": 375,
+      "entities": 0,
+      "palette": 11
+    },
+    "jungle_cave_3": {
+      "size": [
+        9,
+        8,
+        8
+      ],
+      "blocks": 386,
+      "entities": 0,
+      "palette": 12
+    },
+    "jungle_cave_4": {
+      "size": [
+        5,
+        6,
+        5
+      ],
+      "blocks": 106,
+      "entities": 0,
+      "palette": 9
+    },
+    "jungle_cave_5": {
+      "size": [
+        9,
+        5,
+        9
+      ],
+      "blocks": 181,
+      "entities": 0,
+      "palette": 9
+    },
+    "jungle_cave_6": {
+      "size": [
+        7,
+        5,
+        6
+      ],
+      "blocks": 138,
+      "entities": 0,
+      "palette": 10
+    },
+    "jungle_cave_7": {
+      "size": [
+        12,
+        9,
+        10
+      ],
+      "blocks": 738,
+      "entities": 0,
+      "palette": 12
+    },
+    "jungle_cave_8": {
+      "size": [
+        5,
+        5,
+        5
+      ],
+      "blocks": 71,
+      "entities": 0,
+      "palette": 10
+    },
+    "jungle_cave_9": {
+      "size": [
+        7,
+        7,
+        8
+      ],
+      "blocks": 238,
+      "entities": 0,
+      "palette": 11
+    },
+    "jungle_ruins_1": {
+      "size": [
+        7,
+        6,
+        7
+      ],
+      "blocks": 190,
+      "entities": 0,
+      "palette": 13
+    },
+    "jungle_ruins_2": {
+      "size": [
+        5,
+        6,
+        5
+      ],
+      "blocks": 87,
+      "entities": 0,
+      "palette": 10
+    },
+    "jungle_ruins_3": {
+      "size": [
+        5,
+        5,
+        5
+      ],
+      "blocks": 125,
+      "entities": 0,
+      "palette": 21
+    },
+    "magic_forest/giant_tree": {
+      "size": [
+        24,
+        44,
+        20
+      ],
+      "blocks": 2943,
+      "entities": 0,
+      "palette": 11
+    },
+    "magic_forest/magic_tree": {
+      "size": [
+        60,
+        59,
+        61
+      ],
+      "blocks": 45965,
+      "entities": 0,
+      "palette": 43
+    },
+    "magic_forest/root_1": {
+      "size": [
+        64,
+        1,
+        4
+      ],
+      "blocks": 91,
+      "entities": 0,
+      "palette": 5
+    },
+    "magic_forest/root_2": {
+      "size": [
+        48,
+        1,
+        17
+      ],
+      "blocks": 72,
+      "entities": 0,
+      "palette": 5
+    },
+    "magic_forest/root_3": {
+      "size": [
+        27,
+        1,
+        62
+      ],
+      "blocks": 106,
+      "entities": 0,
+      "palette": 5
+    },
+    "muddy_altar": {
+      "size": [
+        18,
+        6,
+        18
+      ],
+      "blocks": 567,
+      "entities": 0,
+      "palette": 36
+    },
+    "nether_library": {
+      "size": [
+        19,
+        21,
+        17
+      ],
+      "blocks": 6390,
+      "entities": 0,
+      "palette": 80
+    },
+    "pirate_fleet_dark_oak/empty_dark_oak": {
+      "size": [
+        10,
+        1,
+        10
+      ],
+      "blocks": 4,
+      "entities": 0,
+      "palette": 4
+    },
+    "pirate_fleet_dark_oak/ship_dark_oak_1": {
+      "size": [
+        9,
+        11,
+        18
+      ],
+      "blocks": 195,
+      "entities": 0,
+      "palette": 26
+    },
+    "pirate_fleet_dark_oak/ship_dark_oak_2": {
+      "size": [
+        15,
+        26,
+        28
+      ],
+      "blocks": 1137,
+      "entities": 1,
+      "palette": 59
+    },
+    "pirate_fleet_oak/empty_oak": {
+      "size": [
+        7,
+        1,
+        7
+      ],
+      "blocks": 4,
+      "entities": 0,
+      "palette": 4
+    },
+    "pirate_fleet_oak/goods_3x4_1": {
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "blocks": 24,
+      "entities": 0,
+      "palette": 3
+    },
+    "pirate_fleet_oak/goods_3x4_2": {
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "blocks": 24,
+      "entities": 0,
+      "palette": 3
+    },
+    "pirate_fleet_oak/goods_3x4_3": {
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "blocks": 24,
+      "entities": 0,
+      "palette": 3
+    },
+    "pirate_fleet_oak/goods_3x4_4": {
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "blocks": 24,
+      "entities": 0,
+      "palette": 3
+    },
+    "pirate_fleet_oak/goods_3x4_5": {
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "blocks": 24,
+      "entities": 0,
+      "palette": 3
+    },
+    "pirate_fleet_oak/goods_3x4_6": {
+      "size": [
+        3,
+        2,
+        4
+      ],
+      "blocks": 24,
+      "entities": 1,
+      "palette": 6
+    },
+    "pirate_fleet_oak/ship_oak_1": {
+      "size": [
+        9,
+        6,
+        12
+      ],
+      "blocks": 87,
+      "entities": 0,
+      "palette": 21
+    },
+    "pirate_fleet_oak/ship_oak_2": {
+      "size": [
+        7,
+        9,
+        14
+      ],
+      "blocks": 140,
+      "entities": 0,
+      "palette": 12
+    },
+    "pirate_fleet_spruce/empty_spruce": {
+      "size": [
+        10,
+        1,
+        10
+      ],
+      "blocks": 4,
+      "entities": 0,
+      "palette": 4
+    },
+    "pirate_fleet_spruce/ship_spruce_1": {
+      "size": [
+        11,
+        7,
+        28
+      ],
+      "blocks": 478,
+      "entities": 1,
+      "palette": 69
+    },
+    "pirate_fleet_spruce/ship_spruce_2": {
+      "size": [
+        23,
+        47,
+        46
+      ],
+      "blocks": 2633,
+      "entities": 0,
+      "palette": 67
+    },
+    "pirate_fleet_spruce/ship_spruce_3": {
+      "size": [
+        17,
+        9,
+        9
+      ],
+      "blocks": 169,
+      "entities": 0,
+      "palette": 26
+    },
+    "plain_tower": {
+      "size": [
+        49,
+        45,
+        39
+      ],
+      "blocks": 66642,
+      "entities": 0,
+      "palette": 119
+    },
+    "ruined_house/ruined_house_1": {
+      "size": [
+        14,
+        5,
+        13
+      ],
+      "blocks": 259,
+      "entities": 0,
+      "palette": 14
+    },
+    "ruined_house/ruined_house_2": {
+      "size": [
+        10,
+        4,
+        11
+      ],
+      "blocks": 163,
+      "entities": 0,
+      "palette": 25
+    },
+    "ruined_mangrove/ruined_mangrove_1": {
+      "size": [
+        14,
+        11,
+        13
+      ],
+      "blocks": 387,
+      "entities": 0,
+      "palette": 13
+    },
+    "ruined_mangrove/ruined_mangrove_2": {
+      "size": [
+        15,
+        15,
+        13
+      ],
+      "blocks": 560,
+      "entities": 0,
+      "palette": 10
+    },
+    "ruined_muddy/effigy_1": {
+      "size": [
+        11,
+        34,
+        15
+      ],
+      "blocks": 914,
+      "entities": 0,
+      "palette": 4
+    },
+    "ruined_muddy/effigy_2": {
+      "size": [
+        10,
+        24,
+        10
+      ],
+      "blocks": 1096,
+      "entities": 0,
+      "palette": 7
+    },
+    "ruined_muddy/ruined_enchant_table": {
+      "size": [
+        13,
+        3,
+        13
+      ],
+      "blocks": 143,
+      "entities": 0,
+      "palette": 6
+    },
+    "ruined_muddy/ruined_muddy_1": {
+      "size": [
+        12,
+        4,
+        10
+      ],
+      "blocks": 141,
+      "entities": 0,
+      "palette": 9
+    },
+    "ruined_muddy/ruined_muddy_2": {
+      "size": [
+        10,
+        5,
+        10
+      ],
+      "blocks": 259,
+      "entities": 0,
+      "palette": 10
+    },
+    "ruined_muddy/ruined_muddy_3": {
+      "size": [
+        13,
+        11,
+        15
+      ],
+      "blocks": 1007,
+      "entities": 0,
+      "palette": 10
+    },
+    "ruined_muddy/ruined_muddy_4": {
+      "size": [
+        10,
+        4,
+        7
+      ],
+      "blocks": 160,
+      "entities": 0,
+      "palette": 14
+    },
+    "ruined_muddy/ruined_muddy_5": {
+      "size": [
+        10,
+        7,
+        11
+      ],
+      "blocks": 313,
+      "entities": 0,
+      "palette": 9
+    },
+    "ruined_muddy/ruined_stonecutter": {
+      "size": [
+        5,
+        3,
+        5
+      ],
+      "blocks": 39,
+      "entities": 0,
+      "palette": 13
+    },
+    "ruined_oak_1": {
+      "size": [
+        10,
+        14,
+        11
+      ],
+      "blocks": 496,
+      "entities": 0,
+      "palette": 12
+    },
+    "ruined_stable": {
+      "size": [
+        16,
+        10,
+        12
+      ],
+      "blocks": 1694,
+      "entities": 0,
+      "palette": 28
+    },
+    "shadow_altar": {
+      "size": [
+        3,
+        2,
+        3
+      ],
+      "blocks": 18,
+      "entities": 0,
+      "palette": 8
+    },
+    "small_illager_ship": {
+      "size": [
+        5,
+        8,
+        10
+      ],
+      "blocks": 367,
+      "entities": 4,
+      "palette": 17
+    },
+    "soul_room/cap": {
+      "size": [
+        1,
+        6,
+        5
+      ],
+      "blocks": 30,
+      "entities": 0,
+      "palette": 2
+    },
+    "soul_room/room_boss": {
+      "size": [
+        63,
+        32,
+        63
+      ],
+      "blocks": 127008,
+      "entities": 0,
+      "palette": 29
+    },
+    "soul_room/room_boss_up": {
+      "size": [
+        18,
+        9,
+        18
+      ],
+      "blocks": 2916,
+      "entities": 0,
+      "palette": 7
+    },
+    "soul_room/room_har_1": {
+      "size": [
+        16,
+        8,
+        16
+      ],
+      "blocks": 2048,
+      "entities": 0,
+      "palette": 12
+    },
+    "soul_room/room_har_2": {
+      "size": [
+        16,
+        8,
+        16
+      ],
+      "blocks": 2048,
+      "entities": 0,
+      "palette": 12
+    },
+    "soul_room/room_har_3": {
+      "size": [
+        16,
+        8,
+        16
+      ],
+      "blocks": 2048,
+      "entities": 0,
+      "palette": 8
+    },
+    "soul_room/room_ladder_1": {
+      "size": [
+        8,
+        63,
+        8
+      ],
+      "blocks": 4032,
+      "entities": 0,
+      "palette": 15
+    },
+    "soul_room/room_nor_1": {
+      "size": [
+        16,
+        8,
+        16
+      ],
+      "blocks": 2048,
+      "entities": 0,
+      "palette": 6
+    },
+    "soul_room/room_nor_10": {
+      "size": [
+        16,
+        8,
+        16
+      ],
+      "blocks": 2048,
+      "entities": 0,
+      "palette": 12
+    },
+    "soul_room/room_nor_2": {
+      "size": [
+        16,
+        8,
+        16
+      ],
+      "blocks": 2048,
+      "entities": 0,
+      "palette": 10
+    },
+    "soul_room/room_nor_3": {
+      "size": [
+        16,
+        8,
+        16
+      ],
+      "blocks": 2048,
+      "entities": 0,
+      "palette": 8
+    },
+    "soul_room/room_nor_4": {
+      "size": [
+        16,
+        8,
+        16
+      ],
+      "blocks": 2048,
+      "entities": 0,
+      "palette": 13
+    },
+    "soul_room/room_nor_5": {
+      "size": [
+        16,
+        8,
+        16
+      ],
+      "blocks": 2048,
+      "entities": 0,
+      "palette": 9
+    },
+    "soul_room/room_nor_6": {
+      "size": [
+        16,
+        8,
+        16
+      ],
+      "blocks": 2048,
+      "entities": 0,
+      "palette": 10
+    },
+    "soul_room/room_nor_7": {
+      "size": [
+        16,
+        8,
+        16
+      ],
+      "blocks": 2048,
+      "entities": 0,
+      "palette": 9
+    },
+    "soul_room/room_nor_8": {
+      "size": [
+        16,
+        8,
+        16
+      ],
+      "blocks": 2048,
+      "entities": 0,
+      "palette": 11
+    },
+    "soul_room/room_nor_9": {
+      "size": [
+        16,
+        8,
+        16
+      ],
+      "blocks": 2048,
+      "entities": 0,
+      "palette": 11
+    },
+    "soul_room/room_small_1": {
+      "size": [
+        8,
+        8,
+        8
+      ],
+      "blocks": 512,
+      "entities": 0,
+      "palette": 12
+    },
+    "soul_room/room_small_2": {
+      "size": [
+        8,
+        8,
+        8
+      ],
+      "blocks": 512,
+      "entities": 0,
+      "palette": 27
+    },
+    "soul_room/room_small_3": {
+      "size": [
+        8,
+        8,
+        8
+      ],
+      "blocks": 512,
+      "entities": 0,
+      "palette": 27
+    },
+    "soul_room/room_small_4": {
+      "size": [
+        8,
+        8,
+        8
+      ],
+      "blocks": 512,
+      "entities": 0,
+      "palette": 29
+    },
+    "soul_room/room_small_5": {
+      "size": [
+        8,
+        8,
+        8
+      ],
+      "blocks": 512,
+      "entities": 0,
+      "palette": 14
+    },
+    "soul_room/room_stair_1": {
+      "size": [
+        16,
+        16,
+        16
+      ],
+      "blocks": 4096,
+      "entities": 0,
+      "palette": 10
+    },
+    "soul_room/room_stair_2": {
+      "size": [
+        16,
+        16,
+        16
+      ],
+      "blocks": 4096,
+      "entities": 0,
+      "palette": 14
+    },
+    "soul_room/room_stair_3": {
+      "size": [
+        16,
+        16,
+        16
+      ],
+      "blocks": 4096,
+      "entities": 0,
+      "palette": 9
+    },
+    "soul_room/room_stair_4": {
+      "size": [
+        16,
+        16,
+        16
+      ],
+      "blocks": 4096,
+      "entities": 0,
+      "palette": 19
+    },
+    "soul_room/room_stair_5": {
+      "size": [
+        16,
+        16,
+        16
+      ],
+      "blocks": 4096,
+      "entities": 0,
+      "palette": 8
+    },
+    "soul_room/way_1": {
+      "size": [
+        2,
+        6,
+        5
+      ],
+      "blocks": 60,
+      "entities": 0,
+      "palette": 4
+    },
+    "soul_room/way_2": {
+      "size": [
+        14,
+        6,
+        5
+      ],
+      "blocks": 420,
+      "entities": 0,
+      "palette": 4
+    },
+    "soul_room/way_3": {
+      "size": [
+        18,
+        6,
+        7
+      ],
+      "blocks": 756,
+      "entities": 0,
+      "palette": 10
+    },
+    "soul_room/way_4": {
+      "size": [
+        14,
+        6,
+        5
+      ],
+      "blocks": 360,
+      "entities": 0,
+      "palette": 4
+    },
+    "soul_room/way_blocked_1": {
+      "size": [
+        6,
+        6,
+        5
+      ],
+      "blocks": 180,
+      "entities": 0,
+      "palette": 4
+    },
+    "soul_room/way_blocked_2": {
+      "size": [
+        2,
+        6,
+        5
+      ],
+      "blocks": 60,
+      "entities": 0,
+      "palette": 4
+    },
+    "storehouse_plain": {
+      "size": [
+        7,
+        6,
+        8
+      ],
+      "blocks": 336,
+      "entities": 1,
+      "palette": 23
+    },
+    "tower_of_watcher": {
+      "size": [
+        42,
+        62,
+        28
+      ],
+      "blocks": 67558,
+      "entities": 9,
+      "palette": 288
+    },
+    "tropical_tree_1": {
+      "size": [
+        10,
+        8,
+        9
+      ],
+      "blocks": 76,
+      "entities": 0,
+      "palette": 2
+    },
+    "tropical_tree_2": {
+      "size": [
+        14,
+        9,
+        13
+      ],
+      "blocks": 119,
+      "entities": 0,
+      "palette": 2
+    },
+    "tropical_tree_3": {
+      "size": [
+        10,
+        11,
+        12
+      ],
+      "blocks": 107,
+      "entities": 0,
+      "palette": 2
+    },
+    "tropical_tree_4": {
+      "size": [
+        10,
+        12,
+        9
+      ],
+      "blocks": 103,
+      "entities": 0,
+      "palette": 2
+    },
+    "warehouse_of_watcher": {
+      "size": [
+        25,
+        26,
+        29
+      ],
+      "blocks": 9378,
+      "entities": 1,
+      "palette": 88
+    },
+    "zombie_cave": {
+      "size": [
+        8,
+        5,
+        9
+      ],
+      "blocks": 242,
+      "entities": 0,
+      "palette": 3
+    },
+    "zombie_draftsman_camp": {
+      "size": [
+        11,
+        5,
+        12
+      ],
+      "blocks": 660,
+      "entities": 1,
+      "palette": 24
+    }
+  },
+  "tiles": {
+    "MobSpawner": 199,
+    "Chest": 425,
+    "Barrel": 301,
+    "Skull": 35,
+    "Campfire": 30,
+    "JigsawBlock": 383,
+    "Bed": 74,
+    "Furnace": 82,
+    "Lectern": 19,
+    "ShulkerBox": 1,
+    "BrewingStand": 18,
+    "Cauldron": 27,
+    "Banner": 172,
+    "PistonArm": 32,
+    "Dispenser": 3,
+    "FlowerPot": 38,
+    "EnchantTable": 8,
+    "Jukebox": 4,
+    "GlowItemFrame": 1,
+    "Music": 10,
+    "ItemFrame": 22,
+    "Lodestone": 2,
+    "Sign": 246,
+    "BlastFurnace": 16,
+    "Bell": 6,
+    "Smoker": 13,
+    "BrushableBlock": 176,
+    "Dropper": 2,
+    "Beehive": 15,
+    "Conduit": 1,
+    "DaylightDetector": 1
+  },
+  "basic_tiles": {
+    "Campfire": 30,
+    "Furnace": 82,
+    "Lectern": 19,
+    "Cauldron": 27,
+    "Banner": 172,
+    "BrewingStand": 17,
+    "PistonArm": 32,
+    "EnchantTable": 8,
+    "Jukebox": 4,
+    "Music": 10,
+    "Lodestone": 2,
+    "Barrel": 139,
+    "BlastFurnace": 16,
+    "Bell": 6,
+    "Smoker": 13,
+    "Chest": 2,
+    "Dispenser": 2,
+    "Dropper": 2,
+    "Beehive": 15,
+    "Conduit": 1,
+    "DaylightDetector": 1
+  },
+  "missing_loot": {},
+  "loot": 757,
+  "resources": [
+    "worldgen/processor_list/blackstone_processor.json",
+    "worldgen/processor_list/cemetery_road_processor.json",
+    "worldgen/processor_list/empty.json",
+    "worldgen/processor_list/ice_and_brick_and_shelf_processor.json",
+    "worldgen/processor_list/ice_brick_block_processor.json",
+    "worldgen/processor_list/ice_processor.json",
+    "worldgen/processor_list/soul_room_way_blocked_processor.json",
+    "worldgen/processor_list/stone_bricks_processor.json",
+    "worldgen/template_pool/abyssal_tower_pool.json",
+    "worldgen/template_pool/altar_pool.json",
+    "worldgen/template_pool/ash_castle_pool.json",
+    "worldgen/template_pool/bamboo_raft_pool.json",
+    "worldgen/template_pool/bat_cave_pool.json",
+    "worldgen/template_pool/camp_fire_pool.json",
+    "worldgen/template_pool/cemetery/building_pool.json",
+    "worldgen/template_pool/cemetery/buried_pool.json",
+    "worldgen/template_pool/cemetery/grave_2_pool.json",
+    "worldgen/template_pool/cemetery/grave_3_pool.json",
+    "worldgen/template_pool/cemetery/road_pool.json",
+    "worldgen/template_pool/cemetery/street_lamp_pool.json",
+    "worldgen/template_pool/challenger_tower_pool.json",
+    "worldgen/template_pool/deep_garden_pool.json",
+    "worldgen/template_pool/enchanted_house_pool.json",
+    "worldgen/template_pool/end_vestiges_pool.json",
+    "worldgen/template_pool/end_witch_house_pool.json",
+    "worldgen/template_pool/entity/random_guard.json",
+    "worldgen/template_pool/entity/random_villager.json",
+    "worldgen/template_pool/everlasting_winter_city/beard_pool.json",
+    "worldgen/template_pool/everlasting_winter_city/float_pool.json",
+    "worldgen/template_pool/everlasting_winter_city/top_1_pool.json",
+    "worldgen/template_pool/everlasting_winter_city/top_2_pool.json",
+    "worldgen/template_pool/everlasting_winter_city/tower_pool.json",
+    "worldgen/template_pool/goblin_house_pool.json",
+    "worldgen/template_pool/guard_tower_pool.json",
+    "worldgen/template_pool/haunted_house_pool.json",
+    "worldgen/template_pool/hunter_house_pool.json",
+    "worldgen/template_pool/illusioner_house_pool.json",
+    "worldgen/template_pool/magic_forest/magic_tree_pool.json",
+    "worldgen/template_pool/magic_forest/root_pool.json",
+    "worldgen/template_pool/magic_forest/tree_pool.json",
+    "worldgen/template_pool/muddy_altar_pool.json",
+    "worldgen/template_pool/nether_library_pool.json",
+    "worldgen/template_pool/pirate_fleet/goods_3x4_pool.json",
+    "worldgen/template_pool/pirate_fleet/ship_dark_oak_pool.json",
+    "worldgen/template_pool/pirate_fleet/ship_dark_oak_start_pool.json",
+    "worldgen/template_pool/pirate_fleet/ship_oak_pool.json",
+    "worldgen/template_pool/pirate_fleet/ship_spruce_pool.json",
+    "worldgen/template_pool/plain_tower_pool.json",
+    "worldgen/template_pool/ruined_house_pool.json",
+    "worldgen/template_pool/ruined_mangrove_pool.json",
+    "worldgen/template_pool/ruined_muddy_pool.json",
+    "worldgen/template_pool/ruined_oak_pool.json",
+    "worldgen/template_pool/ruined_stable_pool.json",
+    "worldgen/template_pool/shadow_altar_pool.json",
+    "worldgen/template_pool/soul_room/cap_pool.json",
+    "worldgen/template_pool/soul_room/room_boss_pool.json",
+    "worldgen/template_pool/soul_room/room_boss_up_pool.json",
+    "worldgen/template_pool/soul_room/room_pool.json",
+    "worldgen/template_pool/soul_room/way_pool.json",
+    "worldgen/template_pool/storehouse_plain_pool.json",
+    "worldgen/template_pool/tower_of_watcher_pool.json",
+    "worldgen/template_pool/warehouse_of_watcher_pool.json",
+    "worldgen/structure/abyssal_tower.json",
+    "worldgen/structure/altar.json",
+    "worldgen/structure/ash_castle.json",
+    "worldgen/structure/bamboo_raft.json",
+    "worldgen/structure/bat_cave.json",
+    "worldgen/structure/camp_fire.json",
+    "worldgen/structure/cemetery.json",
+    "worldgen/structure/challenger_tower.json",
+    "worldgen/structure/deep_garden.json",
+    "worldgen/structure/enchanted_house.json",
+    "worldgen/structure/end_vestiges.json",
+    "worldgen/structure/end_witch_house.json",
+    "worldgen/structure/everlasting_winter_city.json",
+    "worldgen/structure/goblin_house.json",
+    "worldgen/structure/guard_tower.json",
+    "worldgen/structure/haunted_house.json",
+    "worldgen/structure/hunter_house.json",
+    "worldgen/structure/illusioner_house.json",
+    "worldgen/structure/magic_forest.json",
+    "worldgen/structure/muddy_altar.json",
+    "worldgen/structure/nether_library.json",
+    "worldgen/structure/pirate_fleet_dark_oak.json",
+    "worldgen/structure/pirate_fleet_oak.json",
+    "worldgen/structure/pirate_fleet_spruce.json",
+    "worldgen/structure/plain_tower.json",
+    "worldgen/structure/ruined_house.json",
+    "worldgen/structure/ruined_mangrove.json",
+    "worldgen/structure/ruined_muddy.json",
+    "worldgen/structure/ruined_oak.json",
+    "worldgen/structure/ruined_stable.json",
+    "worldgen/structure/shadow_altar.json",
+    "worldgen/structure/soul_room.json",
+    "worldgen/structure/storehouse_plain.json",
+    "worldgen/structure/tower_of_watcher.json",
+    "worldgen/structure/warehouse_of_watcher.json",
+    "worldgen/structure_set/abyssal_tower_set.json",
+    "worldgen/structure_set/altar_set.json",
+    "worldgen/structure_set/ash_castle_set.json",
+    "worldgen/structure_set/bamboo_raft_set.json",
+    "worldgen/structure_set/bat_cave_set.json",
+    "worldgen/structure_set/camp_fire_set.json",
+    "worldgen/structure_set/cemetery_set.json",
+    "worldgen/structure_set/challenger_tower_set.json",
+    "worldgen/structure_set/deep_garden_set.json",
+    "worldgen/structure_set/enchanted_house_set.json",
+    "worldgen/structure_set/end_vestiges_set.json",
+    "worldgen/structure_set/end_witch_house_set.json",
+    "worldgen/structure_set/everlasting_winter_city_set.json",
+    "worldgen/structure_set/goblin_house_set.json",
+    "worldgen/structure_set/guard_tower_set.json",
+    "worldgen/structure_set/haunted_house_set.json",
+    "worldgen/structure_set/hunter_house_set.json",
+    "worldgen/structure_set/illusioner_house_set.json",
+    "worldgen/structure_set/magic_forest_set.json",
+    "worldgen/structure_set/muddy_altar_set.json",
+    "worldgen/structure_set/nether_library_set.json",
+    "worldgen/structure_set/pirate_fleet_dark_oak_set.json",
+    "worldgen/structure_set/pirate_fleet_oak_set.json",
+    "worldgen/structure_set/pirate_fleet_spruce_set.json",
+    "worldgen/structure_set/plain_tower_set.json",
+    "worldgen/structure_set/ruined_house_set.json",
+    "worldgen/structure_set/ruined_mangrove_set.json",
+    "worldgen/structure_set/ruined_muddy_set.json",
+    "worldgen/structure_set/ruined_oak_set.json",
+    "worldgen/structure_set/ruined_stable_set.json",
+    "worldgen/structure_set/shadow_altar_set.json",
+    "worldgen/structure_set/soul_room_set.json",
+    "worldgen/structure_set/storehouse_plain_set.json",
+    "worldgen/structure_set/tower_of_watcher_set.json",
+    "worldgen/structure_set/warehouse_of_watcher_set.json",
+    "worldgen/configured_feature/baby_blue_eyes_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/baby_blue_eyes_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/balloon_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/balloon_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/bracken_crop_feature_rule.json",
+    "worldgen/placed_feature/bracken_crop_feature_rule.json",
+    "worldgen/configured_feature/breeze_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/breeze_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/butter_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/butter_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/butterfly_pea_crop_feature_rule.json",
+    "worldgen/placed_feature/butterfly_pea_crop_feature_rule.json",
+    "worldgen/configured_feature/cloud_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/cloud_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/crate_feature_rule.json",
+    "worldgen/placed_feature/crate_feature_rule.json",
+    "worldgen/configured_feature/crinum_crop_feature_rule.json",
+    "worldgen/placed_feature/crinum_crop_feature_rule.json",
+    "worldgen/configured_feature/dandelion_crop_feature_rule.json",
+    "worldgen/placed_feature/dandelion_crop_feature_rule.json",
+    "worldgen/configured_feature/depart_grass_crop_feature_rule.json",
+    "worldgen/placed_feature/depart_grass_crop_feature_rule.json",
+    "worldgen/configured_feature/desert_fan_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/desert_fan_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/end_coal_ore_feature_rule.json",
+    "worldgen/placed_feature/end_coal_ore_feature_rule.json",
+    "worldgen/configured_feature/end_diamond_ore_feature_rule.json",
+    "worldgen/placed_feature/end_diamond_ore_feature_rule.json",
+    "worldgen/configured_feature/end_emerald_ore_feature_rule.json",
+    "worldgen/placed_feature/end_emerald_ore_feature_rule.json",
+    "worldgen/configured_feature/end_gold_ore_feature_rule.json",
+    "worldgen/placed_feature/end_gold_ore_feature_rule.json",
+    "worldgen/configured_feature/end_iron_ore_feature_rule.json",
+    "worldgen/placed_feature/end_iron_ore_feature_rule.json",
+    "worldgen/configured_feature/end_lapis_ore_feature_rule.json",
+    "worldgen/placed_feature/end_lapis_ore_feature_rule.json",
+    "worldgen/configured_feature/end_ore_feature_rule.json",
+    "worldgen/placed_feature/end_ore_feature_rule.json",
+    "worldgen/configured_feature/end_redstone_ore_feature_rule.json",
+    "worldgen/placed_feature/end_redstone_ore_feature_rule.json",
+    "worldgen/configured_feature/fan_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/fan_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/frozen_crate_feature_rule.json",
+    "worldgen/placed_feature/frozen_crate_feature_rule.json",
+    "worldgen/configured_feature/frozen_mirror_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/frozen_mirror_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/gold_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/gold_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/hammer_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/hammer_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/houttuynia_crop_feature_rule.json",
+    "worldgen/placed_feature/houttuynia_crop_feature_rule.json",
+    "worldgen/template_pool/feature_jungle_cave_feature_rule.json",
+    "worldgen/structure/feature_jungle_cave_feature_rule.json",
+    "worldgen/structure_set/feature_jungle_cave_feature_rule.json",
+    "worldgen/template_pool/feature_jungle_ruins_feature_rule.json",
+    "worldgen/structure/feature_jungle_ruins_feature_rule.json",
+    "worldgen/structure_set/feature_jungle_ruins_feature_rule.json",
+    "worldgen/configured_feature/lamp_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/lamp_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/leaves_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/leaves_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/maple_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/maple_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/mock_strawberry_crop_feature_rule.json",
+    "worldgen/placed_feature/mock_strawberry_crop_feature_rule.json",
+    "worldgen/configured_feature/mouth_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/mouth_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/nether_coal_ore_feature_rule.json",
+    "worldgen/placed_feature/nether_coal_ore_feature_rule.json",
+    "worldgen/configured_feature/nether_dandelion_crop_feature_rule.json",
+    "worldgen/placed_feature/nether_dandelion_crop_feature_rule.json",
+    "worldgen/configured_feature/nether_diamond_ore_feature_rule.json",
+    "worldgen/placed_feature/nether_diamond_ore_feature_rule.json",
+    "worldgen/configured_feature/nether_emerald_ore_feature_rule.json",
+    "worldgen/placed_feature/nether_emerald_ore_feature_rule.json",
+    "worldgen/configured_feature/nether_iron_ore_feature_rule.json",
+    "worldgen/placed_feature/nether_iron_ore_feature_rule.json",
+    "worldgen/configured_feature/nether_lapis_ore_feature_rule.json",
+    "worldgen/placed_feature/nether_lapis_ore_feature_rule.json",
+    "worldgen/template_pool/feature_nether_library_feature_rule.json",
+    "worldgen/structure/feature_nether_library_feature_rule.json",
+    "worldgen/structure_set/feature_nether_library_feature_rule.json",
+    "worldgen/configured_feature/nether_redstone_ore_feature_rule.json",
+    "worldgen/placed_feature/nether_redstone_ore_feature_rule.json",
+    "worldgen/configured_feature/nether_soul_soil_diamond_ore_underground_feature_rules.json",
+    "worldgen/placed_feature/nether_soul_soil_diamond_ore_underground_feature_rules.json",
+    "worldgen/configured_feature/nether_stick_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/nether_stick_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/overworld_underground_blue_gem_ore_feature_rule.json",
+    "worldgen/placed_feature/overworld_underground_blue_gem_ore_feature_rule.json",
+    "worldgen/configured_feature/overworld_underground_red_gem_ore_feature_rule.json",
+    "worldgen/placed_feature/overworld_underground_red_gem_ore_feature_rule.json",
+    "worldgen/configured_feature/overworld_underground_stream_ore_feature_rule.json",
+    "worldgen/placed_feature/overworld_underground_stream_ore_feature_rule.json",
+    "worldgen/configured_feature/overworld_underground_uranium_ore_feature_rule.json",
+    "worldgen/placed_feature/overworld_underground_uranium_ore_feature_rule.json",
+    "worldgen/configured_feature/pink_dandelion_crop_feature_rule.json",
+    "worldgen/placed_feature/pink_dandelion_crop_feature_rule.json",
+    "worldgen/configured_feature/pink_fan_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/pink_fan_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/rosemary_crop_feature_rule.json",
+    "worldgen/placed_feature/rosemary_crop_feature_rule.json",
+    "worldgen/configured_feature/russet_grass_crop_feature_rule.json",
+    "worldgen/placed_feature/russet_grass_crop_feature_rule.json",
+    "worldgen/configured_feature/small_stone_feature_rule.json",
+    "worldgen/placed_feature/small_stone_feature_rule.json",
+    "worldgen/configured_feature/snow_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/snow_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/snow_lotus_crop_feature_rule.json",
+    "worldgen/placed_feature/snow_lotus_crop_feature_rule.json",
+    "worldgen/configured_feature/spark_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/spark_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/spell_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/spell_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/star_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/star_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/stick_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/stick_flower_crop_feature_rule.json",
+    "worldgen/configured_feature/stone_heap_feature_rule.json",
+    "worldgen/placed_feature/stone_heap_feature_rule.json",
+    "worldgen/configured_feature/thyme_crop_feature_rule.json",
+    "worldgen/placed_feature/thyme_crop_feature_rule.json",
+    "worldgen/template_pool/feature_tropical_tree_1_feature_rule.json",
+    "worldgen/structure/feature_tropical_tree_1_feature_rule.json",
+    "worldgen/structure_set/feature_tropical_tree_1_feature_rule.json",
+    "worldgen/template_pool/feature_tropical_tree_2_feature_rule.json",
+    "worldgen/structure/feature_tropical_tree_2_feature_rule.json",
+    "worldgen/structure_set/feature_tropical_tree_2_feature_rule.json",
+    "worldgen/template_pool/feature_tropical_tree_3_feature_rule.json",
+    "worldgen/structure/feature_tropical_tree_3_feature_rule.json",
+    "worldgen/structure_set/feature_tropical_tree_3_feature_rule.json",
+    "worldgen/template_pool/feature_tropical_tree_4_feature_rule.json",
+    "worldgen/structure/feature_tropical_tree_4_feature_rule.json",
+    "worldgen/structure_set/feature_tropical_tree_4_feature_rule.json",
+    "worldgen/configured_feature/wither_cone_crop_feature_rule.json",
+    "worldgen/placed_feature/wither_cone_crop_feature_rule.json",
+    "worldgen/configured_feature/yellow_butterfly_flower_crop_feature_rule.json",
+    "worldgen/placed_feature/yellow_butterfly_flower_crop_feature_rule.json",
+    "worldgen/template_pool/feature_zombie_cave_feature_rule.json",
+    "worldgen/structure/feature_zombie_cave_feature_rule.json",
+    "worldgen/structure_set/feature_zombie_cave_feature_rule.json"
+  ],
+  "features": [
+    {
+      "tag": "dec:feature_baby_blue_eyes_flower_crop_feature_rule",
+      "id": "dec:baby_blue_eyes_flower_crop_feature_rule",
+      "block": "dec:baby_blue_eyes_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_balloon_flower_crop_feature_rule",
+      "id": "dec:balloon_flower_crop_feature_rule",
+      "block": "dec:balloon_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_bracken_crop_feature_rule",
+      "id": "dec:bracken_crop_feature_rule",
+      "block": "dec:bracken_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_breeze_flower_crop_feature_rule",
+      "id": "dec:breeze_flower_crop_feature_rule",
+      "block": "dec:breeze_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_butter_flower_crop_feature_rule",
+      "id": "dec:butter_flower_crop_feature_rule",
+      "block": "dec:butter_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_butterfly_pea_crop_feature_rule",
+      "id": "dec:butterfly_pea_crop_feature_rule",
+      "block": "dec:butterfly_pea_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_cloud_flower_crop_feature_rule",
+      "id": "dec:cloud_flower_crop_feature_rule",
+      "block": "dec:cloud_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_crate_feature_rule",
+      "id": "dec:crate_feature_rule",
+      "block": "dec:crate",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_crinum_crop_feature_rule",
+      "id": "dec:crinum_crop_feature_rule",
+      "block": "dec:crinum_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_dandelion_crop_feature_rule",
+      "id": "dec:dandelion_crop_feature_rule",
+      "block": "dec:dandelion_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_depart_grass_crop_feature_rule",
+      "id": "dec:depart_grass_crop_feature_rule",
+      "block": "dec:depart_grass_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_desert_fan_flower_crop_feature_rule",
+      "id": "dec:desert_fan_flower_crop_feature_rule",
+      "block": "dec:desert_fan_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_end_coal_ore_feature_rule",
+      "id": "dec:end_coal_ore_feature_rule",
+      "block": "dec:end_coal_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_end_diamond_ore_feature_rule",
+      "id": "dec:end_diamond_ore_feature_rule",
+      "block": "dec:end_diamond_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_end_emerald_ore_feature_rule",
+      "id": "dec:end_emerald_ore_feature_rule",
+      "block": "dec:end_emerald_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_end_gold_ore_feature_rule",
+      "id": "dec:end_gold_ore_feature_rule",
+      "block": "dec:end_gold_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_end_iron_ore_feature_rule",
+      "id": "dec:end_iron_ore_feature_rule",
+      "block": "dec:end_iron_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_end_lapis_ore_feature_rule",
+      "id": "dec:end_lapis_ore_feature_rule",
+      "block": "dec:end_lapis_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_end_ore_feature_rule",
+      "id": "dec:end_ore_feature_rule",
+      "block": "dec:end_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_end_redstone_ore_feature_rule",
+      "id": "dec:end_redstone_ore_feature_rule",
+      "block": "dec:end_redstone_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_fan_flower_crop_feature_rule",
+      "id": "dec:fan_flower_crop_feature_rule",
+      "block": "dec:fan_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_frozen_crate_feature_rule",
+      "id": "dec:frozen_crate_feature_rule",
+      "block": "dec:frozen_crate",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_frozen_mirror_flower_crop_feature_rule",
+      "id": "dec:frozen_mirror_flower_crop_feature_rule",
+      "block": "dec:frozen_mirror_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_gold_flower_crop_feature_rule",
+      "id": "dec:gold_flower_crop_feature_rule",
+      "block": "dec:gold_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_hammer_flower_crop_feature_rule",
+      "id": "dec:hammer_flower_crop_feature_rule",
+      "block": "dec:hammer_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_houttuynia_crop_feature_rule",
+      "id": "dec:houttuynia_crop_feature_rule",
+      "block": "dec:houttuynia_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_lamp_flower_crop_feature_rule",
+      "id": "dec:lamp_flower_crop_feature_rule",
+      "block": "dec:lamp_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_leaves_flower_crop_feature_rule",
+      "id": "dec:leaves_flower_crop_feature_rule",
+      "block": "dec:leaves_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_maple_flower_crop_feature_rule",
+      "id": "dec:maple_flower_crop_feature_rule",
+      "block": "dec:maple_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_mock_strawberry_crop_feature_rule",
+      "id": "dec:mock_strawberry_crop_feature_rule",
+      "block": "dec:mock_strawberry_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_mouth_flower_crop_feature_rule",
+      "id": "dec:mouth_flower_crop_feature_rule",
+      "block": "dec:mouth_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_nether_coal_ore_feature_rule",
+      "id": "dec:nether_coal_ore_feature_rule",
+      "block": "dec:nether_coal_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_nether_dandelion_crop_feature_rule",
+      "id": "dec:nether_dandelion_crop_feature_rule",
+      "block": "dec:nether_dandelion_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_nether_diamond_ore_feature_rule",
+      "id": "dec:nether_diamond_ore_feature_rule",
+      "block": "dec:nether_diamond_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_nether_emerald_ore_feature_rule",
+      "id": "dec:nether_emerald_ore_feature_rule",
+      "block": "dec:nether_emerald_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_nether_iron_ore_feature_rule",
+      "id": "dec:nether_iron_ore_feature_rule",
+      "block": "dec:nether_iron_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_nether_lapis_ore_feature_rule",
+      "id": "dec:nether_lapis_ore_feature_rule",
+      "block": "dec:nether_lapis_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_nether_redstone_ore_feature_rule",
+      "id": "dec:nether_redstone_ore_feature_rule",
+      "block": "dec:nether_redstone_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_nether_soul_soil_diamond_ore_underground_feature_rules",
+      "id": "dec:nether_soul_soil_diamond_ore_underground_feature_rules",
+      "block": "dec:soul_soil_diamond_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_nether_stick_flower_crop_feature_rule",
+      "id": "dec:nether_stick_flower_crop_feature_rule",
+      "block": "dec:nether_stick_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_overworld_underground_blue_gem_ore_feature_rule",
+      "id": "dec:overworld_underground_blue_gem_ore_feature_rule",
+      "block": "dec:blue_gem_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_overworld_underground_red_gem_ore_feature_rule",
+      "id": "dec:overworld_underground_red_gem_ore_feature_rule",
+      "block": "dec:red_gem_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_overworld_underground_stream_ore_feature_rule",
+      "id": "dec:overworld_underground_stream_ore_feature_rule",
+      "block": "dec:stream_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_overworld_underground_uranium_ore_feature_rule",
+      "id": "dec:overworld_underground_uranium_ore_feature_rule",
+      "block": "dec:uranium_ore",
+      "step": "underground_ores"
+    },
+    {
+      "tag": "dec:feature_pink_dandelion_crop_feature_rule",
+      "id": "dec:pink_dandelion_crop_feature_rule",
+      "block": "dec:pink_dandelion_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_pink_fan_flower_crop_feature_rule",
+      "id": "dec:pink_fan_flower_crop_feature_rule",
+      "block": "dec:pink_fan_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_rosemary_crop_feature_rule",
+      "id": "dec:rosemary_crop_feature_rule",
+      "block": "dec:rosemary_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_russet_grass_crop_feature_rule",
+      "id": "dec:russet_grass_crop_feature_rule",
+      "block": "dec:russet_grass_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_small_stone_feature_rule",
+      "id": "dec:small_stone_feature_rule",
+      "block": "dec:small_stone_block_entity",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_snow_flower_crop_feature_rule",
+      "id": "dec:snow_flower_crop_feature_rule",
+      "block": "dec:snow_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_snow_lotus_crop_feature_rule",
+      "id": "dec:snow_lotus_crop_feature_rule",
+      "block": "dec:snow_lotus_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_spark_flower_crop_feature_rule",
+      "id": "dec:spark_flower_crop_feature_rule",
+      "block": "dec:spark_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_spell_flower_crop_feature_rule",
+      "id": "dec:spell_flower_crop_feature_rule",
+      "block": "dec:spell_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_star_flower_crop_feature_rule",
+      "id": "dec:star_flower_crop_feature_rule",
+      "block": "dec:star_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_stick_flower_crop_feature_rule",
+      "id": "dec:stick_flower_crop_feature_rule",
+      "block": "dec:stick_flower_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_stone_heap_feature_rule",
+      "id": "dec:stone_heap_feature_rule",
+      "block": "dec:stone_heap",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_thyme_crop_feature_rule",
+      "id": "dec:thyme_crop_feature_rule",
+      "block": "dec:thyme_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_wither_cone_crop_feature_rule",
+      "id": "dec:wither_cone_crop_feature_rule",
+      "block": "dec:wither_cone_crop",
+      "step": "vegetal_decoration"
+    },
+    {
+      "tag": "dec:feature_yellow_butterfly_flower_crop_feature_rule",
+      "id": "dec:yellow_butterfly_flower_crop_feature_rule",
+      "block": "dec:yellow_butterfly_flower_crop",
+      "step": "vegetal_decoration"
+    }
+  ]
+}

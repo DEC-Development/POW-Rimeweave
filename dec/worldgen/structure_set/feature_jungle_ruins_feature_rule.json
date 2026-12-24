@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "dec:feature_jungle_ruins_feature_rule",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 1,
+    "separation": 0,
+    "salt": 921348,
+    "frequency": 0.06
+  }
+}

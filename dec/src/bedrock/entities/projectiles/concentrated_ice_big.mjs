@@ -1,0 +1,36 @@
+/** dec:concentrated_ice_big 的基岩组件。组名与事件引用一一对应，序列按声明顺序执行。 */
+export default {
+  id: "dec:concentrated_ice_big",
+  version: "1.12.0",
+  egg: false,
+  summon: true,
+  experimental: false,
+  settings: {"runtime_identifier":"minecraft:egg"},
+  base: {
+    explode: {"fuseLength":10,"fuseLit":true,"power":0,"causesFire":false},
+    collision_box: {"width":1,"height":1},
+    projectile: {
+      onHit: {
+        definition_event: {"affect_projectile":true,"event_trigger":{"event":"minecraft:explode","target":"self"}},
+        impact_damage: {"damage":14,"knockback":true,"catchFire":false,"semirandomdiffdamage":false}
+      },
+      hit_sound: "bullet.hit",
+      power: 0.25,
+      gravity: 0,
+      inertia: 1,
+      liquid_inertia: 1,
+      anchor: 1,
+      offset: [0,0,0],
+      semirandomdiffdamage: true,
+      uncertaintyBase: 4,
+      uncertaintyMultiplier: 0,
+      reflectOnHurt: true,
+      shoot_target: false
+    },
+    pushable: {"is_pushable":false,"is_pushable_by_piston":true}
+  },
+  groups: {},
+  events: {
+    "minecraft:explode": {"queue_command":{"command":["fill ~-2~-2~-2~2~2~2 dec:ghost_ice [] replace air []","kill @s"]}}
+  }
+};

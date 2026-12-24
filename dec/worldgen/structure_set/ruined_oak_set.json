@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 51809231,
+    "separation": 20,
+    "spacing": 48,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "dec:ruined_oak",
+      "weight": 1
+    }
+  ]
+}

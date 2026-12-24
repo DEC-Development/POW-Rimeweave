@@ -1,0 +1,20 @@
+// Reviewed placement items and items with explicit native use animations.
+export const frameworkPlacementItems = new Set([
+  "baby_blue_eyes_flower", "balloon_flower", "bizarre_chilli_seeds", "blood_meat",
+  "blue_gem", "breeze_flower", "butter_flower", "butterfly_pea",
+  "christmas_gift", "cloud_flower", "corn_seeds", "crinum",
+  "crystal_nucleus", "dandelion", "deep_dandelion", "depart_grass",
+  "desert_fan_flower", "diamond_crystal_nucleus", "drift_bottle", "ender_crystal_nucleus",
+  "everlasting_winter_heart", "everlasting_winter_stick", "experience_flower_seeds", "fan_flower",
+  "flintlock_bullet", "fritillary_seeds", "frozen_mirror_flower", "ghost_dirt_wall",
+  "gold_flower", "golden_fence", "hammer_flower", "houttuynia_seeds",
+  "iron_stick", "lamp_flower", "lava_flower_seeds", "leaves_flower",
+  "leek_seeds", "lurk_bud", "lurk_fruit", "lurk_orchid",
+  "magic_crystal", "maple_flower", "mock_strawberry", "mooli_seeds",
+  "mouth_flower", "nether_dandelion", "nether_stick_flower", "patterned_vase_red",
+  "pink_dandelion", "pink_fan_flower", "red_gem", "red_gem_debris",
+  "red_spider_lily", "rice_seeds", "rosemary", "russet_grass",
+  "small_stone", "snow_flower", "snow_lotus", "soybean",
+  "spark_flower", "spell_flower", "star_flower", "stick_flower",
+  "thyme", "unknow_book", "wither_cone", "yellow_butterfly_flower",
+]);

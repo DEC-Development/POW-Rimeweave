@@ -1,0 +1,23 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dec:ruined_mangrove/ruined_mangrove_1",
+        "processors": "dec:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dec:ruined_mangrove/ruined_mangrove_2",
+        "processors": "dec:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

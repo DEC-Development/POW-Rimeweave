@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 86470321,
+    "separation": 20,
+    "spacing": 48,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "dec:ruined_house",
+      "weight": 1
+    }
+  ]
+}

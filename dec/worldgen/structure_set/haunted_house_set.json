@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 33956524,
+    "separation": 20,
+    "spacing": 48,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "dec:haunted_house",
+      "weight": 1
+    }
+  ]
+}

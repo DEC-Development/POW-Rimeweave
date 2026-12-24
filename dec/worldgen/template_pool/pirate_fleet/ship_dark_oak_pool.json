@@ -1,0 +1,32 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dec:pirate_fleet_dark_oak/ship_dark_oak_1",
+        "processors": "dec:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dec:pirate_fleet_dark_oak/ship_dark_oak_2",
+        "processors": "dec:empty",
+        "projection": "rigid"
+      }
+    },
+    {
+      "weight": 10,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dec:pirate_fleet_dark_oak/empty_dark_oak",
+        "processors": "dec:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

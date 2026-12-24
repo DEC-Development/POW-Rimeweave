@@ -1,0 +1,335 @@
+/** dec:everlasting_winter_ghast 的基岩组件。组名与事件引用一一对应，序列按声明顺序执行。 */
+export default {
+  id: "dec:everlasting_winter_ghast",
+  version: "1.21.90",
+  egg: true,
+  summon: true,
+  experimental: false,
+  settings: {
+    scripts: {
+      animate: [
+        "absorb_frozen_ghast",
+        {"sprint":"query.property('dec:is_sprint') == 1"},
+        {"blizzard":"query.property('dec:is_blizzard') == 1"}
+      ]
+    },
+    animations: {
+      absorb_frozen_ghast: "animation.everlasting_winter_ghast.absorb_frozen_ghast",
+      sprint: "animation.everlasting_winter_ghast.sprint",
+      blizzard: "animation.everlasting_winter_ghast.blizzard"
+    },
+    properties: {
+      "dec:is_sprint": {"type":"int","range":[0,1],"default":0,"client_sync":true},
+      "dec:is_blizzard": {"type":"int","range":[0,1],"default":0,"client_sync":true}
+    }
+  },
+  base: {
+    on_target_acquired: {"event":"minecraft:start","target":"self"},
+    on_target_escape: {"event":"minecraft:lost_target","target":"self"},
+    attack: {"damage":2},
+    "behavior.look_at_target": {"priority":5},
+    equipment: {
+      table: "loot_tables/entities/everlasting_winter_ghast_staff_gear.json",
+      slot_drop_chance: [{"slot":"slot.weapon.mainhand","drop_chance":0}]
+    },
+    despawn: {"despawn_from_distance":{"min_distance":64,"max_distance":64}},
+    damage_sensor: {
+      triggers: [
+        {"cause":"fall","deals_damage":"no"},
+        {"on_damage":{"filters":{"test":"is_family","subject":"other","value":"frozen"}},"deals_damage":"no"}
+      ]
+    },
+    on_death: {"event":"minecraft:next","target":"self"},
+    type_family: {"family":["monster","ghast","everlasting_winter_ghast","boss","mob","frozen"]},
+    boss: {"should_darken_sky":false,"name":"boss.dec:everlasting_winter_ghast.name","hud_range":64},
+    nameable: {},
+    health: {"value":300,"max":300},
+    collision_box: {"width":0.6,"height":1.8},
+    knockback_resistance: {"value":1},
+    movement: {"value":0.35},
+    "navigation.walk": {"can_path_over_water":true,"can_pass_doors":true,"can_open_doors":true,"avoid_water":true},
+    "movement.basic": {},
+    fire_immune: true,
+    "jump.static": {},
+    can_climb: {},
+    "behavior.float": {"priority":20},
+    "behavior.random_stroll": {"priority":8,"speed_multiplier":0.6},
+    "behavior.nearest_attackable_target": {
+      priority: 2,
+      entity_types: [
+        {
+          filters: {
+            any_of: [
+              {"test":"is_family","subject":"other","value":"player"},
+              {"test":"is_family","subject":"other","value":"snowgolem"},
+              {"test":"is_family","subject":"other","value":"irongolem"},
+              {"test":"is_family","subject":"other","value":"wandering_trader"}
+            ]
+          },
+          max_dist: 64
+        }
+      ],
+      must_see: true
+    },
+    "behavior.look_at_player": {"priority":9,"look_distance":64,"probability":1},
+    "behavior.look_at_entity": {"priority":10,"look_distance":32,"filters":{"test":"is_family","subject":"other","value":"mob"}},
+    "behavior.hurt_by_target": {
+      priority: 1,
+      entity_types: {"filters":{"test":"is_family","subject":"other","operator":"!=","value":"frozen"},"max_dist":64}
+    },
+    physics: {},
+    follow_range: {"value":64}
+  },
+  groups: {
+    "minecraft:blizzard_mode": {
+      equipment: {
+        table: "loot_tables/entities/everlasting_winter_ghast_blizzard_staff_gear.json",
+        slot_drop_chance: [{"slot":"slot.weapon.mainhand","drop_chance":0}]
+      },
+      movement: {"value":0}
+    },
+    "minecraft:avoid_mode": {
+      movement: {"value":0.35},
+      equipment: {
+        table: "loot_tables/entities/everlasting_winter_ghast_staff_gear.json",
+        slot_drop_chance: [{"slot":"slot.weapon.mainhand","drop_chance":0}]
+      },
+      "behavior.avoid_mob_type": {
+        priority: 5,
+        entity_types: [
+          {
+            filters: {"test":"is_family","subject":"other","value":"player"},
+            max_dist: 16,
+            walk_speed_multiplier: 1,
+            sprint_speed_multiplier: 1
+          },
+          {
+            filters: {"test":"is_family","subject":"other","value":"everlasting_winter_shadow"},
+            max_dist: 16,
+            walk_speed_multiplier: 1,
+            sprint_speed_multiplier: 1
+          }
+        ]
+      },
+      timer: {"looping":false,"time":3,"time_down_event":{"event":"minecraft:avoid_end_summon"}}
+    },
+    "minecraft:toward_mode": {
+      movement: {"value":0.35},
+      equipment: {
+        table: "loot_tables/entities/everlasting_winter_ghast_sword_gear.json",
+        slot_drop_chance: [{"slot":"slot.weapon.mainhand","drop_chance":0}]
+      },
+      "behavior.melee_attack": {"priority":3,"speed_multiplier":1,"track_target":true}
+    },
+    "minecraft:toward_mode_roar": {
+      "behavior.knockback_roar": {
+        priority: 1,
+        duration: 1,
+        attack_time: 0.5,
+        knockback_damage: 8,
+        knockback_horizontal_strength: 4,
+        knockback_vertical_strength: 3,
+        knockback_range: 5,
+        damage_filters: {"test":"is_family","subject":"other","operator":"!=","value":"frozen"},
+        on_roar_end: {"event":"minecraft:toward_mode_end"},
+        cooldown_time: 0.1
+      }
+    },
+    "minecraft:toward_mode_melee": {"timer":{"looping":false,"time":5,"time_down_event":{"event":"minecraft:toward_mode_end"}}},
+    "minecraft:toward_mode_sprint": {"timer":{"looping":false,"time":3,"time_down_event":{"event":"minecraft:toward_mode_end"}}},
+    "minecraft:despawn": {"instant_despawn":{}},
+    "minecraft:next": {"transformation":{"into":"dec:everlasting_winter_ghast_1<minecraft:entity_spawned>"}},
+    "minecraft:spawn": {
+      damage_sensor: {
+        triggers: [
+          {
+            on_damage: {"filters":{"test":"is_family","subject":"other","operator":"!=","value":"empty_family"}},
+            deals_damage: "no"
+          }
+        ]
+      },
+      timer: {"looping":false,"time":5,"time_down_event":{"event":"minecraft:spawn_end"}}
+    }
+  },
+  events: {
+    "minecraft:despawn": {"add":{"component_groups":["minecraft:despawn"]}},
+    "minecraft:entity_spawned": {
+      queue_command: {
+        command: [
+          "summon dec:ice_spirit",
+          "summon dec:ice_spirit",
+          "summon dec:ice_spirit",
+          "summon dec:everlasting_winter_ghast_anchor ~~~"
+        ]
+      },
+      add: {"component_groups":["minecraft:spawn"]}
+    },
+    "minecraft:spawn_end": {"remove":{"component_groups":["minecraft:spawn"]}},
+    "minecraft:next": {
+      queue_command: {"command":["summon dec:ice_spirit","summon dec:ice_spirit","summon dec:ice_spirit"]},
+      add: {"component_groups":["minecraft:next"]}
+    },
+    "minecraft:start": {
+      trigger: "minecraft:start_avoid_mode",
+      remove: {"component_groups":["minecraft:spawn"]},
+      queue_command: {"command":["tag @s add has_target"]}
+    },
+    "minecraft:lost_target": {
+      remove: {
+        component_groups: [
+          "minecraft:toward_mode",
+          "minecraft:avoid_mode",
+          "minecraft:blizzard_mode",
+          "minecraft:toward_mode_melee",
+          "minecraft:toward_mode_roar",
+          "minecraft:toward_mode_sprint"
+        ]
+      },
+      queue_command: {"command":["tag @s remove has_target"]},
+      set_property: {"dec:is_sprint":0,"dec:is_blizzard":0}
+    },
+    "minecraft:start_avoid_mode": {
+      add: {"component_groups":["minecraft:avoid_mode"]},
+      remove: {"component_groups":["minecraft:toward_mode"]},
+      queue_command: {"command":["summon dec:everlasting_winter_shadow ~~~"]}
+    },
+    "minecraft:start_toward_mode": {
+      sequence: [
+        {
+          add: {"component_groups":["minecraft:toward_mode"]},
+          remove: {"component_groups":["minecraft:avoid_mode"]},
+          queue_command: {"command":["event entity @r[r=64,type=dec:everlasting_winter_shadow,c=1] minecraft:teleport_boss"]}
+        },
+        {
+          randomize: [
+            {
+              weight: 1,
+              add: {"component_groups":["minecraft:toward_mode_roar"]},
+              queue_command: {"command":["playanimation @s animation.everlasting_winter_ghast.roar","playsound mob.warden.roar @a ~~~"]}
+            },
+            {"weight":1,"add":{"component_groups":["minecraft:toward_mode_melee"]}},
+            {"weight":2,"add":{"component_groups":["minecraft:toward_mode_sprint"]},"set_property":{"dec:is_sprint":1}}
+          ]
+        }
+      ]
+    },
+    "minecraft:avoid_end_summon": {
+      sequence: [
+        {"remove":{"component_groups":["minecraft:avoid_mode"]}},
+        {
+          randomize: [
+            {
+              weight: 1,
+              queue_command: {
+                command: [
+                  "playsound conduit.activate @a ~~~",
+                  "playanimation @s animation.everlasting_winter_ghast.laser_attack",
+                  "event entity @s minecraft:laser_attack_exe"
+                ]
+              }
+            },
+            {
+              weight: 1,
+              queue_command: {
+                command: [
+                  "playsound conduit.activate @a ~~~",
+                  "playanimation @s animation.everlasting_winter_ghast.laser_attack",
+                  "event entity @s minecraft:summon_ghast_exe"
+                ]
+              }
+            },
+            {
+              weight: 1,
+              queue_command: {
+                command: [
+                  "playsound conduit.activate @a ~~~",
+                  "playanimation @s animation.everlasting_winter_ghast.laser_attack",
+                  "summon dec:everlasting_winter_crystal ~~~"
+                ]
+              }
+            }
+          ]
+        },
+        {"trigger":"minecraft:start_toward_mode"}
+      ]
+    },
+    "minecraft:toward_mode_end": {
+      sequence: [
+        {
+          remove: {
+            component_groups: [
+              "minecraft:toward_mode_roar",
+              "minecraft:toward_mode_melee",
+              "minecraft:toward_mode_sprint",
+              "minecraft:toward_mode",
+              "minecraft:blizzard_mode"
+            ]
+          },
+          set_property: {"dec:is_sprint":0}
+        },
+        {
+          randomize: [
+            {"weight":2,"trigger":"minecraft:start_avoid_mode"},
+            {"weight":1,"trigger":"minecraft:start_toward_mode"},
+            {"weight":10,"trigger":"minecraft:blizzard_mode_start"}
+          ]
+        }
+      ]
+    },
+    "minecraft:blizzard_mode_start": {
+      set_property: {"dec:is_blizzard":1},
+      add: {"component_groups":["minecraft:blizzard_mode"]},
+      queue_command: {"command":["scriptevent dec:everlasting_winter_ghast blizzard"]}
+    },
+    "minecraft:blizzard_mode_end": {
+      sequence: [
+        {"set_property":{"dec:is_blizzard":0},"remove":{"component_groups":["minecraft:blizzard_mode"]}},
+        {
+          randomize: [{"weight":2,"trigger":"minecraft:start_avoid_mode"},{"weight":1,"trigger":"minecraft:start_toward_mode"}]
+        }
+      ]
+    },
+    "minecraft:laser_attack_exe": {
+      randomize: [
+        {
+          weight: 4,
+          randomize: [
+            {"weight":1,"queue_command":{"command":["function entity/ice_thorn_spawn/1"]}},
+            {"weight":1,"queue_command":{"command":["function entity/ice_thorn_spawn/2"]}},
+            {"weight":1,"queue_command":{"command":["function entity/ice_thorn_spawn/3"]}},
+            {"weight":1,"queue_command":{"command":["function entity/ice_thorn_spawn/4"]}},
+            {"weight":1,"queue_command":{"command":["function entity/ice_thorn_spawn/5"]}},
+            {"weight":1,"queue_command":{"command":["function entity/ice_thorn_spawn/6"]}},
+            {"weight":1,"queue_command":{"command":["function entity/ice_thorn_spawn/7"]}},
+            {"weight":1,"queue_command":{"command":["function entity/ice_thorn_spawn/8"]}}
+          ]
+        },
+        {
+          weight: 1,
+          randomize: [
+            {"weight":1,"queue_command":{"command":["function entity/frozen_laser_spawn/1"]}},
+            {"weight":1,"queue_command":{"command":["function entity/frozen_laser_spawn/2"]}},
+            {"weight":1,"queue_command":{"command":["function entity/frozen_laser_spawn/3"]}},
+            {"weight":1,"queue_command":{"command":["function entity/frozen_laser_spawn/4"]}},
+            {"weight":1,"queue_command":{"command":["function entity/frozen_laser_spawn/5"]}},
+            {"weight":1,"queue_command":{"command":["function entity/frozen_laser_spawn/6"]}},
+            {"weight":1,"queue_command":{"command":["function entity/frozen_laser_spawn/7"]}},
+            {"weight":1,"queue_command":{"command":["function entity/frozen_laser_spawn/8"]}}
+          ]
+        }
+      ]
+    },
+    "minecraft:summon_ghast_exe": {
+      randomize: [
+        {"weight":1,"queue_command":{"command":["summon dec:frozen_ghast ~20~6~ 0 0 minecraft:from_boss"]}},
+        {"weight":1,"queue_command":{"command":["summon dec:frozen_ghast ~-20~6~ 0 0 minecraft:from_boss"]}},
+        {"weight":1,"queue_command":{"command":["summon dec:frozen_ghast ~~6~20 0 0 minecraft:from_boss"]}},
+        {"weight":1,"queue_command":{"command":["summon dec:frozen_ghast ~~6~-20 0 0 minecraft:from_boss"]}},
+        {"weight":1,"queue_command":{"command":["summon dec:frozen_ghast ~13~6~13 0 0 minecraft:from_boss"]}},
+        {"weight":1,"queue_command":{"command":["summon dec:frozen_ghast ~-13~6~13 0 0 minecraft:from_boss"]}},
+        {"weight":1,"queue_command":{"command":["summon dec:frozen_ghast ~-13~6~-13 0 0 minecraft:from_boss"]}},
+        {"weight":1,"queue_command":{"command":["summon dec:frozen_ghast ~13~6~-13 0 0 minecraft:from_boss"]}}
+      ]
+    }
+  }
+};

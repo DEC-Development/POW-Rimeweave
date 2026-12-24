@@ -1,0 +1,42 @@
+/** dec:bullet_by_catapult_explode 的基岩组件。组名与事件引用一一对应，序列按声明顺序执行。 */
+export default {
+  id: "dec:bullet_by_catapult_explode",
+  version: "1.12.0",
+  egg: false,
+  summon: true,
+  experimental: false,
+  settings: {"runtime_identifier":"minecraft:egg"},
+  base: {
+    collision_box: {"width":0.2,"height":0.2},
+    projectile: {
+      onHit: {
+        impact_damage: {"damage":7,"knockback":true,"catchFire":false,"semirandomdiffdamage":false},
+        definition_event: {"affectProjectile":true,"eventTrigger":{"event":"minecraft:explode","target":"self"}}
+      },
+      power: 2.1,
+      gravity: 0.02,
+      inertia: 1.1,
+      liquid_inertia: 0.95,
+      anchor: 1,
+      offset: [0,0,0],
+      semirandomdiffdamage: true,
+      uncertaintyBase: 2.6,
+      uncertaintyMultiplier: 0,
+      reflectOnHurt: true
+    },
+    pushable: {"is_pushable":false,"is_pushable_by_piston":true}
+  },
+  groups: {
+    "minecraft:exploding": {
+      explode: {
+        fuseLength: 0,
+        fuseLit: true,
+        power: 1,
+        causesFire: false,
+        destroy_affected_by_griefing: true,
+        fire_affected_by_griefing: true
+      }
+    }
+  },
+  events: {"minecraft:explode":{"add":{"component_groups":["minecraft:exploding"]}}}
+};

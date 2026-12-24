@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 9550393,
+    "separation": 30,
+    "spacing": 64,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "dec:bamboo_raft",
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#dec:structure_jungle_cave_feature_rule",
+  "step": "underground_structures",
+  "start_pool": "dec:feature_jungle_cave_feature_rule",
+  "start_height": {
+    "type": "minecraft:uniform",
+    "min_inclusive": {
+      "absolute": 37
+    },
+    "max_inclusive": {
+      "absolute": 46
+    }
+  },
+  "size": 0,
+  "max_distance_from_center": 116,
+  "use_expansion_hack": false,
+  "spawn_overrides": {}
+}

@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 65027947,
+    "separation": 60,
+    "spacing": 128,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "dec:challenger_tower",
+      "weight": 1
+    }
+  ]
+}

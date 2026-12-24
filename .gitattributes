@@ -1,0 +1,6 @@
+*.mcstructure binary
+*.nbt binary
+*.png binary
+*.tga binary
+*.pdn binary
+*.jar binary

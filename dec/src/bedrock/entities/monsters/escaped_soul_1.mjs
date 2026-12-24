@@ -1,0 +1,123 @@
+/** dec:escaped_soul_1 的基岩组件。组名与事件引用一一对应，序列按声明顺序执行。 */
+export default {
+  id: "dec:escaped_soul_1",
+  version: "1.13.0",
+  egg: false,
+  summon: true,
+  experimental: false,
+  settings: {},
+  base: {
+    type_family: {"family":["escaped_soul","soul","boss","monster","mob"]},
+    health: {"value":250,"max":250},
+    knockback_resistance: {"value":1},
+    physics: {"has_gravity":false,"has_collision":false},
+    collision_box: {"width":1.8,"height":0.7}
+  },
+  groups: {
+    "minecraft:despawn": {"instant_despawn":{}},
+    "minecraft:wait_next": {
+      variant: {"value":1},
+      boss: {"should_darken_sky":false,"name":"boss.dec:escaped_soul.name","hud_range":2},
+      damage_sensor: {
+        triggers: [
+          {
+            on_damage: {"filters":{"test":"is_family","subject":"other","operator":"!=","value":"soul"}},
+            deals_damage: false
+          }
+        ]
+      },
+      timer: {"looping":true,"time":3,"time_down_event":{"event":"minecraft:next"}}
+    },
+    "minecraft:next": {"transformation":{"into":"dec:escaped_soul_2<minecraft:entity_spawned>"}},
+    "minecraft:cannot_be_attacked": {
+      variant: {"value":1},
+      boss: {"should_darken_sky":false,"name":"boss.dec:escaped_soul.name","hud_range":2},
+      damage_sensor: {
+        triggers: [
+          {
+            on_damage: {"filters":{"test":"is_family","subject":"other","operator":"!=","value":"soul"}},
+            deals_damage: false
+          },
+          {
+            on_damage: {"filters":{"all_of":[{"test":"has_damage","value":"fatal"}]},"event":"minecraft:next"},
+            deals_damage: false
+          }
+        ]
+      }
+    },
+    "minecraft:can_be_attacked": {
+      variant: {"value":0},
+      damage_sensor: {
+        triggers: [
+          {
+            on_damage: {"filters":{"all_of":[{"test":"has_damage","value":"fatal"}]},"event":"minecraft:wait_next"},
+            deals_damage: false
+          }
+        ]
+      },
+      timer: {"looping":true,"time":15,"time_down_event":{"event":"minecraft:return"}},
+      boss: {"should_darken_sky":false,"name":"boss.dec:escaped_soul.name","hud_range":64}
+    }
+  },
+  events: {
+    "minecraft:despawn": {"add":{"component_groups":["minecraft:despawn"]}},
+    "minecraft:entity_spawned": {
+      queue_command: {"command":["summon dec:entity_soul ~~~ 0 0 minecraft:summon_by_boss"],"target":"self"},
+      add: {"component_groups":["minecraft:cannot_be_attacked"]}
+    },
+    "minecraft:can_be_attacked": {
+      remove: {"component_groups":["minecraft:cannot_be_attacked"]},
+      add: {"component_groups":["minecraft:can_be_attacked"]},
+      queue_command: {
+        command: [
+          "scoreboard players random @s random 1 8",
+          "execute if entity @s[scores={random=1}] run tp ~24~3~",
+          "execute if entity @s[scores={random=2}] run tp ~-24~3~",
+          "execute if entity @s[scores={random=3}] run tp ~~3~24",
+          "execute if entity @s[scores={random=4}] run tp ~~3~-24",
+          "execute if entity @s[scores={random=5}] run tp ~17~3~17",
+          "execute if entity @s[scores={random=6}] run tp ~-17~3~-17",
+          "execute if entity @s[scores={random=7}] run tp ~17~3~-17",
+          "execute if entity @s[scores={random=8}] run tp ~-17~3~17"
+        ],
+        target: "self"
+      }
+    },
+    "minecraft:return": {
+      remove: {"component_groups":["minecraft:can_be_attacked"]},
+      add: {"component_groups":["minecraft:cannot_be_attacked"]},
+      queue_command: {
+        command: [
+          "summon dec:entity_soul ~~~ 0 0 minecraft:summon_by_boss",
+          "execute if entity @s[scores={random=1}] run tp ~-24~-3~",
+          "execute if entity @s[scores={random=2}] run tp ~24~-3~",
+          "execute if entity @s[scores={random=3}] run tp ~~-3~-24",
+          "execute if entity @s[scores={random=4}] run tp ~~-3~24",
+          "execute if entity @s[scores={random=5}] run tp ~-17~-3~-17",
+          "execute if entity @s[scores={random=6}] run tp ~17~-3~17",
+          "execute if entity @s[scores={random=7}] run tp ~-17~-3~17",
+          "execute if entity @s[scores={random=8}] run tp ~17~-3~-17"
+        ],
+        target: "self"
+      }
+    },
+    "minecraft:next": {"add":{"component_groups":["minecraft:next"]}},
+    "minecraft:wait_next": {
+      remove: {"component_groups":["minecraft:can_be_attacked","minecraft:cannot_be_attacked"]},
+      add: {"component_groups":["minecraft:wait_next"]},
+      queue_command: {
+        command: [
+          "execute if entity @s[scores={random=1}] run tp ~-24~-3~",
+          "execute if entity @s[scores={random=2}] run tp ~24~-3~",
+          "execute if entity @s[scores={random=3}] run tp ~~-3~-24",
+          "execute if entity @s[scores={random=4}] run tp ~~-3~24",
+          "execute if entity @s[scores={random=5}] run tp ~-17~-3~-17",
+          "execute if entity @s[scores={random=6}] run tp ~17~-3~17",
+          "execute if entity @s[scores={random=7}] run tp ~-17~-3~17",
+          "execute if entity @s[scores={random=8}] run tp ~17~-3~-17"
+        ],
+        target: "self"
+      }
+    }
+  }
+};

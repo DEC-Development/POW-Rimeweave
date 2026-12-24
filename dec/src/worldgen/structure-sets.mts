@@ -1,0 +1,42 @@
+/** 按结构指定独立盐值、区块间距与最小分隔。 */
+export type StructureSet = {
+  readonly id: string; readonly salt: number; readonly separation: number; readonly spacing: number;
+  readonly file?: string;
+};
+export const structureSets: readonly StructureSet[] = [
+  { id: "abyssal_tower", salt: 35328340, separation: 20, spacing: 48 },
+  { id: "altar", salt: 66448902, separation: 20, spacing: 48 },
+  { id: "ash_castle", salt: 44212249, separation: 20, spacing: 48 },
+  { id: "bamboo_raft", salt: 9550393, separation: 30, spacing: 64 },
+  { id: "bat_cave", salt: 95450282, separation: 20, spacing: 48 },
+  { id: "camp_fire", salt: 55481199, separation: 20, spacing: 48 },
+  { id: "cemetery", salt: 48877951, separation: 120, spacing: 256 },
+  { id: "challenger_tower", salt: 65027947, separation: 60, spacing: 128 },
+  { id: "deep_garden", salt: 26657797, separation: 20, spacing: 48 },
+  { id: "enchanted_house", salt: 42710334, separation: 20, spacing: 48 },
+  { id: "end_vestiges", salt: 1336022, separation: 20, spacing: 48, file: "end_vestiges" },
+  { id: "end_witch_house", salt: 65087541, separation: 20, spacing: 48 },
+  { id: "everlasting_winter_city", salt: 92428639, separation: 30, spacing: 64 },
+  { id: "goblin_house", salt: 83225945, separation: 20, spacing: 48 },
+  { id: "guard_tower", salt: 88496992, separation: 20, spacing: 48 },
+  { id: "haunted_house", salt: 33956524, separation: 20, spacing: 48 },
+  { id: "hunter_house", salt: 77565006, separation: 20, spacing: 48 },
+  { id: "illusioner_house", salt: 98507013, separation: 20, spacing: 48 },
+  { id: "magic_forest", salt: 33055621, separation: 20, spacing: 48 },
+  { id: "muddy_altar", salt: 72511111, separation: 20, spacing: 48 },
+  { id: "nether_library", salt: 4238477, separation: 20, spacing: 48 },
+  { id: "pirate_fleet_dark_oak", salt: 14782413, separation: 120, spacing: 256 },
+  { id: "pirate_fleet_oak", salt: 9542661, separation: 120, spacing: 256 },
+  { id: "pirate_fleet_spruce", salt: 97672347, separation: 120, spacing: 256 },
+  { id: "plain_tower", salt: 31205604, separation: 30, spacing: 64 },
+  { id: "ruined_house", salt: 86470321, separation: 20, spacing: 48 },
+  { id: "ruined_mangrove", salt: 45883884, separation: 20, spacing: 48 },
+  { id: "ruined_muddy", salt: 76805397, separation: 1, spacing: 4 },
+  { id: "ruined_oak", salt: 51809231, separation: 20, spacing: 48 },
+  { id: "ruined_stable", salt: 54575522, separation: 20, spacing: 48 },
+  { id: "shadow_altar", salt: 53622873, separation: 20, spacing: 48 },
+  { id: "soul_room", salt: 98131865, separation: 30, spacing: 64 },
+  { id: "storehouse_plain", salt: 19323783, separation: 20, spacing: 48 },
+  { id: "tower_of_watcher", salt: 10528532, separation: 120, spacing: 256 },
+  { id: "warehouse_of_watcher", salt: 27126888, separation: 20, spacing: 48, file: "warehouse_of_watcher" },
+];

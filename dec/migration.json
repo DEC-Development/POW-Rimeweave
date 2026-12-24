@@ -1,0 +1,1039 @@
+{
+  "summary": {
+    "items": 651,
+    "blocks": 164,
+    "entities": 197,
+    "projectiles": 96,
+    "projectileVariants": 4,
+    "vanillaOverrides": 19,
+    "aiCount": 823,
+    "templates": 179,
+    "worldgen": 274,
+    "features": 59,
+    "models": 179,
+    "recipes": 533,
+    "loot": 1463
+  },
+  "review": [
+    {
+      "path": "loot_tables/blocks/yellow_flower_block.json",
+      "reason": "原生掉落扩展 不存在的子表 loot_tables/blocks/flower_blocks/dye11.json, 不存在的子表 loot_tables/blocks/flower_blocks/dye14.json"
+    },
+    {
+      "path": "loot_tables/chests/shipwrecksupply.json",
+      "reason": "原生掉落扩展 random_aux_value"
+    },
+    {
+      "path": "loot_tables/chests/tower_of_watcher.json",
+      "reason": "原生掉落扩展 不存在的子表 loot_tables/chests/tower_of_watcher/plants.json"
+    },
+    {
+      "path": "loot_tables/entities/archer_gear.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似, random_difficulty_chance, random_regional_difficulty_chance"
+    },
+    {
+      "path": "loot_tables/entities/armor_christmas.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似"
+    },
+    {
+      "path": "loot_tables/entities/armor_set_chain.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似, 嵌套掉落难度条件使用默认概率"
+    },
+    {
+      "path": "loot_tables/entities/armor_set_diamond.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似, 嵌套掉落难度条件使用默认概率"
+    },
+    {
+      "path": "loot_tables/entities/armor_set_gold.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似, 嵌套掉落难度条件使用默认概率"
+    },
+    {
+      "path": "loot_tables/entities/armor_set_iron.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似, 嵌套掉落难度条件使用默认概率"
+    },
+    {
+      "path": "loot_tables/entities/armor_set_knight.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似"
+    },
+    {
+      "path": "loot_tables/entities/armor_set_leather.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似, 嵌套掉落难度条件使用默认概率"
+    },
+    {
+      "path": "loot_tables/entities/ash_knight_gear.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似"
+    },
+    {
+      "path": "loot_tables/entities/enchant_armor_gear.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似, 嵌套掉落难度条件使用默认概率"
+    },
+    {
+      "path": "loot_tables/entities/enchant_diamond_armor_gear.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似, 嵌套掉落难度条件使用默认概率"
+    },
+    {
+      "path": "loot_tables/entities/frank_equipment.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似"
+    },
+    {
+      "path": "loot_tables/entities/goblin_gear.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似"
+    },
+    {
+      "path": "loot_tables/entities/illusioner_gear.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似"
+    },
+    {
+      "path": "loot_tables/entities/nether_skeleton_gear.json",
+      "reason": "原生掉落扩展 random_difficulty_chance, random_regional_difficulty_chance"
+    },
+    {
+      "path": "loot_tables/entities/nether_skeleton_wizard_gear.json",
+      "reason": "原生掉落扩展 random_difficulty_chance, random_regional_difficulty_chance"
+    },
+    {
+      "path": "loot_tables/entities/skeleton_assassin_iron_dart_gear.json",
+      "reason": "原生掉落扩展 random_difficulty_chance, random_regional_difficulty_chance"
+    },
+    {
+      "path": "loot_tables/entities/skeleton_assassin_poison_dart_gear.json",
+      "reason": "原生掉落扩展 random_difficulty_chance, random_regional_difficulty_chance"
+    },
+    {
+      "path": "loot_tables/entities/skeleton_gear.json",
+      "reason": "原生掉落扩展 random_difficulty_chance, random_regional_difficulty_chance"
+    },
+    {
+      "path": "loot_tables/entities/skeleton_warrior_gear.json",
+      "reason": "原生掉落扩展 random_difficulty_chance, random_regional_difficulty_chance"
+    },
+    {
+      "path": "loot_tables/entities/skeleton_wizard_gear.json",
+      "reason": "原生掉落扩展 random_difficulty_chance, random_regional_difficulty_chance"
+    },
+    {
+      "path": "loot_tables/entities/soldier_gear.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似, random_difficulty_chance, random_regional_difficulty_chance"
+    },
+    {
+      "path": "loot_tables/entities/vindicator_gear.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似"
+    },
+    {
+      "path": "loot_tables/entities/watcher_attack_equipment.json",
+      "reason": "原生掉落扩展 random_regional_difficulty_chance, 装备随机附魔等级按 Java 近似, random_difficulty_chance"
+    },
+    {
+      "path": "loot_tables/entities/watcher_shield_equipment.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似, random_difficulty_chance, random_regional_difficulty_chance"
+    },
+    {
+      "path": "loot_tables/entities/wither_skeleton_gear.json",
+      "reason": "原生掉落扩展 random_regional_difficulty_chance, 装备随机附魔等级按 Java 近似"
+    },
+    {
+      "path": "loot_tables/entities/zombie_equipment.json",
+      "reason": "原生掉落扩展 random_regional_difficulty_chance, 装备随机附魔等级按 Java 近似, random_difficulty_chance"
+    },
+    {
+      "path": "loot_tables/entities/zombie_pigman_gear.json",
+      "reason": "原生掉落扩展 random_regional_difficulty_chance, 装备随机附魔等级按 Java 近似"
+    },
+    {
+      "path": "loot_tables/entities/zombie_warrior_gear.json",
+      "reason": "原生掉落扩展 装备随机附魔等级按 Java 近似, random_difficulty_chance, random_regional_difficulty_chance"
+    },
+    {
+      "path": "loot_tables/gameplay/fishing/end_treasure.json",
+      "reason": "原生掉落扩展 未注册 dec:ender_crystal"
+    },
+    {
+      "path": "entities/abyssal_controller.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/abyssal_shadow.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/angel_purification_ray.json",
+      "reason": "射弹贴图需核对"
+    },
+    {
+      "path": "entities/angry_chicken.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/archer.json",
+      "reason": "经验受装备、年龄或变种影响，Java 仅还原基础值"
+    },
+    {
+      "path": "entities/archer.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ash_blaze.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ash_bomb.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ash_horse.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ash_horse_head.json",
+      "reason": "原包死亡召唤指向未提供的 dec:ash_monster，Java 未生成该召唤"
+    },
+    {
+      "path": "entities/ash_horse_head.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ash_horse_head_tp_anchor.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ash_knight.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ash_knight_head.json",
+      "reason": "原包死亡召唤指向未提供的 dec:ash_monster，Java 未生成该召唤"
+    },
+    {
+      "path": "entities/ash_knight_head.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ash_knight_head_tp_anchor.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ash_pufferfish.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ash_sword.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ash_sword_phantom.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/baby_ender_dragon.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "loot_tables/entities/baby_ender_dragon.json",
+      "reason": "找不到掉落表"
+    },
+    {
+      "path": "entities/bat_charger.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/blackstone_thorn.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/blood_zombie.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/bomber.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/brown_bear.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/carnager.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/chest_monster.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/chester.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/clam.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/crab.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/crimson_slime.json",
+      "reason": "经验受装备、年龄或变种影响，Java 仅还原基础值"
+    },
+    {
+      "path": "entities/crimson_slime.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/dark_snow_man.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/dark_werewolf.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/doctor.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/dragon_head.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/elf_of_ash.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/elf_of_chaos.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/elf_of_deep.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/elf_of_dust.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/elf_of_leaves.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/enchant_armor.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/enchant_armor_by_boss.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/enchant_diamond_armor.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/enchant_illager.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/enchant_illager_1.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/enchant_illager_2.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/end_stone_golem.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ender_snail.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ender_snake.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ender_witch.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ender_witch_puppet.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/entity_soul.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/entity_soul_1.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/escaped_soul.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/escaped_soul_1.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/escaped_soul_2.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/escaped_soul_3.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/escaped_soul_entity.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/event_cold_wave.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/event_halloween.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/event_shadow_night.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/event_silent_night.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/event_skeleton_wave.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/event_zombie_wave.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/everlasting_winter_crystal.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/everlasting_winter_ghast.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/everlasting_winter_ghast_1.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/everlasting_winter_ghast_anchor.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/everlasting_winter_shadow.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/evil_snow_man.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/fake_fireball.json",
+      "reason": "射弹贴图需核对"
+    },
+    {
+      "path": "entities/fire_storm.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/friendly_little_soul.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/friendly_spider.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/frozen_ghast.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/frozen_heart.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/frozen_heart_sleeping.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/frozen_laser_small.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/frozen_man.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/frozen_shadow.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/frozen_spider.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/gargoyle.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ghost_diamond_staff.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ghost_diamond_sword.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ghost_iron_sword.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ghost_wooden_staff.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ghost_wooden_sword.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/gingerbread_man_by_totem.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/goblin.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/goblin_sniper.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/goblin_wizard.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/gravestone.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/group.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/height_judge.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/host_of_deep.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/host_of_deep_1.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/host_of_deep_2.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ice_bat.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "loot_tables/entities/ice_bat.json",
+      "reason": "找不到掉落表"
+    },
+    {
+      "path": "entities/ice_blaze.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ice_block.json",
+      "reason": "射弹贴图需核对"
+    },
+    {
+      "path": "entities/ice_creeper.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "loot_tables/entities/ice_creeper.json",
+      "reason": "找不到掉落表"
+    },
+    {
+      "path": "entities/ice_monster.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ice_spirit.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ice_thorn.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ice_wizard.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/ice_zombie.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/illusion_zombie.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/illusioner.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/illusioner_blindness.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/illusioner_puppet.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/jungle_spider.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/king_of_pillager.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/lava_lizard.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/leaves_golem.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/life_insect.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/little_bat.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/little_soul.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/lurk_skeleton.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "loot_tables/entities/lurk_skeleton.json",
+      "reason": "找不到掉落表"
+    },
+    {
+      "path": "entities/lurk_zombie.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/mine.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/mummy.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/mummy_skeleton.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/murloc.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/murloc_wizard.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/mushroom_monster.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/mushroom_zombie.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/mystical_skeleton.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/nether_creeper.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/nether_golem.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/nether_phantom.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/nether_skeleton.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/nether_skeleton_wizard.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/nuke.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/obsidian_golem.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/pillager_by_boss.json",
+      "reason": "经验受装备、年龄或变种影响，Java 仅还原基础值"
+    },
+    {
+      "path": "entities/pillager_by_boss.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/pirate.json",
+      "reason": "经验受装备、年龄或变种影响，Java 仅还原基础值"
+    },
+    {
+      "path": "entities/pirate.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/player_ghost.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/polar_wolf.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "loot_tables/entities/polar_wolf.json",
+      "reason": "找不到掉落表"
+    },
+    {
+      "path": "entities/predators.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/pumpkin_bomb.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/pumpkin_slime.json",
+      "reason": "经验受装备、年龄或变种影响，Java 仅还原基础值"
+    },
+    {
+      "path": "entities/pumpkin_slime.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/radiate_creeper.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/radiate_crystal.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/radiate_enderman.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/radiate_skeleton.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/radiate_spider.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/real_soul.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/rumorer.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/scarecrow.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/sea_urchin.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/shadow_archer.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/shadow_creeper.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/shadow_crystal.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/shadow_fuse.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/shadow_of_deep.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/shadow_of_sea.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/shadow_portal.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/shadow_skeleton.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/shadow_skeleton_puppet.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/shadow_soul_1.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "loot_tables/entity_soul.json",
+      "reason": "找不到掉落表"
+    },
+    {
+      "path": "entities/shadow_soul_2.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "loot_tables/entity_soul.json",
+      "reason": "找不到掉落表"
+    },
+    {
+      "path": "entities/shadow_zombie.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/shadow_zombie_puppet.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/simple_car.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/simple_glider.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/skeleton_assassin.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/skeleton_knight.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/skeleton_knight_commander.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "loot_tables/entities/skeleton_knight_commander.json",
+      "reason": "找不到掉落表"
+    },
+    {
+      "path": "entities/skeleton_warrior.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/skeleton_wizard.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/snow_energy.json",
+      "reason": "射弹贴图需核对"
+    },
+    {
+      "path": "entities/snow_energy_fuse.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/soldier.json",
+      "reason": "经验受装备、年龄或变种影响，Java 仅还原基础值"
+    },
+    {
+      "path": "entities/soldier.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/son_of_chaos.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/son_of_nature.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/soul.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/soul_blaze.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/soul_insect.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/soul_skeleton.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/soul_soldier.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/soul_zombie.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "loot_tables/soul_zombie.json",
+      "reason": "找不到掉落表"
+    },
+    {
+      "path": "entities/star.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/stone_golem.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/storm_fuse.json",
+      "reason": "射弹贴图需核对"
+    },
+    {
+      "path": "entities/swamp_drowned.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/swamp_golem.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/tnt_creeper.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/tnt_snow_man.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/vampire_bat.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/vampire_bat_by_boss.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/vengeful_ghost.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/village_portal.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/vindicator_by_boss.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/warped_skeleton.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/watcher.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/werewolf.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/zombie_fish.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/zombie_summoner.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "entities/zombie_warrior.json",
+      "reason": "实体事件与组件组需要在 Java 实机核对"
+    },
+    {
+      "path": "ex_items/giant_bat_wings.json",
+      "reason": "非立方体装备模型，需要单独适配 models/dec/geometry.humanoid.armor.giant_bat_wings.geo.json"
+    },
+    {
+      "path": "ex_blocks/golden_chain.json",
+      "reason": "Invalid item model cube"
+    },
+    {
+      "path": "ex_blocks/golden_fence_block.json",
+      "reason": "Invalid item model cube"
+    },
+    {
+      "path": "ex_blocks/golden_fence_block.json",
+      "reason": "Invalid item model cube"
+    },
+    {
+      "path": "ex_blocks/lampshade.json",
+      "reason": "Java item cube rotation must use one axis and an angle of ±22.5 or ±45 degrees"
+    },
+    {
+      "path": "ex_blocks/red_lantern.json",
+      "reason": "Invalid item model cube"
+    },
+    {
+      "path": "ex_blocks/trellis.json",
+      "reason": "Invalid item model cube"
+    },
+    {
+      "path": "ex_blocks/trellis.json",
+      "reason": "Invalid item model cube"
+    },
+    {
+      "path": "ex_blocks/trellis.json",
+      "reason": "Invalid item model cube"
+    }
+  ]
+}

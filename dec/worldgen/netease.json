@@ -1,0 +1,3097 @@
+{
+  "features/start_abyssal_tower_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_abyssal_tower_0"
+      },
+      "structure_name": "mystructure:abyssal_tower",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_abyssal_tower.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_abyssal_tower"
+      },
+      "features": [
+        [
+          "dec:start_abyssal_tower_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_abyssal_tower.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_abyssal_tower_rule",
+        "places_feature": "dec:start_abyssal_tower"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "ocean"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "frozen"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (-121)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_altar_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_altar_0"
+      },
+      "structure_name": "mystructure:altar",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_altar.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_altar"
+      },
+      "features": [
+        [
+          "dec:start_altar_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_altar.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_altar_rule",
+        "places_feature": "dec:start_altar"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "plains"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "mountain"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "hills"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (1)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_ash_castle_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ash_castle_0"
+      },
+      "structure_name": "mystructure:ash_castle",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ash_castle.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_ash_castle"
+      },
+      "features": [
+        [
+          "dec:start_ash_castle_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_ash_castle.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_ash_castle_rule",
+        "places_feature": "dec:start_ash_castle"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "basalt_deltas"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": {
+          "distribution": "uniform",
+          "extent": [
+            4,
+            8
+          ]
+        },
+        "z": 0
+      }
+    }
+  },
+  "features/start_bamboo_raft_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_bamboo_raft_0"
+      },
+      "structure_name": "mystructure:bamboo_raft",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_bamboo_raft.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_bamboo_raft"
+      },
+      "features": [
+        [
+          "dec:start_bamboo_raft_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_bamboo_raft.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_bamboo_raft_rule",
+        "places_feature": "dec:start_bamboo_raft"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "river"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "lakes"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "frozen"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "beach"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.0244140625,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (1)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_bat_cave_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_bat_cave_0"
+      },
+      "structure_name": "mystructure:bat_cave",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_bat_cave.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_bat_cave"
+      },
+      "features": [
+        [
+          "dec:start_bat_cave_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_bat_cave.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_bat_cave_rule",
+        "places_feature": "dec:start_bat_cave"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "mesa"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (-24)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_camp_fire_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_camp_fire_0"
+      },
+      "structure_name": "mystructure:camp_fire",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_camp_fire.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_camp_fire"
+      },
+      "features": [
+        [
+          "dec:start_camp_fire_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_camp_fire.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_camp_fire_rule",
+        "places_feature": "dec:start_camp_fire"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "taiga"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (0)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_cemetery_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_cemetery_0"
+      },
+      "structure_name": "mystructure:cemetery/cemetery_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_cemetery_1.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_cemetery_1"
+      },
+      "structure_name": "mystructure:cemetery/cemetery_2",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_cemetery_2.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_cemetery_2"
+      },
+      "structure_name": "mystructure:cemetery/cemetery_3",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_cemetery_3.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_cemetery_3"
+      },
+      "structure_name": "mystructure:cemetery/cemetery_4",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_cemetery_4.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_cemetery_4"
+      },
+      "structure_name": "mystructure:cemetery/cemetery_5",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_cemetery_5.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_cemetery_5"
+      },
+      "structure_name": "mystructure:cemetery/cemetery_6",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_cemetery.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_cemetery"
+      },
+      "features": [
+        [
+          "dec:start_cemetery_0",
+          1
+        ],
+        [
+          "dec:start_cemetery_1",
+          1
+        ],
+        [
+          "dec:start_cemetery_2",
+          1
+        ],
+        [
+          "dec:start_cemetery_3",
+          1
+        ],
+        [
+          "dec:start_cemetery_4",
+          1
+        ],
+        [
+          "dec:start_cemetery_5",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_cemetery.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_cemetery_rule",
+        "places_feature": "dec:start_cemetery"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "forest"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "hill"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "extreme_hills"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "mountain"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "hills"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.00152587890625,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (0)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_challenger_tower_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_challenger_tower_0"
+      },
+      "structure_name": "mystructure:challenger_tower",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_challenger_tower.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_challenger_tower"
+      },
+      "features": [
+        [
+          "dec:start_challenger_tower_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_challenger_tower.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_challenger_tower_rule",
+        "places_feature": "dec:start_challenger_tower"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.006103515625,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (-65)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_deep_garden_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_deep_garden_0"
+      },
+      "structure_name": "mystructure:deep_garden",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_deep_garden.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_deep_garden"
+      },
+      "features": [
+        [
+          "dec:start_deep_garden_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_deep_garden.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_deep_garden_rule",
+        "places_feature": "dec:start_deep_garden"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "crimson_forest"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": {
+          "distribution": "uniform",
+          "extent": [
+            18,
+            86
+          ]
+        },
+        "z": 0
+      }
+    }
+  },
+  "features/start_enchanted_house_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_enchanted_house_0"
+      },
+      "structure_name": "mystructure:enchanted_house",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_enchanted_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_enchanted_house"
+      },
+      "features": [
+        [
+          "dec:start_enchanted_house_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_enchanted_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_enchanted_house_rule",
+        "places_feature": "dec:start_enchanted_house"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "jungle"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (-2)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_end_vestiges_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_end_vestiges_0"
+      },
+      "structure_name": "mystructure:end_vestiges",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_end_vestiges.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_end_vestiges"
+      },
+      "features": [
+        [
+          "dec:start_end_vestiges_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_end_vestiges.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_end_vestiges_rule",
+        "places_feature": "dec:start_end_vestiges"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "the_end"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (0)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_end_witch_house_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_end_witch_house_0"
+      },
+      "structure_name": "mystructure:end_witch_house",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_end_witch_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_end_witch_house"
+      },
+      "features": [
+        [
+          "dec:start_end_witch_house_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_end_witch_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_end_witch_house_rule",
+        "places_feature": "dec:start_end_witch_house"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "the_end"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (-2)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_everlasting_winter_city_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_everlasting_winter_city_0"
+      },
+      "structure_name": "mystructure:everlasting_winter_city/everlasting_winter_tower",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_everlasting_winter_city.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_everlasting_winter_city"
+      },
+      "features": [
+        [
+          "dec:start_everlasting_winter_city_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_everlasting_winter_city.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_everlasting_winter_city_rule",
+        "places_feature": "dec:start_everlasting_winter_city"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "any_of": [
+              {
+                "all_of": [
+                  {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "ocean"
+                  },
+                  {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "frozen"
+                  }
+                ]
+              },
+              {
+                "all_of": [
+                  {
+                    "test": "has_biome_tag",
+                    "operator": "!=",
+                    "value": "ocean"
+                  },
+                  {
+                    "test": "has_biome_tag",
+                    "operator": "==",
+                    "value": "cold"
+                  }
+                ]
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "ice"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "frozen"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.0244140625,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (2)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_goblin_house_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_goblin_house_0"
+      },
+      "structure_name": "mystructure:goblin_house_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_goblin_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_goblin_house"
+      },
+      "features": [
+        [
+          "dec:start_goblin_house_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_goblin_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_goblin_house_rule",
+        "places_feature": "dec:start_goblin_house"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "mesa"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (-2)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_guard_tower_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_guard_tower_0"
+      },
+      "structure_name": "mystructure:guard_tower/guard_tower_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_guard_tower_1.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_guard_tower_1"
+      },
+      "structure_name": "mystructure:guard_tower/guard_tower_2",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_guard_tower_2.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_guard_tower_2"
+      },
+      "structure_name": "mystructure:guard_tower/guard_tower_3",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_guard_tower.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_guard_tower"
+      },
+      "features": [
+        [
+          "dec:start_guard_tower_0",
+          1
+        ],
+        [
+          "dec:start_guard_tower_1",
+          1
+        ],
+        [
+          "dec:start_guard_tower_2",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_guard_tower.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_guard_tower_rule",
+        "places_feature": "dec:start_guard_tower"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "plains"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "mountain"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "hills"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (0)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_haunted_house_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_haunted_house_0"
+      },
+      "structure_name": "mystructure:haunted_house/haunted_house_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_haunted_house_1.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_haunted_house_1"
+      },
+      "structure_name": "mystructure:haunted_house/haunted_house_2",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_haunted_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_haunted_house"
+      },
+      "features": [
+        [
+          "dec:start_haunted_house_0",
+          1
+        ],
+        [
+          "dec:start_haunted_house_1",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_haunted_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_haunted_house_rule",
+        "places_feature": "dec:start_haunted_house"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "forest"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "mountain"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "hills"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (-1)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_hunter_house_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_hunter_house_0"
+      },
+      "structure_name": "mystructure:hunter_house_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_hunter_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_hunter_house"
+      },
+      "features": [
+        [
+          "dec:start_hunter_house_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_hunter_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_hunter_house_rule",
+        "places_feature": "dec:start_hunter_house"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "taiga"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (-1)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_illusioner_house_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_illusioner_house_0"
+      },
+      "structure_name": "mystructure:illusioner_house_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_illusioner_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_illusioner_house"
+      },
+      "features": [
+        [
+          "dec:start_illusioner_house_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_illusioner_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_illusioner_house_rule",
+        "places_feature": "dec:start_illusioner_house"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "jungle"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (1)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_magic_forest_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_magic_forest_0"
+      },
+      "structure_name": "mystructure:magic_forest/magic_tree",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_magic_forest.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_magic_forest"
+      },
+      "features": [
+        [
+          "dec:start_magic_forest_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_magic_forest.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_magic_forest_rule",
+        "places_feature": "dec:start_magic_forest"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "forest"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "taiga"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "frozen"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "dark_oak"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (-10)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_muddy_altar_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_muddy_altar_0"
+      },
+      "structure_name": "mystructure:muddy_altar",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_muddy_altar.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_muddy_altar"
+      },
+      "features": [
+        [
+          "dec:start_muddy_altar_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_muddy_altar.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_muddy_altar_rule",
+        "places_feature": "dec:start_muddy_altar"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "mangrove_swamp"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (0)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_nether_library_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_nether_library_0"
+      },
+      "structure_name": "mystructure:nether_library",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_nether_library.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_nether_library"
+      },
+      "features": [
+        [
+          "dec:start_nether_library_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_nether_library.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_nether_library_rule",
+        "places_feature": "dec:start_nether_library"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "crimson_forest"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": {
+          "distribution": "uniform",
+          "extent": [
+            67,
+            103
+          ]
+        },
+        "z": 0
+      }
+    }
+  },
+  "features/start_pirate_fleet_dark_oak_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_dark_oak_0"
+      },
+      "structure_name": "mystructure:pirate_fleet_dark_oak/ship_dark_oak_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_pirate_fleet_dark_oak.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_dark_oak"
+      },
+      "features": [
+        [
+          "dec:start_pirate_fleet_dark_oak_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_pirate_fleet_dark_oak.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_dark_oak_rule",
+        "places_feature": "dec:start_pirate_fleet_dark_oak"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "cold"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "frozen"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "ocean"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "beach"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.00152587890625,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (1)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_pirate_fleet_oak_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_oak_0"
+      },
+      "structure_name": "mystructure:pirate_fleet_oak/ship_oak_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_pirate_fleet_oak_1.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_oak_1"
+      },
+      "structure_name": "mystructure:pirate_fleet_oak/ship_oak_2",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_pirate_fleet_oak_2.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_oak_2"
+      },
+      "structure_name": "mystructure:pirate_fleet_oak/empty_oak",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_pirate_fleet_oak.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_oak"
+      },
+      "features": [
+        [
+          "dec:start_pirate_fleet_oak_0",
+          1
+        ],
+        [
+          "dec:start_pirate_fleet_oak_1",
+          1
+        ],
+        [
+          "dec:start_pirate_fleet_oak_2",
+          10
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_pirate_fleet_oak.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_oak_rule",
+        "places_feature": "dec:start_pirate_fleet_oak"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "warm"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "frozen"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "ocean"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "beach"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.00152587890625,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (1)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_pirate_fleet_spruce_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_spruce_0"
+      },
+      "structure_name": "mystructure:pirate_fleet_spruce/ship_spruce_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_pirate_fleet_spruce_1.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_spruce_1"
+      },
+      "structure_name": "mystructure:pirate_fleet_spruce/ship_spruce_2",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_pirate_fleet_spruce_2.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_spruce_2"
+      },
+      "structure_name": "mystructure:pirate_fleet_spruce/ship_spruce_3",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_pirate_fleet_spruce_3.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_spruce_3"
+      },
+      "structure_name": "mystructure:pirate_fleet_spruce/empty_spruce",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_pirate_fleet_spruce.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_spruce"
+      },
+      "features": [
+        [
+          "dec:start_pirate_fleet_spruce_0",
+          2
+        ],
+        [
+          "dec:start_pirate_fleet_spruce_1",
+          1
+        ],
+        [
+          "dec:start_pirate_fleet_spruce_2",
+          2
+        ],
+        [
+          "dec:start_pirate_fleet_spruce_3",
+          15
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_pirate_fleet_spruce.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_pirate_fleet_spruce_rule",
+        "places_feature": "dec:start_pirate_fleet_spruce"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "frozen"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "ocean"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "beach"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.00152587890625,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (1)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_plain_tower_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_plain_tower_0"
+      },
+      "structure_name": "mystructure:plain_tower",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_plain_tower.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_plain_tower"
+      },
+      "features": [
+        [
+          "dec:start_plain_tower_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_plain_tower.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_plain_tower_rule",
+        "places_feature": "dec:start_plain_tower"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "plains"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "mountain"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "hills"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.0244140625,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (-13)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_ruined_house_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_house_0"
+      },
+      "structure_name": "mystructure:ruined_house/ruined_house_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_house_1.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_house_1"
+      },
+      "structure_name": "mystructure:ruined_house/ruined_house_2",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_house"
+      },
+      "features": [
+        [
+          "dec:start_ruined_house_0",
+          1
+        ],
+        [
+          "dec:start_ruined_house_1",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_ruined_house.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_ruined_house_rule",
+        "places_feature": "dec:start_ruined_house"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "mangrove_swamp"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (1)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_ruined_mangrove_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_mangrove_0"
+      },
+      "structure_name": "mystructure:ruined_mangrove/ruined_mangrove_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_mangrove_1.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_mangrove_1"
+      },
+      "structure_name": "mystructure:ruined_mangrove/ruined_mangrove_2",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_mangrove.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_mangrove"
+      },
+      "features": [
+        [
+          "dec:start_ruined_mangrove_0",
+          1
+        ],
+        [
+          "dec:start_ruined_mangrove_1",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_ruined_mangrove.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_ruined_mangrove_rule",
+        "places_feature": "dec:start_ruined_mangrove"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "mangrove_swamp"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (-1)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_ruined_muddy_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_muddy_0"
+      },
+      "structure_name": "mystructure:ruined_muddy/effigy_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_muddy_1.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_muddy_1"
+      },
+      "structure_name": "mystructure:ruined_muddy/effigy_2",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_muddy_2.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_muddy_2"
+      },
+      "structure_name": "mystructure:ruined_muddy/ruined_muddy_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_muddy_3.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_muddy_3"
+      },
+      "structure_name": "mystructure:ruined_muddy/ruined_muddy_2",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_muddy_4.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_muddy_4"
+      },
+      "structure_name": "mystructure:ruined_muddy/ruined_muddy_3",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_muddy_5.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_muddy_5"
+      },
+      "structure_name": "mystructure:ruined_muddy/ruined_muddy_4",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_muddy_6.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_muddy_6"
+      },
+      "structure_name": "mystructure:ruined_muddy/ruined_muddy_5",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_muddy_7.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_muddy_7"
+      },
+      "structure_name": "mystructure:ruined_muddy/ruined_stonecutter",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_muddy_8.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_muddy_8"
+      },
+      "structure_name": "mystructure:ruined_muddy/ruined_enchant_table",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_muddy.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_muddy"
+      },
+      "features": [
+        [
+          "dec:start_ruined_muddy_0",
+          1
+        ],
+        [
+          "dec:start_ruined_muddy_1",
+          1
+        ],
+        [
+          "dec:start_ruined_muddy_2",
+          1
+        ],
+        [
+          "dec:start_ruined_muddy_3",
+          1
+        ],
+        [
+          "dec:start_ruined_muddy_4",
+          1
+        ],
+        [
+          "dec:start_ruined_muddy_5",
+          1
+        ],
+        [
+          "dec:start_ruined_muddy_6",
+          1
+        ],
+        [
+          "dec:start_ruined_muddy_7",
+          1
+        ],
+        [
+          "dec:start_ruined_muddy_8",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_ruined_muddy.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_ruined_muddy_rule",
+        "places_feature": "dec:start_ruined_muddy"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "mangrove_swamp"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 6.25,
+        "x": 0,
+        "y": {
+          "distribution": "uniform",
+          "extent": [
+            "query.heightmap(variable.worldx, variable.worldz) + (-50)",
+            "query.heightmap(variable.worldx, variable.worldz) + (-20)"
+          ]
+        },
+        "z": 0
+      }
+    }
+  },
+  "features/start_ruined_oak_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_oak_0"
+      },
+      "structure_name": "mystructure:ruined_oak_1",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_oak.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_oak"
+      },
+      "features": [
+        [
+          "dec:start_ruined_oak_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_ruined_oak.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_ruined_oak_rule",
+        "places_feature": "dec:start_ruined_oak"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "plains"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (0)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_ruined_stable_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_stable_0"
+      },
+      "structure_name": "mystructure:ruined_stable",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_ruined_stable.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_ruined_stable"
+      },
+      "features": [
+        [
+          "dec:start_ruined_stable_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_ruined_stable.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_ruined_stable_rule",
+        "places_feature": "dec:start_ruined_stable"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "plains"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (0)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_shadow_altar_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_shadow_altar_0"
+      },
+      "structure_name": "mystructure:shadow_altar",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_shadow_altar.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_shadow_altar"
+      },
+      "features": [
+        [
+          "dec:start_shadow_altar_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_shadow_altar.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_shadow_altar_rule",
+        "places_feature": "dec:start_shadow_altar"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "the_end"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (0)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_soul_room_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_soul_room_0"
+      },
+      "structure_name": "mystructure:soul_room/room_boss",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_soul_room.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_soul_room"
+      },
+      "features": [
+        [
+          "dec:start_soul_room_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_soul_room.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_soul_room_rule",
+        "places_feature": "dec:start_soul_room"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "soulsand_valley"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.0244140625,
+        "x": 0,
+        "y": 3,
+        "z": 0
+      }
+    }
+  },
+  "features/start_storehouse_plain_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_storehouse_plain_0"
+      },
+      "structure_name": "mystructure:storehouse_plain",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_storehouse_plain.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_storehouse_plain"
+      },
+      "features": [
+        [
+          "dec:start_storehouse_plain_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_storehouse_plain.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_storehouse_plain_rule",
+        "places_feature": "dec:start_storehouse_plain"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "plains"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "mountain"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "hills"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (0)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_tower_of_watcher_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_tower_of_watcher_0"
+      },
+      "structure_name": "mystructure:tower_of_watcher",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_tower_of_watcher.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_tower_of_watcher"
+      },
+      "features": [
+        [
+          "dec:start_tower_of_watcher_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_tower_of_watcher.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_tower_of_watcher_rule",
+        "places_feature": "dec:start_tower_of_watcher"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "plains"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "mountain"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "hills"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.00152587890625,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (-12)",
+        "z": 0
+      }
+    }
+  },
+  "features/start_warehouse_of_watcher_0.json": {
+    "format_version": "1.13.0",
+    "minecraft:structure_template_feature": {
+      "description": {
+        "identifier": "dec:start_warehouse_of_watcher_0"
+      },
+      "structure_name": "mystructure:warehouse_of_watcher",
+      "adjustment_radius": 0,
+      "facing_direction": "random",
+      "constraints": {}
+    }
+  },
+  "features/start_warehouse_of_watcher.json": {
+    "format_version": "1.13.0",
+    "minecraft:weighted_random_feature": {
+      "description": {
+        "identifier": "dec:start_warehouse_of_watcher"
+      },
+      "features": [
+        [
+          "dec:start_warehouse_of_watcher_0",
+          1
+        ]
+      ]
+    }
+  },
+  "feature_rules/start_warehouse_of_watcher.json": {
+    "format_version": "1.13.0",
+    "minecraft:feature_rules": {
+      "description": {
+        "identifier": "dec:start_warehouse_of_watcher_rule",
+        "places_feature": "dec:start_warehouse_of_watcher"
+      },
+      "conditions": {
+        "placement_pass": "surface_pass",
+        "minecraft:biome_filter": [
+          {
+            "any_of": [
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld"
+              },
+              {
+                "test": "has_biome_tag",
+                "operator": "==",
+                "value": "overworld_generation"
+              }
+            ]
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "==",
+            "value": "mesa"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "river"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "lakes"
+          },
+          {
+            "test": "has_biome_tag",
+            "operator": "!=",
+            "value": "ocean"
+          }
+        ]
+      },
+      "distribution": {
+        "iterations": 1,
+        "scatter_chance": 0.043402777777777776,
+        "x": 0,
+        "y": "query.heightmap(variable.worldx, variable.worldz) + (-1)",
+        "z": 0
+      }
+    }
+  }
+}

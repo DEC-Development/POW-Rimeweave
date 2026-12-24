@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dec:everlasting_winter_city/everlasting_winter_tower",
+        "processors": "dec:ice_brick_block_processor",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

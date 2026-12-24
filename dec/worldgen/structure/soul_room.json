@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#dec:structure_soul_room",
+  "step": "surface_structures",
+  "start_pool": "dec:soul_room/room_boss_pool",
+  "start_height": {
+    "absolute": 3
+  },
+  "size": 11,
+  "terrain_adaptation": "none",
+  "max_distance_from_center": 128,
+  "use_expansion_hack": false,
+  "spawn_overrides": {}
+}

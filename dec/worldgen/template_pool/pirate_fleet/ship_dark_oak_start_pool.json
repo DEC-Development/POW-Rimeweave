@@ -1,0 +1,14 @@
+{
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "weight": 1,
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "dec:pirate_fleet_dark_oak/ship_dark_oak_1",
+        "processors": "dec:empty",
+        "projection": "rigid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 9542661,
+    "separation": 120,
+    "spacing": 256,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "dec:pirate_fleet_oak",
+      "weight": 1
+    }
+  ]
+}

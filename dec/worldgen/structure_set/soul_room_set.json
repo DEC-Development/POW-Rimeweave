@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 98131865,
+    "separation": 30,
+    "spacing": 64,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "dec:soul_room",
+      "weight": 1
+    }
+  ]
+}

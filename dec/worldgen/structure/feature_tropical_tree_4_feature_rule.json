@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#dec:structure_tropical_tree_4_feature_rule",
+  "step": "surface_structures",
+  "start_pool": "dec:feature_tropical_tree_4_feature_rule",
+  "start_height": {
+    "absolute": 1
+  },
+  "project_start_to_heightmap": "WORLD_SURFACE",
+  "size": 0,
+  "max_distance_from_center": 116,
+  "use_expansion_hack": false,
+  "spawn_overrides": {}
+}

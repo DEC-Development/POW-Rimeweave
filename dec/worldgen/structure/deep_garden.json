@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:jigsaw",
+  "biomes": "#dec:structure_deep_garden",
+  "step": "surface_structures",
+  "start_pool": "dec:deep_garden_pool",
+  "start_height": {
+    "type": "minecraft:uniform",
+    "min_inclusive": {
+      "absolute": 18
+    },
+    "max_inclusive": {
+      "absolute": 86
+    }
+  },
+  "size": 11,
+  "terrain_adaptation": "none",
+  "max_distance_from_center": 128,
+  "use_expansion_hack": false,
+  "spawn_overrides": {}
+}

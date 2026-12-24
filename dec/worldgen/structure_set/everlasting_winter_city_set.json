@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 92428639,
+    "separation": 30,
+    "spacing": 64,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "dec:everlasting_winter_city",
+      "weight": 1
+    }
+  ]
+}

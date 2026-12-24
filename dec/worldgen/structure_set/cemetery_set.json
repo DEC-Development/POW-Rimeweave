@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 48877951,
+    "separation": 120,
+    "spacing": 256,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "dec:cemetery",
+      "weight": 1
+    }
+  ]
+}

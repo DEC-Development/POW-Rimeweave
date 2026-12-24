@@ -1,0 +1,15 @@
+{
+  "structures": [
+    {
+      "structure": "dec:feature_tropical_tree_4_feature_rule",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 1,
+    "separation": 0,
+    "salt": 921353,
+    "frequency": 0.02
+  }
+}

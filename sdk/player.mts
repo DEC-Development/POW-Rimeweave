@@ -1,0 +1,54 @@
+import type { PlayerAnimation } from "./motion.mts";
+import type { EquipmentSlot, ItemSnapshot } from "./item.mts";
+import type { InventoryStack } from "./game.mts";
+
+export type PlayerEquipmentSlot = EquipmentSlot | "mainhand";
+export type GameMode = "survival" | "creative" | "adventure" | "spectator";
+
+/** Server-observed movement and posture. */
+export interface PlayerMovement {
+  readonly sneaking: boolean;
+  readonly sprinting: boolean;
+  readonly swimming: boolean;
+  readonly onGround: boolean;
+}
+
+export interface PlayerExperience {
+  readonly level: number;
+  /** Points earned towards the next level. */
+  readonly points: number;
+  readonly nextLevelPoints: number;
+}
+
+export interface PlayerEquipment {
+  damage(slot: PlayerEquipmentSlot, amount: number): boolean;
+  get(slot: PlayerEquipmentSlot): ItemSnapshot | undefined;
+  /** Replaces the slot with a newly created stack, or clears it. */
+  set(slot: PlayerEquipmentSlot, stack?: InventoryStack): boolean;
+  /** Exchanges the actual native stacks without losing enchantments or custom data. */
+  swap(slot: PlayerEquipmentSlot, inventorySlot: number): boolean;
+}
+
+export interface TitleOptions {
+  subtitle?: string;
+  fadeInTicks?: number;
+  stayTicks?: number;
+  fadeOutTicks?: number;
+}
+
+export interface PlayerAccess {
+  /** 原生战利品结算，保留附魔和损耗。两个平台分别使用资源 ID 和包内路径。 */
+  giveLoot(table: {java:string; bedrock:string}):void;
+  reduceCooldown(category:string,ticks:number):void;
+  readonly equipment: PlayerEquipment;
+  selectedSlot: number;
+  gameMode: GameMode;
+  readonly movement: PlayerMovement;
+  readonly experience: PlayerExperience;
+  addExperience(points: number): void;
+  addLevels(levels: number): void;
+  actionBar(text: string): void;
+  playAnimation(animation: PlayerAnimation): void;
+  stopAnimation(): void;
+  title(text: string, options?: TitleOptions): void;
+}
