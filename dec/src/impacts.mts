@@ -1,3 +1,8 @@
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
+import {
+  entity_friendly_little_soul,
+  projectile_snow_energy,
+} from "./content.mts";
 import {
   world,
   system,
@@ -20,11 +25,11 @@ function burst(e: ProjectileEvent, radius: number, damage: number, magic = false
     dim = world.getDimension(pos.dimensionId);
   for (const entity of around(dim, pos, radius))
     entity.damage(damage, { cause: magic ? "magic" : "explosion" });
-  if (!magic) sound(dim, pos, "random.explode");
+  if (!magic) sound(dim, pos, vanillaSounds["entity.generic.explode"]);
 }
 export function ghostBullet(e: ProjectileEvent) {
   if (Math.random() >= 0.7)
-    world.getDimension(e.location.dimensionId).spawnEntity("dec:friendly_little_soul", e.location);
+    world.getDimension(e.location.dimensionId).spawnEntity(entity_friendly_little_soul, e.location);
 }
 export function lavaBullet(e: ProjectileEvent) {
   if (Math.random() >= 0.7) burst(e, 3, 14);
@@ -43,7 +48,7 @@ export function stormBullet(e: ProjectileEvent) {
     dim = world.getDimension(pos.dimensionId);
   if (dim.isRainingAt?.(pos) || dim.getBlock(pos)?.typeId === "minecraft:water") {
     for (const entity of around(dim, pos, 3)) entity.damage(14, { cause: "explosion" });
-    sound(dim, pos, "conduit.activate");
+    sound(dim, pos, vanillaSounds["block.conduit.activate"]);
   }
 }
 export function stormFuse(e: ProjectileEvent) {
@@ -60,7 +65,7 @@ export function thunderBall(e: ProjectileEvent) {
     world.getDimension(e.location.dimensionId).spawnEntity("minecraft:lightning_bolt", e.location);
 }
 export function smoke(e: ProjectileEvent) {
-  sound(world.getDimension(e.location.dimensionId), e.location, "random.explode");
+  sound(world.getDimension(e.location.dimensionId), e.location, vanillaSounds["entity.generic.explode"]);
 }
 export function gas(e: ProjectileEvent) {
   const dim = world.getDimension(e.location.dimensionId);
@@ -106,7 +111,7 @@ export function stickyAsh(e: ProjectileEvent) {
 
 export function snowBullet(e: ProjectileEvent) {
   const pos = e.location;
-  world.getDimension(pos.dimensionId).spawnEntity("dec:snow_energy", vec.add(pos, vec.of(0, 5, 0)));
+  world.getDimension(pos.dimensionId).spawnEntity(projectile_snow_energy, vec.add(pos, vec.of(0, 5, 0)));
 }
 // 六种雪阵保留原始偏移。引信等待一刻后，每枚独立抽取高度，权重为 4、5、4、4、2。
 function snowField(e: ProjectileEvent, pattern: number) {
@@ -118,7 +123,7 @@ function snowField(e: ProjectileEvent, pattern: number) {
     for (const [x, z] of snow[pattern - 1]) {
       const roll = Math.random() * 19;
       const y = roll < 4 ? 3 : roll < 9 ? 4 : roll < 13 ? 5 : roll < 17 ? 6 : 7;
-      dim.spawnEntity("dec:snow_energy", vec.add(pos, vec.of(x, y, z)));
+      dim.spawnEntity(projectile_snow_energy, vec.add(pos, vec.of(x, y, z)));
     }
   }, 1);
 }

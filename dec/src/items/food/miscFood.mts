@@ -1,8 +1,11 @@
+import {
+  item_wine_glass,
+} from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { miscFood } from "../../creative.mts";
 
 // ex_items/a_bowl_of_rice.json
-defineItem({
+export const item_a_bowl_of_rice = defineItem({
   creative: miscFood,
   id: "a_bowl_of_rice",
   displayName: "一碗饭",
@@ -21,7 +24,7 @@ defineItem({
 });
 
 // ex_items/apple_juice.json
-defineItem({
+export const item_apple_juice = defineItem({
   creative: miscFood,
   id: "apple_juice",
   displayName: "苹果汁",
@@ -42,7 +45,7 @@ defineItem({
 });
 
 // ex_items/apple_pie.json
-defineItem({
+export const item_apple_pie = defineItem({
   creative: miscFood,
   id: "apple_pie",
   displayName: "苹果派",
@@ -63,7 +66,7 @@ defineItem({
 });
 
 // ex_items/brain_rice.json
-defineItem({
+export const item_brain_rice = defineItem({
   creative: miscFood,
   id: "brain_rice",
   displayName: "脑花拌饭",
@@ -83,7 +86,7 @@ defineItem({
 });
 
 // ex_items/candy.json
-defineItem({
+export const item_candy = defineItem({
   creative: miscFood,
   id: "candy",
   displayName: "糖果",
@@ -101,7 +104,7 @@ defineItem({
 });
 
 // ex_items/chocolate_cookie.json
-defineItem({
+export const item_chocolate_cookie = defineItem({
   creative: miscFood,
   id: "chocolate_cookie",
   displayName: "巧克力饼干",
@@ -119,7 +122,7 @@ defineItem({
 });
 
 // ex_items/chocolates.json
-defineItem({
+export const item_chocolates = defineItem({
   creative: miscFood,
   id: "chocolates",
   displayName: "巧克力",
@@ -143,7 +146,7 @@ defineItem({
 });
 
 // ex_items/coffee_of_lileyi.json
-defineItem({
+export const item_coffee_of_lileyi = defineItem({
   creative: miscFood,
   id: "coffee_of_lileyi",
   displayName: "LiLeyi的咖啡",
@@ -174,7 +177,7 @@ defineItem({
 });
 
 // ex_items/gingerbread_man.json
-defineItem({
+export const item_gingerbread_man = defineItem({
   creative: miscFood,
   id: "gingerbread_man",
   displayName: "姜饼人",
@@ -195,7 +198,7 @@ defineItem({
 });
 
 // ex_items/ice_cream.json
-defineItem({
+export const item_ice_cream = defineItem({
   creative: miscFood,
   id: "ice_cream",
   displayName: "冰淇淋",
@@ -213,7 +216,7 @@ defineItem({
 });
 
 // ex_items/leek_cooked.json
-defineItem({
+export const item_leek_cooked = defineItem({
   creative: miscFood,
   id: "leek_cooked",
   displayName: "熟韭菜",
@@ -231,7 +234,7 @@ defineItem({
 });
 
 // ex_items/magic_ice_cream.json
-defineItem({
+export const item_magic_ice_cream = defineItem({
   creative: miscFood,
   id: "magic_ice_cream",
   cooldownCategory: "magic_ice_cream",
@@ -256,7 +259,7 @@ defineItem({
 });
 
 // ex_items/potato_rice.json
-defineItem({
+export const item_potato_rice = defineItem({
   creative: miscFood,
   id: "potato_rice",
   displayName: "土豆焖饭",
@@ -276,7 +279,7 @@ defineItem({
 });
 
 // ex_items/pumpkin_candy.json
-defineItem({
+export const item_pumpkin_candy = defineItem({
   creative: miscFood,
   id: "pumpkin_candy",
   displayName: "南瓜糖",
@@ -294,7 +297,7 @@ defineItem({
 });
 
 // ex_items/rice.json
-defineItem({
+export const item_rice = defineItem({
   creative: miscFood,
   id: "rice",
   displayName: "大米",
@@ -312,7 +315,7 @@ defineItem({
 });
 
 // ex_items/rice_wine.json
-defineItem({
+export const item_rice_wine = defineItem({
   creative: miscFood,
   id: "rice_wine",
   displayName: "米酒",
@@ -332,12 +335,12 @@ defineItem({
     if (Math.random() < 3 / 10) {
       player.addEffect("minecraft:nausea", { duration: 1200, amplifier: 0 });
     }
-    if (player.gameMode !== "creative") player.inventory?.add("dec:wine_glass", 1);
+    if (player.gameMode !== "creative") player.inventory?.add(item_wine_glass, 1);
   },
 });
 
 // ex_items/tofu.json
-defineItem({
+export const item_tofu = defineItem({
   creative: miscFood,
   id: "tofu",
   displayName: "豆腐",

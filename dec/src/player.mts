@@ -1,3 +1,4 @@
+import type { BlockRef, EntityRef } from "@dec-development/rimeweave/runtime";
 import {
   world,
   vec,
@@ -16,30 +17,8 @@ import { setHeartLevel } from "./hearts.mts";
 import { stepOn } from "./blocks/contact.mts";
 
 const qualified = (id: string) => (id.includes(":") ? id : "minecraft:" + id);
-const javaSounds: Record<string, string> = {
-  "mob.warden.roar": "entity.warden.roar",
-  "random.eat": "entity.generic.eat",
-  "dig.snow": "block.snow.break",
-  "break.amethyst_block": "block.amethyst_block.break",
-  "game.player.attack.strong": "entity.player.attack.strong",
-  "conduit.activate": "block.conduit.activate",
-  "vault.insert_item": "block.vault.insert_item",
-  "fire.fire": "block.fire.ambient",
-  "mob.blaze.shoot": "entity.blaze.shoot",
-  "mob.snowgolem.shoot": "entity.snow_golem.shoot",
-  "liquid.water": "block.water.ambient",
-  "random.anvil_break": "block.anvil.destroy",
-  "random.anvil_land": "block.anvil.land",
-  "dig.gravel": "block.gravel.break",
-  "random.fuse": "entity.tnt.primed",
-  "mob.sheep.shear": "entity.sheep.shear",
-  "random.explode": "entity.generic.explode",
-  "mob.drowned.say": "entity.drowned.ambient",
-};
-
 export function sound(dim: Dimension, pos: Vector3, id: string, volume = 1) {
-  const name = javaSounds[id];
-  if (name) dim.playSound({ java: qualified(name), bedrock: id }, pos, { volume });
+  dim.playSound(id, pos, { volume });
 }
 export function particle(dim: Dimension, pos: Vector3, id: `${string}:${string}`) {
   // Java 端可能没有基岩资源包中的发射器。缺失特效不能中断扣费和命中结算。
@@ -71,9 +50,8 @@ export function place(
   item: ItemSnapshot,
   p: Player,
   block: BlockSnapshot,
-  id: string,
+  target: { block: BlockRef } | { entity: EntityRef },
   substrates: string[],
-  entity = false,
 ) {
   const ground = block.typeId === "minecraft:grass_block" ? "minecraft:grass" : block.typeId;
   if (
@@ -83,8 +61,8 @@ export function place(
     return;
   const pos = vec.of(block.x, block.y + 1, block.z);
   if (p.dimension.getBlock(pos)?.typeId !== "minecraft:air") return;
-  if (entity) p.dimension.spawnEntity(id, pos);
-  else p.dimension.setBlock(pos, id);
+  if ("entity" in target) p.dimension.spawnEntity(target.entity, pos);
+  else p.dimension.setBlock(pos, target.block);
   consume(p, item.typeId);
 }
 const defaults: Record<string, number> = {

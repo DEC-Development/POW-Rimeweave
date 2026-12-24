@@ -1,4 +1,10 @@
-import * as digging from "../digging.mts";
+import { item_dandelion } from "../food/flower.mts";
+import { item_flower_essence } from "../supplies/decorations.mts";
+import { item_pure_ingot } from "../supplies/ingots.mts";
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
+import {
+  projectile_angel_purification_blade,
+} from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { sound } from "../../player.mts";
 import { shoot } from "../../ranged.mts";
@@ -6,20 +12,15 @@ import { spears } from "../../creative.mts";
 import * as gestures from "../../gestures.mts";
 
 // ex_items/angel_purification.json
-defineItem({
+export const item_angel_purification = defineItem({
   creative: spears,
-  tags: ["comp:equipment_type:melee_weapon:spear:_"],
+  weaponClass: { family: "melee", style: "spear" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 15 },
-  bedrockDamage: 7,
-  bedrockMiningSpeed: 1.5,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
-  bedrockToolDefaults: false,
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "angel_purification",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   cooldownCategory: "spear",
   displayName: "净化使者",
   texture: "textures/items/angel_purification",
@@ -42,16 +43,16 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:dandelion"], fraction: 0.1 },
-      { items: ["dec:flower_essence"], fraction: 0.5 },
-      { items: ["dec:pure_ingot"], fraction: 0.7 },
+      { items: [item_dandelion], fraction: 0.1 },
+      { items: [item_flower_essence], fraction: 0.5 },
+      { items: [item_pure_ingot], fraction: 0.7 },
     ],
-    items: ["dec:dandelion", "dec:flower_essence", "dec:pure_ingot"],
+    items: [item_dandelion, item_flower_essence, item_pure_ingot],
   },
   onUse(self, player) {
-    sound(player.dimension, player.position, "game.player.attack.strong", 10);
+    sound(player.dimension, player.position, vanillaSounds["entity.player.attack.strong"], 10);
     player.playAnimation(gestures.sprint);
-    shoot(player, "dec:angel_purification_blade", 10, 2);
+    shoot(player, projectile_angel_purification_blade, 10, 2);
     if (player.gameMode !== "creative") self.damage(1);
   },
 });

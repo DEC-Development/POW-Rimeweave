@@ -1,10 +1,10 @@
+import { item_wither_substance } from "../supplies/decorations.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { clothes_chestplates } from "../../creative.mts";
 
 // ex_items/dark_blue_jacket.json
-defineItem({
+export const item_dark_blue_jacket = defineItem({
   creative: clothes_chestplates,
-  tags: ["comp:armor_protection:5","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_torso", value: 25 },
   id: "dark_blue_jacket",
   displayName: "深蓝夹克",
@@ -13,6 +13,7 @@ defineItem({
   durabilityDamageChance: { min: 80, max: 100 },
   durability: 375,
   equipment: {
+    category: "decoration",
     slot: "chest",
     protection: 5,
     enchantability: 25,
@@ -36,9 +37,8 @@ defineItem({
 });
 
 // ex_items/es_clothes.json
-defineItem({
+export const item_es_clothes = defineItem({
   creative: clothes_chestplates,
-  tags: ["comp:armor_protection:3","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_torso", value: 20 },
   id: "es_clothes",
   displayName: "ES上衣",
@@ -47,6 +47,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 451,
   equipment: {
+    category: "decoration",
     slot: "chest",
     protection: 3,
     enchantability: 20,
@@ -70,9 +71,8 @@ defineItem({
 });
 
 // ex_items/following_particle.json
-defineItem({
+export const item_following_particle = defineItem({
   creative: clothes_chestplates,
-  tags: ["comp:armor_protection:3","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_torso", value: 20 },
   durabilityDamageChance: "default",
   id: "following_particle",
@@ -81,6 +81,7 @@ defineItem({
   maxStackSize: 1,
   durability: 351,
   equipment: {
+    category: "decoration",
     slot: "chest",
     protection: 3,
     enchantability: 20,
@@ -96,9 +97,8 @@ defineItem({
 });
 
 // ex_items/formal_style_clothes.json
-defineItem({
+export const item_formal_style_clothes = defineItem({
   creative: clothes_chestplates,
-  tags: ["comp:armor_protection:3","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_torso", value: 10 },
   id: "formal_style_clothes",
   displayName: "西装上衣",
@@ -107,6 +107,7 @@ defineItem({
   durabilityDamageChance: { min: 90, max: 100 },
   durability: 298,
   equipment: {
+    category: "decoration",
     slot: "chest",
     protection: 3,
     enchantability: 10,
@@ -130,9 +131,8 @@ defineItem({
 });
 
 // ex_items/giant_bat_wings.json
-defineItem({
+export const item_giant_bat_wings = defineItem({
   creative: clothes_chestplates,
-  tags: ["comp:armor_protection:3","comp:armor_type:singleton_"],
   enchantable: { slot: "armor_torso", value: 5 },
   id: "giant_bat_wings",
   displayName: "巨型蝙蝠翅",
@@ -141,6 +141,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 274,
   equipment: {
+    category: "standalone",
     slot: "chest",
     protection: 3,
     enchantability: 5,
@@ -149,16 +150,15 @@ defineItem({
   repair: {
     rates: [
       { items: ["minecraft:wither_rose"], fraction: 0.25 },
-      { items: ["dec:wither_substance"], fraction: 0.4 },
+      { items: [item_wither_substance], fraction: 0.4 },
     ],
-    items: ["minecraft:wither_rose", "dec:wither_substance"],
+    items: ["minecraft:wither_rose", item_wither_substance],
   },
 });
 
 // ex_items/glamor_clothes.json
-defineItem({
+export const item_glamor_clothes = defineItem({
   creative: clothes_chestplates,
-  tags: ["comp:armor_protection:5","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_torso", value: 30 },
   id: "glamor_clothes",
   displayName: "嫵上衣",
@@ -167,6 +167,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 422,
   equipment: {
+    category: "decoration",
     slot: "chest",
     protection: 5,
     enchantability: 30,
@@ -190,9 +191,8 @@ defineItem({
 });
 
 // ex_items/hanyi_clothes.json
-defineItem({
+export const item_hanyi_clothes = defineItem({
   creative: clothes_chestplates,
-  tags: ["comp:armor_protection:4","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_torso", value: 35 },
   id: "hanyi_clothes",
   displayName: "寒翼上衣",
@@ -201,6 +201,7 @@ defineItem({
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 287,
   equipment: {
+    category: "decoration",
     slot: "chest",
     protection: 4,
     enchantability: 35,
@@ -224,9 +225,8 @@ defineItem({
 });
 
 // ex_items/jacket.json
-defineItem({
+export const item_jacket = defineItem({
   creative: clothes_chestplates,
-  tags: ["comp:armor_protection:5","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_torso", value: 15 },
   id: "jacket",
   displayName: "夹克衫",
@@ -235,6 +235,7 @@ defineItem({
   durabilityDamageChance: { min: 40, max: 100 },
   durability: 217,
   equipment: {
+    category: "decoration",
     slot: "chest",
     protection: 5,
     enchantability: 15,
@@ -250,9 +251,8 @@ defineItem({
 });
 
 // ex_items/jiuzhi_jacket.json
-defineItem({
+export const item_jiuzhi_jacket = defineItem({
   creative: clothes_chestplates,
-  tags: ["comp:armor_protection:3","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_torso", value: 25 },
   id: "jiuzhi_jacket",
   displayName: "玖治夹克",
@@ -261,6 +261,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 287,
   equipment: {
+    category: "decoration",
     slot: "chest",
     protection: 3,
     enchantability: 25,
@@ -284,9 +285,8 @@ defineItem({
 });
 
 // ex_items/lester_clothes.json
-defineItem({
+export const item_lester_clothes = defineItem({
   creative: clothes_chestplates,
-  tags: ["comp:armor_protection:5","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_torso", value: 40 },
   id: "lester_clothes",
   displayName: "里斯特上衣",
@@ -295,6 +295,7 @@ defineItem({
   durabilityDamageChance: { min: 80, max: 100 },
   durability: 630,
   equipment: {
+    category: "decoration",
     slot: "chest",
     protection: 5,
     enchantability: 40,
@@ -318,9 +319,8 @@ defineItem({
 });
 
 // ex_items/stray_chestplate.json
-defineItem({
+export const item_stray_chestplate = defineItem({
   creative: clothes_chestplates,
-  tags: ["comp:armor_protection:2","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_torso", value: 10 },
   durabilityDamageChance: "default",
   id: "stray_chestplate",
@@ -329,6 +329,7 @@ defineItem({
   maxStackSize: 1,
   durability: 120,
   equipment: {
+    category: "decoration",
     slot: "chest",
     protection: 2,
     enchantability: 10,
@@ -344,9 +345,8 @@ defineItem({
 });
 
 // ex_items/uniform_clothes.json
-defineItem({
+export const item_uniform_clothes = defineItem({
   creative: clothes_chestplates,
-  tags: ["comp:armor_protection:2","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_torso", value: 10 },
   id: "uniform_clothes",
   displayName: "校服上衣",
@@ -355,6 +355,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 432,
   equipment: {
+    category: "decoration",
     slot: "chest",
     protection: 2,
     enchantability: 10,
@@ -378,9 +379,8 @@ defineItem({
 });
 
 // ex_items/white_t_shirt.json
-defineItem({
+export const item_white_t_shirt = defineItem({
   creative: clothes_chestplates,
-  tags: ["comp:armor_protection:2","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_torso", value: 10 },
   id: "white_t_shirt",
   displayName: "白短袖",
@@ -389,6 +389,7 @@ defineItem({
   durabilityDamageChance: { min: 50, max: 100 },
   durability: 243,
   equipment: {
+    category: "decoration",
     slot: "chest",
     protection: 2,
     enchantability: 10,

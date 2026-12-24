@@ -1,3 +1,12 @@
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
+import {
+  entity_scarecrow,
+  entity_simple_car,
+  entity_simple_glider,
+  projectile_hook_rope,
+  projectile_ice_hook_rope,
+  projectile_levitation_dirt_wall,
+} from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { score, setScore, sound, place, consume } from "../../player.mts";
 import { wall } from "../../terrain.mts";
@@ -5,7 +14,7 @@ import { navigation } from "../../creative.mts";
 import { rollTasks, readTask, submit } from "./quests.mts";
 
 // ex_items/fire_heart.json
-defineItem({
+export const item_fire_heart = defineItem({
   creative: navigation,
   id: "fire_heart",
   displayName: "烈火之心",
@@ -15,9 +24,9 @@ defineItem({
 });
 
 // ex_items/ghost_dirt_wall.json
-defineItem({
+export const item_ghost_dirt_wall = defineItem({
   creative: navigation,
-  use: { animation: "eat", bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
   id: "ghost_dirt_wall",
   cooldownCategory: "place_block",
   displayName: "鬼魂土墙",
@@ -25,14 +34,14 @@ defineItem({
   maxStackSize: 64,
   cooldown: 1200,
   onUse(self, player) {
-    sound(player.dimension, player.position, "conduit.activate");
+    sound(player.dimension, player.position, vanillaSounds["block.conduit.activate"]);
     wall(player.dimension, player.position, player.gameMode === "adventure");
     consume(player, self.typeId);
   },
 });
 
 // ex_items/hook_rope.json
-defineItem({
+export const item_hook_rope = defineItem({
   creative: navigation,
   id: "hook_rope",
   cooldownCategory: "hook_rope",
@@ -40,12 +49,12 @@ defineItem({
   texture: "textures/items/hook_rope",
   maxStackSize: 64,
   cooldown: 600,
-  projectile: "hook_rope",
+  projectile: projectile_hook_rope,
   throwable: {},
 });
 
 // ex_items/ice_hook_rope.json
-defineItem({
+export const item_ice_hook_rope = defineItem({
   creative: navigation,
   id: "ice_hook_rope",
   cooldownCategory: "hook_rope",
@@ -53,12 +62,12 @@ defineItem({
   texture: "textures/items/ice_hook_rope",
   maxStackSize: 64,
   cooldown: 400,
-  projectile: "ice_hook_rope",
+  projectile: projectile_ice_hook_rope,
   throwable: {},
 });
 
 // ex_items/levitation_dirt_wall.json
-defineItem({
+export const item_levitation_dirt_wall = defineItem({
   creative: navigation,
   id: "levitation_dirt_wall",
   cooldownCategory: "place_block",
@@ -66,15 +75,15 @@ defineItem({
   texture: "textures/items/levitation_dirt_wall",
   maxStackSize: 64,
   cooldown: 1200,
-  projectile: "levitation_dirt_wall",
+  projectile: projectile_levitation_dirt_wall,
   throwable: {},
 });
 
 // ex_items/magic_crystal.json
-defineItem({
+export const item_magic_crystal = defineItem({
   creative: navigation,
   stackedByData: false,
-  use: { animation: "eat", bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
   id: "magic_crystal",
   glint: true,
   cooldownCategory: "magic_nucleus",
@@ -95,7 +104,7 @@ defineItem({
 });
 
 // ex_items/magic_scroll_blue.json
-defineItem({
+export const item_magic_scroll_blue = defineItem({
   creative: navigation,
   stackedByData: false,
   id: "magic_scroll_blue",
@@ -134,7 +143,7 @@ defineItem({
 });
 
 // ex_items/paraffin_bucket.json
-defineItem({
+export const item_paraffin_bucket = defineItem({
   creative: navigation,
   stackedByData: false,
   durabilityDamageChance: "default",
@@ -148,43 +157,43 @@ defineItem({
 });
 
 // ex_items/scarecrow.json
-defineItem({
+export const item_scarecrow = defineItem({
   creative: navigation,
   stackedByData: false,
-  entityPlacer: { entity: "dec:scarecrow" },
+  entityPlacer: { entity: entity_scarecrow },
   id: "scarecrow",
   displayName: "稻草人",
   texture: "textures/items/scarecrow",
   maxStackSize: 1,
   onUseOnBlock(self, player, { block }) {
-    place(self, player, block, "dec:scarecrow", [], true);
+    place(self, player, block, { entity: entity_scarecrow }, []);
   },
 });
 
 // ex_items/simple_car.json
-defineItem({
+export const item_simple_car = defineItem({
   creative: navigation,
   stackedByData: false,
-  entityPlacer: { entity: "dec:simple_car" },
+  entityPlacer: { entity: entity_simple_car },
   id: "simple_car",
   displayName: "简单小车",
   texture: "textures/items/simple_car",
   maxStackSize: 1,
   onUseOnBlock(self, player, { block }) {
-    place(self, player, block, "dec:simple_car", [], true);
+    place(self, player, block, { entity: entity_simple_car }, []);
   },
 });
 
 // ex_items/simple_glider.json
-defineItem({
+export const item_simple_glider = defineItem({
   creative: navigation,
   stackedByData: false,
-  entityPlacer: { entity: "dec:simple_glider" },
+  entityPlacer: { entity: entity_simple_glider },
   id: "simple_glider",
   displayName: "简单滑翔机",
   texture: "textures/items/simple_glider",
   maxStackSize: 1,
   onUseOnBlock(self, player, { block }) {
-    place(self, player, block, "dec:simple_glider", [], true);
+    place(self, player, block, { entity: entity_simple_glider }, []);
   },
 });

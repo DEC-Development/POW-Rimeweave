@@ -1,10 +1,14 @@
+import { block_broken_dirt } from "../../blocks/devices.mts";
+import { item_emerald_nugget, item_ice_nugget, item_lava_nugget, item_steel_nugget } from "../supplies/nuggets.mts";
+import { item_ice_brick, item_ice_ingot, item_lava_ingot, item_steel_ingot } from "../supplies/ingots.mts";
+import { block_ancient_ice } from "../../blocks/nature.mts";
+import { item_small_stone } from "../supplies/decorations.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { leggings } from "../../creative.mts";
 
 // ex_items/amethyst_leggings.json
-defineItem({
+export const item_amethyst_leggings = defineItem({
   creative: leggings,
-  tags: ["comp:armor_protection:2","comp:armor_type:suit_:amethyst:_","comp:armor_magic_reduction:1"],
   enchantable: { slot: "armor_legs", value: 30 },
   id: "amethyst_leggings",
   displayName: "紫水晶护腿",
@@ -13,6 +17,8 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 157,
   equipment: {
+    set: "amethyst",
+    magicReduction: 1,
     slot: "legs",
     protection: 2,
     enchantability: 30,
@@ -35,9 +41,8 @@ defineItem({
 });
 
 // ex_items/camouflage_pants.json
-defineItem({
+export const item_camouflage_pants = defineItem({
   creative: leggings,
-  tags: ["comp:armor_protection:3","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_legs", value: 25 },
   id: "camouflage_pants",
   displayName: "迷彩裤",
@@ -46,6 +51,7 @@ defineItem({
   durabilityDamageChance: { min: 80, max: 100 },
   durability: 352,
   equipment: {
+    category: "decoration",
     slot: "legs",
     protection: 3,
     enchantability: 25,
@@ -69,9 +75,8 @@ defineItem({
 });
 
 // ex_items/crying_leggings.json
-defineItem({
+export const item_crying_leggings = defineItem({
   creative: leggings,
-  tags: ["comp:armor_protection:7","comp:armor_type:suit_:crying:_","comp:armor_physical_protection:7","comp:armor_magic_protection:12"],
   enchantable: { slot: "armor_legs", value: 15 },
   id: "crying_leggings",
   displayName: "曜泣护腿",
@@ -80,6 +85,9 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 864,
   equipment: {
+    set: "crying",
+    physicalProtection: 7,
+    magicProtection: 12,
     slot: "legs",
     protection: 7,
     enchantability: 15,
@@ -95,9 +103,8 @@ defineItem({
 });
 
 // ex_items/dirt_leggings.json
-defineItem({
+export const item_dirt_leggings = defineItem({
   creative: leggings,
-  tags: ["comp:armor_protection:1","comp:armor_type:suit_:dirt:_"],
   enchantable: { slot: "armor_legs", value: 15 },
   durabilityDamageChance: "default",
   id: "dirt_leggings",
@@ -106,6 +113,7 @@ defineItem({
   maxStackSize: 1,
   durability: 42,
   equipment: {
+    set: "dirt",
     slot: "legs",
     protection: 1,
     enchantability: 15,
@@ -115,16 +123,15 @@ defineItem({
     rates: [
       { items: ["minecraft:dirt"], fraction: 0.6 },
       { items: ["minecraft:dirt_with_roots"], fraction: 0.8 },
-      { items: ["dec:broken_dirt"], fraction: 0.3 },
+      { items: [block_broken_dirt], fraction: 0.3 },
     ],
-    items: ["minecraft:dirt", "minecraft:rooted_dirt", "dec:broken_dirt"],
+    items: ["minecraft:dirt", "minecraft:rooted_dirt", block_broken_dirt],
   },
 });
 
 // ex_items/emerald_leggings.json
-defineItem({
+export const item_emerald_leggings = defineItem({
   creative: leggings,
-  tags: ["comp:armor_protection:4","comp:armor_type:suit_:emerald:_","comp:armor_magic_protection:2","comp:armor_physical_protection:0","comp:armor_resilience:1"],
   enchantable: { slot: "armor_legs", value: 30 },
   id: "emerald_leggings",
   displayName: "绿宝石护腿",
@@ -133,6 +140,10 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 153,
   equipment: {
+    set: "emerald",
+    magicProtection: 2,
+    physicalProtection: 0,
+    resilience: 1,
     slot: "legs",
     protection: 4,
     enchantability: 30,
@@ -141,16 +152,15 @@ defineItem({
   repair: {
     rates: [
       { items: ["minecraft:emerald"], fraction: 0.3 },
-      { items: ["dec:emerald_nugget"], fraction: 0.03 },
+      { items: [item_emerald_nugget], fraction: 0.03 },
     ],
-    items: ["minecraft:emerald", "dec:emerald_nugget"],
+    items: ["minecraft:emerald", item_emerald_nugget],
   },
 });
 
 // ex_items/everlasting_winter_leggings.json
-defineItem({
+export const item_everlasting_winter_leggings = defineItem({
   creative: leggings,
-  tags: ["comp:armor_protection:6","comp:armor_type:suit_:everlasting_winter:_","comp:armor_magic_protection:9","comp:armor_physical_protection:4","comp:armor_resilience:4"],
   enchantable: { slot: "armor_legs", value: 10 },
   id: "everlasting_winter_leggings",
   displayName: "永冬护腿",
@@ -159,6 +169,10 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 2242,
   equipment: {
+    set: "everlasting_winter",
+    magicProtection: 9,
+    physicalProtection: 4,
+    resilience: 4,
     slot: "legs",
     protection: 6,
     enchantability: 10,
@@ -166,18 +180,17 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:ice_brick"], fraction: 0.05 },
-      { items: ["dec:ice_nugget"], fraction: 0.1 },
-      { items: ["dec:ice_ingot"], fraction: 0.6 },
+      { items: [item_ice_brick], fraction: 0.05 },
+      { items: [item_ice_nugget], fraction: 0.1 },
+      { items: [item_ice_ingot], fraction: 0.6 },
     ],
-    items: ["dec:ice_brick", "dec:ice_nugget", "dec:ice_ingot"],
+    items: [item_ice_brick, item_ice_nugget, item_ice_ingot],
   },
 });
 
 // ex_items/frozen_leggings.json
-defineItem({
+export const item_frozen_leggings = defineItem({
   creative: leggings,
-  tags: ["comp:armor_protection:4","comp:armor_type:suit_:frozen:_","comp:armor_magic_protection:7","comp:armor_physical_protection:3"],
   enchantable: { slot: "armor_legs", value: 20 },
   id: "frozen_leggings",
   displayName: "霜冻护腿",
@@ -186,6 +199,9 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 387,
   equipment: {
+    set: "frozen",
+    magicProtection: 7,
+    physicalProtection: 3,
     slot: "legs",
     protection: 4,
     enchantability: 20,
@@ -196,16 +212,15 @@ defineItem({
       { items: ["minecraft:ice"], fraction: 0.1 },
       { items: ["minecraft:packed_ice"], fraction: 0.2 },
       { items: ["minecraft:blue_ice"], fraction: 0.4 },
-      { items: ["dec:ancient_ice"], fraction: 1 },
+      { items: [block_ancient_ice], fraction: 1 },
     ],
-    items: ["minecraft:ice", "minecraft:packed_ice", "minecraft:blue_ice", "dec:ancient_ice"],
+    items: ["minecraft:ice", "minecraft:packed_ice", "minecraft:blue_ice", block_ancient_ice],
   },
 });
 
 // ex_items/lava_leggings.json
-defineItem({
+export const item_lava_leggings = defineItem({
   creative: leggings,
-  tags: ["comp:armor_protection:5","comp:armor_type:suit_:lava:_","comp:armor_magic_protection:2","comp:armor_physical_protection:5"],
   enchantable: { slot: "armor_legs", value: 7 },
   id: "lava_leggings",
   displayName: "狱岩护腿",
@@ -214,6 +229,9 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 230,
   equipment: {
+    set: "lava",
+    magicProtection: 2,
+    physicalProtection: 5,
     slot: "legs",
     protection: 5,
     enchantability: 7,
@@ -221,20 +239,18 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:lava_ingot"], fraction: 0.4 },
-      { items: ["dec:lava_nugget"], fraction: 0.04 },
+      { items: [item_lava_ingot], fraction: 0.4 },
+      { items: [item_lava_nugget], fraction: 0.04 },
       { items: ["minecraft:lava_bucket"], fraction: 0.03 },
     ],
-    items: ["dec:lava_ingot", "dec:lava_nugget", "minecraft:lava_bucket"],
+    items: [item_lava_ingot, item_lava_nugget, "minecraft:lava_bucket"],
   },
 });
 
 // ex_items/piglin_leggings.json
-defineItem({
+export const item_piglin_leggings = defineItem({
   creative: leggings,
-  tags: ["comp:armor_resilience:3","comp:armor_protection:5","comp:armor_type:singleton_"],
   enchantable: { slot: "armor_legs", value: 15 },
-  legacyBedrockKnockbackResistance: 0.1,
   id: "piglin_leggings",
   displayName: "猪灵护腿",
   texture: "textures/items/piglin_leggings",
@@ -242,6 +258,8 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 396,
   equipment: {
+    resilience: 3,
+    category: "standalone",
     slot: "legs",
     protection: 5,
     enchantability: 15,
@@ -252,9 +270,8 @@ defineItem({
 });
 
 // ex_items/rupert_leggings.json
-defineItem({
+export const item_rupert_leggings = defineItem({
   creative: leggings,
-  tags: ["comp:armor_protection:3","comp:armor_type:suit_:rupert:_","comp:armor_magic_protection:6"],
   enchantable: { slot: "armor_legs", value: 15 },
   id: "rupert_leggings",
   displayName: "鲁伯特护腿",
@@ -263,6 +280,8 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 380,
   equipment: {
+    set: "rupert",
+    magicProtection: 6,
     slot: "legs",
     protection: 3,
     enchantability: 15,
@@ -277,11 +296,9 @@ defineItem({
 });
 
 // ex_items/steel_leggings.json
-defineItem({
+export const item_steel_leggings = defineItem({
   creative: leggings,
-  tags: ["comp:armor_protection:5","comp:armor_type:suit_:steel:_","comp:armor_resilience:2"],
   enchantable: { slot: "armor_legs", value: 10 },
-  legacyBedrockKnockbackResistance: 0.1,
   id: "steel_leggings",
   displayName: "钢护腿",
   texture: "textures/items/steel_leggings",
@@ -289,6 +306,8 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 411,
   equipment: {
+    set: "steel",
+    resilience: 2,
     slot: "legs",
     protection: 5,
     enchantability: 10,
@@ -297,17 +316,16 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:steel_ingot"], fraction: 0.3 },
-      { items: ["dec:steel_nugget"], fraction: 0.03 },
+      { items: [item_steel_ingot], fraction: 0.3 },
+      { items: [item_steel_nugget], fraction: 0.03 },
     ],
-    items: ["dec:steel_ingot", "dec:steel_nugget"],
+    items: [item_steel_ingot, item_steel_nugget],
   },
 });
 
 // ex_items/stone_leggings.json
-defineItem({
+export const item_stone_leggings = defineItem({
   creative: leggings,
-  tags: ["comp:armor_protection:2","comp:armor_type:suit_:stone:_"],
   enchantable: { slot: "armor_legs", value: 15 },
   id: "stone_leggings",
   displayName: "石头护腿",
@@ -316,6 +334,7 @@ defineItem({
   durabilityDamageChance: { min: 95, max: 100 },
   durability: 60,
   equipment: {
+    set: "stone",
     slot: "legs",
     protection: 2,
     enchantability: 15,
@@ -327,22 +346,21 @@ defineItem({
       { items: ["minecraft:stone"], fraction: 0.3 },
       { items: ["minecraft:cobbled_deepslate"], fraction: 0.3 },
       { items: ["minecraft:deepslate"], fraction: 0.4 },
-      { items: ["dec:small_stone"], fraction: 0.2 },
+      { items: [item_small_stone], fraction: 0.2 },
     ],
     items: [
       "minecraft:cobblestone",
       "minecraft:stone",
       "minecraft:cobbled_deepslate",
       "minecraft:deepslate",
-      "dec:small_stone",
+      item_small_stone,
     ],
   },
 });
 
 // ex_items/turtle_leggings.json
-defineItem({
+export const item_turtle_leggings = defineItem({
   creative: leggings,
-  tags: ["comp:armor_protection:6","comp:armor_type:suit_:turtle:_","comp:armor_resilience:3"],
   enchantable: { slot: "armor_legs", value: 9 },
   id: "turtle_leggings",
   displayName: "海龟腿",
@@ -351,6 +369,8 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 332,
   equipment: {
+    set: "turtle",
+    resilience: 3,
     slot: "legs",
     protection: 6,
     enchantability: 9,
@@ -365,9 +385,8 @@ defineItem({
 });
 
 // ex_items/wood_leggings.json
-defineItem({
+export const item_wood_leggings = defineItem({
   creative: leggings,
-  tags: ["comp:armor_protection:2","comp:armor_magic_protection:3","comp:armor_type:suit_:wood:_"],
   enchantable: { slot: "armor_legs", value: 20 },
   id: "wood_leggings",
   fuelTicks: 200,
@@ -377,6 +396,8 @@ defineItem({
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 197,
   equipment: {
+    magicProtection: 3,
+    set: "wood",
     slot: "legs",
     protection: 2,
     enchantability: 20,

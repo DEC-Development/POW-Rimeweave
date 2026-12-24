@@ -2,9 +2,8 @@ import { defineItem } from "@dec-development/rimeweave/item";
 import { clothes_boots } from "../../creative.mts";
 
 // ex_items/black_shoes.json
-defineItem({
+export const item_black_shoes = defineItem({
   creative: clothes_boots,
-  tags: ["comp:armor_protection:1","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_feet", value: 25 },
   id: "black_shoes",
   displayName: "黑鞋子",
@@ -13,6 +12,7 @@ defineItem({
   durabilityDamageChance: { min: 80, max: 100 },
   durability: 304,
   equipment: {
+    category: "decoration",
     slot: "feet",
     protection: 1,
     enchantability: 25,
@@ -36,9 +36,8 @@ defineItem({
 });
 
 // ex_items/es_shoes.json
-defineItem({
+export const item_es_shoes = defineItem({
   creative: clothes_boots,
-  tags: ["comp:armor_protection:1","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_feet", value: 20 },
   id: "es_shoes",
   displayName: "ES鞋子",
@@ -47,6 +46,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 397,
   equipment: {
+    category: "decoration",
     slot: "feet",
     protection: 1,
     enchantability: 20,
@@ -70,9 +70,8 @@ defineItem({
 });
 
 // ex_items/glamor_shoes.json
-defineItem({
+export const item_glamor_shoes = defineItem({
   creative: clothes_boots,
-  tags: ["comp:armor_protection:2","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_feet", value: 30 },
   id: "glamor_shoes",
   displayName: "嫵鞋",
@@ -81,6 +80,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 397,
   equipment: {
+    category: "decoration",
     slot: "feet",
     protection: 2,
     enchantability: 30,
@@ -104,9 +104,8 @@ defineItem({
 });
 
 // ex_items/gray_shoes.json
-defineItem({
+export const item_gray_shoes = defineItem({
   creative: clothes_boots,
-  tags: ["comp:armor_protection:1","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_feet", value: 15 },
   id: "gray_shoes",
   displayName: "灰鞋",
@@ -115,6 +114,7 @@ defineItem({
   durabilityDamageChance: { min: 40, max: 100 },
   durability: 178,
   equipment: {
+    category: "decoration",
     slot: "feet",
     protection: 1,
     enchantability: 15,
@@ -130,9 +130,8 @@ defineItem({
 });
 
 // ex_items/hanyi_shoes.json
-defineItem({
+export const item_hanyi_shoes = defineItem({
   creative: clothes_boots,
-  tags: ["comp:armor_protection:2","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_feet", value: 35 },
   id: "hanyi_shoes",
   displayName: "寒翼鞋子",
@@ -141,6 +140,7 @@ defineItem({
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 241,
   equipment: {
+    category: "decoration",
     slot: "feet",
     protection: 2,
     enchantability: 35,
@@ -164,9 +164,8 @@ defineItem({
 });
 
 // ex_items/jiuzhi_shoes.json
-defineItem({
+export const item_jiuzhi_shoes = defineItem({
   creative: clothes_boots,
-  tags: ["comp:armor_protection:2","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_feet", value: 25 },
   id: "jiuzhi_shoes",
   displayName: "玖治鞋",
@@ -175,6 +174,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 341,
   equipment: {
+    category: "decoration",
     slot: "feet",
     protection: 2,
     enchantability: 25,
@@ -198,9 +198,8 @@ defineItem({
 });
 
 // ex_items/lester_shoes.json
-defineItem({
+export const item_lester_shoes = defineItem({
   creative: clothes_boots,
-  tags: ["comp:armor_protection:2","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_feet", value: 40 },
   id: "lester_shoes",
   displayName: "里斯特鞋",
@@ -209,6 +208,7 @@ defineItem({
   durabilityDamageChance: { min: 80, max: 100 },
   durability: 572,
   equipment: {
+    category: "decoration",
     slot: "feet",
     protection: 2,
     enchantability: 40,
@@ -232,9 +232,8 @@ defineItem({
 });
 
 // ex_items/white_shoes.json
-defineItem({
+export const item_white_shoes = defineItem({
   creative: clothes_boots,
-  tags: ["comp:armor_protection:1","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_feet", value: 10 },
   id: "white_shoes",
   displayName: "白鞋",
@@ -243,6 +242,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 430,
   equipment: {
+    category: "decoration",
     slot: "feet",
     protection: 1,
     enchantability: 10,

@@ -2,7 +2,7 @@ import { defineItem } from "@dec-development/rimeweave/item";
 import { cookedFood } from "../../creative.mts";
 
 // ex_items/cooked_brain.json
-defineItem({
+export const item_cooked_brain = defineItem({
   creative: cookedFood,
   id: "cooked_brain",
   displayName: "煮熟的大脑",
@@ -25,7 +25,7 @@ defineItem({
 });
 
 // ex_items/crab_leg_cooked.json
-defineItem({
+export const item_crab_leg_cooked = defineItem({
   creative: cookedFood,
   id: "crab_leg_cooked",
   displayName: "烤熟的螃蟹腿",
@@ -43,7 +43,7 @@ defineItem({
 });
 
 // ex_items/fried_egg.json
-defineItem({
+export const item_fried_egg = defineItem({
   creative: cookedFood,
   id: "fried_egg",
   displayName: "煎蛋",
@@ -61,7 +61,7 @@ defineItem({
 });
 
 // ex_items/fried_melon_seed.json
-defineItem({
+export const item_fried_melon_seed = defineItem({
   creative: cookedFood,
   id: "fried_melon_seed",
   displayName: "炒瓜子",
@@ -79,7 +79,7 @@ defineItem({
 });
 
 // ex_items/perch_cooked.json
-defineItem({
+export const item_perch_cooked = defineItem({
   creative: cookedFood,
   id: "perch_cooked",
   displayName: "烤鲈鱼",
@@ -97,7 +97,7 @@ defineItem({
 });
 
 // ex_items/tropical_fish_cooked.json
-defineItem({
+export const item_tropical_fish_cooked = defineItem({
   creative: cookedFood,
   id: "tropical_fish_cooked",
   displayName: "烤熟的热带鱼",

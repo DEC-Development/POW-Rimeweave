@@ -1,7 +1,9 @@
-/** 基岩酿造容器配方：输入的旧版药水数据值与原配方一致。 */
+import { brewingItems } from "../items/brewing-ids.mts";
+import { vanillaPotions } from "@dec-development/rimeweave/vanilla";
+
 export const brewingRecipes = [
-  { id: "brew_shell", input: "minecraft:potion:4", reagent: "dec:shell", output: "dec:resistance_potion" },
-  { id: "brew_snailfish", input: "minecraft:potion:4", reagent: "dec:snailfish", output: "minecraft:potion_type:poison" },
-  { id: "brew_spiral_shell", input: "minecraft:potion:4", reagent: "dec:spiral_shell", output: "dec:resistance_potion" },
-  { id: "brew_steel_ingot", input: "minecraft:potion:4", reagent: "dec:steel_ingot", output: "dec:haste_potion" },
+  { id: "brew_shell", input: vanillaPotions.awkward, reagent: brewingItems.shell, output: brewingItems.resistance_potion },
+  { id: "brew_snailfish", input: vanillaPotions.awkward, reagent: brewingItems.snailfish, output: vanillaPotions.poison },
+  { id: "brew_spiral_shell", input: vanillaPotions.awkward, reagent: brewingItems.spiral_shell, output: brewingItems.resistance_potion },
+  { id: "brew_steel_ingot", input: vanillaPotions.awkward, reagent: brewingItems.steel_ingot, output: brewingItems.haste_potion },
 ] as const;

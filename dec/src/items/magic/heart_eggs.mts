@@ -4,10 +4,10 @@ import { consume } from "../../player.mts";
 import { heart_eggs } from "../../creative.mts";
 
 // ex_items/ender_egg.json
-defineItem({
+export const item_ender_egg = defineItem({
   creative: heart_eggs,
   stackedByData: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "ender_egg",
   glint: true,
   cooldownCategory: "ender_egg",
@@ -33,10 +33,10 @@ defineItem({
 });
 
 // ex_items/heart_egg.json
-defineItem({
+export const item_heart_egg = defineItem({
   creative: heart_eggs,
   stackedByData: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "heart_egg",
   glint: true,
   cooldownCategory: "heart_egg",
@@ -68,10 +68,10 @@ defineItem({
 });
 
 // ex_items/spurt_egg.json
-defineItem({
+export const item_spurt_egg = defineItem({
   creative: heart_eggs,
   stackedByData: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "spurt_egg",
   glint: true,
   cooldownCategory: "spurt_egg",

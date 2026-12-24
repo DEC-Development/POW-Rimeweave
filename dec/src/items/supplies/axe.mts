@@ -1,4 +1,7 @@
-import * as digging from "../digging.mts";
+import { item_sharp_coral } from "../melee/sword.mts";
+import { item_coral_ingot, item_glass_ingot, item_steel_ingot } from "./ingots.mts";
+import { item_emerald_nugget, item_steel_nugget } from "./nuggets.mts";
+import { item_stream_stone } from "./decorations.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { combo, setScore, particle } from "../../player.mts";
@@ -7,14 +10,11 @@ import { axe } from "../../creative.mts";
 import * as gestures from "../../gestures.mts";
 
 // ex_items/amethyst_axe.json
-defineItem({
+export const item_amethyst_axe = defineItem({
   creative: axe,
-  tags: ["minecraft:is_axe","comp:equipment_type:melee_weapon_:axe:_"],
+  weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 30 },
-  bedrockDamage: 4,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.axe_12,
-  bedrockToolDefaults: false,
   id: "amethyst_axe",
   displayName: "紫水晶斧",
   texture: "textures/items/amethyst_axe",
@@ -51,15 +51,12 @@ defineItem({
 });
 
 // ex_items/copper_battleaxe.json
-defineItem({
+export const item_copper_battleaxe = defineItem({
   creative: axe,
-  tags: ["minecraft:is_axe","comp:equipment_type:melee_weapon_:axe:_"],
+  weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 14 },
-  bedrockDamage: 6,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.axe_7,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
-  bedrockToolDefaults: false,
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "copper_battleaxe",
   cooldownCategory: "weapon",
   displayName: "黄铜战斧",
@@ -133,14 +130,11 @@ defineItem({
 });
 
 // ex_items/coral_axe.json
-defineItem({
+export const item_coral_axe = defineItem({
   creative: axe,
-  tags: ["minecraft:is_axe","comp:equipment_type:melee_weapon_:axe:_"],
+  weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 16 },
-  bedrockDamage: 5,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.axe_6,
-  bedrockToolDefaults: false,
   id: "coral_axe",
   displayName: "珊瑚斧",
   texture: "textures/items/coral_axe",
@@ -162,22 +156,19 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:sharp_coral"], fraction: 1 },
-      { items: ["dec:coral_ingot"], fraction: 0.3 },
+      { items: [item_sharp_coral], fraction: 1 },
+      { items: [item_coral_ingot], fraction: 0.3 },
     ],
-    items: ["dec:sharp_coral", "dec:coral_ingot"],
+    items: [item_sharp_coral, item_coral_ingot],
   },
 });
 
 // ex_items/emerald_axe.json
-defineItem({
+export const item_emerald_axe = defineItem({
   creative: axe,
-  tags: ["minecraft:is_axe","comp:equipment_type:melee_weapon_:axe:_"],
+  weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 26 },
-  bedrockDamage: 5,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.axe_7,
-  bedrockToolDefaults: false,
   id: "emerald_axe",
   displayName: "绿宝石斧",
   texture: "textures/items/emerald_axe",
@@ -200,21 +191,18 @@ defineItem({
   repair: {
     rates: [
       { items: ["minecraft:emerald"], fraction: 0.3 },
-      { items: ["dec:emerald_nugget"], fraction: 0.03 },
+      { items: [item_emerald_nugget], fraction: 0.03 },
     ],
-    items: ["minecraft:emerald", "dec:emerald_nugget"],
+    items: ["minecraft:emerald", item_emerald_nugget],
   },
 });
 
 // ex_items/glass_axe.json
-defineItem({
+export const item_glass_axe = defineItem({
   creative: axe,
-  tags: ["minecraft:is_axe","comp:equipment_type:melee_weapon_:axe:_"],
+  weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 30 },
-  bedrockDamage: 7,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.axe_16,
-  bedrockToolDefaults: false,
   id: "glass_axe",
   displayName: "玻璃斧",
   texture: "textures/items/glass_axe",
@@ -240,27 +228,24 @@ defineItem({
       { items: ["minecraft:glass_pane"], fraction: 0.5 },
       { items: ["minecraft:stained_glass"], fraction: 0.7 },
       { items: ["minecraft:stained_glass_pane"], fraction: 0.5 },
-      { items: ["dec:glass_ingot"], fraction: 1 },
+      { items: [item_glass_ingot], fraction: 1 },
     ],
     items: [
       "minecraft:glass",
       "minecraft:glass_pane",
       "minecraft:white_stained_glass",
       "minecraft:white_stained_glass_pane",
-      "dec:glass_ingot",
+      item_glass_ingot,
     ],
   },
 });
 
 // ex_items/slime_axe.json
-defineItem({
+export const item_slime_axe = defineItem({
   creative: axe,
-  tags: ["minecraft:is_axe","comp:equipment_type:melee_weapon_:axe:_"],
+  weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 50 },
-  bedrockDamage: 1,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.axe_2,
-  bedrockToolDefaults: false,
   id: "slime_axe",
   displayName: "史莱姆斧",
   texture: "textures/items/slime_axe",
@@ -290,15 +275,12 @@ defineItem({
 });
 
 // ex_items/steel_battleaxe.json
-defineItem({
+export const item_steel_battleaxe = defineItem({
   creative: axe,
-  tags: ["minecraft:is_axe","comp:equipment_type:melee_weapon_:axe:_"],
+  weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 15 },
-  bedrockDamage: 8,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.axe_7,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
-  bedrockToolDefaults: false,
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "steel_battleaxe",
   cooldownCategory: "weapon",
   displayName: "钢战斧",
@@ -322,10 +304,10 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:steel_ingot"], fraction: 0.3 },
-      { items: ["dec:steel_nugget"], fraction: 0.03 },
+      { items: [item_steel_ingot], fraction: 0.3 },
+      { items: [item_steel_nugget], fraction: 0.03 },
     ],
-    items: ["dec:steel_ingot", "dec:steel_nugget"],
+    items: [item_steel_ingot, item_steel_nugget],
   },
   onUse(self, player) {
     particle(
@@ -372,15 +354,12 @@ defineItem({
 });
 
 // ex_items/storm_battleaxe.json
-defineItem({
+export const item_storm_battleaxe = defineItem({
   creative: axe,
-  tags: ["minecraft:is_axe","comp:equipment_type:melee_weapon_:axe:_"],
+  weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 10 },
-  bedrockDamage: 7,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.axe_6,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
-  bedrockToolDefaults: false,
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "storm_battleaxe",
   cooldownCategory: "weapon",
   displayName: "暴风眼",
@@ -404,9 +383,9 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:stream_stone"], fraction: 0.3 },
+      { items: [item_stream_stone], fraction: 0.3 },
     ],
-    items: ["dec:stream_stone"],
+    items: [item_stream_stone],
   },
   onUse(self, player) {
     particle(

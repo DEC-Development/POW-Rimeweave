@@ -3,10 +3,10 @@ import { score, setScore, consume } from "../../player.mts";
 import { magic_gems } from "../../creative.mts";
 
 // ex_items/blue_gem.json
-defineItem({
+export const item_blue_gem = defineItem({
   creative: magic_gems,
   stackedByData: false,
-  use: { animation: "eat", bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
   id: "blue_gem",
   glint: true,
   cooldownCategory: "blue_gem",
@@ -27,10 +27,10 @@ defineItem({
 });
 
 // ex_items/red_gem.json
-defineItem({
+export const item_red_gem = defineItem({
   creative: magic_gems,
   stackedByData: false,
-  use: { animation: "eat", bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
   id: "red_gem",
   glint: true,
   cooldownCategory: "red_gem",

@@ -2,9 +2,8 @@ import { defineItem } from "@dec-development/rimeweave/item";
 import { masks } from "../../creative.mts";
 
 // ex_items/frank_mask.json
-defineItem({
+export const item_frank_mask = defineItem({
   creative: masks,
-  tags: ["comp:armor_protection:1","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_head", value: 30 },
   id: "frank_mask",
   displayName: "弗兰克面具",
@@ -13,6 +12,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 256,
   equipment: {
+    category: "decoration",
     slot: "head",
     protection: 1,
     enchantability: 30,
@@ -36,7 +36,7 @@ defineItem({
 });
 
 // ex_items/masks/abyssal_controller_mask.json
-defineItem({
+export const item_abyssal_controller_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "abyssal_controller_mask",
@@ -64,7 +64,7 @@ defineItem({
 });
 
 // ex_items/masks/agent_mask.json
-defineItem({
+export const item_agent_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "agent_mask",
@@ -92,7 +92,7 @@ defineItem({
 });
 
 // ex_items/masks/alex_mask.json
-defineItem({
+export const item_alex_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "alex_mask",
@@ -120,7 +120,7 @@ defineItem({
 });
 
 // ex_items/masks/allay_mask.json
-defineItem({
+export const item_allay_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "allay_mask",
@@ -148,7 +148,7 @@ defineItem({
 });
 
 // ex_items/masks/arctic_fox_mask.json
-defineItem({
+export const item_arctic_fox_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "arctic_fox_mask",
@@ -176,7 +176,7 @@ defineItem({
 });
 
 // ex_items/masks/ash_blaze_mask.json
-defineItem({
+export const item_ash_blaze_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "ash_blaze_mask",
@@ -204,7 +204,7 @@ defineItem({
 });
 
 // ex_items/masks/ash_knight_mask.json
-defineItem({
+export const item_ash_knight_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "ash_knight_mask",
@@ -232,7 +232,7 @@ defineItem({
 });
 
 // ex_items/masks/ash_pufferfish_mask.json
-defineItem({
+export const item_ash_pufferfish_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "ash_pufferfish_mask",
@@ -260,7 +260,7 @@ defineItem({
 });
 
 // ex_items/masks/axolotl_blue_mask.json
-defineItem({
+export const item_axolotl_blue_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "axolotl_blue_mask",
@@ -288,7 +288,7 @@ defineItem({
 });
 
 // ex_items/masks/axolotl_cyan_mask.json
-defineItem({
+export const item_axolotl_cyan_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "axolotl_cyan_mask",
@@ -316,7 +316,7 @@ defineItem({
 });
 
 // ex_items/masks/axolotl_gold_mask.json
-defineItem({
+export const item_axolotl_gold_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "axolotl_gold_mask",
@@ -344,7 +344,7 @@ defineItem({
 });
 
 // ex_items/masks/axolotl_lucy_mask.json
-defineItem({
+export const item_axolotl_lucy_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "axolotl_lucy_mask",
@@ -372,7 +372,7 @@ defineItem({
 });
 
 // ex_items/masks/axolotl_wild_mask.json
-defineItem({
+export const item_axolotl_wild_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "axolotl_wild_mask",
@@ -400,7 +400,7 @@ defineItem({
 });
 
 // ex_items/masks/bat_mask.json
-defineItem({
+export const item_bat_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "bat_mask",
@@ -428,7 +428,7 @@ defineItem({
 });
 
 // ex_items/masks/bee_mask.json
-defineItem({
+export const item_bee_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "bee_mask",
@@ -456,7 +456,7 @@ defineItem({
 });
 
 // ex_items/masks/blaze_mask.json
-defineItem({
+export const item_blaze_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "blaze_mask",
@@ -484,7 +484,7 @@ defineItem({
 });
 
 // ex_items/masks/boomber_mask.json
-defineItem({
+export const item_boomber_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "boomber_mask",
@@ -512,7 +512,7 @@ defineItem({
 });
 
 // ex_items/masks/brown_bear_mask.json
-defineItem({
+export const item_brown_bear_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "brown_bear_mask",
@@ -540,7 +540,7 @@ defineItem({
 });
 
 // ex_items/masks/brown_mooshroom_mask.json
-defineItem({
+export const item_brown_mooshroom_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "brown_mooshroom_mask",
@@ -568,7 +568,7 @@ defineItem({
 });
 
 // ex_items/masks/cave_spider_mask.json
-defineItem({
+export const item_cave_spider_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "cave_spider_mask",
@@ -596,7 +596,7 @@ defineItem({
 });
 
 // ex_items/masks/chicken_mask.json
-defineItem({
+export const item_chicken_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "chicken_mask",
@@ -624,7 +624,7 @@ defineItem({
 });
 
 // ex_items/masks/cow_mask.json
-defineItem({
+export const item_cow_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "cow_mask",
@@ -652,7 +652,7 @@ defineItem({
 });
 
 // ex_items/masks/creeper_mask.json
-defineItem({
+export const item_creeper_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "creeper_mask",
@@ -680,7 +680,7 @@ defineItem({
 });
 
 // ex_items/masks/crimson_slime_mask.json
-defineItem({
+export const item_crimson_slime_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "crimson_slime_mask",
@@ -708,7 +708,7 @@ defineItem({
 });
 
 // ex_items/masks/dark_snow_man_mask.json
-defineItem({
+export const item_dark_snow_man_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "dark_snow_man_mask",
@@ -736,7 +736,7 @@ defineItem({
 });
 
 // ex_items/masks/dark_werewolf_mask.json
-defineItem({
+export const item_dark_werewolf_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "dark_werewolf_mask",
@@ -764,7 +764,7 @@ defineItem({
 });
 
 // ex_items/masks/dark_zombie_mask.json
-defineItem({
+export const item_dark_zombie_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "dark_zombie_mask",
@@ -792,7 +792,7 @@ defineItem({
 });
 
 // ex_items/masks/dolphin_mask.json
-defineItem({
+export const item_dolphin_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "dolphin_mask",
@@ -820,7 +820,7 @@ defineItem({
 });
 
 // ex_items/masks/drowned_mask.json
-defineItem({
+export const item_drowned_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "drowned_mask",
@@ -848,7 +848,7 @@ defineItem({
 });
 
 // ex_items/masks/elf_of_ash_mask.json
-defineItem({
+export const item_elf_of_ash_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "elf_of_ash_mask",
@@ -876,7 +876,7 @@ defineItem({
 });
 
 // ex_items/masks/elf_of_chaos_mask.json
-defineItem({
+export const item_elf_of_chaos_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "elf_of_chaos_mask",
@@ -904,7 +904,7 @@ defineItem({
 });
 
 // ex_items/masks/elf_of_deep_mask.json
-defineItem({
+export const item_elf_of_deep_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "elf_of_deep_mask",
@@ -932,7 +932,7 @@ defineItem({
 });
 
 // ex_items/masks/elf_of_leaves_mask.json
-defineItem({
+export const item_elf_of_leaves_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "elf_of_leaves_mask",
@@ -960,7 +960,7 @@ defineItem({
 });
 
 // ex_items/masks/end_stone_golem_mask.json
-defineItem({
+export const item_end_stone_golem_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "end_stone_golem_mask",
@@ -988,7 +988,7 @@ defineItem({
 });
 
 // ex_items/masks/ender_witch_mask.json
-defineItem({
+export const item_ender_witch_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "ender_witch_mask",
@@ -1016,7 +1016,7 @@ defineItem({
 });
 
 // ex_items/masks/enderman_mask.json
-defineItem({
+export const item_enderman_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "enderman_mask",
@@ -1044,7 +1044,7 @@ defineItem({
 });
 
 // ex_items/masks/entity_soul_mask.json
-defineItem({
+export const item_entity_soul_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "entity_soul_mask",
@@ -1072,7 +1072,7 @@ defineItem({
 });
 
 // ex_items/masks/everlasting_winter_ghast_mask.json
-defineItem({
+export const item_everlasting_winter_ghast_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "everlasting_winter_ghast_mask",
@@ -1100,7 +1100,7 @@ defineItem({
 });
 
 // ex_items/masks/evil_snow_man_mask.json
-defineItem({
+export const item_evil_snow_man_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "evil_snow_man_mask",
@@ -1128,7 +1128,7 @@ defineItem({
 });
 
 // ex_items/masks/fox_mask.json
-defineItem({
+export const item_fox_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "fox_mask",
@@ -1156,7 +1156,7 @@ defineItem({
 });
 
 // ex_items/masks/frozen_spider_mask.json
-defineItem({
+export const item_frozen_spider_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "frozen_spider_mask",
@@ -1184,7 +1184,7 @@ defineItem({
 });
 
 // ex_items/masks/gargoyle_mask.json
-defineItem({
+export const item_gargoyle_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "gargoyle_mask",
@@ -1212,7 +1212,7 @@ defineItem({
 });
 
 // ex_items/masks/ghast_mask.json
-defineItem({
+export const item_ghast_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "ghast_mask",
@@ -1240,7 +1240,7 @@ defineItem({
 });
 
 // ex_items/masks/gingerbread_man_mask.json
-defineItem({
+export const item_gingerbread_man_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "gingerbread_man_mask",
@@ -1268,7 +1268,7 @@ defineItem({
 });
 
 // ex_items/masks/goblin_mask.json
-defineItem({
+export const item_goblin_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "goblin_mask",
@@ -1296,7 +1296,7 @@ defineItem({
 });
 
 // ex_items/masks/guardian_elder_mask.json
-defineItem({
+export const item_guardian_elder_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "guardian_elder_mask",
@@ -1324,7 +1324,7 @@ defineItem({
 });
 
 // ex_items/masks/guardian_mask.json
-defineItem({
+export const item_guardian_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "guardian_mask",
@@ -1352,7 +1352,7 @@ defineItem({
 });
 
 // ex_items/masks/host_of_deep_mask.json
-defineItem({
+export const item_host_of_deep_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "host_of_deep_mask",
@@ -1380,7 +1380,7 @@ defineItem({
 });
 
 // ex_items/masks/husk_mask.json
-defineItem({
+export const item_husk_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "husk_mask",
@@ -1408,7 +1408,7 @@ defineItem({
 });
 
 // ex_items/masks/ice_blaze_mask.json
-defineItem({
+export const item_ice_blaze_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "ice_blaze_mask",
@@ -1436,7 +1436,7 @@ defineItem({
 });
 
 // ex_items/masks/ice_zombie_mask.json
-defineItem({
+export const item_ice_zombie_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "ice_zombie_mask",
@@ -1464,7 +1464,7 @@ defineItem({
 });
 
 // ex_items/masks/illager_mask.json
-defineItem({
+export const item_illager_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "illager_mask",
@@ -1492,7 +1492,7 @@ defineItem({
 });
 
 // ex_items/masks/iron_golem_mask.json
-defineItem({
+export const item_iron_golem_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "iron_golem_mask",
@@ -1520,7 +1520,7 @@ defineItem({
 });
 
 // ex_items/masks/leaves_golem_mask.json
-defineItem({
+export const item_leaves_golem_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "leaves_golem_mask",
@@ -1548,7 +1548,7 @@ defineItem({
 });
 
 // ex_items/masks/magma_cube_mask.json
-defineItem({
+export const item_magma_cube_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "magma_cube_mask",
@@ -1576,7 +1576,7 @@ defineItem({
 });
 
 // ex_items/masks/mooshroom_mask.json
-defineItem({
+export const item_mooshroom_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "mooshroom_mask",
@@ -1604,7 +1604,7 @@ defineItem({
 });
 
 // ex_items/masks/mummy_mask.json
-defineItem({
+export const item_mummy_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "mummy_mask",
@@ -1632,7 +1632,7 @@ defineItem({
 });
 
 // ex_items/masks/mummy_skeleton_mask.json
-defineItem({
+export const item_mummy_skeleton_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "mummy_skeleton_mask",
@@ -1660,7 +1660,7 @@ defineItem({
 });
 
 // ex_items/masks/mushroom_mask.json
-defineItem({
+export const item_mushroom_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "mushroom_mask",
@@ -1688,7 +1688,7 @@ defineItem({
 });
 
 // ex_items/masks/mystical_skeleton_mask.json
-defineItem({
+export const item_mystical_skeleton_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "mystical_skeleton_mask",
@@ -1716,7 +1716,7 @@ defineItem({
 });
 
 // ex_items/masks/nether_creeper_mask.json
-defineItem({
+export const item_nether_creeper_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "nether_creeper_mask",
@@ -1744,7 +1744,7 @@ defineItem({
 });
 
 // ex_items/masks/nether_golem_mask.json
-defineItem({
+export const item_nether_golem_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "nether_golem_mask",
@@ -1772,7 +1772,7 @@ defineItem({
 });
 
 // ex_items/masks/nether_phantom_mask.json
-defineItem({
+export const item_nether_phantom_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "nether_phantom_mask",
@@ -1800,7 +1800,7 @@ defineItem({
 });
 
 // ex_items/masks/nether_skeleton_mask.json
-defineItem({
+export const item_nether_skeleton_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "nether_skeleton_mask",
@@ -1828,7 +1828,7 @@ defineItem({
 });
 
 // ex_items/masks/nether_skeleton_wizard_mask.json
-defineItem({
+export const item_nether_skeleton_wizard_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "nether_skeleton_wizard_mask",
@@ -1856,7 +1856,7 @@ defineItem({
 });
 
 // ex_items/masks/obsidian_golem_mask.json
-defineItem({
+export const item_obsidian_golem_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "obsidian_golem_mask",
@@ -1884,7 +1884,7 @@ defineItem({
 });
 
 // ex_items/masks/old_monster_mask.json
-defineItem({
+export const item_old_monster_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "old_monster_mask",
@@ -1912,7 +1912,7 @@ defineItem({
 });
 
 // ex_items/masks/phantom_mask.json
-defineItem({
+export const item_phantom_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "phantom_mask",
@@ -1940,7 +1940,7 @@ defineItem({
 });
 
 // ex_items/masks/pig_mask.json
-defineItem({
+export const item_pig_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "pig_mask",
@@ -1968,7 +1968,7 @@ defineItem({
 });
 
 // ex_items/masks/pigzombie_mask.json
-defineItem({
+export const item_pigzombie_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "pigzombie_mask",
@@ -1996,7 +1996,7 @@ defineItem({
 });
 
 // ex_items/masks/player_ghost_mask.json
-defineItem({
+export const item_player_ghost_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "player_ghost_mask",
@@ -2024,7 +2024,7 @@ defineItem({
 });
 
 // ex_items/masks/polar_wolf_mask.json
-defineItem({
+export const item_polar_wolf_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "polar_wolf_mask",
@@ -2052,7 +2052,7 @@ defineItem({
 });
 
 // ex_items/masks/polarbear_mask.json
-defineItem({
+export const item_polarbear_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "polarbear_mask",
@@ -2080,7 +2080,7 @@ defineItem({
 });
 
 // ex_items/masks/predators_mask.json
-defineItem({
+export const item_predators_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "predators_mask",
@@ -2108,7 +2108,7 @@ defineItem({
 });
 
 // ex_items/masks/prehistoric_monster_mask.json
-defineItem({
+export const item_prehistoric_monster_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "prehistoric_monster_mask",
@@ -2136,7 +2136,7 @@ defineItem({
 });
 
 // ex_items/masks/pufferfish_mask.json
-defineItem({
+export const item_pufferfish_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "pufferfish_mask",
@@ -2164,7 +2164,7 @@ defineItem({
 });
 
 // ex_items/masks/radiate_creeper_mask.json
-defineItem({
+export const item_radiate_creeper_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "radiate_creeper_mask",
@@ -2192,7 +2192,7 @@ defineItem({
 });
 
 // ex_items/masks/radiate_enderman_mask.json
-defineItem({
+export const item_radiate_enderman_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "radiate_enderman_mask",
@@ -2220,7 +2220,7 @@ defineItem({
 });
 
 // ex_items/masks/rumorer_mask.json
-defineItem({
+export const item_rumorer_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "rumorer_mask",
@@ -2248,7 +2248,7 @@ defineItem({
 });
 
 // ex_items/masks/sea_turtle_mask.json
-defineItem({
+export const item_sea_turtle_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "sea_turtle_mask",
@@ -2276,7 +2276,7 @@ defineItem({
 });
 
 // ex_items/masks/shadow_creeper_mask.json
-defineItem({
+export const item_shadow_creeper_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "shadow_creeper_mask",
@@ -2304,7 +2304,7 @@ defineItem({
 });
 
 // ex_items/masks/shadow_of_sea_mask.json
-defineItem({
+export const item_shadow_of_sea_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "shadow_of_sea_mask",
@@ -2332,7 +2332,7 @@ defineItem({
 });
 
 // ex_items/masks/shadow_skeleton_mask.json
-defineItem({
+export const item_shadow_skeleton_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "shadow_skeleton_mask",
@@ -2360,7 +2360,7 @@ defineItem({
 });
 
 // ex_items/masks/shadow_zombie_mask.json
-defineItem({
+export const item_shadow_zombie_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "shadow_zombie_mask",
@@ -2388,7 +2388,7 @@ defineItem({
 });
 
 // ex_items/masks/shulker_mask.json
-defineItem({
+export const item_shulker_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "shulker_mask",
@@ -2416,7 +2416,7 @@ defineItem({
 });
 
 // ex_items/masks/skeleton_assassin_mask.json
-defineItem({
+export const item_skeleton_assassin_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "skeleton_assassin_mask",
@@ -2444,7 +2444,7 @@ defineItem({
 });
 
 // ex_items/masks/skeleton_knight_mask.json
-defineItem({
+export const item_skeleton_knight_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "skeleton_knight_mask",
@@ -2472,7 +2472,7 @@ defineItem({
 });
 
 // ex_items/masks/skeleton_mask.json
-defineItem({
+export const item_skeleton_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "skeleton_mask",
@@ -2500,7 +2500,7 @@ defineItem({
 });
 
 // ex_items/masks/slime_mask.json
-defineItem({
+export const item_slime_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "slime_mask",
@@ -2528,7 +2528,7 @@ defineItem({
 });
 
 // ex_items/masks/soul_blaze_mask.json
-defineItem({
+export const item_soul_blaze_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "soul_blaze_mask",
@@ -2556,7 +2556,7 @@ defineItem({
 });
 
 // ex_items/masks/soul_skeleton_mask.json
-defineItem({
+export const item_soul_skeleton_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "soul_skeleton_mask",
@@ -2584,7 +2584,7 @@ defineItem({
 });
 
 // ex_items/masks/soul_zombie_mask.json
-defineItem({
+export const item_soul_zombie_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "soul_zombie_mask",
@@ -2612,7 +2612,7 @@ defineItem({
 });
 
 // ex_items/masks/spider_mask.json
-defineItem({
+export const item_spider_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "spider_mask",
@@ -2640,7 +2640,7 @@ defineItem({
 });
 
 // ex_items/masks/squid_mask.json
-defineItem({
+export const item_squid_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "squid_mask",
@@ -2668,7 +2668,7 @@ defineItem({
 });
 
 // ex_items/masks/steve_mask.json
-defineItem({
+export const item_steve_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "steve_mask",
@@ -2696,7 +2696,7 @@ defineItem({
 });
 
 // ex_items/masks/stray_mask.json
-defineItem({
+export const item_stray_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "stray_mask",
@@ -2724,7 +2724,7 @@ defineItem({
 });
 
 // ex_items/masks/strider_mask.json
-defineItem({
+export const item_strider_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "strider_mask",
@@ -2752,7 +2752,7 @@ defineItem({
 });
 
 // ex_items/masks/swamp_drowned_mask.json
-defineItem({
+export const item_swamp_drowned_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "swamp_drowned_mask",
@@ -2780,7 +2780,7 @@ defineItem({
 });
 
 // ex_items/masks/swamp_golem_mask.json
-defineItem({
+export const item_swamp_golem_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "swamp_golem_mask",
@@ -2808,7 +2808,7 @@ defineItem({
 });
 
 // ex_items/masks/tnt_creeper_mask.json
-defineItem({
+export const item_tnt_creeper_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "tnt_creeper_mask",
@@ -2836,7 +2836,7 @@ defineItem({
 });
 
 // ex_items/masks/vengeful_ghost_mask.json
-defineItem({
+export const item_vengeful_ghost_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "vengeful_ghost_mask",
@@ -2864,7 +2864,7 @@ defineItem({
 });
 
 // ex_items/masks/vex_mask.json
-defineItem({
+export const item_vex_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "vex_mask",
@@ -2892,7 +2892,7 @@ defineItem({
 });
 
 // ex_items/masks/villager_mask.json
-defineItem({
+export const item_villager_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "villager_mask",
@@ -2920,7 +2920,7 @@ defineItem({
 });
 
 // ex_items/masks/wandering_trader_mask.json
-defineItem({
+export const item_wandering_trader_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "wandering_trader_mask",
@@ -2948,7 +2948,7 @@ defineItem({
 });
 
 // ex_items/masks/warped_skeleton_mask.json
-defineItem({
+export const item_warped_skeleton_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "warped_skeleton_mask",
@@ -2976,7 +2976,7 @@ defineItem({
 });
 
 // ex_items/masks/werewolf_mask.json
-defineItem({
+export const item_werewolf_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "werewolf_mask",
@@ -3004,7 +3004,7 @@ defineItem({
 });
 
 // ex_items/masks/witch_mask.json
-defineItem({
+export const item_witch_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "witch_mask",
@@ -3032,7 +3032,7 @@ defineItem({
 });
 
 // ex_items/masks/wither_invulnerable_mask.json
-defineItem({
+export const item_wither_invulnerable_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "wither_invulnerable_mask",
@@ -3060,7 +3060,7 @@ defineItem({
 });
 
 // ex_items/masks/wither_mask.json
-defineItem({
+export const item_wither_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "wither_mask",
@@ -3088,7 +3088,7 @@ defineItem({
 });
 
 // ex_items/masks/wither_skeleton_mask.json
-defineItem({
+export const item_wither_skeleton_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "wither_skeleton_mask",
@@ -3116,7 +3116,7 @@ defineItem({
 });
 
 // ex_items/masks/wolf_mask.json
-defineItem({
+export const item_wolf_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "wolf_mask",
@@ -3144,7 +3144,7 @@ defineItem({
 });
 
 // ex_items/masks/zombie_mask.json
-defineItem({
+export const item_zombie_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "zombie_mask",
@@ -3172,7 +3172,7 @@ defineItem({
 });
 
 // ex_items/masks/zombie_summoner_mask.json
-defineItem({
+export const item_zombie_summoner_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "zombie_summoner_mask",
@@ -3200,7 +3200,7 @@ defineItem({
 });
 
 // ex_items/masks/zombie_villager_mask.json
-defineItem({
+export const item_zombie_villager_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "zombie_villager_mask",
@@ -3228,7 +3228,7 @@ defineItem({
 });
 
 // ex_items/masks/zombie_warrior_mask.json
-defineItem({
+export const item_zombie_warrior_mask = defineItem({
   creative: masks,
   enchantable: { slot: "armor_head", value: 30 },
   id: "zombie_warrior_mask",

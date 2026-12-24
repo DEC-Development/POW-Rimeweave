@@ -1,3 +1,14 @@
+import { item_magic_powder, item_star_debris, item_stream_stone } from "../supplies/decorations.mts";
+import { item_ice_nugget, item_lapis_nugget } from "../supplies/nuggets.mts";
+import { item_ice_brick, item_ice_ingot } from "../supplies/ingots.mts";
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
+import {
+  entity_ghost_wooden_sword,
+  projectile_frozen_energy_ball,
+  projectile_spots_by_book,
+  projectile_spots_overflow,
+  projectile_wave_energy,
+} from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { mana, combo, setScore, sound, particle } from "../../player.mts";
@@ -7,12 +18,13 @@ import { magic_books } from "../../creative.mts";
 import * as gestures from "../../gestures.mts";
 
 // ex_items/flare_magic_book.json
-defineItem({
+export const item_flare_magic_book = defineItem({
   creative: magic_books,
-  tags: ["use_skill_count","comp:equipment_type:magic_weapon_:magic_book:_"],
+  tags: ["use_skill_count"],
+  weaponClass: { family: "magic", style: "magic_book" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 20 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "flare_magic_book",
   fuelTicks: 400,
@@ -23,9 +35,9 @@ defineItem({
   handEquipped: false,
   repair: {
     rates: [
-      { items: ["dec:star_debris"], fraction: 0.6 },
+      { items: [item_star_debris], fraction: 0.6 },
     ],
-    items: ["dec:star_debris"],
+    items: [item_star_debris],
   },
   onUse(self, player) {
     if (mana(player) > 6 && combo(player) > 4) {
@@ -34,11 +46,11 @@ defineItem({
         vec.add(player.position, vec.of(0, 0.5, 0)),
         "dec:fire_powering_particle",
       );
-      sound(player.dimension, player.position, "fire.fire");
-      sound(player.dimension, player.position, "mob.blaze.shoot");
+      sound(player.dimension, player.position, vanillaSounds["block.fire.ambient"]);
+      sound(player.dimension, player.position, vanillaSounds["entity.blaze.shoot"]);
       setScore(player, "magicpoint", mana(player) - 6);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:spots_by_book", 1.5, 1.3);
+      shoot(player, projectile_spots_by_book, 1.5, 1.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
     if (combo(player) >= 10) {
@@ -48,20 +60,20 @@ defineItem({
       setScore(player, "skill_count", combo(player) + 1);
       const roll1 = Math.random() * 16;
       if (roll1 < 4) {
-        shoot(player, "dec:spots_overflow", 0.7, 30);
+        shoot(player, projectile_spots_overflow, 0.7, 30);
       }
       if (roll1 >= 4 && roll1 < 6) {
-        shoot(player, "dec:spots_overflow", 0.7, 30);
-        shoot(player, "dec:spots_overflow", 0.7, 30, 1, 10);
+        shoot(player, projectile_spots_overflow, 0.7, 30);
+        shoot(player, projectile_spots_overflow, 0.7, 30, 1, 10);
       }
       if (roll1 >= 6 && roll1 < 7) {
-        shoot(player, "dec:spots_overflow", 0.7, 30);
-        shoot(player, "dec:spots_overflow", 0.7, 30, 1, 10);
-        shoot(player, "dec:spots_overflow", 0.7, 30, 1, 20);
+        shoot(player, projectile_spots_overflow, 0.7, 30);
+        shoot(player, projectile_spots_overflow, 0.7, 30, 1, 10);
+        shoot(player, projectile_spots_overflow, 0.7, 30, 1, 20);
       }
     }
     if (combo(player) === 2 || combo(player) === 4) {
-      sound(player.dimension, player.position, "fire.fire");
+      sound(player.dimension, player.position, vanillaSounds["block.fire.ambient"]);
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 0.5, 0)),
@@ -73,10 +85,10 @@ defineItem({
 });
 
 // ex_items/lapis_magic_book.json
-defineItem({
+export const item_lapis_magic_book = defineItem({
   creative: magic_books,
   stackedByData: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "lapis_magic_book",
   fuelTicks: 200,
@@ -90,10 +102,10 @@ defineItem({
   repair: {
     rates: [
       { items: ["minecraft:lapis_lazuli"], fraction: 0.3 },
-      { items: ["dec:lapis_nugget"], fraction: 0.03 },
-      { items: ["dec:magic_powder"], fraction: 0.4 },
+      { items: [item_lapis_nugget], fraction: 0.03 },
+      { items: [item_magic_powder], fraction: 0.4 },
     ],
-    items: ["minecraft:lapis_lazuli", "dec:lapis_nugget", "dec:magic_powder"],
+    items: ["minecraft:lapis_lazuli", item_lapis_nugget, item_magic_powder],
   },
   onUse(self, player) {
     if (mana(player) <= 59) {
@@ -108,12 +120,12 @@ defineItem({
 });
 
 // ex_items/snowball_magic_book.json
-defineItem({
+export const item_snowball_magic_book = defineItem({
   creative: magic_books,
-  tags: ["comp:equipment_type:magic_weapon_:magic_book:_"],
+  weaponClass: { family: "magic", style: "magic_book" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 5 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "snowball_magic_book",
   fuelTicks: 200,
@@ -126,30 +138,30 @@ defineItem({
   cooldown: 10,
   repair: {
     rates: [
-      { items: ["dec:ice_brick"], fraction: 0.05 },
-      { items: ["dec:ice_nugget"], fraction: 0.1 },
-      { items: ["dec:ice_ingot"], fraction: 0.6 },
+      { items: [item_ice_brick], fraction: 0.05 },
+      { items: [item_ice_nugget], fraction: 0.1 },
+      { items: [item_ice_ingot], fraction: 0.6 },
     ],
-    items: ["dec:ice_brick", "dec:ice_nugget", "dec:ice_ingot"],
+    items: [item_ice_brick, item_ice_nugget, item_ice_ingot],
   },
   onUse(self, player) {
     if (mana(player) > 2) {
-      sound(player.dimension, player.position, "dig.snow");
+      sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
       setScore(player, "magicpoint", mana(player) - 2);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:frozen_energy_ball", 0.8, 6);
+      shoot(player, projectile_frozen_energy_ball, 0.8, 6);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/wave_magic_book.json
-defineItem({
+export const item_wave_magic_book = defineItem({
   creative: magic_books,
-  tags: ["comp:equipment_type:magic_weapon_:magic_book:_"],
+  weaponClass: { family: "magic", style: "magic_book" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 18 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "wave_magic_book",
   fuelTicks: 200,
@@ -162,28 +174,28 @@ defineItem({
   cooldown: 12,
   repair: {
     rates: [
-      { items: ["dec:stream_stone"], fraction: 0.3 },
+      { items: [item_stream_stone], fraction: 0.3 },
     ],
-    items: ["dec:stream_stone"],
+    items: [item_stream_stone],
   },
   onUse(self, player) {
     if (mana(player) > 9) {
-      sound(player.dimension, player.position, "conduit.activate");
+      sound(player.dimension, player.position, vanillaSounds["block.conduit.activate"]);
       setScore(player, "magicpoint", mana(player) - 9);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:wave_energy", 0.6, 2, 3);
+      shoot(player, projectile_wave_energy, 0.6, 2, 3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/wooden_enchant_book.json
-defineItem({
+export const item_wooden_enchant_book = defineItem({
   creative: magic_books,
-  tags: ["comp:equipment_type:summon_weapon"],
+  weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 33 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "wooden_enchant_book",
   fuelTicks: 200,
@@ -202,7 +214,7 @@ defineItem({
   },
   onUse(self, player) {
     if (mana(player) > 5) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
@@ -210,7 +222,7 @@ defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 5);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:ghost_wooden_sword", 1, 0);
+      shoot(player, entity_ghost_wooden_sword, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },

@@ -1,21 +1,19 @@
+import { block_ash, block_lurk_block, block_lurk_end_stone } from "./construction.mts";
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
+import { wildflower, fieldPlant, wildCrop, fieldCrop } from "./plants.mts";
 import { defineBlock } from "@dec-development/rimeweave/block";
 import { world, system, vec, type ScriptBlock } from "@dec-development/rimeweave/runtime";
 import { sound, particle, consume } from "../player.mts";
-import { reward } from "../rewards.mts";
 import { vines } from "../blocks/growth.mts";
 import { crops } from "../creative.mts";
-import * as loot from "../generated/loot.mts";
+import * as loot from "../loot/index.mts";
 
 // ex_blocks/baby_blue_eyes_flower_crop.json
-defineBlock({
+export const block_baby_blue_eyes_flower_crop = defineBlock({
   creative: false,
   mapColor: "#20D6C7",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt"]}],
+  ...wildflower,
   id: "baby_blue_eyes_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -33,15 +31,11 @@ defineBlock({
 });
 
 // ex_blocks/balloon_flower_crop.json
-defineBlock({
+export const block_balloon_flower_crop = defineBlock({
   creative: false,
   mapColor: "#65cddc",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["stone","snow","minecraft:grass","dirt","gravel"]}],
+  ...wildflower,
   id: "balloon_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -68,15 +62,11 @@ defineBlock({
 });
 
 // ex_blocks/bizarre_chilli_crop.json
-defineBlock({
+export const block_bizarre_chilli_crop = defineBlock({
   creative: false,
   mapColor: "#8FE08B",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["farmland"]}],
+  ...fieldPlant,
   id: "bizarre_chilli_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -94,7 +84,7 @@ defineBlock({
   },
   variants: [
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 0,
       },
@@ -105,7 +95,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 1,
       },
@@ -116,7 +106,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 2,
       },
@@ -127,7 +117,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 3,
       },
@@ -138,7 +128,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 4,
       },
@@ -149,7 +139,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 5,
       },
@@ -160,7 +150,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "block",
+      drop: "block",
       when: {
         growth_stage: 6,
       },
@@ -191,7 +181,7 @@ defineBlock({
       return;
     }
     if (Number(states.growth_stage) === 6) {
-      reward(player, loot.l_blocks_bizarre_chilli_crop);
+      player.giveLoot(loot.l_blocks_bizarre_chilli_crop);
       dim.setBlock(pos, block.typeId, { ...states, growth_stage: 5 });
       return;
     }
@@ -210,15 +200,11 @@ defineBlock({
 });
 
 // ex_blocks/bracken.json
-defineBlock({
+export const block_bracken_crop = defineBlock({
   creative: false,
   mapColor: "#9DDF7B",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.hash.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass"]}],
+  ...wildCrop,
   id: "bracken_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -236,15 +222,11 @@ defineBlock({
 });
 
 // ex_blocks/breeze_flower_crop.json
-defineBlock({
+export const block_breeze_flower_crop = defineBlock({
   creative: false,
   mapColor: "#DAE0EA",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","podzol"]}],
+  ...wildflower,
   id: "breeze_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -262,15 +244,11 @@ defineBlock({
 });
 
 // ex_blocks/butter_flower_crop.json
-defineBlock({
+export const block_butter_flower_crop = defineBlock({
   creative: false,
   mapColor: "#fcbc2d",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt"]}],
+  ...wildflower,
   id: "butter_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -288,15 +266,11 @@ defineBlock({
 });
 
 // ex_blocks/butterfly_pea_crop.json
-defineBlock({
+export const block_butterfly_pea_crop = defineBlock({
   creative: false,
   mapColor: "#a6fcdb",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt"]}],
+  ...wildflower,
   id: "butterfly_pea_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -314,15 +288,11 @@ defineBlock({
 });
 
 // ex_blocks/cloud_flower_crop.json
-defineBlock({
+export const block_cloud_flower_crop = defineBlock({
   creative: false,
   mapColor: "#cccdcf",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["stone","snow","minecraft:grass","dirt","gravel"]}],
+  ...wildflower,
   id: "cloud_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -349,14 +319,11 @@ defineBlock({
 });
 
 // ex_blocks/corn_crop.json
-defineBlock({
+export const block_corn_crop = defineBlock({
   creative: false,
   mapColor: "#365210",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
+  ...fieldPlant,
   id: "corn_crop",
   // 玉米上半段依附于下半段，只有根部需要耕地。
   support: {
@@ -380,10 +347,8 @@ defineBlock({
     harvestable: [false, true],
   },
   variants: [
-    { when: { crop_location: 0 }, bedrockPlacement: [{"faces":["up"],"blocks":["farmland"]}] },
-    { when: { crop_location: 1 }, bedrockPlacement: [{"faces":["up"],"blocks":["dec:corn_crop"]}] },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         crop_location: 0,
         growth_stage: 0,
@@ -395,7 +360,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         crop_location: 0,
         growth_stage: 1,
@@ -407,7 +372,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         crop_location: 0,
         growth_stage: 2,
@@ -419,7 +384,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         crop_location: 0,
         growth_stage: 3,
@@ -431,7 +396,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "block",
+      drop: "block",
       when: {
         crop_location: 0,
         growth_stage: 4,
@@ -443,7 +408,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         crop_location: 1,
         growth_stage: 0,
@@ -455,7 +420,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         crop_location: 1,
         growth_stage: 1,
@@ -467,7 +432,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         crop_location: 1,
         growth_stage: 2,
@@ -479,7 +444,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "block",
+      drop: "block",
       when: {
         crop_location: 1,
         growth_stage: 3,
@@ -498,7 +463,7 @@ defineBlock({
     if (!states) return;
     const max = states.crop_location === 0 ? 4 : 3;
     if (states.growth_stage === max) {
-      reward(player, loot.l_blocks_corn_crop);
+      player.giveLoot(loot.l_blocks_corn_crop);
       block.dimension.setBlock(block.position, block.typeId, { ...states, growth_stage: max - 1 });
       return;
     }
@@ -513,15 +478,11 @@ defineBlock({
 });
 
 // ex_blocks/crinum_crop.json
-defineBlock({
+export const block_crinum_crop = defineBlock({
   creative: false,
   mapColor: "#dae0ea",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt"]}],
+  ...wildflower,
   id: "crinum_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -539,15 +500,11 @@ defineBlock({
 });
 
 // ex_blocks/dandelion_crop.json
-defineBlock({
+export const block_dandelion_crop = defineBlock({
   creative: false,
   mapColor: "#75c949",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt"]}],
+  ...wildflower,
   id: "dandelion_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -565,19 +522,15 @@ defineBlock({
 });
 
 // ex_blocks/deep_dandelion_crop.json
-defineBlock({
+export const block_deep_dandelion_crop = defineBlock({
   creative: false,
   mapColor: "#871b44",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["dec:ash","soul_sand","soul_soil"]}],
+  ...wildflower,
   id: "deep_dandelion_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
-  support: { face: "up", blocks: ["dec:ash", "minecraft:soul_sand", "minecraft:soul_soil"] },
+  support: { face: "up", blocks: [block_ash, "minecraft:soul_sand", "minecraft:soul_soil"] },
   displayName: "深渊蒲公英",
   texture: "textures/blocks/deep_dandelion_crop",
   collision: false,
@@ -591,15 +544,11 @@ defineBlock({
 });
 
 // ex_blocks/depart_grass_crop.json
-defineBlock({
+export const block_depart_grass_crop = defineBlock({
   creative: false,
   mapColor: "#1F663C",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","podzol"]}],
+  ...wildflower,
   id: "depart_grass_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -617,15 +566,11 @@ defineBlock({
 });
 
 // ex_blocks/desert_fan_flower_crop.json
-defineBlock({
+export const block_desert_fan_flower_crop = defineBlock({
   creative: false,
   mapColor: "#20D6C7",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","sand","gravel"]}],
+  ...wildflower,
   id: "desert_fan_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -646,15 +591,11 @@ defineBlock({
 });
 
 // ex_blocks/experience_flower_crop.json
-defineBlock({
+export const block_experience_flower_crop = defineBlock({
   creative: false,
   mapColor: "#9DDF7B",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass"]}],
+  ...wildflower,
   id: "experience_flower_crop",
   redstoneConductor: false,
   support: { face: "up", blocks: ["minecraft:grass_block"] },
@@ -671,7 +612,7 @@ defineBlock({
   },
   variants: [
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 0,
       },
@@ -682,7 +623,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 1,
       },
@@ -693,7 +634,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "block",
+      drop: "block",
       when: {
         growth_stage: 2,
       },
@@ -750,15 +691,11 @@ defineBlock({
 });
 
 // ex_blocks/fan_flower_crop.json
-defineBlock({
+export const block_fan_flower_crop = defineBlock({
   creative: false,
   mapColor: "#78b651",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","clay","moss_block"]}],
+  ...wildflower,
   id: "fan_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -779,15 +716,11 @@ defineBlock({
 });
 
 // ex_blocks/fritillary_crop.json
-defineBlock({
+export const block_fritillary_crop = defineBlock({
   creative: false,
   mapColor: "#8FE08B",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["farmland"]}],
+  ...fieldPlant,
   id: "fritillary_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -805,7 +738,7 @@ defineBlock({
   },
   variants: [
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 0,
       },
@@ -816,7 +749,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 1,
       },
@@ -827,7 +760,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 2,
       },
@@ -838,7 +771,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 3,
       },
@@ -849,7 +782,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "block",
+      drop: "block",
       when: {
         growth_stage: 4,
       },
@@ -880,7 +813,7 @@ defineBlock({
       return;
     }
     if (Number(states.growth_stage) === 4) {
-      reward(player, loot.l_blocks_fritillary_crop);
+      player.giveLoot(loot.l_blocks_fritillary_crop);
       dim.setBlock(pos, block.typeId, { ...states, growth_stage: 2 });
       return;
     }
@@ -899,15 +832,11 @@ defineBlock({
 });
 
 // ex_blocks/frozen_mirror_flower_crop.json
-defineBlock({
+export const block_frozen_mirror_flower_crop = defineBlock({
   creative: false,
   mapColor: "#4fbedd",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","snow"]}],
+  ...wildflower,
   id: "frozen_mirror_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -928,15 +857,11 @@ defineBlock({
 });
 
 // ex_blocks/gold_flower_crop.json
-defineBlock({
+export const block_gold_flower_crop = defineBlock({
   creative: false,
   mapColor: "#59c135",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["netherrack","nether_wart_block","crimson_nylium"]}],
+  ...wildflower,
   id: "gold_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -952,20 +877,15 @@ defineBlock({
     to: [13, 14, 13],
   },
   destroyTime: 0.001,
-  dropsSelf: false,
-  loot: loot.l_blocks_gold_flower_crop,
+  dropsSelf: true,
 });
 
 // ex_blocks/hammer_flower_crop.json
-defineBlock({
+export const block_hammer_flower_crop = defineBlock({
   creative: false,
   mapColor: "#178D36",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","podzol"]}],
+  ...wildflower,
   id: "hammer_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -983,16 +903,13 @@ defineBlock({
 });
 
 // ex_blocks/houttuynia_crop.json
-defineBlock({
+export const block_houttuynia_crop = defineBlock({
   creative: false,
   mapColor: "#9DDF7B",
   lightDampening: 0,
-  renderMethod: "alpha_test",
+  opacity: "cutout",
   id: "houttuynia_crop",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{ faces: ["up"], blocks: ["minecraft:grass"] }],
+  ...wildflower,
   pistonReaction: "destroy",
   redstoneConductor: false,
   support: { face: "up", blocks: ["minecraft:grass_block"] },
@@ -1009,7 +926,7 @@ defineBlock({
   },
   variants: [
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 0,
       },
@@ -1020,7 +937,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 1,
       },
@@ -1041,7 +958,7 @@ defineBlock({
       },
     },
     {
-      bedrockLoot: loot.l_blocks_houttuynia_crop,
+      loot: loot.l_blocks_houttuynia_crop,
       when: {
         growth_stage: 3,
       },
@@ -1086,15 +1003,11 @@ defineBlock({
 });
 
 // ex_blocks/lamp_flower_crop.json
-defineBlock({
+export const block_lamp_flower_crop = defineBlock({
   creative: false,
   mapColor: "#f4d29c",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt"]}],
+  ...wildflower,
   id: "lamp_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1112,15 +1025,11 @@ defineBlock({
 });
 
 // ex_blocks/lava_flower_crop.json
-defineBlock({
+export const block_lava_flower_crop = defineBlock({
   creative: false,
   mapColor: "#A43544",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["netherrack","crimson_nylium"]}],
+  ...wildflower,
   id: "lava_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1138,7 +1047,7 @@ defineBlock({
   },
   variants: [
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 0,
       },
@@ -1150,7 +1059,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 1,
       },
@@ -1162,7 +1071,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 2,
       },
@@ -1174,7 +1083,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 3,
       },
@@ -1186,7 +1095,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "block",
+      drop: "block",
       when: {
         growth_stage: 4,
       },
@@ -1218,7 +1127,7 @@ defineBlock({
       return;
     }
     if (Number(states.growth_stage) === 4) {
-      reward(player, loot.l_blocks_lava_flower_crop);
+      player.giveLoot(loot.l_blocks_lava_flower_crop);
       dim.setBlock(pos, block.typeId, { ...states, growth_stage: 2 });
       return;
     }
@@ -1237,15 +1146,11 @@ defineBlock({
 });
 
 // ex_blocks/leaves_flower_crop.json
-defineBlock({
+export const block_leaves_flower_crop = defineBlock({
   creative: false,
   mapColor: "#59c135",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","clay","moss_block"]}],
+  ...wildflower,
   id: "leaves_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1266,15 +1171,11 @@ defineBlock({
 });
 
 // ex_blocks/leek_crop.json
-defineBlock({
+export const block_leek_crop = defineBlock({
   creative: false,
   mapColor: "#8FE08B",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.hash",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["farmland"]}],
+  ...fieldCrop,
   id: "leek_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1292,7 +1193,7 @@ defineBlock({
   },
   variants: [
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 0,
       },
@@ -1303,7 +1204,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 1,
       },
@@ -1314,7 +1215,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "block",
+      drop: "block",
       when: {
         growth_stage: 2,
       },
@@ -1345,8 +1246,8 @@ defineBlock({
       return;
     }
     if (Number(states.growth_stage) === 2) {
-      reward(player, loot.l_blocks_leek_crop);
-      dim.setBlock(pos, "dec:leek_crop");
+      player.giveLoot(loot.l_blocks_leek_crop);
+      dim.setBlock(pos, block_leek_crop);
       return;
     }
   },
@@ -1364,19 +1265,15 @@ defineBlock({
 });
 
 // ex_blocks/lurk_bud_crop.json
-defineBlock({
+export const block_lurk_bud_crop = defineBlock({
   creative: false,
   mapColor: "#1baa9f",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["dec:lurk_block","dec:lurk_end_stone","end_stone"]}],
+  ...wildflower,
   id: "lurk_bud_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
-  support: { face: "up", blocks: ["dec:lurk_block", "dec:lurk_end_stone", "minecraft:end_stone"] },
+  support: { face: "up", blocks: [block_lurk_block, block_lurk_end_stone, "minecraft:end_stone"] },
   displayName: "潜声芽",
   texture: "textures/blocks/lurk_bud_crop",
   collision: false,
@@ -1390,19 +1287,15 @@ defineBlock({
 });
 
 // ex_blocks/lurk_fruit_crop.json
-defineBlock({
+export const block_lurk_fruit_crop = defineBlock({
   creative: false,
   mapColor: "#1baa9f",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["dec:lurk_block","dec:lurk_end_stone","end_stone"]}],
+  ...wildflower,
   id: "lurk_fruit_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
-  support: { face: "up", blocks: ["dec:lurk_block", "dec:lurk_end_stone", "minecraft:end_stone"] },
+  support: { face: "up", blocks: [block_lurk_block, block_lurk_end_stone, "minecraft:end_stone"] },
   displayName: "潜声果",
   texture: "textures/blocks/lurk_fruit_crop",
   collision: false,
@@ -1416,19 +1309,15 @@ defineBlock({
 });
 
 // ex_blocks/lurk_orchid_crop.json
-defineBlock({
+export const block_lurk_orchid_crop = defineBlock({
   creative: false,
   mapColor: "#1baa9f",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["dec:lurk_block","dec:lurk_end_stone","end_stone"]}],
+  ...wildflower,
   id: "lurk_orchid_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
-  support: { face: "up", blocks: ["dec:lurk_block", "dec:lurk_end_stone", "minecraft:end_stone"] },
+  support: { face: "up", blocks: [block_lurk_block, block_lurk_end_stone, "minecraft:end_stone"] },
   displayName: "潜声兰",
   texture: "textures/blocks/lurk_orchid_crop",
   collision: false,
@@ -1442,15 +1331,11 @@ defineBlock({
 });
 
 // ex_blocks/maple_flower_crop.json
-defineBlock({
+export const block_maple_flower_crop = defineBlock({
   creative: false,
   mapColor: "#df3e23",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","snow"]}],
+  ...wildflower,
   id: "maple_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1471,15 +1356,11 @@ defineBlock({
 });
 
 // ex_blocks/mock_strawberry_crop.json
-defineBlock({
+export const block_mock_strawberry_crop = defineBlock({
   creative: false,
   mapColor: "#ce3540",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","mud","muddy_mangrove_roots"]}],
+  ...wildflower,
   id: "mock_strawberry_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1505,15 +1386,11 @@ defineBlock({
 });
 
 // ex_blocks/mooli_crop.json
-defineBlock({
+export const block_mooli_crop = defineBlock({
   creative: false,
   mapColor: "#8FE08B",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["farmland"]}],
+  ...fieldPlant,
   id: "mooli_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1531,7 +1408,7 @@ defineBlock({
   },
   variants: [
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 0,
       },
@@ -1542,7 +1419,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 1,
       },
@@ -1553,7 +1430,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 2,
       },
@@ -1564,7 +1441,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "block",
+      drop: "block",
       when: {
         growth_stage: 3,
       },
@@ -1609,15 +1486,11 @@ defineBlock({
 });
 
 // ex_blocks/mouth_flower_crop.json
-defineBlock({
+export const block_mouth_flower_crop = defineBlock({
   creative: false,
   mapColor: "#dd8f6d",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt"]}],
+  ...wildflower,
   id: "mouth_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1635,15 +1508,11 @@ defineBlock({
 });
 
 // ex_blocks/nether_dandelion_crop.json
-defineBlock({
+export const block_nether_dandelion_crop = defineBlock({
   creative: false,
   mapColor: "#59c135",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["netherrack","nether_wart_block","crimson_nylium"]}],
+  ...wildflower,
   id: "nether_dandelion_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1659,20 +1528,15 @@ defineBlock({
     to: [13, 15, 13],
   },
   destroyTime: 0.001,
-  dropsSelf: false,
-  loot: loot.l_blocks_nether_dandelion_crop,
+  dropsSelf: true,
 });
 
 // ex_blocks/nether_stick_flower_crop.json
-defineBlock({
+export const block_nether_stick_flower_crop = defineBlock({
   creative: false,
   mapColor: "#ffb341",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["netherrack","nether_wart_block","crimson_nylium"]}],
+  ...wildflower,
   id: "nether_stick_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1688,20 +1552,15 @@ defineBlock({
     to: [11, 16, 11],
   },
   destroyTime: 0.001,
-  dropsSelf: false,
-  loot: loot.l_blocks_nether_stick_flower_crop,
+  dropsSelf: true,
 });
 
 // ex_blocks/pink_dandelion_crop.json
-defineBlock({
+export const block_pink_dandelion_crop = defineBlock({
   creative: false,
   mapColor: "#e86a73",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt"]}],
+  ...wildflower,
   id: "pink_dandelion_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1719,15 +1578,11 @@ defineBlock({
 });
 
 // ex_blocks/pink_fan_flower_crop.json
-defineBlock({
+export const block_pink_fan_flower_crop = defineBlock({
   creative: false,
   mapColor: "#f5a097",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt"]}],
+  ...wildflower,
   id: "pink_fan_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1745,18 +1600,15 @@ defineBlock({
 });
 
 // ex_blocks/red_spider_lily_crop.json
-defineBlock({
+export const block_red_spider_lily_crop = defineBlock({
   creative: false,
   mapColor: "#EB4460",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockDefaultExplosion: true,
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockPlacement: [{"faces":["up"],"blocks":["netherrack","crimson_nylium","dec:ash"]}],
+  ...wildflower,
   id: "red_spider_lily_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
-  support: { face: "up", blocks: ["minecraft:netherrack", "minecraft:crimson_nylium", "dec:ash"] },
+  support: { face: "up", blocks: ["minecraft:netherrack", "minecraft:crimson_nylium", block_ash] },
   displayName: "绽金彼岸",
   texture: "textures/blocks/red_spider_lily_crop",
   light: 7,
@@ -1771,15 +1623,11 @@ defineBlock({
 });
 
 // ex_blocks/rice_crop.json
-defineBlock({
+export const block_rice_crop = defineBlock({
   creative: false,
   mapColor: "#8FE08B",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.hash",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["farmland"]}],
+  ...fieldCrop,
   id: "rice_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1797,7 +1645,7 @@ defineBlock({
   },
   variants: [
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 0,
       },
@@ -1808,7 +1656,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 1,
       },
@@ -1819,7 +1667,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 2,
       },
@@ -1830,7 +1678,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 3,
       },
@@ -1841,7 +1689,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 4,
       },
@@ -1852,7 +1700,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "block",
+      drop: "block",
       when: {
         growth_stage: 5,
       },
@@ -1897,15 +1745,11 @@ defineBlock({
 });
 
 // ex_blocks/rosemary_crop.json
-defineBlock({
+export const block_rosemary_crop = defineBlock({
   creative: false,
   mapColor: "#C055A1",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","podzol"]}],
+  ...wildflower,
   id: "rosemary_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1923,15 +1767,11 @@ defineBlock({
 });
 
 // ex_blocks/russet_grass_crop.json
-defineBlock({
+export const block_russet_grass_crop = defineBlock({
   creative: false,
   mapColor: "#e7bb7f",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","sand","gravel"]}],
+  ...wildflower,
   id: "russet_grass_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1952,15 +1792,11 @@ defineBlock({
 });
 
 // ex_blocks/snow_flower_crop.json
-defineBlock({
+export const block_snow_flower_crop = defineBlock({
   creative: false,
   mapColor: "#ffffff",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","snow"]}],
+  ...wildflower,
   id: "snow_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -1981,15 +1817,11 @@ defineBlock({
 });
 
 // ex_blocks/snow_lotus_crop.json
-defineBlock({
+export const block_snow_lotus_crop = defineBlock({
   creative: false,
   mapColor: "#00847D",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["stone","snow","minecraft:grass","dirt","gravel"]}],
+  ...wildflower,
   id: "snow_lotus_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -2016,15 +1848,11 @@ defineBlock({
 });
 
 // ex_blocks/soybean_crop.json
-defineBlock({
+export const block_soybean_crop = defineBlock({
   creative: false,
   mapColor: "#8FE08B",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.hash",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["farmland","podzol"]}],
+  ...fieldCrop,
   id: "soybean_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -2042,7 +1870,7 @@ defineBlock({
   },
   variants: [
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 0,
       },
@@ -2053,7 +1881,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 1,
       },
@@ -2064,7 +1892,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 2,
       },
@@ -2075,7 +1903,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "none",
+      drop: "none",
       when: {
         growth_stage: 3,
       },
@@ -2086,7 +1914,7 @@ defineBlock({
       },
     },
     {
-      bedrockDrop: "block",
+      drop: "block",
       when: {
         growth_stage: 4,
       },
@@ -2117,8 +1945,8 @@ defineBlock({
       return;
     }
     if (Number(states.growth_stage) === 4) {
-      reward(player, loot.l_blocks_soybean_crop);
-      dim.setBlock(pos, "dec:soybean_crop");
+      player.giveLoot(loot.l_blocks_soybean_crop);
+      dim.setBlock(pos, block_soybean_crop);
       return;
     }
   },
@@ -2136,15 +1964,11 @@ defineBlock({
 });
 
 // ex_blocks/spark_flower_crop.json
-defineBlock({
+export const block_spark_flower_crop = defineBlock({
   creative: false,
   mapColor: "#1A7A3E",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","podzol"]}],
+  ...wildflower,
   id: "spark_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -2162,15 +1986,11 @@ defineBlock({
 });
 
 // ex_blocks/spell_flower_crop.json
-defineBlock({
+export const block_spell_flower_crop = defineBlock({
   creative: false,
   mapColor: "#b18847",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","sand","gravel"]}],
+  ...wildflower,
   id: "spell_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -2191,15 +2011,11 @@ defineBlock({
 });
 
 // ex_blocks/star_flower_crop.json
-defineBlock({
+export const block_star_flower_crop = defineBlock({
   creative: false,
   mapColor: "#fdde33",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["stone","snow","minecraft:grass","dirt","gravel"]}],
+  ...wildflower,
   id: "star_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -2226,15 +2042,11 @@ defineBlock({
 });
 
 // ex_blocks/stick_flower_crop.json
-defineBlock({
+export const block_stick_flower_crop = defineBlock({
   creative: false,
   mapColor: "#dae0ea",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt"]}],
+  ...wildflower,
   id: "stick_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -2252,15 +2064,11 @@ defineBlock({
 });
 
 // ex_blocks/thyme_crop.json
-defineBlock({
+export const block_thyme_crop = defineBlock({
   creative: false,
   mapColor: "#9CDB43",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","podzol"]}],
+  ...wildflower,
   id: "thyme_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -2278,20 +2086,19 @@ defineBlock({
 });
 
 // ex_blocks/trellis.json
-defineBlock({
+export const block_trellis = defineBlock({
   creative: crops,
   mapColor: "#A36FD5",
   lightDampening: 0,
   tags: ["wood"],
-  renderMethod: "alpha_test",
+  opacity: "cutout",
   id: "trellis",
-  bedrockGeometry: "geometry.trellis.bottom",
-  bedrockFullCollision: true,
-  bedrockDefaultExplosion: true,
-  bedrockPlacement: [{ faces: ["up"], blocks: ["farmland", "dec:trellis"] }],
+  preferredTool: "axe",
+  mesh: "trellis.bottom",
+  collision: { from: [0, 0, 0], to: [16, 16, 16] },
   pistonReaction: "destroy",
   redstoneConductor: false,
-  support: { face: "up", blocks: ["minecraft:farmland", "dec:trellis"] },
+  support: { face: "up", blocks: ["minecraft:farmland", "self"] },
   displayName: "种植架",
   texture: "textures/blocks/empty",
   light: 0,
@@ -2309,10 +2116,10 @@ defineBlock({
         is_bottom: true,
       },
       texture: "textures/blocks/empty",
-      bedrockGeometry: "geometry.trellis.bottom",
-      bedrockMaterials: {
-        trellis_bottom: { texture: "textures/blocks/trellis", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      mesh: "trellis.bottom",
+      materials: {
+        trellis_bottom: { texture: "textures/blocks/trellis", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
       collision: {
         from: [2, 0, 2],
@@ -2328,10 +2135,10 @@ defineBlock({
         is_bottom: false,
       },
       texture: "textures/blocks/empty",
-      bedrockGeometry: "geometry.trellis",
-      bedrockMaterials: {
-        trellis_bottom: { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      mesh: "trellis",
+      materials: {
+        trellis_bottom: { texture: "textures/blocks/empty", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
       collision: {
         from: [2, 0, 2],
@@ -2347,10 +2154,10 @@ defineBlock({
         is_top: true,
       },
       texture: "textures/blocks/empty",
-      bedrockMaterials: {
-        trellis: { texture: "textures/blocks/trellis", renderMethod: "alpha_test" },
-        trellis_top: { texture: "textures/blocks/trellis", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        trellis: { texture: "textures/blocks/trellis", opacity: "cutout" },
+        trellis_top: { texture: "textures/blocks/trellis", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
     {
@@ -2358,10 +2165,10 @@ defineBlock({
         is_top: false,
       },
       texture: "textures/blocks/empty",
-      bedrockMaterials: {
-        trellis: { texture: "textures/blocks/trellis", renderMethod: "alpha_test" },
-        trellis_top: { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        trellis: { texture: "textures/blocks/trellis", opacity: "cutout" },
+        trellis_top: { texture: "textures/blocks/empty", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
     {
@@ -2370,10 +2177,10 @@ defineBlock({
         is_bottom: true,
       },
       texture: "textures/blocks/empty",
-      bedrockMaterials: {
-        crop: { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
-        crop_top: { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        crop: { texture: "textures/blocks/empty", opacity: "cutout" },
+        crop_top: { texture: "textures/blocks/empty", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
     {
@@ -2382,10 +2189,10 @@ defineBlock({
         is_top: true,
       },
       texture: "textures/blocks/empty",
-      bedrockMaterials: {
-        crop: { texture: "textures/blocks/trellis_crop_wither", renderMethod: "alpha_test" },
-        crop_top: { texture: "textures/blocks/trellis_crop_wither", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        crop: { texture: "textures/blocks/trellis_crop_wither", opacity: "cutout" },
+        crop_top: { texture: "textures/blocks/trellis_crop_wither", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
     {
@@ -2394,10 +2201,10 @@ defineBlock({
         is_top: false,
       },
       texture: "textures/blocks/empty",
-      bedrockMaterials: {
-        crop: { texture: "textures/blocks/trellis_crop_wither", renderMethod: "alpha_test" },
-        crop_top: { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        crop: { texture: "textures/blocks/trellis_crop_wither", opacity: "cutout" },
+        crop_top: { texture: "textures/blocks/empty", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
     {
@@ -2407,10 +2214,10 @@ defineBlock({
         is_top: true,
       },
       texture: "textures/blocks/empty",
-      bedrockMaterials: {
-        crop: { texture: "textures/blocks/grape_crop_0", renderMethod: "alpha_test" },
-        crop_top: { texture: "textures/blocks/grape_crop_0", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        crop: { texture: "textures/blocks/grape_crop_0", opacity: "cutout" },
+        crop_top: { texture: "textures/blocks/grape_crop_0", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
     {
@@ -2420,10 +2227,10 @@ defineBlock({
         is_top: false,
       },
       texture: "textures/blocks/empty",
-      bedrockMaterials: {
-        crop: { texture: "textures/blocks/grape_crop_0", renderMethod: "alpha_test" },
-        crop_top: { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        crop: { texture: "textures/blocks/grape_crop_0", opacity: "cutout" },
+        crop_top: { texture: "textures/blocks/empty", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
     {
@@ -2433,10 +2240,10 @@ defineBlock({
         is_top: true,
       },
       texture: "textures/blocks/empty",
-      bedrockMaterials: {
-        crop: { texture: "textures/blocks/grape_crop_1", renderMethod: "alpha_test" },
-        crop_top: { texture: "textures/blocks/grape_crop_1", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        crop: { texture: "textures/blocks/grape_crop_1", opacity: "cutout" },
+        crop_top: { texture: "textures/blocks/grape_crop_1", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
     {
@@ -2446,15 +2253,14 @@ defineBlock({
         is_top: false,
       },
       texture: "textures/blocks/empty",
-      bedrockMaterials: {
-        crop: { texture: "textures/blocks/grape_crop_1", renderMethod: "alpha_test" },
-        crop_top: { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        crop: { texture: "textures/blocks/grape_crop_1", opacity: "cutout" },
+        crop_top: { texture: "textures/blocks/empty", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
   ],
-  dropsSelf: false,
-  loot: loot.l_blocks_trellis,
+  dropsSelf: true,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block,
       states = dim.getBlock(pos)?.states;
@@ -2473,7 +2279,7 @@ defineBlock({
       return;
     }
     if (held === "minecraft:shears") {
-      sound(dim, pos, "mob.sheep.shear");
+      sound(dim, pos, vanillaSounds["entity.sheep.shear"]);
       vines(dim, pos, "wither");
       consume(player, held);
       dim.setBlock(pos, block.typeId, { ...states, crop_type: "empty" });
@@ -2489,22 +2295,21 @@ defineBlock({
 });
 
 // ex_blocks/trellis_cover.json
-defineBlock({
+export const block_trellis_cover = defineBlock({
   creative: crops,
   mapColor: "#7A4F29",
   lightDampening: 0,
   tags: ["wood"],
   id: "trellis_cover",
-  renderMethod: "alpha_test",
-  bedrockDefaultExplosion: true,
-  bedrockPlacement: [{ faces: ["side"], blocks: ["dec:trellis"] }],
-  bedrockMaterials: {
-    trellis: { texture: "textures/blocks/trellis", renderMethod: "alpha_test" },
-    "*": { texture: "textures/blocks/trellis", renderMethod: "alpha_test" },
+  preferredTool: "axe",
+  opacity: "cutout",
+  materials: {
+    trellis: { texture: "textures/blocks/trellis", opacity: "cutout" },
+    "*": { texture: "textures/blocks/trellis", opacity: "cutout" },
   },
   pistonReaction: "destroy",
   redstoneConductor: false,
-  support: { face: "side", blocks: ["dec:trellis"] },
+  support: { face: "side", blocks: [block_trellis] },
   displayName: "横向种植架",
   texture: "textures/blocks/trellis",
   model: {
@@ -2531,25 +2336,25 @@ defineBlock({
         crop_type: "empty",
       },
       texture: "textures/blocks/empty",
-      bedrockMaterials: {
-        trellis: { texture: "textures/blocks/trellis", renderMethod: "alpha_test" },
-        crop: { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        trellis: { texture: "textures/blocks/trellis", opacity: "cutout" },
+        crop: { texture: "textures/blocks/empty", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
     // 非空作物先覆盖基础材质，后续排列再补充枯萎或葡萄阶段纹理。
     {
       when: { crop_type: "wither" },
-      bedrockMaterials: {
-        trellis: { texture: "textures/blocks/trellis", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        trellis: { texture: "textures/blocks/trellis", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
     {
       when: { crop_type: "grape" },
-      bedrockMaterials: {
-        trellis: { texture: "textures/blocks/trellis", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        trellis: { texture: "textures/blocks/trellis", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
     {
@@ -2557,10 +2362,10 @@ defineBlock({
         crop_type: "wither",
       },
       texture: "textures/blocks/empty",
-      bedrockMaterials: {
-        trellis: { texture: "textures/blocks/trellis", renderMethod: "alpha_test" },
-        crop: { texture: "textures/blocks/trellis_crop_wither", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        trellis: { texture: "textures/blocks/trellis", opacity: "cutout" },
+        crop: { texture: "textures/blocks/trellis_crop_wither", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
     {
@@ -2569,10 +2374,10 @@ defineBlock({
         growth_stage: 0,
       },
       texture: "textures/blocks/empty",
-      bedrockMaterials: {
-        crop: { texture: "textures/blocks/grape_crop_0", renderMethod: "alpha_test" },
-        trellis: { texture: "textures/blocks/trellis", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        crop: { texture: "textures/blocks/grape_crop_0", opacity: "cutout" },
+        trellis: { texture: "textures/blocks/trellis", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
     {
@@ -2581,15 +2386,14 @@ defineBlock({
         growth_stage: 1,
       },
       texture: "textures/blocks/empty",
-      bedrockMaterials: {
-        crop: { texture: "textures/blocks/grape_crop_1", renderMethod: "alpha_test" },
-        trellis: { texture: "textures/blocks/trellis", renderMethod: "alpha_test" },
-        "*": { texture: "textures/blocks/empty", renderMethod: "alpha_test" },
+      materials: {
+        crop: { texture: "textures/blocks/grape_crop_1", opacity: "cutout" },
+        trellis: { texture: "textures/blocks/trellis", opacity: "cutout" },
+        "*": { texture: "textures/blocks/empty", opacity: "cutout" },
       },
     },
   ],
-  dropsSelf: false,
-  loot: loot.l_blocks_trellis_cover,
+  dropsSelf: true,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block,
       states = dim.getBlock(pos)?.states;
@@ -2613,15 +2417,11 @@ defineBlock({
 });
 
 // ex_blocks/wither_cone_crop.json
-defineBlock({
+export const block_wither_cone_crop = defineBlock({
   creative: false,
   mapColor: "#6a393d",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","sand","gravel"]}],
+  ...wildflower,
   id: "wither_cone_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -2642,15 +2442,11 @@ defineBlock({
 });
 
 // ex_blocks/yellow_butterfly_flower_crop.json
-defineBlock({
+export const block_yellow_butterfly_flower_crop = defineBlock({
   creative: false,
   mapColor: "#ca8416",
   lightDampening: 0,
-  renderMethod: "alpha_test",
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockDefaultExplosion: true,
-  bedrockDefaultLight: true,
-  bedrockPlacement: [{"faces":["up"],"blocks":["minecraft:grass","dirt","sand","gravel"]}],
+  ...wildflower,
   id: "yellow_butterfly_flower_crop",
   pistonReaction: "destroy",
   redstoneConductor: false,

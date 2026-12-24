@@ -3,13 +3,11 @@ import { excavate } from "../../terrain.mts";
 import { destroy_staffs } from "../../creative.mts";
 
 // ex_items/destroy_staff.json
-defineItem({
+export const item_destroy_staff = defineItem({
   creative: destroy_staffs,
   stackedByData: false,
-  bedrockDamage: 5,
   durabilityDamageChance: "default",
-  bedrockToolDefaults: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "destroy_staff",
   displayName: "破坏神杖",
   texture: "textures/items/destroy_staff",
@@ -46,13 +44,11 @@ defineItem({
 });
 
 // ex_items/god_of_destroy.json
-defineItem({
+export const item_god_of_destroy = defineItem({
   creative: destroy_staffs,
   stackedByData: false,
-  bedrockDamage: 6,
   durabilityDamageChance: "default",
-  bedrockToolDefaults: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "god_of_destroy",
   displayName: "破坏之神",
   texture: "textures/items/god_of_destroy",

@@ -1,11 +1,17 @@
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
+import { brewingItems } from "../brewing-ids.mts";
+import {
+  block_christmas_gift_block,
+  block_small_stone_block_entity,
+} from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { sound, place, consume } from "../../player.mts";
-import { reward, readPage } from "../../rewards.mts";
+import { readPage } from "../../rewards.mts";
 import { decorations } from "../../creative.mts";
-import * as loot from "../../generated/loot.mts";
+import * as loot from "../../loot/index.mts";
 
 // ex_items/bat_wing.json
-defineItem({
+export const item_bat_wing = defineItem({
   creative: decorations,
   id: "bat_wing",
   displayName: "残缺蝙蝠翅",
@@ -14,7 +20,7 @@ defineItem({
 });
 
 // ex_items/blue_gem_debris.json
-defineItem({
+export const item_blue_gem_debris = defineItem({
   creative: decorations,
   id: "blue_gem_debris",
   displayName: "蓝宝石碎片",
@@ -23,23 +29,23 @@ defineItem({
 });
 
 // ex_items/christmas_gift_block.json
-defineItem({
+export const item_christmas_gift = defineItem({
   creative: decorations,
-  blockPlacer: "dec:christmas_gift_block",
+  blockPlacer: block_christmas_gift_block,
   id: "christmas_gift",
   displayName: "圣诞礼物",
   texture: "textures/items/christmas_gift",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
-    place(self, player, block, "dec:christmas_gift_block", []);
+    place(self, player, block, { block: block_christmas_gift_block }, []);
   },
 });
 
 // ex_items/christmas_sock.json
-defineItem({
+export const item_christmas_sock = defineItem({
   creative: decorations,
   stackedByData: true,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "christmas_sock",
   cooldownCategory: "christmas_sock",
   displayName: "圣诞袜",
@@ -47,14 +53,14 @@ defineItem({
   maxStackSize: 64,
   cooldown: 60,
   onUse(self, player) {
-    reward(player, loot.l_items_christmas_sock);
+    player.giveLoot(loot.l_items_christmas_sock);
     consume(player, self.typeId);
-    sound(player.dimension, player.position, "vault.insert_item");
+    sound(player.dimension, player.position, vanillaSounds["block.vault.insert_item"]);
   },
 });
 
 // ex_items/cob.json
-defineItem({
+export const item_cob = defineItem({
   creative: decorations,
   id: "cob",
   compostChance: 0.3,
@@ -64,7 +70,7 @@ defineItem({
 });
 
 // ex_items/complete_bat_wing.json
-defineItem({
+export const item_complete_bat_wing = defineItem({
   creative: decorations,
   id: "complete_bat_wing",
   displayName: "完整蝙蝠翅",
@@ -73,7 +79,7 @@ defineItem({
 });
 
 // ex_items/dark_debris.json
-defineItem({
+export const item_dark_debris = defineItem({
   creative: decorations,
   id: "dark_debris",
   displayName: "暗夜碎片",
@@ -82,10 +88,10 @@ defineItem({
 });
 
 // ex_items/drift_bottle.json
-defineItem({
+export const item_drift_bottle = defineItem({
   creative: decorations,
   stackedByData: false,
-  use: { animation: "eat", bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
   id: "drift_bottle",
   glint: true,
   cooldownCategory: "drift_bottle",
@@ -106,7 +112,7 @@ defineItem({
 });
 
 // ex_items/empty_totem.json
-defineItem({
+export const item_empty_totem = defineItem({
   creative: decorations,
   id: "empty_totem",
   displayName: "空图腾",
@@ -115,7 +121,7 @@ defineItem({
 });
 
 // ex_items/ender_bone.json
-defineItem({
+export const item_ender_bone = defineItem({
   creative: decorations,
   id: "ender_bone",
   displayName: "末影骨",
@@ -124,7 +130,7 @@ defineItem({
 });
 
 // ex_items/ender_breath.json
-defineItem({
+export const item_ender_breath = defineItem({
   creative: decorations,
   id: "ender_breath",
   displayName: "末影之息",
@@ -133,7 +139,7 @@ defineItem({
 });
 
 // ex_items/ender_core.json
-defineItem({
+export const item_ender_core = defineItem({
   creative: decorations,
   id: "ender_core",
   displayName: "末影核心",
@@ -142,7 +148,7 @@ defineItem({
 });
 
 // ex_items/ender_powder.json
-defineItem({
+export const item_ender_powder = defineItem({
   creative: decorations,
   id: "ender_powder",
   displayName: "末影粉末",
@@ -151,7 +157,7 @@ defineItem({
 });
 
 // ex_items/ender_stone.json
-defineItem({
+export const item_ender_stone = defineItem({
   creative: decorations,
   id: "ender_stone",
   displayName: "末影石",
@@ -160,7 +166,7 @@ defineItem({
 });
 
 // ex_items/ender_substance.json
-defineItem({
+export const item_ender_substance = defineItem({
   creative: decorations,
   id: "ender_substance",
   displayName: "潜影物质",
@@ -169,7 +175,7 @@ defineItem({
 });
 
 // ex_items/enriched_uranium.json
-defineItem({
+export const item_enriched_uranium = defineItem({
   creative: decorations,
   id: "enriched_uranium",
   displayName: "浓缩铀",
@@ -178,7 +184,7 @@ defineItem({
 });
 
 // ex_items/eye_of_nature.json
-defineItem({
+export const item_eye_of_nature = defineItem({
   creative: decorations,
   id: "eye_of_nature",
   displayName: "自然之眼",
@@ -187,7 +193,7 @@ defineItem({
 });
 
 // ex_items/flower_essence.json
-defineItem({
+export const item_flower_essence = defineItem({
   creative: decorations,
   id: "flower_essence",
   displayName: "花之精华",
@@ -196,7 +202,7 @@ defineItem({
 });
 
 // ex_items/frozen_power_debris.json
-defineItem({
+export const item_frozen_power_debris = defineItem({
   creative: decorations,
   id: "frozen_power_debris",
   displayName: "冰霜能量碎片",
@@ -205,7 +211,7 @@ defineItem({
 });
 
 // ex_items/ghost_essence.json
-defineItem({
+export const item_ghost_essence = defineItem({
   creative: decorations,
   id: "ghost_essence",
   displayName: "幽魂精华",
@@ -214,7 +220,7 @@ defineItem({
 });
 
 // ex_items/gold_yuanbao.json
-defineItem({
+export const item_gold_yuanbao = defineItem({
   creative: decorations,
   id: "gold_yuanbao",
   displayName: "金元宝",
@@ -223,7 +229,7 @@ defineItem({
 });
 
 // ex_items/golden_fence.json
-defineItem({
+export const item_golden_fence = defineItem({
   creative: decorations,
   use: { animation: "eat" },
   id: "golden_fence",
@@ -233,7 +239,7 @@ defineItem({
 });
 
 // ex_items/health_stone.json
-defineItem({
+export const item_health_stone = defineItem({
   creative: decorations,
   id: "health_stone",
   displayName: "生命石",
@@ -242,7 +248,7 @@ defineItem({
 });
 
 // ex_items/hemp_rope.json
-defineItem({
+export const item_hemp_rope = defineItem({
   creative: decorations,
   id: "hemp_rope",
   displayName: "麻绳",
@@ -251,7 +257,7 @@ defineItem({
 });
 
 // ex_items/high_concentration_uranium.json
-defineItem({
+export const item_high_concentration_uranium = defineItem({
   creative: decorations,
   id: "high_concentration_uranium",
   displayName: "高纯度铀",
@@ -260,7 +266,7 @@ defineItem({
 });
 
 // ex_items/ice_heart.json
-defineItem({
+export const item_ice_heart = defineItem({
   creative: decorations,
   id: "ice_heart",
   displayName: "冰冻之心",
@@ -269,7 +275,7 @@ defineItem({
 });
 
 // ex_items/iron_key.json
-defineItem({
+export const item_iron_key = defineItem({
   creative: decorations,
   id: "iron_key",
   glint: false,
@@ -279,7 +285,7 @@ defineItem({
 });
 
 // ex_items/lava_essence.json
-defineItem({
+export const item_lava_essence = defineItem({
   creative: decorations,
   id: "lava_essence",
   displayName: "岩浆精华",
@@ -288,7 +294,7 @@ defineItem({
 });
 
 // ex_items/lightning_stone.json
-defineItem({
+export const item_lightning_stone = defineItem({
   creative: decorations,
   id: "lightning_stone",
   displayName: "雷电石",
@@ -297,7 +303,7 @@ defineItem({
 });
 
 // ex_items/magic_article.json
-defineItem({
+export const item_magic_article = defineItem({
   creative: decorations,
   id: "magic_article",
   glint: true,
@@ -307,10 +313,10 @@ defineItem({
 });
 
 // ex_items/magic_mask_bag.json
-defineItem({
+export const item_magic_mask_bag = defineItem({
   creative: decorations,
   stackedByData: true,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "magic_mask_bag",
   cooldownCategory: "magic_mask_bag",
   displayName: "魔法面具袋",
@@ -318,14 +324,14 @@ defineItem({
   maxStackSize: 64,
   cooldown: 60,
   onUse(self, player) {
-    reward(player, loot.l_template_mask);
+    player.giveLoot(loot.l_template_mask);
     consume(player, self.typeId);
-    sound(player.dimension, player.position, "vault.insert_item");
+    sound(player.dimension, player.position, vanillaSounds["block.vault.insert_item"]);
   },
 });
 
 // ex_items/magic_powder.json
-defineItem({
+export const item_magic_powder = defineItem({
   creative: decorations,
   id: "magic_powder",
   displayName: "魔法粉末",
@@ -334,7 +340,7 @@ defineItem({
 });
 
 // ex_items/mysterious_key_debris.json
-defineItem({
+export const item_mysterious_key_debris = defineItem({
   creative: decorations,
   id: "mysterious_key_debris",
   displayName: "神秘钥匙碎片",
@@ -343,7 +349,7 @@ defineItem({
 });
 
 // ex_items/old_book.json
-defineItem({
+export const item_old_book = defineItem({
   creative: decorations,
   stackedByData: false,
   id: "old_book",
@@ -355,7 +361,7 @@ defineItem({
 });
 
 // ex_items/patterned_vase_red.json
-defineItem({
+export const item_patterned_vase_red = defineItem({
   creative: decorations,
   use: { animation: "eat" },
   id: "patterned_vase_red",
@@ -365,7 +371,7 @@ defineItem({
 });
 
 // ex_items/poison_gland.json
-defineItem({
+export const item_poison_gland = defineItem({
   creative: decorations,
   id: "poison_gland",
   displayName: "剧毒腺体",
@@ -386,7 +392,7 @@ defineItem({
 });
 
 // ex_items/pollution_algae.json
-defineItem({
+export const item_pollution_algae = defineItem({
   creative: decorations,
   id: "pollution_algae",
   displayName: "污染海藻",
@@ -415,7 +421,7 @@ defineItem({
 });
 
 // ex_items/pulse_stone.json
-defineItem({
+export const item_pulse_stone = defineItem({
   creative: decorations,
   stackedByData: false,
   id: "pulse_stone",
@@ -425,10 +431,10 @@ defineItem({
 });
 
 // ex_items/red_bag.json
-defineItem({
+export const item_red_bag = defineItem({
   creative: decorations,
   stackedByData: true,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "red_bag",
   cooldownCategory: "red_bag",
   displayName: "红包",
@@ -436,14 +442,14 @@ defineItem({
   maxStackSize: 64,
   cooldown: 60,
   onUse(self, player) {
-    reward(player, loot.l_items_red_bag);
+    player.giveLoot(loot.l_items_red_bag);
     consume(player, self.typeId);
-    sound(player.dimension, player.position, "vault.insert_item");
+    sound(player.dimension, player.position, vanillaSounds["block.vault.insert_item"]);
   },
 });
 
 // ex_items/red_gem_debris.json
-defineItem({
+export const item_red_gem_debris = defineItem({
   creative: decorations,
   use: { animation: "eat" },
   id: "red_gem_debris",
@@ -453,7 +459,7 @@ defineItem({
 });
 
 // ex_items/rough_steel.json
-defineItem({
+export const item_rough_steel = defineItem({
   creative: decorations,
   id: "rough_steel",
   displayName: "粗制钢料",
@@ -462,16 +468,16 @@ defineItem({
 });
 
 // ex_items/shell.json
-defineItem({
+export const item_shell = defineItem({
   creative: decorations,
-  id: "shell",
+  id: brewingItems.shell,
   displayName: "贝壳",
   texture: "textures/items/shell",
   maxStackSize: 64,
 });
 
 // ex_items/sliver_yuanbao.json
-defineItem({
+export const item_sliver_yuanbao = defineItem({
   creative: decorations,
   id: "sliver_yuanbao",
   displayName: "银元宝",
@@ -480,22 +486,22 @@ defineItem({
 });
 
 // ex_items/small_stone.json
-defineItem({
+export const item_small_stone = defineItem({
   creative: decorations,
   stackedByData: true,
-  blockPlacer: "dec:small_stone_block_entity",
+  blockPlacer: block_small_stone_block_entity,
   id: "small_stone",
   displayName: "小石子",
   texture: "textures/items/small_stone",
   maxStackSize: 64,
   allowOffhand: true,
   onUseOnBlock(self, player, { block }) {
-    place(self, player, block, "dec:small_stone_block_entity", []);
+    place(self, player, block, { block: block_small_stone_block_entity }, []);
   },
 });
 
 // ex_items/soul.json
-defineItem({
+export const item_soul = defineItem({
   creative: decorations,
   id: "soul",
   displayName: "灵魂",
@@ -504,16 +510,16 @@ defineItem({
 });
 
 // ex_items/spiral_shell.json
-defineItem({
+export const item_spiral_shell = defineItem({
   creative: decorations,
-  id: "spiral_shell",
+  id: brewingItems.spiral_shell,
   displayName: "螺蛳",
   texture: "textures/items/spiral_shell",
   maxStackSize: 64,
 });
 
 // ex_items/star_debris.json
-defineItem({
+export const item_star_debris = defineItem({
   creative: decorations,
   id: "star_debris",
   fuelTicks: 1600,
@@ -523,7 +529,7 @@ defineItem({
 });
 
 // ex_items/straw_rope.json
-defineItem({
+export const item_straw_rope = defineItem({
   creative: decorations,
   id: "straw_rope",
   displayName: "草绳",
@@ -532,7 +538,7 @@ defineItem({
 });
 
 // ex_items/stream_stone.json
-defineItem({
+export const item_stream_stone = defineItem({
   creative: decorations,
   id: "stream_stone",
   displayName: "溪流石",
@@ -541,7 +547,7 @@ defineItem({
 });
 
 // ex_items/sun_stone.json
-defineItem({
+export const item_sun_stone = defineItem({
   creative: decorations,
   id: "sun_stone",
   displayName: "日光石",
@@ -550,10 +556,10 @@ defineItem({
 });
 
 // ex_items/unknow_book.json
-defineItem({
+export const item_unknow_book = defineItem({
   creative: decorations,
   stackedByData: false,
-  use: { animation: "eat", bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
   id: "unknow_book",
   glint: true,
   fuelTicks: 200,
@@ -598,7 +604,7 @@ defineItem({
 });
 
 // ex_items/uranium.json
-defineItem({
+export const item_uranium = defineItem({
   creative: decorations,
   id: "uranium",
   displayName: "铀",
@@ -607,7 +613,7 @@ defineItem({
 });
 
 // ex_items/waste.json
-defineItem({
+export const item_waste = defineItem({
   creative: decorations,
   id: "waste",
   displayName: "废料",
@@ -616,7 +622,7 @@ defineItem({
 });
 
 // ex_items/wine_glass.json
-defineItem({
+export const item_wine_glass = defineItem({
   creative: decorations,
   id: "wine_glass",
   displayName: "酒杯",
@@ -625,7 +631,7 @@ defineItem({
 });
 
 // ex_items/wither_substance.json
-defineItem({
+export const item_wither_substance = defineItem({
   creative: decorations,
   id: "wither_substance",
   displayName: "凋零物质",

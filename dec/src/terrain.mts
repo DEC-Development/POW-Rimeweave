@@ -1,3 +1,6 @@
+import {
+  block_dirt_ghost_block,
+} from "./content.mts";
 import { vec } from "@dec-development/rimeweave/runtime";
 import type { Dimension, Vector3 } from "@dec-development/rimeweave/runtime";
 
@@ -66,6 +69,6 @@ export function wall(dim: Dimension, pos: Vector3, adventure: boolean) {
           const at = grid(vec.add(pos, delta)),
             block = dim.getBlock(at);
           if (block && filters.some((name) => matches(block.typeId, name)))
-            dim.setBlock(at, "dec:dirt_ghost_block");
+            dim.setBlock(at, block_dirt_ghost_block);
         }
 }

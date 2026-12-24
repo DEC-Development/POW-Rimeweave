@@ -1,3 +1,10 @@
+import { block_lurk_end_stone } from "./construction.mts";
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
+import {
+  block_lurk_mushroom,
+  entity_nuke,
+} from "../content.mts";
+import { wildflower } from "./plants.mts";
 import { defineBlock } from "@dec-development/rimeweave/block";
 import { world, vec } from "@dec-development/rimeweave/runtime";
 import { sound, particle, consume } from "../player.mts";
@@ -5,16 +12,17 @@ import { destroy } from "../terrain.mts";
 import { spreadFlesh } from "../blocks/growth.mts";
 import { mining, cage } from "../blocks/area.mts";
 import { devices } from "../creative.mts";
-import * as loot from "../generated/loot.mts";
+import * as loot from "../loot/index.mts";
 
 // ex_blocks/ash_cage.json
-defineBlock({
+export const block_ash_cage = defineBlock({
   creative: devices,
   mapColor: "#BBDBFF",
   lightDampening: 15,
   tags: ["stone"],
-  renderMethod: "alpha_test",
+  opacity: "cutout",
   id: "ash_cage",
+  preferredTool: "pickaxe",
   friction: 0.45,
   redstoneConductor: true,
   displayName: "灰烬牢笼",
@@ -33,11 +41,11 @@ defineBlock({
 });
 
 // ex_blocks/broken_dirt.json
-defineBlock({
+export const block_broken_dirt = defineBlock({
   creative: devices,
   mapColor: "#8E6045",
   lightDampening: 15,
-  renderMethod: "alpha_test",
+  opacity: "cutout",
   id: "broken_dirt",
   redstoneConductor: true,
   displayName: "破碎土",
@@ -49,13 +57,14 @@ defineBlock({
 });
 
 // ex_blocks/cave_crate.json
-defineBlock({
+export const block_cave_crate = defineBlock({
   creative: devices,
   mapColor: "#6E6B66",
   lightDampening: 15,
   tags: ["wood"],
   id: "cave_crate",
-  bedrockVariantMaterialsOnly: true,
+  preferredTool: "pickaxe",
+  materials: "variants",
   redstoneConductor: true,
   displayName: "洞穴板条箱",
   texture: "textures/blocks/cave_crate_locked",
@@ -71,14 +80,14 @@ defineBlock({
         is_unlocked: 0,
       },
       texture: "textures/blocks/cave_crate_locked",
-      bedrockDrop: "none",
+      drop: "none",
     },
     {
       when: {
         is_unlocked: 1,
       },
       texture: "textures/blocks/cave_crate",
-      bedrockDrop: "block",
+      drop: "block",
     },
   ],
   // 只有解锁状态掉落内容物。
@@ -91,7 +100,7 @@ defineBlock({
     const stack = player.equipment.get("mainhand");
     const held = stack?.typeId.split(":").at(-1);
     if (states.is_unlocked === 0 && held === "iron_key") {
-      sound(dim, pos, "random.anvil_land");
+      sound(dim, pos, vanillaSounds["block.anvil.land"]);
       particle(dim, pos, "minecraft:critical_hit_emitter");
       if (stack) consume(player, stack.typeId);
       dim.setBlock(pos, block.typeId, { ...states, is_unlocked: 1 });
@@ -101,13 +110,14 @@ defineBlock({
 });
 
 // ex_blocks/crate.json
-defineBlock({
+export const block_crate = defineBlock({
   creative: devices,
   mapColor: "#C29D62",
   lightDampening: 15,
   tags: ["wood"],
   id: "crate",
-  bedrockVariantMaterialsOnly: true,
+  preferredTool: "axe",
+  materials: "variants",
   redstoneConductor: true,
   displayName: "板条箱",
   texture: "textures/blocks/crate_locked",
@@ -123,14 +133,14 @@ defineBlock({
         is_unlocked: 0,
       },
       texture: "textures/blocks/crate_locked",
-      bedrockDrop: "none",
+      drop: "none",
     },
     {
       when: {
         is_unlocked: 1,
       },
       texture: "textures/blocks/crate",
-      bedrockDrop: "block",
+      drop: "block",
     },
   ],
   // 只有解锁状态掉落内容物。
@@ -143,7 +153,7 @@ defineBlock({
     const stack = player.equipment.get("mainhand");
     const held = stack?.typeId.split(":").at(-1);
     if (states.is_unlocked === 0 && held === "iron_key") {
-      sound(dim, pos, "random.anvil_land");
+      sound(dim, pos, vanillaSounds["block.anvil.land"]);
       particle(dim, pos, "minecraft:critical_hit_emitter");
       if (stack) consume(player, stack.typeId);
       dim.setBlock(pos, block.typeId, { ...states, is_unlocked: 1 });
@@ -153,11 +163,11 @@ defineBlock({
 });
 
 // ex_blocks/dirt_ghost_block.json
-defineBlock({
+export const block_dirt_ghost_block = defineBlock({
   creative: devices,
   mapColor: "#704527",
   lightDampening: 0,
-  renderMethod: "blend",
+  opacity: "translucent",
   id: "dirt_ghost_block",
   redstoneConductor: false,
   displayName: "幽魂土块",
@@ -171,18 +181,19 @@ defineBlock({
   loot: loot.l_empty,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
-    sound(dim, pos, "dig.gravel");
+    sound(dim, pos, vanillaSounds["block.gravel.break"]);
     destroy(dim, pos);
   },
 });
 
 // ex_blocks/eye_of_nature_log.json
-defineBlock({
+export const block_eye_of_nature_log = defineBlock({
   creative: devices,
   mapColor: "#4C3D26",
   lightDampening: 15,
-  renderMethod: "alpha_test",
+  opacity: "cutout",
   id: "eye_of_nature_log",
+  preferredTool: "axe",
   redstoneConductor: true,
   displayName: "自然之眼木",
   texture: "textures/blocks/eye_of_nature_log",
@@ -208,11 +219,11 @@ defineBlock({
 });
 
 // ex_blocks/flesh_block.json
-defineBlock({
+export const block_flesh_block = defineBlock({
   creative: devices,
   mapColor: "#A2FFFF",
   lightDampening: 15,
-  renderMethod: "alpha_test",
+  opacity: "cutout",
   id: "flesh_block",
   redstoneConductor: true,
   displayName: "肉块",
@@ -261,11 +272,11 @@ defineBlock({
 });
 
 // ex_blocks/flower_ghost_block.json
-defineBlock({
+export const block_flower_ghost_block = defineBlock({
   creative: devices,
   mapColor: "#1C92D6",
   lightDampening: 0,
-  renderMethod: "blend",
+  opacity: "translucent",
   id: "flower_ghost_block",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -286,14 +297,15 @@ defineBlock({
 });
 
 // ex_blocks/flowing_block.json
-defineBlock({
+export const block_flowing_block = defineBlock({
   creative: devices,
   mapColor: "#130672",
   lightDampening: 15,
   tags: ["stone"],
   id: "flowing_block",
+  preferredTool: "pickaxe",
   // 各能量阶段只改变侧面纹理和亮度，顶面、底面保持一致。
-  bedrockVariantMaterialsOnly: true,
+  materials: "variants",
   redstoneConductor: true,
   displayName: "流动块",
   texture: "textures/blocks/flowing_block_side_0",
@@ -310,7 +322,7 @@ defineBlock({
       },
       texture: "textures/blocks/flowing_block_side_0",
       light: 0,
-      bedrockMaterials: {
+      materials: {
         north: "sides", south: "sides", east: "sides", west: "sides",
         sides: { texture: "textures/blocks/flowing_block_side_0" },
         up: { texture: "textures/blocks/flowing_block_up" },
@@ -323,7 +335,7 @@ defineBlock({
       },
       texture: "textures/blocks/flowing_block_side_1",
       light: 2,
-      bedrockMaterials: {
+      materials: {
         north: "sides", south: "sides", east: "sides", west: "sides",
         sides: { texture: "textures/blocks/flowing_block_side_1" },
         up: { texture: "textures/blocks/flowing_block_up" },
@@ -336,7 +348,7 @@ defineBlock({
       },
       texture: "textures/blocks/flowing_block_side_2",
       light: 4,
-      bedrockMaterials: {
+      materials: {
         north: "sides", south: "sides", east: "sides", west: "sides",
         sides: { texture: "textures/blocks/flowing_block_side_2" },
         up: { texture: "textures/blocks/flowing_block_up" },
@@ -349,7 +361,7 @@ defineBlock({
       },
       texture: "textures/blocks/flowing_block_side_3",
       light: 6,
-      bedrockMaterials: {
+      materials: {
         north: "sides", south: "sides", east: "sides", west: "sides",
         sides: { texture: "textures/blocks/flowing_block_side_3" },
         up: { texture: "textures/blocks/flowing_block_up" },
@@ -362,7 +374,7 @@ defineBlock({
       },
       texture: "textures/blocks/flowing_block_side_4",
       light: 8,
-      bedrockMaterials: {
+      materials: {
         north: "sides", south: "sides", east: "sides", west: "sides",
         sides: { texture: "textures/blocks/flowing_block_side_4" },
         up: { texture: "textures/blocks/flowing_block_up" },
@@ -370,8 +382,7 @@ defineBlock({
       },
     },
   ],
-  dropsSelf: false,
-  loot: loot.l_blocks_flowing_block,
+  dropsSelf: true,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
@@ -379,7 +390,7 @@ defineBlock({
     const stack = player.equipment.get("mainhand");
     const held = stack?.typeId.split(":").at(-1);
     if ([0, 1, 2, 3].includes(Number(states.energy)) && held === "magic_article") {
-      sound(dim, pos, "conduit.activate");
+      sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       if (stack) consume(player, stack.typeId);
       dim.setBlock(pos, block.typeId, {
         ...states,
@@ -391,13 +402,14 @@ defineBlock({
 });
 
 // ex_blocks/frozen_cage.json
-defineBlock({
+export const block_frozen_cage = defineBlock({
   creative: devices,
   mapColor: "#BBDBFF",
   lightDampening: 15,
   tags: ["stone"],
-  renderMethod: "alpha_test",
+  opacity: "cutout",
   id: "frozen_cage",
+  preferredTool: "pickaxe",
   friction: 0.45,
   redstoneConductor: true,
   displayName: "极寒牢笼",
@@ -416,13 +428,14 @@ defineBlock({
 });
 
 // ex_blocks/frozen_crate.json
-defineBlock({
+export const block_frozen_crate = defineBlock({
   creative: devices,
   mapColor: "#FFFFFF",
   lightDampening: 15,
   tags: ["wood"],
   id: "frozen_crate",
-  bedrockVariantMaterialsOnly: true,
+  preferredTool: "axe",
+  materials: "variants",
   redstoneConductor: true,
   displayName: "冰冻板条箱",
   texture: "textures/blocks/frozen_crate_locked",
@@ -438,8 +451,8 @@ defineBlock({
         is_unlocked: 0,
       },
       texture: "textures/blocks/frozen_crate_locked",
-      bedrockDrop: "none",
-      bedrockMaterials: {
+      drop: "none",
+      materials: {
         north: "sides", south: "sides", east: "sides", west: "sides",
         sides: { texture: "textures/blocks/frozen_crate_locked" },
         up: { texture: "textures/blocks/frozen_crate_up" },
@@ -451,8 +464,8 @@ defineBlock({
         is_unlocked: 1,
       },
       texture: "textures/blocks/frozen_crate",
-      bedrockDrop: "block",
-      bedrockMaterials: {
+      drop: "block",
+      materials: {
         north: "sides", south: "sides", east: "sides", west: "sides",
         sides: { texture: "textures/blocks/frozen_crate" },
         up: { texture: "textures/blocks/frozen_crate_up" },
@@ -470,7 +483,7 @@ defineBlock({
     const stack = player.equipment.get("mainhand");
     const held = stack?.typeId.split(":").at(-1);
     if (states.is_unlocked === 0 && held === "iron_key") {
-      sound(dim, pos, "random.anvil_land");
+      sound(dim, pos, vanillaSounds["block.anvil.land"]);
       particle(dim, pos, "minecraft:critical_hit_emitter");
       if (stack) consume(player, stack.typeId);
       dim.setBlock(pos, block.typeId, { ...states, is_unlocked: 1 });
@@ -480,12 +493,13 @@ defineBlock({
 });
 
 // ex_blocks/ghost_ice.json
-defineBlock({
+export const block_ghost_ice = defineBlock({
   creative: devices,
   mapColor: "#99C1FF",
   lightDampening: 0,
-  renderMethod: "blend",
+  opacity: "translucent",
   id: "ghost_ice",
+  preferredTool: "pickaxe",
   pistonReaction: "destroy",
   redstoneConductor: false,
   displayName: "幽魂冰",
@@ -504,11 +518,11 @@ defineBlock({
 });
 
 // ex_blocks/ice_rope_block.json
-defineBlock({
+export const block_ice_rope_block = defineBlock({
   creative: devices,
   mapColor: "#500B28",
   lightDampening: 7,
-  renderMethod: "blend",
+  opacity: "translucent",
   id: "ice_rope_block",
   redstoneConductor: true,
   displayName: "冰绳块",
@@ -573,12 +587,12 @@ defineBlock({
 });
 
 // ex_blocks/item_picker.json
-defineBlock({
+export const block_item_picker = defineBlock({
   creative: devices,
   mapColor: "#858585",
   lightDampening: 15,
   tags: ["stone"],
-  bedrockMaterials: {
+  materials: {
     "north": "sides",
     "south": "sides",
     "east": "sides",
@@ -588,14 +602,14 @@ defineBlock({
     "down": { texture: "textures/blocks/item_picker_down" },
   },
   id: "item_picker",
+  preferredTool: "pickaxe",
   redstoneConductor: true,
   displayName: "物品捡拾机",
   texture: "textures/blocks/item_picker_side",
   light: 0,
   destroyTime: 3,
   explosionResistance: 10,
-  dropsSelf: false,
-  loot: loot.l_blocks_item_picker,
+  dropsSelf: true,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const stack = player.equipment.get("mainhand");
@@ -609,18 +623,16 @@ defineBlock({
 });
 
 // ex_blocks/lurk_mushroom_lit.json
-defineBlock({
+export const block_lurk_mushroom_lit = defineBlock({
   creative: devices,
   mapColor: "#00847D",
   lightDampening: 0,
-  renderMethod: "alpha_test",
+  opacity: "cutout",
   id: "lurk_mushroom_lit",
-  bedrockDefaultExplosion: true,
-  bedrockGeometry: "geometry.crop.sparse.on_dirt",
-  bedrockPlacement: [{ faces: ["up"], blocks: ["end_stone", "dec:lurk_end_stone"] }],
+  ...wildflower,
   pistonReaction: "destroy",
   redstoneConductor: false,
-  support: { face: "up", blocks: ["minecraft:end_stone", "dec:lurk_end_stone"] },
+  support: { face: "up", blocks: ["minecraft:end_stone", block_lurk_end_stone] },
   displayName: "发光的潜影蘑菇",
   texture: "textures/blocks/lurk_mushroom_lit",
   light: 6,
@@ -636,17 +648,18 @@ defineBlock({
   loot: loot.l_blocks_lurk_mushroom,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
-    dim.setBlock(pos, "dec:lurk_mushroom");
+    dim.setBlock(pos, block_lurk_mushroom);
   },
 });
 
 // ex_blocks/mine.json
-defineBlock({
+export const block_mine = defineBlock({
   creative: devices,
   mapColor: "#8E6045",
   lightDampening: 15,
   id: "mine",
-  bedrockMaterials: {
+  preferredTool: "pickaxe",
+  materials: {
     north: "sides", south: "sides", east: "sides", west: "sides",
     sides: { texture: "textures/blocks/mine" },
     up: { texture: "textures/blocks/mine_top" },
@@ -663,12 +676,12 @@ defineBlock({
 });
 
 // ex_blocks/mining_machine.json
-defineBlock({
+export const block_mining_machine = defineBlock({
   creative: devices,
   mapColor: "#3C3B3B",
   lightDampening: 15,
   tags: ["stone"],
-  bedrockMaterials: {
+  materials: {
     "north": "sides",
     "south": "sides",
     "east": "sides",
@@ -678,14 +691,14 @@ defineBlock({
     "down": { texture: "textures/blocks/mining_machine_down" },
   },
   id: "mining_machine",
+  preferredTool: "pickaxe",
   redstoneConductor: true,
   displayName: "挖掘机器",
   texture: "textures/blocks/mining_machine_side",
   light: 0,
   destroyTime: 3,
   explosionResistance: 10,
-  dropsSelf: false,
-  loot: loot.l_blocks_mining_machine,
+  dropsSelf: true,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const stack = player.equipment.get("mainhand");
@@ -699,13 +712,14 @@ defineBlock({
 });
 
 // ex_blocks/monitor_activated.json
-defineBlock({
+export const block_monitor_activated = defineBlock({
   creative: devices,
   mapColor: "#27C3C2",
   lightDampening: 15,
   tags: ["wood"],
   id: "monitor_activated",
-  bedrockMaterials: {
+  preferredTool: "axe",
+  materials: {
     north: "sides", south: "sides", east: "sides", west: "sides",
     sides: { texture: "textures/blocks/monitor_activated" },
     up: { texture: "textures/blocks/lurk_log_up" },
@@ -730,11 +744,11 @@ defineBlock({
 });
 
 // ex_blocks/nightmare_block.json
-defineBlock({
+export const block_nightmare_block = defineBlock({
   creative: devices,
   mapColor: "#000000",
   lightDampening: 0,
-  renderMethod: "blend",
+  opacity: "translucent",
   id: "nightmare_block",
   redstoneConductor: false,
   displayName: "夜魔块",
@@ -753,11 +767,11 @@ defineBlock({
 });
 
 // ex_blocks/nuke_block.json
-defineBlock({
+export const block_nuke_block = defineBlock({
   creative: devices,
   mapColor: "#B11527",
   lightDampening: 15,
-  bedrockMaterials: {
+  materials: {
     "north": "sides",
     "south": "sides",
     "east": "sides",
@@ -773,15 +787,14 @@ defineBlock({
   light: 0,
   destroyTime: 1,
   explosionResistance: 10,
-  dropsSelf: false,
-  loot: loot.l_blocks_nuke_block,
+  dropsSelf: true,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const stack = player.equipment.get("mainhand");
     const held = stack?.typeId.split(":").at(-1);
     if (held === "flint_and_steel") {
-      sound(dim, pos, "random.fuse");
-      dim.spawnEntity("dec:nuke", pos);
+      sound(dim, pos, vanillaSounds["entity.tnt.primed"]);
+      dim.spawnEntity(entity_nuke, pos);
       if (stack) consume(player, stack.typeId);
       dim.setBlock(pos, "minecraft:air");
       return;
@@ -790,11 +803,11 @@ defineBlock({
 });
 
 // ex_blocks/radiate_dirt.json
-defineBlock({
+export const block_radiate_dirt = defineBlock({
   creative: devices,
   mapColor: "#8E6045",
   lightDampening: 15,
-  renderMethod: "alpha_test",
+  opacity: "cutout",
   id: "radiate_dirt",
   redstoneConductor: true,
   displayName: "辐射土",
@@ -807,13 +820,14 @@ defineBlock({
 });
 
 // ex_blocks/radiate_stone.json
-defineBlock({
+export const block_radiate_stone = defineBlock({
   creative: devices,
   mapColor: "#747474",
   lightDampening: 15,
   tags: ["stone"],
-  renderMethod: "alpha_test",
+  opacity: "cutout",
   id: "radiate_stone",
+  preferredTool: "pickaxe",
   redstoneConductor: true,
   displayName: "辐射石头",
   texture: "textures/blocks/radiate_stone",
@@ -825,13 +839,14 @@ defineBlock({
 });
 
 // ex_blocks/radiate_stonebrick.json
-defineBlock({
+export const block_radiate_stonebrick = defineBlock({
   creative: devices,
   mapColor: "#747474",
   lightDampening: 15,
   tags: ["stone"],
-  renderMethod: "alpha_test",
+  opacity: "cutout",
   id: "radiate_stonebrick",
+  preferredTool: "pickaxe",
   redstoneConductor: true,
   displayName: "辐射石砖",
   texture: "textures/blocks/radiate_stonebrick",

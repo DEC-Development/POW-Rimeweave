@@ -1,4 +1,6 @@
-import * as digging from "../digging.mts";
+import { item_ghost_essence, item_health_stone } from "../supplies/decorations.mts";
+import { item_diamond_nugget, item_health_nugget, item_ice_nugget, item_steel_nugget } from "../supplies/nuggets.mts";
+import { item_ghost_ingot, item_ice_brick, item_ice_ingot, item_steel_ingot } from "../supplies/ingots.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { world, vec } from "@dec-development/rimeweave/runtime";
 import { mana, setScore, particle } from "../../player.mts";
@@ -7,20 +9,16 @@ import { sickles } from "../../creative.mts";
 import * as gestures from "../../gestures.mts";
 
 // ex_items/blood_sickle.json
-defineItem({
+export const item_blood_sickle = defineItem({
   creative: sickles,
-  tags: ["comp:movement_addition:-0.01","comp:equipment_type:melee_weapon_:sickle:_"],
+  weaponClass: { family: "melee", style: "sickle" },
+  movementBonus: { walking: -0.01 },
   stackedByData: false,
   enchantable: { slot: "axe", value: 15 },
-  bedrockDamage: 6,
-  bedrockMiningSpeed: 1,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
-  bedrockToolDefaults: false,
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "blood_sickle",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   cooldownCategory: "blood_sickle",
   displayName: "血色镰刀",
   texture: "textures/items/blood_sickle",
@@ -43,10 +41,10 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:health_stone"], fraction: 0.5 },
-      { items: ["dec:health_nugget"], fraction: 0.3 },
+      { items: [item_health_stone], fraction: 0.5 },
+      { items: [item_health_nugget], fraction: 0.3 },
     ],
-    items: ["dec:health_stone", "dec:health_nugget"],
+    items: [item_health_stone, item_health_nugget],
   },
   onUse(self, player) {
     if (mana(player) > 1) {
@@ -98,19 +96,15 @@ defineItem({
 });
 
 // ex_items/copper_sickle.json
-defineItem({
+export const item_copper_sickle = defineItem({
   creative: sickles,
-  tags: ["comp:movement_addition:-0.01","comp:equipment_type:melee_weapon_:sickle:_"],
+  weaponClass: { family: "melee", style: "sickle" },
+  movementBonus: { walking: -0.01 },
   stackedByData: false,
   enchantable: { slot: "axe", value: 15 },
-  bedrockDamage: 6,
-  bedrockMiningSpeed: 1,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  bedrockToolDefaults: false,
   id: "copper_sickle",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   displayName: "黄铜镰刀",
   texture: "textures/items/copper_sickle",
   maxStackSize: 1,
@@ -154,19 +148,15 @@ defineItem({
 });
 
 // ex_items/diamond_sickle.json
-defineItem({
+export const item_diamond_sickle = defineItem({
   creative: sickles,
-  tags: ["comp:movement_addition:-0.01","comp:equipment_type:melee_weapon_:sickle:_"],
+  weaponClass: { family: "melee", style: "sickle" },
+  movementBonus: { walking: -0.01 },
   stackedByData: false,
   enchantable: { slot: "axe", value: 15 },
-  bedrockDamage: 8,
-  bedrockMiningSpeed: 1,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  bedrockToolDefaults: false,
   id: "diamond_sickle",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   displayName: "钻石镰刀",
   texture: "textures/items/diamond_sickle",
   maxStackSize: 1,
@@ -188,9 +178,9 @@ defineItem({
   repair: {
     rates: [
       { items: ["minecraft:diamond"], fraction: 0.3 },
-      { items: ["dec:diamond_nugget"], fraction: 0.03 },
+      { items: [item_diamond_nugget], fraction: 0.03 },
     ],
-    items: ["minecraft:diamond", "dec:diamond_nugget"],
+    items: ["minecraft:diamond", item_diamond_nugget],
   },
   onHitEntity(self, player, { target }) {
     if (Math.random() < 1 / 7) {
@@ -210,20 +200,16 @@ defineItem({
 });
 
 // ex_items/everlasting_winter_sickle.json
-defineItem({
+export const item_everlasting_winter_sickle = defineItem({
   creative: sickles,
-  tags: ["comp:movement_addition:-0.01","comp:equipment_type:melee_weapon_:sickle:_"],
+  weaponClass: { family: "melee", style: "sickle" },
+  movementBonus: { walking: -0.01 },
   stackedByData: false,
   enchantable: { slot: "axe", value: 5 },
-  bedrockDamage: 9,
-  bedrockMiningSpeed: 1,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  use: { bedrockDurationTicks: 600000, movementModifier: "default" },
-  bedrockToolDefaults: false,
+  use: { durationTicks: 600000, movementModifier: "default" },
   id: "everlasting_winter_sickle",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   cooldownCategory: "everlasting_winter_sickle",
   displayName: "永冬镰刀",
   texture: "textures/items/everlasting_winter_sickle",
@@ -246,11 +232,11 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:ice_brick"], fraction: 0.05 },
-      { items: ["dec:ice_nugget"], fraction: 0.1 },
-      { items: ["dec:ice_ingot"], fraction: 0.6 },
+      { items: [item_ice_brick], fraction: 0.05 },
+      { items: [item_ice_nugget], fraction: 0.1 },
+      { items: [item_ice_ingot], fraction: 0.6 },
     ],
-    items: ["dec:ice_brick", "dec:ice_nugget", "dec:ice_ingot"],
+    items: [item_ice_brick, item_ice_nugget, item_ice_ingot],
   },
   onUse(self, player) {
     if (mana(player) > 1) {
@@ -285,19 +271,15 @@ defineItem({
 });
 
 // ex_items/ghost_sickle.json
-defineItem({
+export const item_ghost_sickle = defineItem({
   creative: sickles,
-  tags: ["comp:movement_addition:-0.01","comp:equipment_type:melee_weapon_:sickle:_"],
+  weaponClass: { family: "melee", style: "sickle" },
+  movementBonus: { walking: -0.01 },
   stackedByData: false,
   enchantable: { slot: "axe", value: 15 },
-  bedrockDamage: 13,
-  bedrockMiningSpeed: 1,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  bedrockToolDefaults: false,
   id: "ghost_sickle",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   displayName: "灵魂收割者",
   texture: "textures/items/ghost_sickle",
   maxStackSize: 1,
@@ -318,10 +300,10 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:ghost_ingot"], fraction: 0.4 },
-      { items: ["dec:ghost_essence"], fraction: 0.3 },
+      { items: [item_ghost_ingot], fraction: 0.4 },
+      { items: [item_ghost_essence], fraction: 0.3 },
     ],
-    items: ["dec:ghost_ingot", "dec:ghost_essence"],
+    items: [item_ghost_ingot, item_ghost_essence],
   },
   onHitEntity(self, player, { target }) {
     if (Math.random() < 1 / 9) {
@@ -350,19 +332,15 @@ defineItem({
 });
 
 // ex_items/gold_sickle.json
-defineItem({
+export const item_gold_sickle = defineItem({
   creative: sickles,
-  tags: ["comp:movement_addition:-0.01","comp:equipment_type:melee_weapon_:sickle:_"],
+  weaponClass: { family: "melee", style: "sickle" },
+  movementBonus: { walking: -0.01 },
   stackedByData: false,
   enchantable: { slot: "axe", value: 22 },
-  bedrockDamage: 7,
-  bedrockMiningSpeed: 1,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  bedrockToolDefaults: false,
   id: "gold_sickle",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   displayName: "金镰刀",
   texture: "textures/items/gold_sickle",
   maxStackSize: 1,
@@ -406,19 +384,15 @@ defineItem({
 });
 
 // ex_items/iron_sickle.json
-defineItem({
+export const item_iron_sickle = defineItem({
   creative: sickles,
-  tags: ["comp:movement_addition:-0.01","comp:equipment_type:melee_weapon_:sickle:_"],
+  weaponClass: { family: "melee", style: "sickle" },
+  movementBonus: { walking: -0.01 },
   stackedByData: false,
   enchantable: { slot: "axe", value: 15 },
-  bedrockDamage: 7,
-  bedrockMiningSpeed: 1,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  bedrockToolDefaults: false,
   id: "iron_sickle",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   displayName: "铁镰刀",
   texture: "textures/items/iron_sickle",
   maxStackSize: 1,
@@ -462,19 +436,15 @@ defineItem({
 });
 
 // ex_items/netherite_sickle.json
-defineItem({
+export const item_netherite_sickle = defineItem({
   creative: sickles,
-  tags: ["comp:movement_addition:-0.015","comp:equipment_type:melee_weapon_:sickle:_"],
+  weaponClass: { family: "melee", style: "sickle" },
+  movementBonus: { walking: -0.015 },
   stackedByData: false,
   enchantable: { slot: "axe", value: 15 },
-  bedrockDamage: 9,
-  bedrockMiningSpeed: 1,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  bedrockToolDefaults: false,
   id: "netherite_sickle",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   displayName: "下界合金镰刀",
   texture: "textures/items/netherite_sickle",
   maxStackSize: 1,
@@ -517,19 +487,15 @@ defineItem({
 });
 
 // ex_items/steel_sickle.json
-defineItem({
+export const item_steel_sickle = defineItem({
   creative: sickles,
-  tags: ["comp:movement_addition:-0.015","comp:equipment_type:melee_weapon_:sickle:_"],
+  weaponClass: { family: "melee", style: "sickle" },
+  movementBonus: { walking: -0.015 },
   stackedByData: false,
   enchantable: { slot: "axe", value: 15 },
-  bedrockDamage: 7,
-  bedrockMiningSpeed: 1,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  bedrockToolDefaults: false,
   id: "steel_sickle",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   displayName: "钢镰刀",
   texture: "textures/items/steel_sickle",
   maxStackSize: 1,
@@ -550,10 +516,10 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:steel_ingot"], fraction: 0.3 },
-      { items: ["dec:steel_nugget"], fraction: 0.03 },
+      { items: [item_steel_ingot], fraction: 0.3 },
+      { items: [item_steel_nugget], fraction: 0.03 },
     ],
-    items: ["dec:steel_ingot", "dec:steel_nugget"],
+    items: [item_steel_ingot, item_steel_nugget],
   },
   onHitEntity(self, player, { target }) {
     if (Math.random() < 1 / 8) {

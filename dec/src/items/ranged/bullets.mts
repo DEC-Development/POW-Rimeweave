@@ -2,7 +2,7 @@ import { defineItem } from "@dec-development/rimeweave/item";
 import { bullets } from "../../creative.mts";
 
 // ex_items/bomber_bullet.json
-defineItem({
+export const item_bomber_bullet = defineItem({
   creative: bullets,
   id: "bomber_bullet",
   displayName: "轰炸弹",
@@ -12,7 +12,7 @@ defineItem({
 });
 
 // ex_items/exploding_pellets.json
-defineItem({
+export const item_exploding_pellets = defineItem({
   creative: bullets,
   id: "exploding_pellets",
   displayName: "爆炸弹丸",
@@ -22,7 +22,7 @@ defineItem({
 });
 
 // ex_items/flintlock_bullet.json
-defineItem({
+export const item_flintlock_bullet = defineItem({
   creative: bullets,
   use: { animation: "eat" },
   id: "flintlock_bullet",

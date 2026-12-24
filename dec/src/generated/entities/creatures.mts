@@ -1,9 +1,31 @@
+import {
+  projectile_ash_energy,
+  projectile_bullet_by_flintlock_pro,
+  projectile_bullet_by_short_flintlock,
+  projectile_concentrated_ice,
+  projectile_concentrated_soul_bullet,
+  projectile_ender_breath,
+  projectile_ender_snake_ball,
+  projectile_energy_ball,
+  projectile_flame_ball,
+  projectile_frozen_ball,
+  projectile_frozen_ball_inaccurated,
+  projectile_golden_energy_ball,
+  projectile_iron_dart,
+  projectile_saucer_ray,
+  projectile_soul_fireball,
+  projectile_stream_energy_ball,
+  projectile_sun_energy,
+  projectile_wave_energy,
+} from "../../content.mts";
 // 从 DecIsland 导入，现直接维护声明。
+import * as skills from "../../entity-skills.mts";
 import { defineEntity } from "@dec-development/rimeweave/entity";
-import * as loot from "../loot.mts";
+import * as loot from "../../loot/index.mts";
+import * as lifecycle from "../../entity-life.mts";
 
 // entities/abyssal_shadow.json
-defineEntity({
+export const entity_abyssal_shadow = defineEntity({
   "id": "abyssal_shadow",
   "health": 10,
   "size": {
@@ -16,7 +38,7 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry"
   },
   "client": {
@@ -27,7 +49,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 0,
-      "projectile": "dec:wave_energy",
+      "projectile": projectile_wave_energy,
       "maxInterval": 20,
       "interval": 20,
       "distance": 64
@@ -54,7 +76,7 @@ defineEntity({
 });
 
 // entities/angry_chicken.json
-defineEntity({
+export const entity_angry_chicken = defineEntity({
   "id": "angry_chicken",
   "health": 4,
   "size": {
@@ -67,7 +89,7 @@ defineEntity({
   "canClimb": true,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "CHICKEN",
     "texture": "dec:textures/entity/angry_chicken.png"
@@ -114,7 +136,7 @@ defineEntity({
 });
 
 // entities/archer.json
-defineEntity({
+export const entity_archer = defineEntity({
   "id": "archer",
   "health": 24,
   "size": {
@@ -126,18 +148,18 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "PILLAGER",
-    "texture": "dec:textures/entity/archer.png",
-    "experience": [
-      5,
-      5
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_archer_gear",
-      "drops": {}
-    }
+    "texture": "dec:textures/entity/archer.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "equipment": {
+    table: loot.l_entities_archer_gear,
+    "drops": {}
   },
   "behaviors": [
     {
@@ -182,7 +204,7 @@ defineEntity({
 });
 
 // entities/ash_blaze.json
-defineEntity({
+export const entity_ash_blaze = defineEntity({
   "id": "ash_blaze",
   "health": 30,
   "size": {
@@ -196,36 +218,36 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "BLAZE",
-    "texture": "dec:textures/entity/ash_blaze.png",
-    "experience": [
-      10,
-      10
-    ],
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_ash_blaze_0_ash_blaze",
-          "weight": 10,
-          "min": 1,
-          "max": 1,
-          "light": [
-            0,
-            15
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 5,
-            "underground": 0
-          },
-          "exposure": "underground",
-          "peaceful": false
-        }
-      ]
-    }
+    "texture": "dec:textures/entity/ash_blaze.png"
+  },
+  "experience": [
+    10,
+    10
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_ash_blaze_0_ash_blaze",
+        "weight": 10,
+        "min": 1,
+        "max": 1,
+        "light": [
+          0,
+          15
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 5,
+          "underground": 0
+        },
+        "exposure": "underground",
+        "peaceful": false
+      }
+    ]
   },
   "damageResistance": {
     "fire": 1
@@ -280,7 +302,7 @@ defineEntity({
 });
 
 // entities/ash_bomb.json
-defineEntity({
+export const entity_ash_bomb = defineEntity({
   "id": "ash_bomb",
   "health": 10,
   "size": {
@@ -292,28 +314,10 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "summons": [
-      {
-        "entity": "dec:blackstone_thorn",
-        "weight": 1,
-        "count": 10,
-        "cooldown": 40,
-        "cast": 40,
-        "delay": 20,
-        "interval": 6,
-        "min": 3,
-        "max": 64,
-        "cap": 2147483647,
-        "capRadius": 16,
-        "size": 20,
-        "lifetime": 100,
-        "shape": "line",
-        "target": false
-      }
-    ]
+  "appearance": {
+    "model": "geometry"
   },
+  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
   "client": {
     "geometry": "geometry.half_block",
     "texture": "textures/entity/ash_bomb"
@@ -336,7 +340,7 @@ defineEntity({
 });
 
 // entities/ash_pufferfish.json
-defineEntity({
+export const entity_ash_pufferfish = defineEntity({
   "id": "ash_pufferfish",
   "health": 6,
   "size": {
@@ -348,30 +352,30 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "swim",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "PUFFERFISH_SMALL",
-    "texture": "dec:textures/entity/fish/ash_pufferfish.png",
-    "experience": [
-      1,
-      3
-    ],
-    "spawn": {
-      "category": "water_creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_ash_pufferfish_0_ash_pufferfish",
-          "weight": 2,
-          "min": 2,
-          "max": 4,
-          "medium": "water",
-          "density": {
-            "surface": 1,
-            "underground": 7
-          }
+    "texture": "dec:textures/entity/fish/ash_pufferfish.png"
+  },
+  "experience": [
+    1,
+    3
+  ],
+  "spawn": {
+    "category": "water_creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_ash_pufferfish_0_ash_pufferfish",
+        "weight": 2,
+        "min": 2,
+        "max": 4,
+        "medium": "water",
+        "density": {
+          "surface": 1,
+          "underground": 7
         }
-      ]
-    }
+      }
+    ]
   },
   "behaviors": [
     {
@@ -391,7 +395,7 @@ defineEntity({
 });
 
 // entities/ash_sword_phantom.json
-defineEntity({
+export const entity_ash_sword_phantom = defineEntity({
   "id": "ash_sword_phantom",
   "health": 8,
   "size": {
@@ -406,16 +410,16 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "fuse": {
-      "ticks": 600,
-      "explosion": {
-        "power": 0,
-        "fire": false,
-        "breaksBlocks": true,
-        "mobGriefing": false
-      }
+  "appearance": {
+    "model": "geometry"
+  },
+  "fuse": {
+    "ticks": 600,
+    "explosion": {
+      "power": 0,
+      "fire": false,
+      "breaksBlocks": true,
+      "mobGriefing": false
     }
   },
   "client": {
@@ -435,7 +439,7 @@ defineEntity({
 });
 
 // entities/bat_charger.json
-defineEntity({
+export const entity_bat_charger = defineEntity({
   "id": "bat_charger",
   "health": 20,
   "size": {
@@ -450,18 +454,18 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "BAT",
-    "texture": "dec:textures/entity/bat_charger.png",
-    "fuse": {
-      "ticks": 600,
-      "explosion": {
-        "power": 0,
-        "fire": false,
-        "breaksBlocks": true,
-        "mobGriefing": false
-      }
+    "texture": "dec:textures/entity/bat_charger.png"
+  },
+  "fuse": {
+    "ticks": 600,
+    "explosion": {
+      "power": 0,
+      "fire": false,
+      "breaksBlocks": true,
+      "mobGriefing": false
     }
   },
   "behaviors": [
@@ -477,7 +481,7 @@ defineEntity({
 });
 
 // entities/blood_zombie.json
-defineEntity({
+export const entity_blood_zombie = defineEntity({
   "id": "blood_zombie",
   "health": 28,
   "size": {
@@ -490,20 +494,20 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "HUSK",
-    "texture": "dec:textures/entity/zombie/blood_zombie.png",
-    "spawnRanges": {
-      "health": [
-        28,
-        50
-      ],
-      "movement": [
-        0.15,
-        0.4
-      ]
-    }
+    "texture": "dec:textures/entity/zombie/blood_zombie.png"
+  },
+  "spawnRanges": {
+    "health": [
+      28,
+      50
+    ],
+    "movement": [
+      0.15,
+      0.4
+    ]
   },
   "behaviors": [
     {
@@ -548,7 +552,7 @@ defineEntity({
 });
 
 // entities/bomber.json
-defineEntity({
+export const entity_bomber = defineEntity({
   "id": "bomber",
   "health": 18,
   "size": {
@@ -560,52 +564,52 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "ZOMBIE",
-    "texture": "dec:textures/entity/bomber.png",
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_zombie_equipment",
-      "drops": {
-        "mainhand": 0.0005,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
-      }
-    },
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_bomber_0_bomber",
-          "weight": 1,
-          "min": 1,
-          "max": 2,
-          "medium": "land",
-          "density": {
-            "surface": 4,
-            "underground": 3
-          },
-          "exposure": "underground",
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        18,
-        30
-      ]
+    "texture": "dec:textures/entity/bomber.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_zombie_equipment,
+    "drops": {
+      "mainhand": 0.0005,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_bomber_0_bomber",
+        "weight": 1,
+        "min": 1,
+        "max": 2,
+        "medium": "land",
+        "density": {
+          "surface": 4,
+          "underground": 3
+        },
+        "exposure": "underground",
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      18,
+      30
+    ]
   },
   "damageResistance": {
     "fire": 1
@@ -642,7 +646,7 @@ defineEntity({
 });
 
 // entities/brown_bear.json
-defineEntity({
+export const entity_brown_bear = defineEntity({
   "id": "brown_bear",
   "health": 30,
   "size": {
@@ -654,53 +658,53 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "POLAR_BEAR",
-    "texture": "dec:textures/entity/brown_bear/brown_bear.png",
-    "variants": [
-      [
-        {
-          "weight": 9
+    "texture": "dec:textures/entity/brown_bear/brown_bear.png"
+  },
+  "variants": [
+    [
+      {
+        "weight": 9
+      },
+      {
+        "weight": 1,
+        "scale": 0.5,
+        "damage": 8
+      }
+    ]
+  ],
+  "experience": [
+    1,
+    3
+  ],
+  "spawn": {
+    "category": "creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_brown_bear_0_brown_bear",
+        "weight": 5,
+        "min": 1,
+        "max": 2,
+        "light": [
+          7,
+          15
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 4,
+          "underground": 0
         },
-        {
-          "weight": 1,
-          "scale": 0.5,
-          "damage": 8
-        }
-      ]
-    ],
-    "experience": [
-      1,
-      3
-    ],
-    "spawn": {
-      "category": "creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_brown_bear_0_brown_bear",
-          "weight": 5,
-          "min": 1,
-          "max": 2,
-          "light": [
-            7,
-            15
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 4,
-            "underground": 0
-          },
-          "exposure": "surface"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        30,
-        40
-      ]
-    }
+        "exposure": "surface"
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      30,
+      40
+    ]
   },
   "rideable": {
     "passengers": [
@@ -756,7 +760,7 @@ defineEntity({
 });
 
 // entities/carnager.json
-defineEntity({
+export const entity_carnager = defineEntity({
   "id": "carnager",
   "health": 25,
   "size": {
@@ -769,41 +773,41 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "VINDICATOR",
-    "texture": "dec:textures/entity/illager/carnager.png",
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_carnager_gear",
-      "drops": {}
-    },
-    "spawn": {
-      "category": "creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_carnager_0_carnager",
-          "weight": 1,
-          "min": 1,
-          "max": 1,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 1,
-            "underground": 0
-          },
-          "exposure": "surface"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        25,
-        35
-      ]
-    }
+    "texture": "dec:textures/entity/illager/carnager.png"
+  },
+  "equipment": {
+    table: loot.l_entities_carnager_gear,
+    "drops": {}
+  },
+  "spawn": {
+    "category": "creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_carnager_0_carnager",
+        "weight": 1,
+        "min": 1,
+        "max": 1,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 1,
+          "underground": 0
+        },
+        "exposure": "surface"
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      25,
+      35
+    ]
   },
   "behaviors": [
     {
@@ -845,7 +849,7 @@ defineEntity({
 });
 
 // entities/chest_monster.json
-defineEntity({
+export const entity_chest_monster = defineEntity({
   "id": "chest_monster",
   "health": 30,
   "size": {
@@ -858,39 +862,39 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_chest_monster_0_chest_monster",
-          "weight": 1,
-          "min": 1,
-          "max": 1,
-          "light": [
-            0,
-            7
-          ],
-          "height": [
-            -64,
-            16
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 1,
-            "underground": 4
-          },
-          "exposure": "underground"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        30,
-        50
-      ]
-    }
+  "appearance": {
+    "model": "geometry"
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_chest_monster_0_chest_monster",
+        "weight": 1,
+        "min": 1,
+        "max": 1,
+        "light": [
+          0,
+          7
+        ],
+        "height": [
+          -64,
+          16
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 1,
+          "underground": 4
+        },
+        "exposure": "underground"
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      30,
+      50
+    ]
   },
   "client": {
     "geometry": "geometry.chester",
@@ -914,7 +918,7 @@ defineEntity({
 });
 
 // entities/chester.json
-defineEntity({
+export const entity_chester = defineEntity({
   "id": "chester",
   "health": 20,
   "size": {
@@ -926,7 +930,7 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry"
   },
   "client": {
@@ -942,7 +946,7 @@ defineEntity({
 });
 
 // entities/clam.json
-defineEntity({
+export const entity_clam = defineEntity({
   "id": "clam",
   "health": 30,
   "size": {
@@ -956,68 +960,68 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "amphibious",
-  "java": {
-    "model": "geometry",
-    "variants": [
-      [
-        {
-          "weight": 90,
-          "scale": 1,
-          "health": [
-            30,
-            30
-          ],
-          "damage": 1
-        },
-        {
-          "weight": 50,
-          "scale": 2,
-          "health": [
-            40,
-            40
-          ],
-          "damage": 3
-        },
-        {
-          "weight": 10,
-          "scale": 3,
-          "health": [
-            50,
-            50
-          ],
-          "damage": 7
-        },
-        {
-          "weight": 1,
-          "scale": 5,
-          "health": [
-            70,
-            70
-          ],
-          "damage": 11
+  "appearance": {
+    "model": "geometry"
+  },
+  "variants": [
+    [
+      {
+        "weight": 90,
+        "scale": 1,
+        "health": [
+          30,
+          30
+        ],
+        "damage": 1
+      },
+      {
+        "weight": 50,
+        "scale": 2,
+        "health": [
+          40,
+          40
+        ],
+        "damage": 3
+      },
+      {
+        "weight": 10,
+        "scale": 3,
+        "health": [
+          50,
+          50
+        ],
+        "damage": 7
+      },
+      {
+        "weight": 1,
+        "scale": 5,
+        "health": [
+          70,
+          70
+        ],
+        "damage": 11
+      }
+    ]
+  ],
+  "experience": [
+    5,
+    5
+  ],
+  "spawn": {
+    "category": "creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_clam_0_clam",
+        "weight": 100,
+        "min": 1,
+        "max": 3,
+        "medium": "water",
+        "density": {
+          "surface": 3,
+          "underground": 3
         }
-      ]
-    ],
-    "experience": [
-      5,
-      5
-    ],
-    "spawn": {
-      "category": "creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_clam_0_clam",
-          "weight": 100,
-          "min": 1,
-          "max": 3,
-          "medium": "water",
-          "density": {
-            "surface": 3,
-            "underground": 3
-          }
-        }
-      ]
-    }
+      }
+    ]
   },
   "client": {
     "geometry": "geometry.clam",
@@ -1045,7 +1049,7 @@ defineEntity({
 });
 
 // entities/crab.json
-defineEntity({
+export const entity_crab = defineEntity({
   "id": "crab",
   "health": 10,
   "size": {
@@ -1059,77 +1063,77 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "variants": [
-      [
-        {
-          "weight": 90,
-          "scale": 1,
-          "health": [
-            10,
-            10
-          ],
-          "damage": 1
+  "appearance": {
+    "model": "geometry"
+  },
+  "variants": [
+    [
+      {
+        "weight": 90,
+        "scale": 1,
+        "health": [
+          10,
+          10
+        ],
+        "damage": 1
+      },
+      {
+        "weight": 50,
+        "scale": 2,
+        "health": [
+          20,
+          20
+        ],
+        "damage": 3
+      },
+      {
+        "weight": 10,
+        "scale": 3,
+        "health": [
+          30,
+          30
+        ],
+        "damage": 7
+      },
+      {
+        "weight": 1,
+        "scale": 5,
+        "health": [
+          50,
+          50
+        ],
+        "damage": 11
+      }
+    ]
+  ],
+  "experience": [
+    5,
+    5
+  ],
+  "spawn": {
+    "category": "creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_crab_0_crab",
+        "weight": 40,
+        "min": 1,
+        "max": 2,
+        "medium": "water",
+        "density": {
+          "surface": 4,
+          "underground": 4
         },
-        {
-          "weight": 50,
-          "scale": 2,
-          "health": [
-            20,
-            20
-          ],
-          "damage": 3
-        },
-        {
-          "weight": 10,
-          "scale": 3,
-          "health": [
-            30,
-            30
-          ],
-          "damage": 7
-        },
-        {
-          "weight": 1,
-          "scale": 5,
-          "health": [
-            50,
-            50
-          ],
-          "damage": 11
-        }
-      ]
-    ],
-    "experience": [
-      5,
-      5
-    ],
-    "spawn": {
-      "category": "creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_crab_0_crab",
-          "weight": 40,
-          "min": 1,
-          "max": 2,
-          "medium": "water",
-          "density": {
-            "surface": 4,
-            "underground": 4
-          },
-          "peaceful": false
-        },
-        {
-          "tag": "dec:spawn_crab_1_crab",
-          "weight": 60,
-          "min": 1,
-          "max": 2,
-          "medium": "water",
-          "peaceful": false
-        }
-      ]
-    }
+        "peaceful": false
+      },
+      {
+        "tag": "dec:spawn_crab_1_crab",
+        "weight": 60,
+        "min": 1,
+        "max": 2,
+        "medium": "water",
+        "peaceful": false
+      }
+    ]
   },
   "client": {
     "geometry": "geometry.crab",
@@ -1157,7 +1161,7 @@ defineEntity({
 });
 
 // entities/crimson_slime.json
-defineEntity({
+export const entity_crimson_slime = defineEntity({
   "id": "crimson_slime",
   "health": 4,
   "size": {
@@ -1170,28 +1174,28 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SLIME",
-    "texture": "dec:textures/entity/crimson_slime.png",
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_crimson_slime_0_crimson_slime",
-          "weight": 6,
-          "min": 1,
-          "max": 4,
-          "medium": "land",
-          "density": {
-            "surface": 3,
-            "underground": 0
-          },
-          "exposure": "underground",
-          "peaceful": false
-        }
-      ]
-    }
+    "texture": "dec:textures/entity/crimson_slime.png"
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_crimson_slime_0_crimson_slime",
+        "weight": 6,
+        "min": 1,
+        "max": 4,
+        "medium": "land",
+        "density": {
+          "surface": 3,
+          "underground": 0
+        },
+        "exposure": "underground",
+        "peaceful": false
+      }
+    ]
   },
   "behaviors": [
     {
@@ -1214,7 +1218,7 @@ defineEntity({
 });
 
 // entities/dark_snow_man.json
-defineEntity({
+export const entity_dark_snow_man = defineEntity({
   "id": "dark_snow_man",
   "health": 8,
   "size": {
@@ -1226,56 +1230,55 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SNOW_GOLEM",
-    "texture": "dec:textures/entity/dark_snow_man.png",
-    "experience": [
-      5,
-      5
-    ],
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_dark_snow_man_0_dark_snow_man",
-          "weight": 1,
-          "min": 1,
-          "max": 3,
-          "chance": 0.4166666666666667,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 4,
-            "underground": 3
-          },
-          "peaceful": false
+    "texture": "dec:textures/entity/dark_snow_man.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_dark_snow_man_0_dark_snow_man",
+        "weight": 1,
+        "min": 1,
+        "max": 3,
+        "chance": 0.4166666666666667,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 4,
+          "underground": 3
         },
-        {
-          "tag": "dec:spawn_dark_snow_man_1_dark_snow_man",
-          "weight": 1,
-          "min": 1,
-          "max": 3,
-          "chance": 0.9090909090909091,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        8,
-        15
-      ]
-    }
+        "peaceful": false
+      },
+      {
+        "tag": "dec:spawn_dark_snow_man_1_dark_snow_man",
+        "weight": 1,
+        "min": 1,
+        "max": 3,
+        "chance": 0.9090909090909091,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      8,
+      15
+    ]
   },
   "behaviors": [
     {
@@ -1320,7 +1323,7 @@ defineEntity({
 });
 
 // entities/doctor.json
-defineEntity({
+export const entity_doctor = defineEntity({
   "id": "doctor",
   "health": 20,
   "size": {
@@ -1332,7 +1335,7 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "VILLAGER",
     "texture": "dec:textures/entity/doctor.png"
@@ -1365,7 +1368,7 @@ defineEntity({
 });
 
 // entities/dragon_head.json
-defineEntity({
+export const entity_dragon_head = defineEntity({
   "id": "dragon_head",
   "health": 48,
   "size": {
@@ -1378,24 +1381,24 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      10,
-      10
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "fuse": {
-      "ticks": 400,
-      "explosion": {
-        "power": 0,
-        "fire": false,
-        "breaksBlocks": true,
-        "mobGriefing": false
-      }
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    10,
+    10
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "fuse": {
+    "ticks": 400,
+    "explosion": {
+      "power": 0,
+      "fire": false,
+      "breaksBlocks": true,
+      "mobGriefing": false
     }
   },
   "client": {
@@ -1419,7 +1422,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 4,
-      "projectile": "dec:ender_breath",
+      "projectile": projectile_ender_breath,
       "burstShots": 2,
       "burstInterval": 2,
       "maxInterval": 20,
@@ -1435,7 +1438,7 @@ defineEntity({
 });
 
 // entities/elf_of_ash.json
-defineEntity({
+export const entity_elf_of_ash = defineEntity({
   "id": "elf_of_ash",
   "health": 20,
   "size": {
@@ -1449,15 +1452,15 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "VEX",
-    "texture": "dec:textures/entity/elf_of_ash.png",
-    "experience": [
-      5,
-      5
-    ]
+    "texture": "dec:textures/entity/elf_of_ash.png"
   },
+  "experience": [
+    5,
+    5
+  ],
   "damageResistance": {
     "fire": 1
   },
@@ -1487,7 +1490,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 4,
-      "projectile": "dec:ash_energy",
+      "projectile": projectile_ash_energy,
       "burstShots": 4,
       "burstInterval": 20,
       "maxInterval": 60,
@@ -1512,7 +1515,7 @@ defineEntity({
 });
 
 // entities/elf_of_chaos.json
-defineEntity({
+export const entity_elf_of_chaos = defineEntity({
   "id": "elf_of_chaos",
   "health": 100,
   "size": {
@@ -1525,13 +1528,13 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      10,
-      10
-    ]
+  "appearance": {
+    "model": "geometry"
   },
+  "experience": [
+    10,
+    10
+  ],
   "client": {
     "geometry": "geometry.irongolem",
     "texture": "textures/entity/elf_of_chaos"
@@ -1575,7 +1578,7 @@ defineEntity({
 });
 
 // entities/elf_of_deep.json
-defineEntity({
+export const entity_elf_of_deep = defineEntity({
   "id": "elf_of_deep",
   "health": 10,
   "size": {
@@ -1589,19 +1592,19 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "VEX",
-    "texture": "dec:textures/entity/elf_of_deep.png",
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ]
+    "texture": "dec:textures/entity/elf_of_deep.png"
   },
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
   "damageResistance": {
     "fire": 1
   },
@@ -1634,7 +1637,7 @@ defineEntity({
 });
 
 // entities/elf_of_dust.json
-defineEntity({
+export const entity_elf_of_dust = defineEntity({
   "id": "elf_of_dust",
   "health": 20,
   "size": {
@@ -1648,7 +1651,7 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "VEX",
     "texture": "dec:textures/entity/elf_of_dust.png"
@@ -1681,7 +1684,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 4,
-      "projectile": "dec:ash_energy",
+      "projectile": projectile_ash_energy,
       "burstShots": 2,
       "burstInterval": 20,
       "maxInterval": 40,
@@ -1706,8 +1709,9 @@ defineEntity({
 });
 
 // entities/elf_of_leaves.json
-defineEntity({
+export const entity_elf_of_leaves = defineEntity({
   "id": "elf_of_leaves",
+  on: { load(self, scope) { lifecycle.dive(self, scope, 4, 100, 100); } },
   "health": 5,
   "size": {
     "width": 0.4,
@@ -1720,19 +1724,15 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "VEX",
-    "texture": "dec:textures/entity/elf_of_leaves.png",
-    "swoop": [
-      100,
-      100
-    ],
-    "experience": [
-      5,
-      5
-    ]
+    "texture": "dec:textures/entity/elf_of_leaves.png"
   },
+  "experience": [
+    5,
+    5
+  ],
   "behaviors": [
     {
       "kind": "nearestTarget",
@@ -1746,7 +1746,7 @@ defineEntity({
 });
 
 // entities/enchant_armor.json
-defineEntity({
+export const entity_enchant_armor = defineEntity({
   "id": "enchant_armor",
   "health": 50,
   "size": {
@@ -1759,46 +1759,41 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "HUSK",
-    "texture": "dec:textures/entity/enchant_armor.png",
-    "variants": [
-      [
-        {
-          "weight": 9500,
-          "movement": 0.1,
-          "scale": 1.0625
-        },
-        {
-          "weight": 425,
-          "movement": 0.1,
-          "scale": 0.53125
-        },
-        {
-          "weight": 75,
-          "movement": 0.1,
-          "scale": 0.53125
-        }
-      ]
-    ],
-    "meleeEffect": {
-      "id": "minecraft:weakness",
-      "ticks": 400,
-      "amplifier": 0
-    },
-    "experience": [
-      10,
-      10
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_enchant_armor_gear",
-      "drops": {
-        "head": 0,
-        "chest": 0,
-        "legs": 0,
-        "feet": 0
+    "texture": "dec:textures/entity/enchant_armor.png"
+  },
+  "variants": [
+    [
+      {
+        "weight": 9500,
+        "movement": 0.1,
+        "scale": 1.0625
+      },
+      {
+        "weight": 425,
+        "movement": 0.1,
+        "scale": 0.53125
+      },
+      {
+        "weight": 75,
+        "movement": 0.1,
+        "scale": 0.53125
       }
+    ]
+  ],
+  "experience": [
+    10,
+    10
+  ],
+  "equipment": {
+    table: loot.l_entities_enchant_armor_gear,
+    "drops": {
+      "head": 0,
+      "chest": 0,
+      "legs": 0,
+      "feet": 0
     }
   },
   "rideable": {
@@ -1868,7 +1863,7 @@ defineEntity({
 });
 
 // entities/enchant_armor_by_boss.json
-defineEntity({
+export const entity_enchant_armor_by_boss = defineEntity({
   "id": "enchant_armor_by_boss",
   "health": 50,
   "size": {
@@ -1881,27 +1876,22 @@ defineEntity({
   "canClimb": true,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "HUSK",
-    "texture": "dec:textures/entity/enchant_armor.png",
-    "meleeEffect": {
-      "id": "minecraft:weakness",
-      "ticks": 400,
-      "amplifier": 0
-    },
-    "experience": [
-      10,
-      10
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_enchant_armor_gear",
-      "drops": {
-        "head": 0,
-        "chest": 0,
-        "legs": 0,
-        "feet": 0
-      }
+    "texture": "dec:textures/entity/enchant_armor.png"
+  },
+  "experience": [
+    10,
+    10
+  ],
+  "equipment": {
+    table: loot.l_entities_enchant_armor_gear,
+    "drops": {
+      "head": 0,
+      "chest": 0,
+      "legs": 0,
+      "feet": 0
     }
   },
   "behaviors": [
@@ -1943,7 +1933,7 @@ defineEntity({
 });
 
 // entities/enchant_diamond_armor.json
-defineEntity({
+export const entity_enchant_diamond_armor = defineEntity({
   "id": "enchant_diamond_armor",
   "health": 60,
   "size": {
@@ -1956,27 +1946,22 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "HUSK",
-    "texture": "dec:textures/entity/enchant_armor.png",
-    "meleeEffect": {
-      "id": "minecraft:weakness",
-      "ticks": 800,
-      "amplifier": 0
-    },
-    "experience": [
-      10,
-      10
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_enchant_diamond_armor_gear",
-      "drops": {
-        "head": 0,
-        "chest": 0,
-        "legs": 0,
-        "feet": 0
-      }
+    "texture": "dec:textures/entity/enchant_armor.png"
+  },
+  "experience": [
+    10,
+    10
+  ],
+  "equipment": {
+    table: loot.l_entities_enchant_diamond_armor_gear,
+    "drops": {
+      "head": 0,
+      "chest": 0,
+      "legs": 0,
+      "feet": 0
     }
   },
   "behaviors": [
@@ -2018,7 +2003,7 @@ defineEntity({
 });
 
 // entities/end_stone_golem.json
-defineEntity({
+export const entity_end_stone_golem = defineEntity({
   "id": "end_stone_golem",
   "health": 60,
   "size": {
@@ -2032,23 +2017,18 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "meleeEffect": {
-      "id": "minecraft:levitation",
-      "ticks": 80,
-      "amplifier": 0
-    },
-    "experience": [
-      90,
-      90
-    ],
-    "spawnRanges": {
-      "attackDamage": [
-        6,
-        15
-      ]
-    }
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    90,
+    90
+  ],
+  "spawnRanges": {
+    "attackDamage": [
+      6,
+      15
+    ]
   },
   "client": {
     "geometry": "geometry.irongolem",
@@ -2097,7 +2077,7 @@ defineEntity({
 });
 
 // entities/ender_snail.json
-defineEntity({
+export const entity_ender_snail = defineEntity({
   "id": "ender_snail",
   "health": 30,
   "size": {
@@ -2109,26 +2089,26 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_ender_snail_0_ender_snail",
-          "weight": 1,
-          "min": 1,
-          "max": 1,
-          "chance": 0.2,
-          "medium": "land",
-          "density": {
-            "surface": 6,
-            "underground": 0
-          },
-          "exposure": "surface"
-        }
-      ]
-    }
+  "appearance": {
+    "model": "geometry"
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_ender_snail_0_ender_snail",
+        "weight": 1,
+        "min": 1,
+        "max": 1,
+        "chance": 0.2,
+        "medium": "land",
+        "density": {
+          "surface": 6,
+          "underground": 0
+        },
+        "exposure": "surface"
+      }
+    ]
   },
   "client": {
     "geometry": "geometry.snail",
@@ -2161,7 +2141,7 @@ defineEntity({
 });
 
 // entities/ender_snake.json
-defineEntity({
+export const entity_ender_snake = defineEntity({
   "id": "ender_snake",
   "health": 30,
   "size": {
@@ -2173,30 +2153,30 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      5,
-      5
-    ],
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_ender_snake_0_ender_snake",
-          "weight": 1,
-          "min": 1,
-          "max": 1,
-          "chance": 0.2,
-          "medium": "land",
-          "density": {
-            "surface": 6,
-            "underground": 0
-          },
-          "exposure": "surface"
-        }
-      ]
-    }
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_ender_snake_0_ender_snake",
+        "weight": 1,
+        "min": 1,
+        "max": 1,
+        "chance": 0.2,
+        "medium": "land",
+        "density": {
+          "surface": 6,
+          "underground": 0
+        },
+        "exposure": "surface"
+      }
+    ]
   },
   "client": {
     "geometry": "geometry.ender_snake",
@@ -2213,7 +2193,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 1,
-      "projectile": "dec:ender_snake_ball",
+      "projectile": projectile_ender_snake_ball,
       "burstShots": 3,
       "burstInterval": 10,
       "maxInterval": 60,
@@ -2253,7 +2233,7 @@ defineEntity({
 });
 
 // entities/ender_witch.json
-defineEntity({
+export const entity_ender_witch = defineEntity({
   "id": "ender_witch",
   "health": 10,
   "size": {
@@ -2265,34 +2245,16 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "WITCH",
-    "texture": "dec:textures/entity/ender_witch.png",
-    "summons": [
-      {
-        "entity": "dec:ender_witch_puppet",
-        "weight": 1,
-        "count": 2,
-        "cooldown": 20,
-        "cast": 10,
-        "delay": 0,
-        "interval": 0,
-        "min": 0,
-        "max": 64,
-        "cap": 4,
-        "capRadius": 16,
-        "size": 3,
-        "lifetime": 320,
-        "shape": "circle",
-        "target": false
-      }
-    ],
-    "experience": [
-      78,
-      78
-    ]
+    "texture": "dec:textures/entity/ender_witch.png"
   },
+  "experience": [
+    78,
+    78
+  ],
+  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
   "behaviors": [
     {
       "kind": "retaliate",
@@ -2334,7 +2296,7 @@ defineEntity({
 });
 
 // entities/ender_witch_puppet.json
-defineEntity({
+export const entity_ender_witch_puppet = defineEntity({
   "id": "ender_witch_puppet",
   "health": 2,
   "size": {
@@ -2347,23 +2309,18 @@ defineEntity({
   "canClimb": true,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "WITCH",
-    "texture": "dec:textures/entity/ender_witch_puppet.png",
-    "meleeEffect": {
-      "id": "minecraft:blindness",
-      "ticks": 60,
-      "amplifier": 0
-    },
-    "fuse": {
-      "ticks": 100,
-      "explosion": {
-        "power": 0,
-        "fire": false,
-        "breaksBlocks": true,
-        "mobGriefing": false
-      }
+    "texture": "dec:textures/entity/ender_witch_puppet.png"
+  },
+  "fuse": {
+    "ticks": 100,
+    "explosion": {
+      "power": 0,
+      "fire": false,
+      "breaksBlocks": true,
+      "mobGriefing": false
     }
   },
   "behaviors": [
@@ -2401,7 +2358,7 @@ defineEntity({
 });
 
 // entities/everlasting_winter_shadow.json
-defineEntity({
+export const entity_everlasting_winter_shadow = defineEntity({
   "id": "everlasting_winter_shadow",
   "health": 50,
   "size": {
@@ -2412,7 +2369,7 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry"
   },
   "client": {
@@ -2426,7 +2383,7 @@ defineEntity({
 });
 
 // entities/evil_snow_man.json
-defineEntity({
+export const entity_evil_snow_man = defineEntity({
   "id": "evil_snow_man",
   "health": 10,
   "size": {
@@ -2438,46 +2395,45 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SNOW_GOLEM",
-    "texture": "dec:textures/entity/evil_snow_man.png",
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_dark_snow_man_0_evil_snow_man",
-          "weight": 1,
-          "min": 1,
-          "max": 3,
-          "chance": 0.4166666666666667,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 4,
-            "underground": 3
-          },
-          "peaceful": false
+    "texture": "dec:textures/entity/evil_snow_man.png"
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_dark_snow_man_0_evil_snow_man",
+        "weight": 1,
+        "min": 1,
+        "max": 3,
+        "chance": 0.4166666666666667,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 4,
+          "underground": 3
         },
-        {
-          "tag": "dec:spawn_dark_snow_man_1_evil_snow_man",
-          "weight": 1,
-          "min": 1,
-          "max": 3,
-          "chance": 0.9090909090909091,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "peaceful": false
-        }
-      ]
-    }
+        "peaceful": false
+      },
+      {
+        "tag": "dec:spawn_dark_snow_man_1_evil_snow_man",
+        "weight": 1,
+        "min": 1,
+        "max": 3,
+        "chance": 0.9090909090909091,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "peaceful": false
+      }
+    ]
   },
   "behaviors": [
     {
@@ -2516,7 +2472,7 @@ defineEntity({
 });
 
 // entities/fire_storm.json
-defineEntity({
+export const entity_fire_storm = defineEntity({
   "id": "fire_storm",
   "health": 20,
   "size": {
@@ -2528,7 +2484,7 @@ defineEntity({
   "canClimb": true,
   "spawnable": false,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "BLAZE",
     "texture": "dec:textures/entity/fire_storm.png"
@@ -2576,7 +2532,7 @@ defineEntity({
 });
 
 // entities/friendly_little_soul.json
-defineEntity({
+export const entity_friendly_little_soul = defineEntity({
   "id": "friendly_little_soul",
   "health": 8,
   "size": {
@@ -2589,7 +2545,7 @@ defineEntity({
   "canClimb": true,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry"
   },
   "client": {
@@ -2634,7 +2590,7 @@ defineEntity({
 });
 
 // entities/friendly_spider.json
-defineEntity({
+export const entity_friendly_spider = defineEntity({
   "id": "friendly_spider",
   "health": 15,
   "size": {
@@ -2647,15 +2603,10 @@ defineEntity({
   "canClimb": true,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SPIDER",
-    "texture": "dec:textures/entity/friendly_spider.png",
-    "meleeEffect": {
-      "id": "minecraft:poison",
-      "ticks": 140,
-      "amplifier": 0
-    }
+    "texture": "dec:textures/entity/friendly_spider.png"
   },
   "behaviors": [
     {
@@ -2703,8 +2654,9 @@ defineEntity({
 });
 
 // entities/frozen_ghast.json
-defineEntity({
+export const entity_frozen_ghast = defineEntity({
   "id": "frozen_ghast",
+  on: { load(self) { lifecycle.chooseGhastAttack(self); } },
   "health": 15,
   "size": {
     "width": 2,
@@ -2715,24 +2667,19 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "GHAST",
-    "texture": "dec:textures/entity/ghast/frozen_ghast.png",
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "nightDespawn": true,
-    "randomInitialStates": [
-      "idle",
-      "single"
-    ]
+    "texture": "dec:textures/entity/ghast/frozen_ghast.png"
   },
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
   "damageResistance": {
     "fire": 1
   },
@@ -2784,7 +2731,7 @@ defineEntity({
         {
           "kind": "rangedAttack",
           "priority": 4,
-          "projectile": "dec:frozen_ball_inaccurated",
+          "projectile": projectile_frozen_ball_inaccurated,
           "burstShots": 4,
           "burstInterval": 1,
           "maxInterval": 40,
@@ -2808,7 +2755,7 @@ defineEntity({
         {
           "kind": "rangedAttack",
           "priority": 2,
-          "projectile": "dec:frozen_ball",
+          "projectile": projectile_frozen_ball,
           "interval": 20,
           "distance": 64
         },
@@ -2832,7 +2779,7 @@ defineEntity({
 });
 
 // entities/frozen_heart_sleeping.json
-defineEntity({
+export const entity_frozen_heart_sleeping = defineEntity({
   "id": "frozen_heart_sleeping",
   "health": 1000000,
   "size": {
@@ -2842,11 +2789,10 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "nightDespawn": true,
-    "hurtReplacement": "dec:frozen_heart"
+  "appearance": {
+    "model": "geometry"
   },
+  on: { hurt: lifecycle.awakenHeart },
   "client": {
     "geometry": "geometry.block",
     "texture": "textures/entity/frozen_heart_sleeping"
@@ -2855,7 +2801,7 @@ defineEntity({
 });
 
 // entities/frozen_man.json
-defineEntity({
+export const entity_frozen_man = defineEntity({
   "id": "frozen_man",
   "health": 20,
   "size": {
@@ -2867,25 +2813,20 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SNOW_GOLEM",
-    "texture": "dec:textures/entity/frozen_man.png",
-    "meleeEffect": {
-      "id": "minecraft:slowness",
-      "ticks": 120,
-      "amplifier": 0
-    },
-    "experience": [
-      5,
-      5
-    ],
-    "spawnRanges": {
-      "health": [
-        20,
-        40
-      ]
-    }
+    "texture": "dec:textures/entity/frozen_man.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "spawnRanges": {
+    "health": [
+      20,
+      40
+    ]
   },
   "behaviors": [
     {
@@ -2929,7 +2870,7 @@ defineEntity({
 });
 
 // entities/frozen_shadow.json
-defineEntity({
+export const entity_frozen_shadow = defineEntity({
   "id": "frozen_shadow",
   "health": 24,
   "size": {
@@ -2944,16 +2885,16 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "fuse": {
-      "ticks": 600,
-      "explosion": {
-        "power": 0,
-        "fire": false,
-        "breaksBlocks": true,
-        "mobGriefing": false
-      }
+  "appearance": {
+    "model": "geometry"
+  },
+  "fuse": {
+    "ticks": 600,
+    "explosion": {
+      "power": 0,
+      "fire": false,
+      "breaksBlocks": true,
+      "mobGriefing": false
     }
   },
   "client": {
@@ -2973,7 +2914,7 @@ defineEntity({
 });
 
 // entities/frozen_spider.json
-defineEntity({
+export const entity_frozen_spider = defineEntity({
   "id": "frozen_spider",
   "health": 20,
   "size": {
@@ -2985,48 +2926,42 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SPIDER",
-    "texture": "dec:textures/entity/frozen_spider.png",
-    "meleeEffect": {
-      "id": "minecraft:slowness",
-      "ticks": 140,
-      "amplifier": 0
-    },
-    "experience": [
-      5,
-      5
-    ],
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_frozen_spider_0_frozen_spider",
-          "weight": 1,
-          "min": 1,
-          "max": 1,
-          "chance": 0.16666666666666666,
-          "light": [
-            0,
-            5
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 2,
-            "underground": 4
-          },
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        20,
-        30
-      ]
-    }
+    "texture": "dec:textures/entity/frozen_spider.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_frozen_spider_0_frozen_spider",
+        "weight": 1,
+        "min": 1,
+        "max": 1,
+        "chance": 0.16666666666666666,
+        "light": [
+          0,
+          5
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 2,
+          "underground": 4
+        },
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      20,
+      30
+    ]
   },
   "rideable": {
     "passengers": [
@@ -3084,8 +3019,9 @@ defineEntity({
 });
 
 // entities/gargoyle.json
-defineEntity({
+export const entity_gargoyle = defineEntity({
   "id": "gargoyle",
+  on: { load(self, scope) { lifecycle.dive(self, scope, 2, 40, 40); } },
   "health": 23,
   "size": {
     "width": 1,
@@ -3098,24 +3034,15 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "BAT",
-    "texture": "dec:textures/entity/gargoyle.png",
-    "meleeEffect": {
-      "id": "minecraft:mining_fatigue",
-      "ticks": 6000,
-      "amplifier": 0
-    },
-    "swoop": [
-      40,
-      40
-    ],
-    "experience": [
-      10,
-      10
-    ]
+    "texture": "dec:textures/entity/gargoyle.png"
   },
+  "experience": [
+    10,
+    10
+  ],
   "behaviors": [
     {
       "kind": "nearestTarget",
@@ -3131,7 +3058,7 @@ defineEntity({
 });
 
 // entities/ghost_diamond_axe.json
-defineEntity({
+export const entity_ghost_diamond_axe = defineEntity({
   "id": "ghost_diamond_axe",
   "health": 30,
   "size": {
@@ -3143,23 +3070,18 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "meleeEffect": {
-      "id": "minecraft:slowness",
-      "ticks": 300,
-      "amplifier": 0
-    },
-    "experience": [
-      10,
-      10
-    ],
-    "spawnRanges": {
-      "health": [
-        30,
-        40
-      ]
-    }
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    10,
+    10
+  ],
+  "spawnRanges": {
+    "health": [
+      30,
+      40
+    ]
   },
   "client": {
     "geometry": "geometry.ghost_axe",
@@ -3207,7 +3129,7 @@ defineEntity({
 });
 
 // entities/ghost_diamond_staff.json
-defineEntity({
+export const entity_ghost_diamond_staff = defineEntity({
   "id": "ghost_diamond_staff",
   "health": 40,
   "size": {
@@ -3221,13 +3143,13 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      10,
-      10
-    ]
+  "appearance": {
+    "model": "geometry"
   },
+  "experience": [
+    10,
+    10
+  ],
   "client": {
     "geometry": "geometry.diamond_staff",
     "texture": "textures/entity/ghost_diamond_staff"
@@ -3249,7 +3171,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 3,
-      "projectile": "dec:stream_energy_ball",
+      "projectile": projectile_stream_energy_ball,
       "burstShots": 2,
       "burstInterval": 4,
       "maxInterval": 40,
@@ -3283,8 +3205,9 @@ defineEntity({
 });
 
 // entities/ghost_diamond_sword.json
-defineEntity({
+export const entity_ghost_diamond_sword = defineEntity({
   "id": "ghost_diamond_sword",
+  on: { load(self, scope) { lifecycle.dive(self, scope, 7, 10, 10); } },
   "health": 40,
   "size": {
     "width": 1,
@@ -3297,17 +3220,13 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
-    "model": "geometry",
-    "swoop": [
-      10,
-      10
-    ],
-    "experience": [
-      5,
-      5
-    ]
+  "appearance": {
+    "model": "geometry"
   },
+  "experience": [
+    5,
+    5
+  ],
   "client": {
     "geometry": "geometry.sword",
     "texture": "textures/entity/ghost_diamond_sword"
@@ -3328,7 +3247,7 @@ defineEntity({
 });
 
 // entities/ghost_iron_axe.json
-defineEntity({
+export const entity_ghost_iron_axe = defineEntity({
   "id": "ghost_iron_axe",
   "health": 15,
   "size": {
@@ -3340,23 +3259,18 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "meleeEffect": {
-      "id": "minecraft:slowness",
-      "ticks": 200,
-      "amplifier": 0
-    },
-    "experience": [
-      5,
-      5
-    ],
-    "spawnRanges": {
-      "health": [
-        15,
-        20
-      ]
-    }
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "spawnRanges": {
+    "health": [
+      15,
+      20
+    ]
   },
   "client": {
     "geometry": "geometry.ghost_axe",
@@ -3404,8 +3318,9 @@ defineEntity({
 });
 
 // entities/ghost_iron_sword.json
-defineEntity({
+export const entity_ghost_iron_sword = defineEntity({
   "id": "ghost_iron_sword",
+  on: { load(self, scope) { lifecycle.dive(self, scope, 6, 10, 10); } },
   "health": 20,
   "size": {
     "width": 1,
@@ -3418,17 +3333,13 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
-    "model": "geometry",
-    "swoop": [
-      10,
-      10
-    ],
-    "experience": [
-      5,
-      5
-    ]
+  "appearance": {
+    "model": "geometry"
   },
+  "experience": [
+    5,
+    5
+  ],
   "client": {
     "geometry": "geometry.sword",
     "texture": "textures/entity/ghost_iron_sword"
@@ -3449,7 +3360,7 @@ defineEntity({
 });
 
 // entities/ghost_wooden_staff.json
-defineEntity({
+export const entity_ghost_wooden_staff = defineEntity({
   "id": "ghost_wooden_staff",
   "health": 20,
   "size": {
@@ -3463,13 +3374,13 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      10,
-      10
-    ]
+  "appearance": {
+    "model": "geometry"
   },
+  "experience": [
+    10,
+    10
+  ],
   "client": {
     "geometry": "geometry.wooden_staff",
     "texture": "textures/entity/ghost_wooden_staff"
@@ -3482,7 +3393,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 1,
-      "projectile": "dec:energy_ball",
+      "projectile": projectile_energy_ball,
       "maxInterval": 20,
       "interval": 20,
       "distance": 16
@@ -3523,8 +3434,9 @@ defineEntity({
 });
 
 // entities/ghost_wooden_sword.json
-defineEntity({
+export const entity_ghost_wooden_sword = defineEntity({
   "id": "ghost_wooden_sword",
+  on: { load(self, scope) { lifecycle.dive(self, scope, 4, 10, 10); } },
   "health": 10,
   "size": {
     "width": 1,
@@ -3537,12 +3449,8 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "fly",
-  "java": {
-    "model": "geometry",
-    "swoop": [
-      10,
-      10
-    ]
+  "appearance": {
+    "model": "geometry"
   },
   "client": {
     "geometry": "geometry.sword",
@@ -3564,7 +3472,7 @@ defineEntity({
 });
 
 // entities/gingerbread_man_by_totem.json
-defineEntity({
+export const entity_gingerbread_man_by_totem = defineEntity({
   "id": "gingerbread_man_by_totem",
   "health": 3,
   "size": {
@@ -3577,23 +3485,23 @@ defineEntity({
   "canClimb": true,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_gingerbread_man",
-      "drops": {
-        "head": 0,
-        "mainhand": 0
-      }
-    },
-    "fuse": {
-      "ticks": 140,
-      "explosion": {
-        "power": 0,
-        "fire": true,
-        "breaksBlocks": true,
-        "mobGriefing": true
-      }
+  "appearance": {
+    "model": "geometry"
+  },
+  "equipment": {
+    table: loot.l_entities_gingerbread_man,
+    "drops": {
+      "head": 0,
+      "mainhand": 0
+    }
+  },
+  "fuse": {
+    "ticks": 140,
+    "explosion": {
+      "power": 0,
+      "fire": true,
+      "breaksBlocks": true,
+      "mobGriefing": true
     }
   },
   "client": {
@@ -3638,7 +3546,7 @@ defineEntity({
 });
 
 // entities/goblin.json
-defineEntity({
+export const entity_goblin = defineEntity({
   "id": "goblin",
   "health": 18,
   "size": {
@@ -3651,52 +3559,52 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      12,
-      12
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_goblin_gear",
-      "drops": {}
-    },
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_goblin_0_goblin",
-          "weight": 2,
-          "min": 5,
-          "max": 10,
-          "chance": 0.625,
-          "light": [
-            0,
-            7
-          ],
-          "height": [
-            -64,
-            62
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 1,
-            "underground": 9
-          },
-          "exposure": "underground"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        18,
-        30
-      ]
-    }
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    12,
+    12
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_goblin_gear,
+    "drops": {}
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_goblin_0_goblin",
+        "weight": 2,
+        "min": 5,
+        "max": 10,
+        "chance": 0.625,
+        "light": [
+          0,
+          7
+        ],
+        "height": [
+          -64,
+          62
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 1,
+          "underground": 9
+        },
+        "exposure": "underground"
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      18,
+      30
+    ]
   },
   "client": {
     "geometry": "geometry.goblin",
@@ -3739,7 +3647,7 @@ defineEntity({
 });
 
 // entities/goblin_sniper.json
-defineEntity({
+export const entity_goblin_sniper = defineEntity({
   "id": "goblin_sniper",
   "health": 12,
   "size": {
@@ -3752,52 +3660,52 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      40,
-      40
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_goblin_sniper_gear",
-      "drops": {}
-    },
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_goblin_0_goblin_sniper",
-          "weight": 1,
-          "min": 5,
-          "max": 10,
-          "chance": 0.25,
-          "light": [
-            0,
-            7
-          ],
-          "height": [
-            -64,
-            62
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 1,
-            "underground": 9
-          },
-          "exposure": "underground"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        12,
-        20
-      ]
-    }
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    40,
+    40
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_goblin_sniper_gear,
+    "drops": {}
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_goblin_0_goblin_sniper",
+        "weight": 1,
+        "min": 5,
+        "max": 10,
+        "chance": 0.25,
+        "light": [
+          0,
+          7
+        ],
+        "height": [
+          -64,
+          62
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 1,
+          "underground": 9
+        },
+        "exposure": "underground"
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      12,
+      20
+    ]
   },
   "client": {
     "geometry": "geometry.goblin_wizard",
@@ -3819,7 +3727,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 4,
-      "projectile": "dec:bullet_by_flintlock_pro",
+      "projectile": projectile_bullet_by_flintlock_pro,
       "maxInterval": 60,
       "interval": 40,
       "distance": 64
@@ -3844,7 +3752,7 @@ defineEntity({
 });
 
 // entities/goblin_wizard.json
-defineEntity({
+export const entity_goblin_wizard = defineEntity({
   "id": "goblin_wizard",
   "health": 12,
   "size": {
@@ -3857,52 +3765,52 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "experience": [
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    12,
+    12
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_goblin_wizard_gear,
+    "drops": {}
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_goblin_0_goblin_wizard",
+        "weight": 1,
+        "min": 5,
+        "max": 10,
+        "chance": 0.5,
+        "light": [
+          0,
+          7
+        ],
+        "height": [
+          -64,
+          62
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 1,
+          "underground": 9
+        },
+        "exposure": "underground"
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
       12,
-      12
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_goblin_wizard_gear",
-      "drops": {}
-    },
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_goblin_0_goblin_wizard",
-          "weight": 1,
-          "min": 5,
-          "max": 10,
-          "chance": 0.5,
-          "light": [
-            0,
-            7
-          ],
-          "height": [
-            -64,
-            62
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 1,
-            "underground": 9
-          },
-          "exposure": "underground"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        12,
-        20
-      ]
-    }
+      20
+    ]
   },
   "client": {
     "geometry": "geometry.goblin_wizard",
@@ -3924,7 +3832,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 4,
-      "projectile": "dec:golden_energy_ball",
+      "projectile": projectile_golden_energy_ball,
       "burstShots": 5,
       "burstInterval": 14,
       "maxInterval": 60,
@@ -3951,8 +3859,9 @@ defineEntity({
 });
 
 // entities/ice_bat.json
-defineEntity({
+export const entity_ice_bat = defineEntity({
   "id": "ice_bat",
+  on: { load(self, scope) { lifecycle.dive(self, scope, 2, 60, 60); } },
   "health": 10,
   "size": {
     "width": 0.5,
@@ -3965,24 +3874,15 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "BAT",
-    "texture": "dec:textures/entity/ice_bat.png",
-    "meleeEffect": {
-      "id": "minecraft:slowness",
-      "ticks": 240,
-      "amplifier": 0
-    },
-    "swoop": [
-      60,
-      60
-    ],
-    "experience": [
-      10,
-      10
-    ]
+    "texture": "dec:textures/entity/ice_bat.png"
   },
+  "experience": [
+    10,
+    10
+  ],
   "behaviors": [
     {
       "kind": "nearestTarget",
@@ -3996,7 +3896,7 @@ defineEntity({
 });
 
 // entities/ice_blaze.json
-defineEntity({
+export const entity_ice_blaze = defineEntity({
   "id": "ice_blaze",
   "health": 28,
   "size": {
@@ -4010,21 +3910,20 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "BLAZE",
-    "texture": "dec:textures/entity/ice_blaze.png",
-    "experience": [
-      10,
-      10
-    ],
-    "nightDespawn": true,
-    "spawnRanges": {
-      "health": [
-        28,
-        35
-      ]
-    }
+    "texture": "dec:textures/entity/ice_blaze.png"
+  },
+  "experience": [
+    10,
+    10
+  ],
+  "spawnRanges": {
+    "health": [
+      28,
+      35
+    ]
   },
   "behaviors": [
     {
@@ -4043,7 +3942,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 3,
-      "projectile": "dec:concentrated_ice",
+      "projectile": projectile_concentrated_ice,
       "burstShots": 3,
       "burstInterval": 10,
       "maxInterval": 80,
@@ -4078,8 +3977,9 @@ defineEntity({
 });
 
 // entities/ice_creeper.json
-defineEntity({
+export const entity_ice_creeper = defineEntity({
   "id": "ice_creeper",
+  on: { load(self, scope) { lifecycle.arm(self, scope, 2.5, 6, 66, lifecycle.freeze); } },
   "health": 30,
   "size": {
     "width": 0.6,
@@ -4091,36 +3991,20 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "CREEPER",
-    "texture": "dec:textures/entity/creeper/ice_creeper.png",
-    "proximityFuse": {
-      "start": 2.5,
-      "stop": 6,
-      "ticks": 66,
-      "explosion": {
-        "power": 0,
-        "fire": false,
-        "breaksBlocks": true,
-        "mobGriefing": true
-      },
-      "area": {
-        "radius": 2.5,
-        "damage": 14,
-        "block": "dec:ghost_ice"
-      }
-    },
-    "experience": [
-      9,
-      9
-    ],
-    "spawnRanges": {
-      "health": [
-        30,
-        40
-      ]
-    }
+    "texture": "dec:textures/entity/creeper/ice_creeper.png"
+  },
+  "experience": [
+    9,
+    9
+  ],
+  "spawnRanges": {
+    "health": [
+      30,
+      40
+    ]
   },
   "damageResistance": {
     "fire": 1
@@ -4166,7 +4050,7 @@ defineEntity({
 });
 
 // entities/ice_monster.json
-defineEntity({
+export const entity_ice_monster = defineEntity({
   "id": "ice_monster",
   "health": 100,
   "size": {
@@ -4179,7 +4063,7 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry"
   },
   "client": {
@@ -4226,7 +4110,7 @@ defineEntity({
 });
 
 // entities/ice_spirit.json
-defineEntity({
+export const entity_ice_spirit = defineEntity({
   "id": "ice_spirit",
   "health": 20,
   "size": {
@@ -4239,7 +4123,7 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry"
   },
   "client": {
@@ -4286,7 +4170,7 @@ defineEntity({
 });
 
 // entities/ice_wizard.json
-defineEntity({
+export const entity_ice_wizard = defineEntity({
   "id": "ice_wizard",
   "health": 120,
   "size": {
@@ -4298,13 +4182,13 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      10,
-      10
-    ]
+  "appearance": {
+    "model": "geometry"
   },
+  "experience": [
+    10,
+    10
+  ],
   "client": {
     "geometry": "geometry.ice_wizard",
     "texture": "textures/entity/ice_wizard"
@@ -4343,7 +4227,7 @@ defineEntity({
 });
 
 // entities/ice_zombie.json
-defineEntity({
+export const entity_ice_zombie = defineEntity({
   "id": "ice_zombie",
   "health": 30,
   "size": {
@@ -4356,81 +4240,75 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "HUSK",
-    "texture": "dec:textures/entity/zombie/ice_zombie.png",
-    "variants": [
-      [
-        {
-          "weight": 9500,
-          "movement": 0.23,
-          "scale": 1.0625
-        },
-        {
-          "weight": 425,
-          "movement": 0.35,
-          "scale": 0.53125
-        },
-        {
-          "weight": 75,
-          "movement": 0.35,
-          "scale": 0.53125
-        }
-      ]
-    ],
-    "meleeEffect": {
-      "id": "minecraft:slowness",
-      "ticks": 140,
-      "amplifier": 0
-    },
-    "experience": [
-      7,
-      7
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_zombie_equipment",
-      "drops": {
-        "mainhand": 0.0005,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
+    "texture": "dec:textures/entity/zombie/ice_zombie.png"
+  },
+  "variants": [
+    [
+      {
+        "weight": 9500,
+        "movement": 0.23,
+        "scale": 1.0625
+      },
+      {
+        "weight": 425,
+        "movement": 0.35,
+        "scale": 0.53125
+      },
+      {
+        "weight": 75,
+        "movement": 0.35,
+        "scale": 0.53125
       }
-    },
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_ice_zombie_0_ice_zombie",
-          "weight": 150,
-          "min": 2,
-          "max": 4,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 5,
-            "underground": 5
-          },
-          "exposure": "surface",
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        30,
-        38
-      ]
+    ]
+  ],
+  "experience": [
+    7,
+    7
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_zombie_equipment,
+    "drops": {
+      "mainhand": 0.0005,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_ice_zombie_0_ice_zombie",
+        "weight": 150,
+        "min": 2,
+        "max": 4,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 5,
+          "underground": 5
+        },
+        "exposure": "surface",
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      30,
+      38
+    ]
   },
   "rideable": {
     "passengers": [
@@ -4499,7 +4377,7 @@ defineEntity({
 });
 
 // entities/illusion_zombie.json
-defineEntity({
+export const entity_illusion_zombie = defineEntity({
   "id": "illusion_zombie",
   "health": 20,
   "size": {
@@ -4512,7 +4390,7 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "HUSK",
     "texture": "dec:textures/entity/zombie/illusion_zombie.png"
@@ -4556,7 +4434,7 @@ defineEntity({
 });
 
 // entities/illusioner.json
-defineEntity({
+export const entity_illusioner = defineEntity({
   "id": "illusioner",
   "health": 32,
   "size": {
@@ -4568,73 +4446,39 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "summons": [
-      {
-        "entity": "dec:illusioner_blindness",
-        "weight": 3,
-        "count": 1,
-        "cooldown": 300,
-        "cast": 40,
-        "delay": 0,
-        "interval": 0,
-        "min": 1,
-        "max": 16,
-        "cap": 2147483647,
-        "capRadius": 16,
-        "size": 1,
-        "shape": "circle",
-        "target": true
-      },
-      {
-        "entity": "dec:illusioner_puppet",
-        "weight": 2,
-        "count": 3,
-        "cooldown": 340,
-        "cast": 40,
-        "delay": 0,
-        "interval": 0,
-        "min": 0,
-        "max": 64,
-        "cap": 8,
-        "capRadius": 16,
-        "size": 1,
-        "lifetime": 200,
-        "shape": "circle",
-        "target": false
-      }
-    ],
-    "experience": [
-      10,
-      10
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_illusioner_gear",
-      "drops": {}
-    },
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_illusioner_0_illusioner",
-          "weight": 1,
-          "min": 1,
-          "max": 1,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 5,
-            "underground": 3
-          },
-          "peaceful": false
-        }
-      ]
-    }
+  "appearance": {
+    "model": "geometry"
   },
+  "experience": [
+    10,
+    10
+  ],
+  "equipment": {
+    table: loot.l_entities_illusioner_gear,
+    "drops": {}
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_illusioner_0_illusioner",
+        "weight": 1,
+        "min": 1,
+        "max": 1,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 5,
+          "underground": 3
+        },
+        "peaceful": false
+      }
+    ]
+  },
+  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
   "client": {
     "geometry": "geometry.illusioner",
     "texture": "textures/entity/illager/illusioner"
@@ -4688,7 +4532,7 @@ defineEntity({
 });
 
 // entities/illusioner_puppet.json
-defineEntity({
+export const entity_illusioner_puppet = defineEntity({
   "id": "illusioner_puppet",
   "health": 20,
   "size": {
@@ -4700,21 +4544,21 @@ defineEntity({
   "canClimb": true,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_illusioner_gear",
-      "drops": {
-        "mainhand": 0
-      }
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_illusioner_gear,
+    "drops": {
+      "mainhand": 0
     }
   },
   "client": {
@@ -4765,7 +4609,7 @@ defineEntity({
 });
 
 // entities/jungle_spider.json
-defineEntity({
+export const entity_jungle_spider = defineEntity({
   "id": "jungle_spider",
   "health": 8,
   "size": {
@@ -4776,41 +4620,41 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SPIDER",
-    "texture": "dec:textures/entity/jungle_spider.png",
-    "experience": [
-      5,
-      5
-    ],
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_jungle_spider_0_jungle_spider",
-          "weight": 200,
-          "min": 4,
-          "max": 6,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 10,
-            "underground": 12
-          },
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        8,
-        15
-      ]
-    }
+    "texture": "dec:textures/entity/jungle_spider.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_jungle_spider_0_jungle_spider",
+        "weight": 200,
+        "min": 4,
+        "max": 6,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 10,
+          "underground": 12
+        },
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      8,
+      15
+    ]
   },
   "rideable": {
     "passengers": [
@@ -4868,7 +4712,7 @@ defineEntity({
 });
 
 // entities/lava_lizard.json
-defineEntity({
+export const entity_lava_lizard = defineEntity({
   "id": "lava_lizard",
   "health": 8,
   "size": {
@@ -4880,29 +4724,29 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "spawn": {
-      "category": "creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_lava_lizard_0_lava_lizard",
-          "weight": 2,
-          "min": 1,
-          "max": 3,
-          "medium": "lava",
-          "density": {
-            "surface": 3
-          }
+  "appearance": {
+    "model": "geometry"
+  },
+  "spawn": {
+    "category": "creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_lava_lizard_0_lava_lizard",
+        "weight": 2,
+        "min": 1,
+        "max": 3,
+        "medium": "lava",
+        "density": {
+          "surface": 3
         }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        8,
-        15
-      ]
-    }
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      8,
+      15
+    ]
   },
   "client": {
     "geometry": "geometry.lava_lizard",
@@ -4915,7 +4759,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 0,
-      "projectile": "dec:flame_ball",
+      "projectile": projectile_flame_ball,
       "maxInterval": 340,
       "interval": 240,
       "distance": 10
@@ -4944,8 +4788,9 @@ defineEntity({
 });
 
 // entities/little_bat.json
-defineEntity({
+export const entity_little_bat = defineEntity({
   "id": "little_bat",
+  on: { load(self, scope) { lifecycle.dive(self, scope, 6, 60, 60); } },
   "health": 5,
   "size": {
     "width": 0.4,
@@ -4958,14 +4803,10 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "BAT",
-    "texture": "dec:textures/entity/little_bat.png",
-    "swoop": [
-      60,
-      60
-    ]
+    "texture": "dec:textures/entity/little_bat.png"
   },
   "behaviors": [
     {
@@ -4980,7 +4821,7 @@ defineEntity({
 });
 
 // entities/little_soul.json
-defineEntity({
+export const entity_little_soul = defineEntity({
   "id": "little_soul",
   "health": 3,
   "size": {
@@ -4993,7 +4834,7 @@ defineEntity({
   "canClimb": true,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry"
   },
   "client": {
@@ -5039,7 +4880,7 @@ defineEntity({
 });
 
 // entities/lurk_skeleton.json
-defineEntity({
+export const entity_lurk_skeleton = defineEntity({
   "id": "lurk_skeleton",
   "health": 60,
   "size": {
@@ -5052,16 +4893,15 @@ defineEntity({
   "knockbackResistance": 0.3,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SKELETON",
-    "texture": "dec:textures/entity/skeleton/lurk_skeleton.png",
-    "experience": [
-      7,
-      7
-    ],
-    "nightDespawn": true
+    "texture": "dec:textures/entity/skeleton/lurk_skeleton.png"
   },
+  "experience": [
+    7,
+    7
+  ],
   "behaviors": [
     {
       "kind": "float",
@@ -5085,7 +4925,7 @@ defineEntity({
 });
 
 // entities/lurk_zombie.json
-defineEntity({
+export const entity_lurk_zombie = defineEntity({
   "id": "lurk_zombie",
   "health": 70,
   "size": {
@@ -5098,16 +4938,15 @@ defineEntity({
   "knockbackResistance": 0.5,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "HUSK",
-    "texture": "dec:textures/entity/zombie/lurk_zombie.png",
-    "experience": [
-      7,
-      7
-    ],
-    "nightDespawn": true
+    "texture": "dec:textures/entity/zombie/lurk_zombie.png"
   },
+  "experience": [
+    7,
+    7
+  ],
   "behaviors": [
     {
       "kind": "float",
@@ -5132,7 +4971,7 @@ defineEntity({
 });
 
 // entities/mummy.json
-defineEntity({
+export const entity_mummy = defineEntity({
   "id": "mummy",
   "health": 28,
   "size": {
@@ -5145,80 +4984,74 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "HUSK",
-    "texture": "dec:textures/entity/mummy.png",
-    "variants": [
-      [
-        {
-          "weight": 9500,
-          "movement": 0.1,
-          "scale": 1.0625
-        },
-        {
-          "weight": 425,
-          "movement": 0.16,
-          "scale": 0.53125
-        },
-        {
-          "weight": 75,
-          "movement": 0.16,
-          "scale": 0.53125
-        }
-      ]
-    ],
-    "meleeEffect": {
-      "id": "minecraft:wither",
-      "ticks": 200,
-      "amplifier": 0
-    },
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      2,
-      4
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_zombie_equipment",
-      "drops": {
-        "mainhand": 0.0005,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
+    "texture": "dec:textures/entity/mummy.png"
+  },
+  "variants": [
+    [
+      {
+        "weight": 9500,
+        "movement": 0.1,
+        "scale": 1.0625
+      },
+      {
+        "weight": 425,
+        "movement": 0.16,
+        "scale": 0.53125
+      },
+      {
+        "weight": 75,
+        "movement": 0.16,
+        "scale": 0.53125
       }
-    },
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_mummy_0_mummy",
-          "weight": 180,
-          "min": 1,
-          "max": 2,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 5,
-            "underground": 0
-          },
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        28,
-        40
-      ]
+    ]
+  ],
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    2,
+    4
+  ],
+  "equipment": {
+    table: loot.l_entities_zombie_equipment,
+    "drops": {
+      "mainhand": 0.0005,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_mummy_0_mummy",
+        "weight": 180,
+        "min": 1,
+        "max": 2,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 5,
+          "underground": 0
+        },
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      28,
+      40
+    ]
   },
   "rideable": {
     "passengers": [
@@ -5287,7 +5120,7 @@ defineEntity({
 });
 
 // entities/mummy_skeleton.json
-defineEntity({
+export const entity_mummy_skeleton = defineEntity({
   "id": "mummy_skeleton",
   "health": 18,
   "size": {
@@ -5299,56 +5132,55 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SKELETON",
-    "texture": "dec:textures/entity/skeleton/mummy_skeleton.png",
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      2,
-      4
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_skeleton_gear",
-      "drops": {
-        "mainhand": 0.0005,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
-      }
-    },
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_mummy_skeleton_0_mummy_skeleton",
-          "weight": 80,
-          "min": 1,
-          "max": 1,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 5,
-            "underground": 0
-          },
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        18,
-        30
-      ]
+    "texture": "dec:textures/entity/skeleton/mummy_skeleton.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    2,
+    4
+  ],
+  "equipment": {
+    table: loot.l_entities_skeleton_gear,
+    "drops": {
+      "mainhand": 0.0005,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_mummy_skeleton_0_mummy_skeleton",
+        "weight": 80,
+        "min": 1,
+        "max": 1,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 5,
+          "underground": 0
+        },
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      18,
+      30
+    ]
   },
   "behaviors": [
     {
@@ -5403,7 +5235,7 @@ defineEntity({
 });
 
 // entities/murloc.json
-defineEntity({
+export const entity_murloc = defineEntity({
   "id": "murloc",
   "health": 8,
   "size": {
@@ -5416,49 +5248,49 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "amphibious",
-  "java": {
-    "model": "geometry",
-    "variants": [
-      [
-        {
-          "weight": 70,
-          "movement": 0.12
+  "appearance": {
+    "model": "geometry"
+  },
+  "variants": [
+    [
+      {
+        "weight": 70,
+        "movement": 0.12
+      },
+      {
+        "weight": 25,
+        "movement": 0.18,
+        "scale": 0.5
+      }
+    ]
+  ],
+  "experience": [
+    10,
+    10
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_murloc_0_murloc",
+        "weight": 1,
+        "min": 1,
+        "max": 2,
+        "chance": 0.95,
+        "medium": "water",
+        "density": {
+          "surface": 3,
+          "underground": 0
         },
-        {
-          "weight": 25,
-          "movement": 0.18,
-          "scale": 0.5
-        }
-      ]
-    ],
-    "experience": [
-      10,
-      10
-    ],
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_murloc_0_murloc",
-          "weight": 1,
-          "min": 1,
-          "max": 2,
-          "chance": 0.95,
-          "medium": "water",
-          "density": {
-            "surface": 3,
-            "underground": 0
-          },
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        8,
-        11
-      ]
-    }
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      8,
+      11
+    ]
   },
   "client": {
     "geometry": "geometry.murloc",
@@ -5494,7 +5326,7 @@ defineEntity({
 });
 
 // entities/murloc_wizard.json
-defineEntity({
+export const entity_murloc_wizard = defineEntity({
   "id": "murloc_wizard",
   "health": 8,
   "size": {
@@ -5507,49 +5339,49 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "amphibious",
-  "java": {
-    "model": "geometry",
-    "variants": [
-      [
-        {
-          "weight": 70,
-          "movement": 0.12
+  "appearance": {
+    "model": "geometry"
+  },
+  "variants": [
+    [
+      {
+        "weight": 70,
+        "movement": 0.12
+      },
+      {
+        "weight": 25,
+        "movement": 0.18,
+        "scale": 0.5
+      }
+    ]
+  ],
+  "experience": [
+    10,
+    10
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_murloc_0_murloc_wizard",
+        "weight": 1,
+        "min": 1,
+        "max": 2,
+        "chance": 0.05,
+        "medium": "water",
+        "density": {
+          "surface": 3,
+          "underground": 0
         },
-        {
-          "weight": 25,
-          "movement": 0.18,
-          "scale": 0.5
-        }
-      ]
-    ],
-    "experience": [
-      10,
-      10
-    ],
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_murloc_0_murloc_wizard",
-          "weight": 1,
-          "min": 1,
-          "max": 2,
-          "chance": 0.05,
-          "medium": "water",
-          "density": {
-            "surface": 3,
-            "underground": 0
-          },
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        8,
-        11
-      ]
-    }
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      8,
+      11
+    ]
   },
   "client": {
     "geometry": "geometry.murloc",
@@ -5567,7 +5399,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 3,
-      "projectile": "dec:wave_energy",
+      "projectile": projectile_wave_energy,
       "maxInterval": 80,
       "interval": 80,
       "distance": 4
@@ -5593,7 +5425,7 @@ defineEntity({
 });
 
 // entities/mushroom_monster.json
-defineEntity({
+export const entity_mushroom_monster = defineEntity({
   "id": "mushroom_monster",
   "health": 2,
   "size": {
@@ -5607,73 +5439,73 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "amphibious",
-  "java": {
-    "model": "geometry",
-    "variants": [
-      [
-        {
-          "weight": 90,
-          "scale": 1,
-          "health": [
-            2,
-            2
-          ],
-          "damage": 1
+  "appearance": {
+    "model": "geometry"
+  },
+  "variants": [
+    [
+      {
+        "weight": 90,
+        "scale": 1,
+        "health": [
+          2,
+          2
+        ],
+        "damage": 1
+      },
+      {
+        "weight": 50,
+        "scale": 1.5,
+        "health": [
+          5,
+          5
+        ],
+        "damage": 3
+      },
+      {
+        "weight": 10,
+        "scale": 2,
+        "health": [
+          7,
+          7
+        ],
+        "damage": 4
+      },
+      {
+        "weight": 1,
+        "scale": 2.5,
+        "health": [
+          10,
+          10
+        ],
+        "damage": 7
+      }
+    ]
+  ],
+  "experience": [
+    5,
+    5
+  ],
+  "spawn": {
+    "category": "creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_mushroom_zombie_0_mushroom_monster",
+        "weight": 2,
+        "min": 4,
+        "max": 8,
+        "light": [
+          9,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 5,
+          "underground": 0
         },
-        {
-          "weight": 50,
-          "scale": 1.5,
-          "health": [
-            5,
-            5
-          ],
-          "damage": 3
-        },
-        {
-          "weight": 10,
-          "scale": 2,
-          "health": [
-            7,
-            7
-          ],
-          "damage": 4
-        },
-        {
-          "weight": 1,
-          "scale": 2.5,
-          "health": [
-            10,
-            10
-          ],
-          "damage": 7
-        }
-      ]
-    ],
-    "experience": [
-      5,
-      5
-    ],
-    "spawn": {
-      "category": "creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_mushroom_zombie_0_mushroom_monster",
-          "weight": 2,
-          "min": 4,
-          "max": 8,
-          "light": [
-            9,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 5,
-            "underground": 0
-          },
-          "exposure": "surface"
-        }
-      ]
-    }
+        "exposure": "surface"
+      }
+    ]
   },
   "client": {
     "geometry": "geometry.mushroom_monster",
@@ -5699,7 +5531,7 @@ defineEntity({
 });
 
 // entities/mushroom_zombie.json
-defineEntity({
+export const entity_mushroom_zombie = defineEntity({
   "id": "mushroom_zombie",
   "health": 18,
   "size": {
@@ -5712,76 +5544,70 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "variants": [
-      [
-        {
-          "weight": 70,
-          "movement": 0.23
-        },
-        {
-          "weight": 25,
-          "movement": 0.35,
-          "scale": 0.5
-        },
-        {
-          "weight": 5,
-          "movement": 0.35,
-          "scale": 0.5
-        }
-      ]
-    ],
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_zombie_equipment",
-      "drops": {
-        "mainhand": 0.0005,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
+  "appearance": {
+    "model": "geometry"
+  },
+  "variants": [
+    [
+      {
+        "weight": 70,
+        "movement": 0.23
+      },
+      {
+        "weight": 25,
+        "movement": 0.35,
+        "scale": 0.5
+      },
+      {
+        "weight": 5,
+        "movement": 0.35,
+        "scale": 0.5
       }
-    },
-    "spawn": {
-      "category": "creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_mushroom_zombie_0_mushroom_zombie",
-          "weight": 1,
-          "min": 4,
-          "max": 8,
-          "light": [
-            9,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 5,
-            "underground": 0
-          },
-          "exposure": "surface"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        18,
-        30
-      ]
-    },
-    "deathSpawns": [
-      "dec:mushroom_monster",
-      "dec:mushroom_monster",
-      "dec:mushroom_monster",
-      "dec:mushroom_monster"
+    ]
+  ],
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_zombie_equipment,
+    "drops": {
+      "mainhand": 0.0005,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
+    }
+  },
+  "spawn": {
+    "category": "creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_mushroom_zombie_0_mushroom_zombie",
+        "weight": 1,
+        "min": 4,
+        "max": 8,
+        "light": [
+          9,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 5,
+          "underground": 0
+        },
+        "exposure": "surface"
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      18,
+      30
     ]
   },
   "client": {
@@ -5853,7 +5679,7 @@ defineEntity({
 });
 
 // entities/mystical_skeleton.json
-defineEntity({
+export const entity_mystical_skeleton = defineEntity({
   "id": "mystical_skeleton",
   "health": 22,
   "size": {
@@ -5865,55 +5691,55 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "STRAY",
-    "texture": "dec:textures/entity/skeleton/mystical_skeleton_overlay.png",
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      2,
-      4
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_skeleton_gear",
-      "drops": {
-        "mainhand": 0.0005,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
-      }
-    },
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_mystical_skeleton_0_mystical_skeleton",
-          "weight": 10,
-          "min": 1,
-          "max": 2,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 4,
-            "underground": 2
-          },
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        22,
-        30
-      ]
+    "texture": "dec:textures/entity/skeleton/mystical_skeleton_overlay.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    2,
+    4
+  ],
+  "equipment": {
+    table: loot.l_entities_skeleton_gear,
+    "drops": {
+      "mainhand": 0.0005,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_mystical_skeleton_0_mystical_skeleton",
+        "weight": 10,
+        "min": 1,
+        "max": 2,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 4,
+          "underground": 2
+        },
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      22,
+      30
+    ]
   },
   "behaviors": [
     {
@@ -5968,7 +5794,7 @@ defineEntity({
 });
 
 // entities/nautilus.json
-defineEntity({
+export const entity_nautilus = defineEntity({
   "id": "nautilus",
   "health": 10,
   "size": {
@@ -5980,28 +5806,28 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "swim",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      1,
-      3
-    ],
-    "spawn": {
-      "category": "creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_nautilus_0_nautilus",
-          "weight": 2,
-          "min": 1,
-          "max": 2,
-          "medium": "water",
-          "density": {
-            "surface": 2,
-            "underground": 2
-          }
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    1,
+    3
+  ],
+  "spawn": {
+    "category": "creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_nautilus_0_nautilus",
+        "weight": 2,
+        "min": 1,
+        "max": 2,
+        "medium": "water",
+        "density": {
+          "surface": 2,
+          "underground": 2
         }
-      ]
-    }
+      }
+    ]
   },
   "client": {
     "geometry": "geometry.nautilus",
@@ -6026,8 +5852,9 @@ defineEntity({
 });
 
 // entities/nether_creeper.json
-defineEntity({
+export const entity_nether_creeper = defineEntity({
   "id": "nether_creeper",
+  on: { load(self, scope) { lifecycle.arm(self, scope, 2.5, 6, 60, () => self.explode({ power: 7, fire: true, mobGriefing: true })); } },
   "health": 30,
   "size": {
     "width": 0.6,
@@ -6039,50 +5866,39 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "CREEPER",
-    "texture": "dec:textures/entity/creeper/nether_creeper.png",
-    "proximityFuse": {
-      "start": 2.5,
-      "stop": 6,
-      "ticks": 60,
-      "explosion": {
-        "power": 7,
-        "fire": true,
-        "breaksBlocks": true,
-        "mobGriefing": true
+    "texture": "dec:textures/entity/creeper/nether_creeper.png"
+  },
+  "experience": [
+    7,
+    7
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_nether_creeper_0_nether_creeper",
+        "weight": 17,
+        "min": 1,
+        "max": 3,
+        "chance": 0.9803921568627452,
+        "medium": "land",
+        "density": {
+          "surface": 3,
+          "underground": 3
+        },
+        "exposure": "underground",
+        "peaceful": false
       }
-    },
-    "experience": [
-      7,
-      7
-    ],
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_nether_creeper_0_nether_creeper",
-          "weight": 17,
-          "min": 1,
-          "max": 3,
-          "chance": 0.9803921568627452,
-          "medium": "land",
-          "density": {
-            "surface": 3,
-            "underground": 3
-          },
-          "exposure": "underground",
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        30,
-        40
-      ]
-    }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      30,
+      40
+    ]
   },
   "damageResistance": {
     "fire": 1
@@ -6129,8 +5945,9 @@ defineEntity({
 });
 
 // entities/nether_phantom.json
-defineEntity({
+export const entity_nether_phantom = defineEntity({
   "id": "nether_phantom",
+  on: { load(self, scope) { lifecycle.dive(self, scope, 8, 600, 600); } },
   "health": 18,
   "size": {
     "width": 1.2,
@@ -6143,42 +5960,38 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "PHANTOM",
-    "texture": "dec:textures/entity/nether_phantom.png",
-    "swoop": [
-      600,
-      600
-    ],
-    "experience": [
-      10,
-      10
-    ],
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_nether_phantom_0_nether_phantom",
-          "weight": 1,
-          "min": 1,
-          "max": 1,
-          "medium": "land",
-          "density": {
-            "surface": 3,
-            "underground": 0
-          },
-          "exposure": "underground",
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        18,
-        25
-      ]
-    }
+    "texture": "dec:textures/entity/nether_phantom.png"
+  },
+  "experience": [
+    10,
+    10
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_nether_phantom_0_nether_phantom",
+        "weight": 1,
+        "min": 1,
+        "max": 1,
+        "medium": "land",
+        "density": {
+          "surface": 3,
+          "underground": 0
+        },
+        "exposure": "underground",
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      18,
+      25
+    ]
   },
   "behaviors": [
     {
@@ -6194,7 +6007,7 @@ defineEntity({
 });
 
 // entities/nether_skeleton.json
-defineEntity({
+export const entity_nether_skeleton = defineEntity({
   "id": "nether_skeleton",
   "health": 38,
   "size": {
@@ -6207,72 +6020,71 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SKELETON",
-    "texture": "dec:textures/entity/skeleton/nether_skeleton.png",
-    "variants": [
-      [
-        {
-          "weight": 380,
-          "movement": 0.3
-        },
-        {
-          "weight": 17,
-          "movement": 0.42,
-          "scale": 0.5
-        },
-        {
-          "weight": 3,
-          "movement": 0.42,
-          "scale": 0.5
-        }
-      ]
-    ],
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_nether_skeleton_gear",
-      "drops": {
-        "mainhand": 0.05,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
+    "texture": "dec:textures/entity/skeleton/nether_skeleton.png"
+  },
+  "variants": [
+    [
+      {
+        "weight": 380,
+        "movement": 0.3
+      },
+      {
+        "weight": 17,
+        "movement": 0.42,
+        "scale": 0.5
+      },
+      {
+        "weight": 3,
+        "movement": 0.42,
+        "scale": 0.5
       }
-    },
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_nether_skeleton_0_nether_skeleton",
-          "weight": 9,
-          "min": 1,
-          "max": 2,
-          "chance": 0.925925925925926,
-          "medium": "land",
-          "density": {
-            "surface": 6,
-            "underground": 3
-          },
-          "exposure": "underground",
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        38,
-        50
-      ]
+    ]
+  ],
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_nether_skeleton_gear,
+    "drops": {
+      "mainhand": 0.05,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_nether_skeleton_0_nether_skeleton",
+        "weight": 9,
+        "min": 1,
+        "max": 2,
+        "chance": 0.925925925925926,
+        "medium": "land",
+        "density": {
+          "surface": 6,
+          "underground": 3
+        },
+        "exposure": "underground",
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      38,
+      50
+    ]
   },
   "damageResistance": {
     "fire": 1
@@ -6343,7 +6155,7 @@ defineEntity({
 });
 
 // entities/nether_skeleton_wizard.json
-defineEntity({
+export const entity_nether_skeleton_wizard = defineEntity({
   "id": "nether_skeleton_wizard",
   "health": 28,
   "size": {
@@ -6355,60 +6167,59 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SKELETON",
-    "texture": "dec:textures/entity/skeleton/nether_skeleton_wizard.png",
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_nether_skeleton_wizard_gear",
-      "drops": {
-        "mainhand": 0.05,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
-      }
-    },
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_nether_skeleton_0_nether_skeleton_wizard",
-          "weight": 2,
-          "min": 1,
-          "max": 2,
-          "chance": 0.8333333333333334,
-          "medium": "land",
-          "density": {
-            "surface": 6,
-            "underground": 3
-          },
-          "exposure": "underground",
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        28,
-        40
-      ]
+    "texture": "dec:textures/entity/skeleton/nether_skeleton_wizard.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_nether_skeleton_wizard_gear,
+    "drops": {
+      "mainhand": 0.05,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_nether_skeleton_0_nether_skeleton_wizard",
+        "weight": 2,
+        "min": 1,
+        "max": 2,
+        "chance": 0.8333333333333334,
+        "medium": "land",
+        "density": {
+          "surface": 6,
+          "underground": 3
+        },
+        "exposure": "underground",
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      28,
+      40
+    ]
   },
   "behaviors": [
     {
       "kind": "rangedAttack",
       "priority": 0,
-      "projectile": "dec:sun_energy",
+      "projectile": projectile_sun_energy,
       "maxInterval": 60,
       "interval": 40,
       "distance": 16
@@ -6452,7 +6263,7 @@ defineEntity({
 });
 
 // entities/pillager_by_boss.json
-defineEntity({
+export const entity_pillager_by_boss = defineEntity({
   "id": "pillager_by_boss",
   "health": 24,
   "size": {
@@ -6464,15 +6275,15 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "PILLAGER",
-    "texture": "dec:textures/entity/pillager.png",
-    "experience": [
-      5,
-      5
-    ]
+    "texture": "dec:textures/entity/pillager.png"
   },
+  "experience": [
+    5,
+    5
+  ],
   "behaviors": [
     {
       "kind": "float",
@@ -6517,7 +6328,7 @@ defineEntity({
 });
 
 // entities/pirate.json
-defineEntity({
+export const entity_pirate = defineEntity({
   "id": "pirate",
   "health": 28,
   "size": {
@@ -6529,18 +6340,18 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "PILLAGER",
-    "texture": "dec:textures/entity/pirate.png",
-    "experience": [
-      5,
-      5
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_pirate_ranged_gear",
-      "drops": {}
-    }
+    "texture": "dec:textures/entity/pirate.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "equipment": {
+    table: loot.l_entities_pirate_ranged_gear,
+    "drops": {}
   },
   "behaviors": [
     {
@@ -6550,7 +6361,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 1,
-      "projectile": "dec:bullet_by_short_flintlock",
+      "projectile": projectile_bullet_by_short_flintlock,
       "maxInterval": 60,
       "interval": 20,
       "distance": 32
@@ -6587,7 +6398,7 @@ defineEntity({
 });
 
 // entities/player_ghost.json
-defineEntity({
+export const entity_player_ghost = defineEntity({
   "id": "player_ghost",
   "health": 20,
   "size": {
@@ -6600,22 +6411,16 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "ZOMBIE",
-    "texture": "dec:textures/entity/player_ghost.png",
-    "meleeEffect": {
-      "id": "minecraft:blindness",
-      "ticks": 60,
-      "amplifier": 0
-    },
-    "nightDespawn": true,
-    "spawnRanges": {
-      "health": [
-        20,
-        30
-      ]
-    }
+    "texture": "dec:textures/entity/player_ghost.png"
+  },
+  "spawnRanges": {
+    "health": [
+      20,
+      30
+    ]
   },
   "behaviors": [
     {
@@ -6640,7 +6445,7 @@ defineEntity({
 });
 
 // entities/polar_wolf.json
-defineEntity({
+export const entity_polar_wolf = defineEntity({
   "id": "polar_wolf",
   "health": 30,
   "size": {
@@ -6653,46 +6458,46 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "WOLF",
-    "texture": "dec:textures/entity/wolf/polar_wolf.png",
-    "variants": [
-      [
-        {
-          "weight": 9
+    "texture": "dec:textures/entity/wolf/polar_wolf.png"
+  },
+  "variants": [
+    [
+      {
+        "weight": 9
+      },
+      {
+        "weight": 1,
+        "scale": 0.7
+      }
+    ]
+  ],
+  "experience": [
+    1,
+    3
+  ],
+  "spawn": {
+    "category": "creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_polar_wolf_0_polar_wolf",
+        "weight": 2,
+        "min": 1,
+        "max": 3,
+        "light": [
+          7,
+          15
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 3,
+          "underground": 0
         },
-        {
-          "weight": 1,
-          "scale": 0.7
-        }
-      ]
-    ],
-    "experience": [
-      1,
-      3
-    ],
-    "spawn": {
-      "category": "creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_polar_wolf_0_polar_wolf",
-          "weight": 2,
-          "min": 1,
-          "max": 3,
-          "light": [
-            7,
-            15
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 3,
-            "underground": 0
-          },
-          "exposure": "surface"
-        }
-      ]
-    }
+        "exposure": "surface"
+      }
+    ]
   },
   "rideable": {
     "passengers": [
@@ -6762,7 +6567,7 @@ defineEntity({
 });
 
 // entities/pumpkin_bomb.json
-defineEntity({
+export const entity_pumpkin_bomb = defineEntity({
   "id": "pumpkin_bomb",
   "health": 1,
   "size": {
@@ -6773,16 +6578,16 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "fuse": {
-      "ticks": 60,
-      "explosion": {
-        "power": 2,
-        "fire": true,
-        "breaksBlocks": true,
-        "mobGriefing": true
-      }
+  "appearance": {
+    "model": "geometry"
+  },
+  "fuse": {
+    "ticks": 60,
+    "explosion": {
+      "power": 2,
+      "fire": true,
+      "breaksBlocks": true,
+      "mobGriefing": true
     }
   },
   "client": {
@@ -6798,7 +6603,7 @@ defineEntity({
 });
 
 // entities/pumpkin_slime.json
-defineEntity({
+export const entity_pumpkin_slime = defineEntity({
   "id": "pumpkin_slime",
   "health": 20,
   "size": {
@@ -6811,32 +6616,31 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_pumpkin_slime_0_pumpkin_slime",
-          "weight": 2,
-          "min": 1,
-          "max": 1,
-          "medium": "land",
-          "density": {
-            "surface": 2,
-            "underground": 2
-          },
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        20,
-        30
-      ]
-    }
+  "appearance": {
+    "model": "geometry"
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_pumpkin_slime_0_pumpkin_slime",
+        "weight": 2,
+        "min": 1,
+        "max": 1,
+        "medium": "land",
+        "density": {
+          "surface": 2,
+          "underground": 2
+        },
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      20,
+      30
+    ]
   },
   "client": {
     "geometry": "geometry.block",
@@ -6865,8 +6669,9 @@ defineEntity({
 });
 
 // entities/radiate_creeper.json
-defineEntity({
+export const entity_radiate_creeper = defineEntity({
   "id": "radiate_creeper",
+  on: { load(self, scope) { lifecycle.arm(self, scope, 2.5, 6, 20, () => self.explode({ power: 3, fire: true, mobGriefing: true })); } },
   "health": 20,
   "size": {
     "width": 0.6,
@@ -6878,31 +6683,20 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "CREEPER",
-    "texture": "dec:textures/entity/creeper/radiate_creeper.png",
-    "proximityFuse": {
-      "start": 2.5,
-      "stop": 6,
-      "ticks": 20,
-      "explosion": {
-        "power": 3,
-        "fire": true,
-        "breaksBlocks": true,
-        "mobGriefing": true
-      }
-    },
-    "experience": [
-      10,
-      10
-    ],
-    "spawnRanges": {
-      "health": [
-        20,
-        30
-      ]
-    }
+    "texture": "dec:textures/entity/creeper/radiate_creeper.png"
+  },
+  "experience": [
+    10,
+    10
+  ],
+  "spawnRanges": {
+    "health": [
+      20,
+      30
+    ]
   },
   "damageResistance": {
     "fire": 1
@@ -6949,7 +6743,7 @@ defineEntity({
 });
 
 // entities/radiate_enderman.json
-defineEntity({
+export const entity_radiate_enderman = defineEntity({
   "id": "radiate_enderman",
   "health": 40,
   "size": {
@@ -6962,25 +6756,20 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "ENDERMAN",
-    "texture": "dec:textures/entity/enderman/radiate_enderman.png",
-    "meleeEffect": {
-      "id": "minecraft:nausea",
-      "ticks": 400,
-      "amplifier": 0
-    },
-    "experience": [
-      7,
-      7
-    ],
-    "spawnRanges": {
-      "health": [
-        40,
-        50
-      ]
-    }
+    "texture": "dec:textures/entity/enderman/radiate_enderman.png"
+  },
+  "experience": [
+    7,
+    7
+  ],
+  "spawnRanges": {
+    "health": [
+      40,
+      50
+    ]
   },
   "behaviors": [
     {
@@ -7011,7 +6800,7 @@ defineEntity({
 });
 
 // entities/radiate_skeleton.json
-defineEntity({
+export const entity_radiate_skeleton = defineEntity({
   "id": "radiate_skeleton",
   "health": 28,
   "size": {
@@ -7024,60 +6813,54 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SKELETON",
-    "texture": "dec:textures/entity/skeleton/radiate_skeleton.png",
-    "variants": [
-      [
-        {
-          "weight": 70,
-          "movement": 0.2,
-          "health": [
-            28,
-            35
-          ]
-        },
-        {
-          "weight": 25,
-          "movement": 0.23,
-          "scale": 0.5,
-          "health": [
-            20,
-            25
-          ]
-        },
-        {
-          "weight": 5,
-          "movement": 0.23,
-          "scale": 0.5,
-          "health": [
-            20,
-            25
-          ]
-        }
-      ]
-    ],
-    "meleeEffect": {
-      "id": "minecraft:poison",
-      "ticks": 100,
-      "amplifier": 0
-    },
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "nightDespawn": true,
-    "spawnRanges": {
-      "health": [
-        28,
-        35
-      ]
-    }
+    "texture": "dec:textures/entity/skeleton/radiate_skeleton.png"
+  },
+  "variants": [
+    [
+      {
+        "weight": 70,
+        "movement": 0.2,
+        "health": [
+          28,
+          35
+        ]
+      },
+      {
+        "weight": 25,
+        "movement": 0.23,
+        "scale": 0.5,
+        "health": [
+          20,
+          25
+        ]
+      },
+      {
+        "weight": 5,
+        "movement": 0.23,
+        "scale": 0.5,
+        "health": [
+          20,
+          25
+        ]
+      }
+    ]
+  ],
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "spawnRanges": {
+    "health": [
+      28,
+      35
+    ]
   },
   "damageResistance": {
     "fire": 1
@@ -7148,7 +6931,7 @@ defineEntity({
 });
 
 // entities/radiate_spider.json
-defineEntity({
+export const entity_radiate_spider = defineEntity({
   "id": "radiate_spider",
   "health": 32,
   "size": {
@@ -7159,20 +6942,20 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SPIDER",
-    "texture": "dec:textures/entity/radiate_spider.png",
-    "experience": [
-      5,
-      5
-    ],
-    "spawnRanges": {
-      "health": [
-        32,
-        40
-      ]
-    }
+    "texture": "dec:textures/entity/radiate_spider.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "spawnRanges": {
+    "health": [
+      32,
+      40
+    ]
   },
   "rideable": {
     "passengers": [
@@ -7230,7 +7013,7 @@ defineEntity({
 });
 
 // entities/real_soul.json
-defineEntity({
+export const entity_real_soul = defineEntity({
   "id": "real_soul",
   "health": 150,
   "size": {
@@ -7244,13 +7027,8 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "meleeEffect": {
-      "id": "minecraft:blindness",
-      "ticks": 20,
-      "amplifier": 0
-    }
+  "appearance": {
+    "model": "geometry"
   },
   "client": {
     "geometry": "geometry.little_soul",
@@ -7295,7 +7073,7 @@ defineEntity({
 });
 
 // entities/rumorer.json
-defineEntity({
+export const entity_rumorer = defineEntity({
   "id": "rumorer",
   "health": 28,
   "size": {
@@ -7309,43 +7087,37 @@ defineEntity({
   "knockbackResistance": 0.6,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "COW",
-    "texture": "dec:textures/entity/rumorer.png",
-    "meleeEffect": {
-      "id": "minecraft:blindness",
-      "ticks": 20,
-      "amplifier": 0
-    },
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_rumorer_0_rumorer",
-          "weight": 2,
-          "min": 1,
-          "max": 1,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 2,
-            "underground": 2
-          },
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        28,
-        40
-      ]
-    }
+    "texture": "dec:textures/entity/rumorer.png"
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_rumorer_0_rumorer",
+        "weight": 2,
+        "min": 1,
+        "max": 1,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 2,
+          "underground": 2
+        },
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      28,
+      40
+    ]
   },
   "behaviors": [
     {
@@ -7385,7 +7157,7 @@ defineEntity({
 });
 
 // entities/sardine.json
-defineEntity({
+export const entity_sardine = defineEntity({
   "id": "sardine",
   "health": 6,
   "size": {
@@ -7399,45 +7171,45 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "swim",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      1,
-      3
-    ],
-    "spawn": {
-      "category": "water_creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_sardine_0_sardine",
-          "weight": 2,
-          "min": 2,
-          "max": 3,
-          "medium": "water",
-          "distance": [
-            12,
-            32
-          ],
-          "density": {
-            "surface": 20
-          }
-        },
-        {
-          "tag": "dec:spawn_sardine_1_sardine",
-          "weight": 2,
-          "min": 2,
-          "max": 3,
-          "medium": "water",
-          "distance": [
-            12,
-            32
-          ],
-          "density": {
-            "surface": 20
-          }
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    1,
+    3
+  ],
+  "spawn": {
+    "category": "water_creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_sardine_0_sardine",
+        "weight": 2,
+        "min": 2,
+        "max": 3,
+        "medium": "water",
+        "distance": [
+          12,
+          32
+        ],
+        "density": {
+          "surface": 20
         }
-      ]
-    }
+      },
+      {
+        "tag": "dec:spawn_sardine_1_sardine",
+        "weight": 2,
+        "min": 2,
+        "max": 3,
+        "medium": "water",
+        "distance": [
+          12,
+          32
+        ],
+        "density": {
+          "surface": 20
+        }
+      }
+    ]
   },
   "client": {
     "geometry": "geometry.sardine",
@@ -7473,7 +7245,7 @@ defineEntity({
 });
 
 // entities/saucer.json
-defineEntity({
+export const entity_saucer = defineEntity({
   "id": "saucer",
   "health": 5,
   "size": {
@@ -7485,43 +7257,43 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      3,
-      3
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_saucer_0_saucer",
-          "weight": 5,
-          "min": 1,
-          "max": 1,
-          "light": [
-            1,
-            10
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 2,
-            "underground": 0
-          },
-          "exposure": "surface"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        5,
-        9
-      ]
-    }
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    3,
+    3
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_saucer_0_saucer",
+        "weight": 5,
+        "min": 1,
+        "max": 1,
+        "light": [
+          1,
+          10
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 2,
+          "underground": 0
+        },
+        "exposure": "surface"
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      5,
+      9
+    ]
   },
   "client": {
     "geometry": "geometry.saucer",
@@ -7542,7 +7314,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 2,
-      "projectile": "dec:saucer_ray",
+      "projectile": projectile_saucer_ray,
       "interval": 20,
       "distance": 32
     },
@@ -7563,7 +7335,7 @@ defineEntity({
 });
 
 // entities/sea_urchin.json
-defineEntity({
+export const entity_sea_urchin = defineEntity({
   "id": "sea_urchin",
   "health": 6,
   "size": {
@@ -7577,33 +7349,28 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "meleeEffect": {
-      "id": "minecraft:poison",
-      "ticks": 200,
-      "amplifier": 0
-    },
-    "experience": [
-      5,
-      5
-    ],
-    "spawn": {
-      "category": "creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_sea_urchin_0_sea_urchin",
-          "weight": 50,
-          "min": 1,
-          "max": 2,
-          "medium": "water",
-          "density": {
-            "surface": 5,
-            "underground": 0
-          }
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "spawn": {
+    "category": "creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_sea_urchin_0_sea_urchin",
+        "weight": 50,
+        "min": 1,
+        "max": 2,
+        "medium": "water",
+        "density": {
+          "surface": 5,
+          "underground": 0
         }
-      ]
-    }
+      }
+    ]
   },
   "client": {
     "geometry": "geometry.sea_urchin",
@@ -7636,7 +7403,7 @@ defineEntity({
 });
 
 // entities/shadow_archer.json
-defineEntity({
+export const entity_shadow_archer = defineEntity({
   "id": "shadow_archer",
   "health": 23,
   "size": {
@@ -7648,15 +7415,14 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_shadow_archer_gear",
-      "drops": {
-        "mainhand": 0
-      }
-    },
-    "nightDespawn": true
+  "appearance": {
+    "model": "geometry"
+  },
+  "equipment": {
+    table: loot.l_entities_shadow_archer_gear,
+    "drops": {
+      "mainhand": 0
+    }
   },
   "client": {
     "geometry": "geometry.cuteboi",
@@ -7716,7 +7482,7 @@ defineEntity({
 });
 
 // entities/shadow_creeper.json
-defineEntity({
+export const entity_shadow_creeper = defineEntity({
   "id": "shadow_creeper",
   "health": 30,
   "size": {
@@ -7730,25 +7496,24 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "CREEPER",
-    "texture": "dec:textures/entity/creeper/shadow_creeper.png",
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "nightDespawn": true,
-    "spawnRanges": {
-      "health": [
-        30,
-        40
-      ]
-    }
+    "texture": "dec:textures/entity/creeper/shadow_creeper.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "spawnRanges": {
+    "health": [
+      30,
+      40
+    ]
   },
   "behaviors": [
     {
@@ -7792,7 +7557,7 @@ defineEntity({
 });
 
 // entities/shadow_of_deep.json
-defineEntity({
+export const entity_shadow_of_deep = defineEntity({
   "id": "shadow_of_deep",
   "health": 40,
   "size": {
@@ -7804,17 +7569,17 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ]
+  "appearance": {
+    "model": "geometry"
   },
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
   "client": {
     "geometry": "geometry.host_of_deep",
     "texture": "textures/entity/illager/host_of_deep"
@@ -7851,7 +7616,7 @@ defineEntity({
 });
 
 // entities/shadow_of_sea.json
-defineEntity({
+export const entity_shadow_of_sea = defineEntity({
   "id": "shadow_of_sea",
   "health": 8,
   "size": {
@@ -7864,36 +7629,36 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "swim",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "PHANTOM",
-    "texture": "dec:textures/entity/shadow_of_sea.png",
-    "experience": [
-      5,
-      10
-    ],
-    "spawn": {
-      "category": "water_creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_shadow_of_sea_0_shadow_of_sea",
-          "weight": 1,
-          "min": 1,
-          "max": 2,
-          "medium": "water",
-          "density": {
-            "surface": 2,
-            "underground": 2
-          }
+    "texture": "dec:textures/entity/shadow_of_sea.png"
+  },
+  "experience": [
+    5,
+    10
+  ],
+  "spawn": {
+    "category": "water_creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_shadow_of_sea_0_shadow_of_sea",
+        "weight": 1,
+        "min": 1,
+        "max": 2,
+        "medium": "water",
+        "density": {
+          "surface": 2,
+          "underground": 2
         }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        8,
-        15
-      ]
-    }
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      8,
+      15
+    ]
   },
   "behaviors": [
     {
@@ -7932,7 +7697,7 @@ defineEntity({
 });
 
 // entities/shadow_skeleton.json
-defineEntity({
+export const entity_shadow_skeleton = defineEntity({
   "id": "shadow_skeleton",
   "health": 22,
   "size": {
@@ -7945,25 +7710,24 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SKELETON",
-    "texture": "dec:textures/entity/skeleton/shadow_skeleton.png",
-    "experience": [
-      10,
-      10
-    ],
-    "equipmentExperience": [
-      4,
-      9
-    ],
-    "nightDespawn": true,
-    "spawnRanges": {
-      "health": [
-        22,
-        30
-      ]
-    }
+    "texture": "dec:textures/entity/skeleton/shadow_skeleton.png"
+  },
+  "experience": [
+    10,
+    10
+  ],
+  "equipmentExperience": [
+    4,
+    9
+  ],
+  "spawnRanges": {
+    "health": [
+      22,
+      30
+    ]
   },
   "behaviors": [
     {
@@ -7993,7 +7757,7 @@ defineEntity({
 });
 
 // entities/shadow_skeleton_puppet.json
-defineEntity({
+export const entity_shadow_skeleton_puppet = defineEntity({
   "id": "shadow_skeleton_puppet",
   "health": 10,
   "size": {
@@ -8006,24 +7770,24 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SKELETON",
-    "texture": "dec:textures/entity/skeleton/shadow_skeleton_puppet.png",
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ]
+    "texture": "dec:textures/entity/skeleton/shadow_skeleton_puppet.png"
   },
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
   "behaviors": [
     {
       "kind": "rangedAttack",
       "priority": 0,
-      "projectile": "dec:ender_breath",
+      "projectile": projectile_ender_breath,
       "maxInterval": 60,
       "interval": 60,
       "distance": 64
@@ -8050,7 +7814,7 @@ defineEntity({
 });
 
 // entities/shadow_zombie.json
-defineEntity({
+export const entity_shadow_zombie = defineEntity({
   "id": "shadow_zombie",
   "health": 48,
   "size": {
@@ -8063,17 +7827,16 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "HUSK",
-    "texture": "dec:textures/entity/zombie/shadow_zombie.png",
-    "nightDespawn": true,
-    "spawnRanges": {
-      "health": [
-        48,
-        55
-      ]
-    }
+    "texture": "dec:textures/entity/zombie/shadow_zombie.png"
+  },
+  "spawnRanges": {
+    "health": [
+      48,
+      55
+    ]
   },
   "behaviors": [
     {
@@ -8118,7 +7881,7 @@ defineEntity({
 });
 
 // entities/shadow_zombie_puppet.json
-defineEntity({
+export const entity_shadow_zombie_puppet = defineEntity({
   "id": "shadow_zombie_puppet",
   "health": 30,
   "size": {
@@ -8131,23 +7894,18 @@ defineEntity({
   "canClimb": true,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "ZOMBIE",
-    "texture": "dec:textures/entity/zombie/shadow_zombie_puppet.png",
-    "meleeEffect": {
-      "id": "minecraft:blindness",
-      "ticks": 100,
-      "amplifier": 0
-    },
-    "fuse": {
-      "ticks": 200,
-      "explosion": {
-        "power": 0,
-        "fire": false,
-        "breaksBlocks": true,
-        "mobGriefing": false
-      }
+    "texture": "dec:textures/entity/zombie/shadow_zombie_puppet.png"
+  },
+  "fuse": {
+    "ticks": 200,
+    "explosion": {
+      "power": 0,
+      "fire": false,
+      "breaksBlocks": true,
+      "mobGriefing": false
     }
   },
   "behaviors": [
@@ -8189,7 +7947,7 @@ defineEntity({
 });
 
 // entities/simple_car.json
-defineEntity({
+export const entity_simple_car = defineEntity({
   "id": "simple_car",
   "health": 40,
   "size": {
@@ -8200,7 +7958,7 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry"
   },
   "client": {
@@ -8220,7 +7978,7 @@ defineEntity({
 });
 
 // entities/simple_glider.json
-defineEntity({
+export const entity_simple_glider = defineEntity({
   "id": "simple_glider",
   "health": 20,
   "size": {
@@ -8231,7 +7989,7 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry"
   },
   "client": {
@@ -8251,7 +8009,7 @@ defineEntity({
 });
 
 // entities/skeleton_assassin.json
-defineEntity({
+export const entity_skeleton_assassin = defineEntity({
   "id": "skeleton_assassin",
   "health": 38,
   "size": {
@@ -8263,91 +8021,90 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "STRAY",
-    "texture": "dec:textures/entity/skeleton/skeleton_assassin.png",
-    "variants": [
-      [
-        {
-          "weight": 70,
-          "movement": 0.35,
-          "health": [
-            38,
-            45
-          ]
-        },
-        {
-          "weight": 25,
-          "movement": 0.4,
-          "scale": 0.5,
-          "health": [
-            28,
-            35
-          ]
-        },
-        {
-          "weight": 5,
-          "movement": 0.4,
-          "scale": 0.5,
-          "health": [
-            28,
-            35
-          ]
-        },
-        {
-          "weight": 70,
-          "movement": 0.35,
-          "health": [
-            38,
-            45
-          ]
-        },
-        {
-          "weight": 25,
-          "movement": 0.4,
-          "scale": 0.5,
-          "health": [
-            28,
-            35
-          ]
-        },
-        {
-          "weight": 5,
-          "movement": 0.4,
-          "scale": 0.5,
-          "health": [
-            28,
-            35
-          ]
-        }
-      ]
-    ],
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_skeleton_assassin_iron_dart_gear",
-      "drops": {
-        "mainhand": 0.1,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
+    "texture": "dec:textures/entity/skeleton/skeleton_assassin.png"
+  },
+  "variants": [
+    [
+      {
+        "weight": 70,
+        "movement": 0.35,
+        "health": [
+          38,
+          45
+        ]
+      },
+      {
+        "weight": 25,
+        "movement": 0.4,
+        "scale": 0.5,
+        "health": [
+          28,
+          35
+        ]
+      },
+      {
+        "weight": 5,
+        "movement": 0.4,
+        "scale": 0.5,
+        "health": [
+          28,
+          35
+        ]
+      },
+      {
+        "weight": 70,
+        "movement": 0.35,
+        "health": [
+          38,
+          45
+        ]
+      },
+      {
+        "weight": 25,
+        "movement": 0.4,
+        "scale": 0.5,
+        "health": [
+          28,
+          35
+        ]
+      },
+      {
+        "weight": 5,
+        "movement": 0.4,
+        "scale": 0.5,
+        "health": [
+          28,
+          35
+        ]
       }
-    },
-    "nightDespawn": true,
-    "spawnRanges": {
-      "health": [
-        38,
-        45
-      ]
+    ]
+  ],
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_skeleton_assassin_iron_dart_gear,
+    "drops": {
+      "mainhand": 0.1,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawnRanges": {
+    "health": [
+      38,
+      45
+    ]
   },
   "rideable": {
     "passengers": [
@@ -8379,7 +8136,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 0,
-      "projectile": "dec:iron_dart",
+      "projectile": projectile_iron_dart,
       "maxInterval": 60,
       "interval": 20,
       "distance": 63
@@ -8421,7 +8178,7 @@ defineEntity({
 });
 
 // entities/skeleton_knight.json
-defineEntity({
+export const entity_skeleton_knight = defineEntity({
   "id": "skeleton_knight",
   "health": 22,
   "size": {
@@ -8433,55 +8190,55 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SKELETON",
-    "texture": "dec:textures/entity/skeleton/skeleton_knight.png",
-    "experience": [
-      10,
-      10
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_skeleton_gear",
-      "drops": {
-        "mainhand": 0.0005,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
-      }
-    },
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_skeleton_0_skeleton_knight",
-          "weight": 16,
-          "min": 1,
-          "max": 2,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 10,
-            "underground": 0
-          },
-          "peaceful": false,
-          "excludedFloor": [
-            "minecraft:nether_wart_block",
-            "minecraft:shroomlight"
-          ]
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        22,
-        30
-      ]
+    "texture": "dec:textures/entity/skeleton/skeleton_knight.png"
+  },
+  "experience": [
+    10,
+    10
+  ],
+  "equipment": {
+    table: loot.l_entities_skeleton_gear,
+    "drops": {
+      "mainhand": 0.0005,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_skeleton_0_skeleton_knight",
+        "weight": 16,
+        "min": 1,
+        "max": 2,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 10,
+          "underground": 0
+        },
+        "peaceful": false,
+        "excludedFloor": [
+          "minecraft:nether_wart_block",
+          "minecraft:shroomlight"
+        ]
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      22,
+      30
+    ]
   },
   "behaviors": [
     {
@@ -8519,7 +8276,7 @@ defineEntity({
 });
 
 // entities/skeleton_warrior.json
-defineEntity({
+export const entity_skeleton_warrior = defineEntity({
   "id": "skeleton_warrior",
   "health": 22,
   "size": {
@@ -8532,64 +8289,59 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SKELETON",
-    "texture": "dec:textures/entity/skeleton/skeleton_warrior.png",
-    "meleeEffect": {
-      "id": "minecraft:weakness",
-      "ticks": 100,
-      "amplifier": 0
-    },
-    "experience": [
-      12,
-      12
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_skeleton_warrior_gear",
-      "drops": {
-        "mainhand": 0.07,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
-      }
-    },
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_skeleton_0_skeleton_warrior",
-          "weight": 16,
-          "min": 1,
-          "max": 2,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 10,
-            "underground": 0
-          },
-          "peaceful": false,
-          "excludedFloor": [
-            "minecraft:nether_wart_block",
-            "minecraft:shroomlight"
-          ]
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        22,
-        30
-      ]
+    "texture": "dec:textures/entity/skeleton/skeleton_warrior.png"
+  },
+  "experience": [
+    12,
+    12
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_skeleton_warrior_gear,
+    "drops": {
+      "mainhand": 0.07,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_skeleton_0_skeleton_warrior",
+        "weight": 16,
+        "min": 1,
+        "max": 2,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 10,
+          "underground": 0
+        },
+        "peaceful": false,
+        "excludedFloor": [
+          "minecraft:nether_wart_block",
+          "minecraft:shroomlight"
+        ]
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      22,
+      30
+    ]
   },
   "behaviors": [
     {
@@ -8630,7 +8382,7 @@ defineEntity({
 });
 
 // entities/skeleton_wizard.json
-defineEntity({
+export const entity_skeleton_wizard = defineEntity({
   "id": "skeleton_wizard",
   "health": 22,
   "size": {
@@ -8642,65 +8394,65 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SKELETON",
-    "texture": "dec:textures/entity/skeleton/skeleton_wizard.png",
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_skeleton_wizard_gear",
-      "drops": {
-        "mainhand": 0.05,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
-      }
-    },
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_skeleton_0_skeleton_wizard",
-          "weight": 8,
-          "min": 1,
-          "max": 2,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 10,
-            "underground": 0
-          },
-          "peaceful": false,
-          "excludedFloor": [
-            "minecraft:nether_wart_block",
-            "minecraft:shroomlight"
-          ]
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        22,
-        30
-      ]
+    "texture": "dec:textures/entity/skeleton/skeleton_wizard.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_skeleton_wizard_gear,
+    "drops": {
+      "mainhand": 0.05,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_skeleton_0_skeleton_wizard",
+        "weight": 8,
+        "min": 1,
+        "max": 2,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 10,
+          "underground": 0
+        },
+        "peaceful": false,
+        "excludedFloor": [
+          "minecraft:nether_wart_block",
+          "minecraft:shroomlight"
+        ]
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      22,
+      30
+    ]
   },
   "behaviors": [
     {
       "kind": "rangedAttack",
       "priority": 0,
-      "projectile": "dec:energy_ball",
+      "projectile": projectile_energy_ball,
       "maxInterval": 20,
       "interval": 20,
       "distance": 32
@@ -8750,7 +8502,7 @@ defineEntity({
 });
 
 // entities/soldier.json
-defineEntity({
+export const entity_soldier = defineEntity({
   "id": "soldier",
   "health": 18,
   "size": {
@@ -8763,26 +8515,26 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "VINDICATOR",
-    "texture": "dec:textures/entity/soldier.png",
-    "experience": [
-      5,
-      5
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_soldier_gear",
-      "drops": {
-        "mainhand": 0.06
-      }
-    },
-    "spawnRanges": {
-      "health": [
-        18,
-        30
-      ]
+    "texture": "dec:textures/entity/soldier.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "equipment": {
+    table: loot.l_entities_soldier_gear,
+    "drops": {
+      "mainhand": 0.06
     }
+  },
+  "spawnRanges": {
+    "health": [
+      18,
+      30
+    ]
   },
   "behaviors": [
     {
@@ -8822,7 +8574,7 @@ defineEntity({
 });
 
 // entities/son_of_chaos.json
-defineEntity({
+export const entity_son_of_chaos = defineEntity({
   "id": "son_of_chaos",
   "health": 40,
   "size": {
@@ -8836,19 +8588,14 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "meleeEffect": {
-      "id": "minecraft:wither",
-      "ticks": 100,
-      "amplifier": 0
-    },
-    "spawnRanges": {
-      "attackDamage": [
-        4,
-        8
-      ]
-    }
+  "appearance": {
+    "model": "geometry"
+  },
+  "spawnRanges": {
+    "attackDamage": [
+      4,
+      8
+    ]
   },
   "client": {
     "geometry": "geometry.irongolem",
@@ -8892,7 +8639,7 @@ defineEntity({
 });
 
 // entities/son_of_nature.json
-defineEntity({
+export const entity_son_of_nature = defineEntity({
   "id": "son_of_nature",
   "health": 20,
   "size": {
@@ -8906,14 +8653,14 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "spawnRanges": {
-      "attackDamage": [
-        1,
-        5
-      ]
-    }
+  "appearance": {
+    "model": "geometry"
+  },
+  "spawnRanges": {
+    "attackDamage": [
+      1,
+      5
+    ]
   },
   "client": {
     "geometry": "geometry.irongolem",
@@ -8957,8 +8704,9 @@ defineEntity({
 });
 
 // entities/soul.json
-defineEntity({
+export const entity_soul = defineEntity({
   "id": "soul",
+  on: { load(self, scope) { lifecycle.watchSoul(self, scope); } },
   "health": 15,
   "size": {
     "width": 0.35,
@@ -8971,31 +8719,10 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "ALLAY",
-    "texture": "dec:textures/entity/soul.png",
-    "meleeEffect": {
-      "id": "minecraft:blindness",
-      "ticks": 20,
-      "amplifier": 0
-    },
-    "successorProfiles": [
-      {
-        "from": "dec:soul_blaze",
-        "lifetime": 400,
-        "lootTable": "dec:rimeweave/l_entities_soul_blaze",
-        "experience": 12
-      },
-      {
-        "from": "dec:soul_skeleton",
-        "lifetime": 400
-      },
-      {
-        "from": "dec:soul_zombie",
-        "lifetime": 400
-      }
-    ]
+    "texture": "dec:textures/entity/soul.png"
   },
   "damageResistance": {
     "fire": 1
@@ -9032,7 +8759,7 @@ defineEntity({
 });
 
 // entities/soul_blaze.json
-defineEntity({
+export const entity_soul_blaze = defineEntity({
   "id": "soul_blaze",
   "health": 18,
   "size": {
@@ -9045,35 +8772,32 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "BLAZE",
-    "texture": "dec:textures/entity/soul_blaze.png",
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_soul_blaze_0_soul_blaze",
-          "weight": 2,
-          "min": 1,
-          "max": 2,
-          "medium": "land",
-          "density": {
-            "surface": 3,
-            "underground": 2
-          },
-          "exposure": "underground"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        18,
-        30
-      ]
-    },
-    "deathSpawns": [
-      "dec:soul"
+    "texture": "dec:textures/entity/soul_blaze.png"
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_soul_blaze_0_soul_blaze",
+        "weight": 2,
+        "min": 1,
+        "max": 2,
+        "medium": "land",
+        "density": {
+          "surface": 3,
+          "underground": 2
+        },
+        "exposure": "underground"
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      18,
+      30
     ]
   },
   "damageResistance": {
@@ -9104,7 +8828,7 @@ defineEntity({
     {
       "kind": "rangedAttack",
       "priority": 4,
-      "projectile": "dec:soul_fireball",
+      "projectile": projectile_soul_fireball,
       "burstShots": 2,
       "burstInterval": 2,
       "maxInterval": 60,
@@ -9124,7 +8848,7 @@ defineEntity({
 });
 
 // entities/soul_insect.json
-defineEntity({
+export const entity_soul_insect = defineEntity({
   "id": "soul_insect",
   "health": 38,
   "size": {
@@ -9137,37 +8861,37 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SILVERFISH",
-    "texture": "dec:textures/entity/soul_insect.png",
-    "experience": [
-      7,
-      7
-    ],
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_soul_insect_0_soul_insect",
-          "weight": 10,
-          "min": 1,
-          "max": 1,
-          "medium": "land",
-          "density": {
-            "surface": 3,
-            "underground": 2
-          },
-          "exposure": "underground"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        38,
-        45
-      ]
-    }
+    "texture": "dec:textures/entity/soul_insect.png"
+  },
+  "experience": [
+    7,
+    7
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_soul_insect_0_soul_insect",
+        "weight": 10,
+        "min": 1,
+        "max": 1,
+        "medium": "land",
+        "density": {
+          "surface": 3,
+          "underground": 2
+        },
+        "exposure": "underground"
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      38,
+      45
+    ]
   },
   "damageResistance": {
     "fire": 1
@@ -9193,7 +8917,7 @@ defineEntity({
 });
 
 // entities/soul_skeleton.json
-defineEntity({
+export const entity_soul_skeleton = defineEntity({
   "id": "soul_skeleton",
   "health": 22,
   "size": {
@@ -9205,57 +8929,53 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SKELETON",
-    "texture": "dec:textures/entity/skeleton/soul_skeleton.png",
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_soul_skeleton_gear",
-      "drops": {
-        "mainhand": 0.03
+    "texture": "dec:textures/entity/skeleton/soul_skeleton.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_soul_skeleton_gear,
+    "drops": {
+      "mainhand": 0.03
+    }
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_soul_skeleton_0_soul_skeleton",
+        "weight": 5,
+        "min": 1,
+        "max": 2,
+        "medium": "land",
+        "density": {
+          "surface": 7,
+          "underground": 0
+        },
+        "exposure": "underground"
       }
-    },
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_soul_skeleton_0_soul_skeleton",
-          "weight": 5,
-          "min": 1,
-          "max": 2,
-          "medium": "land",
-          "density": {
-            "surface": 7,
-            "underground": 0
-          },
-          "exposure": "underground"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        22,
-        30
-      ]
-    },
-    "deathSpawns": [
-      "dec:soul"
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      22,
+      30
     ]
   },
   "behaviors": [
     {
       "kind": "rangedAttack",
       "priority": 0,
-      "projectile": "dec:concentrated_soul_bullet",
+      "projectile": projectile_concentrated_soul_bullet,
       "maxInterval": 60,
       "interval": 40,
       "distance": 32
@@ -9296,7 +9016,7 @@ defineEntity({
 });
 
 // entities/soul_soldier.json
-defineEntity({
+export const entity_soul_soldier = defineEntity({
   "id": "soul_soldier",
   "health": 40,
   "size": {
@@ -9310,43 +9030,42 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "variants": [
-      [
-        {
-          "weight": 1,
-          "movement": 0.2,
-          "damage": 7
-        },
-        {
-          "weight": 4,
-          "movement": 0.25,
-          "damage": 3
-        },
-        {
-          "weight": 1,
-          "movement": 0.3
-        },
-        {
-          "weight": 1,
-          "movement": 0.27
-        }
-      ]
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_soul_soldier_sickle_or_sword_equipment",
-      "drops": {
-        "mainhand": 0
+  "appearance": {
+    "model": "geometry"
+  },
+  "variants": [
+    [
+      {
+        "weight": 1,
+        "movement": 0.2,
+        "damage": 7
+      },
+      {
+        "weight": 4,
+        "movement": 0.25,
+        "damage": 3
+      },
+      {
+        "weight": 1,
+        "movement": 0.3
+      },
+      {
+        "weight": 1,
+        "movement": 0.27
       }
-    },
-    "nightDespawn": true,
-    "spawnRanges": {
-      "health": [
-        40,
-        50
-      ]
+    ]
+  ],
+  "equipment": {
+    table: loot.l_entities_soul_soldier_sickle_or_sword_equipment,
+    "drops": {
+      "mainhand": 0
     }
+  },
+  "spawnRanges": {
+    "health": [
+      40,
+      50
+    ]
   },
   "client": {
     "geometry": "geometry.soul_soldier",
@@ -9390,7 +9109,7 @@ defineEntity({
 });
 
 // entities/soul_zombie.json
-defineEntity({
+export const entity_soul_zombie = defineEntity({
   "id": "soul_zombie",
   "health": 18,
   "size": {
@@ -9404,41 +9123,32 @@ defineEntity({
   "knockbackResistance": 0,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "HUSK",
-    "texture": "dec:textures/entity/zombie/soul_zombie.png",
-    "meleeEffect": {
-      "id": "minecraft:blindness",
-      "ticks": 40,
-      "amplifier": 0
-    },
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_soul_zombie_0_soul_zombie",
-          "weight": 40,
-          "min": 1,
-          "max": 3,
-          "medium": "land",
-          "density": {
-            "surface": 7,
-            "underground": 0
-          },
-          "exposure": "underground"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        18,
-        30
-      ]
-    },
-    "deathSpawns": [
-      "dec:soul"
+    "texture": "dec:textures/entity/zombie/soul_zombie.png"
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_soul_zombie_0_soul_zombie",
+        "weight": 40,
+        "min": 1,
+        "max": 3,
+        "medium": "land",
+        "density": {
+          "surface": 7,
+          "underground": 0
+        },
+        "exposure": "underground"
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      18,
+      30
     ]
   },
   "behaviors": [
@@ -9478,7 +9188,7 @@ defineEntity({
 });
 
 // entities/stone_golem.json
-defineEntity({
+export const entity_stone_golem = defineEntity({
   "id": "stone_golem",
   "health": 60,
   "size": {
@@ -9492,47 +9202,47 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "experience": [
-      20,
-      20
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    20,
+    20
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_stone_golem_0_stone_golem",
+        "weight": 15,
+        "min": 1,
+        "max": 1,
+        "light": [
+          0,
+          7
+        ],
+        "height": [
+          -64,
+          62
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 2,
+          "underground": 0
+        },
+        "exposure": "underground"
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      60,
+      70
     ],
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_stone_golem_0_stone_golem",
-          "weight": 15,
-          "min": 1,
-          "max": 1,
-          "light": [
-            0,
-            7
-          ],
-          "height": [
-            -64,
-            62
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 2,
-            "underground": 0
-          },
-          "exposure": "underground"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        60,
-        70
-      ],
-      "attackDamage": [
-        3,
-        6
-      ]
-    }
+    "attackDamage": [
+      3,
+      6
+    ]
   },
   "client": {
     "geometry": "geometry.irongolem",
@@ -9578,7 +9288,7 @@ defineEntity({
 });
 
 // entities/swamp_drowned.json
-defineEntity({
+export const entity_swamp_drowned = defineEntity({
   "id": "swamp_drowned",
   "health": 18,
   "size": {
@@ -9590,47 +9300,47 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "amphibious",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "DROWNED",
-    "texture": "dec:textures/entity/zombie/swamp_drowned.png",
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_zombie_equipment",
-      "drops": {
-        "mainhand": 0.0005,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
-      }
-    },
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_swamp_drowned_0_swamp_drowned",
-          "weight": 10,
-          "min": 1,
-          "max": 1,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "water",
-          "density": {
-            "surface": 7,
-            "underground": 0
-          },
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        18,
-        30
-      ]
+    "texture": "dec:textures/entity/zombie/swamp_drowned.png"
+  },
+  "equipment": {
+    table: loot.l_entities_zombie_equipment,
+    "drops": {
+      "mainhand": 0.0005,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_swamp_drowned_0_swamp_drowned",
+        "weight": 10,
+        "min": 1,
+        "max": 1,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "water",
+        "density": {
+          "surface": 7,
+          "underground": 0
+        },
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      18,
+      30
+    ]
   },
   "behaviors": [
     {
@@ -9670,7 +9380,7 @@ defineEntity({
 });
 
 // entities/tnt_creeper.json
-defineEntity({
+export const entity_tnt_creeper = defineEntity({
   "id": "tnt_creeper",
   "health": 28,
   "size": {
@@ -9682,39 +9392,39 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "CREEPER",
-    "texture": "dec:textures/entity/creeper/tnt_creeper.png",
-    "experience": [
-      10,
-      10
-    ],
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_nether_creeper_0_tnt_creeper",
-          "weight": 4,
-          "min": 1,
-          "max": 3,
-          "chance": 0.8333333333333334,
-          "medium": "land",
-          "density": {
-            "surface": 3,
-            "underground": 3
-          },
-          "exposure": "underground",
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        28,
-        35
-      ]
-    }
+    "texture": "dec:textures/entity/creeper/tnt_creeper.png"
+  },
+  "experience": [
+    10,
+    10
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_nether_creeper_0_tnt_creeper",
+        "weight": 4,
+        "min": 1,
+        "max": 3,
+        "chance": 0.8333333333333334,
+        "medium": "land",
+        "density": {
+          "surface": 3,
+          "underground": 3
+        },
+        "exposure": "underground",
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      28,
+      35
+    ]
   },
   "damageResistance": {
     "fire": 1
@@ -9769,8 +9479,9 @@ defineEntity({
 });
 
 // entities/tnt_snow_man.json
-defineEntity({
+export const entity_tnt_snow_man = defineEntity({
   "id": "tnt_snow_man",
+  on: { load(self, scope) { lifecycle.arm(self, scope, 1.5, 6, 30, () => self.explode({ power: 3, fire: true, mobGriefing: true })); } },
   "health": 8,
   "size": {
     "width": 0.4,
@@ -9782,65 +9493,53 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "proximityFuse": {
-      "start": 1.5,
-      "stop": 6,
-      "ticks": 30,
-      "explosion": {
-        "power": 3,
-        "fire": false,
-        "breaksBlocks": true,
-        "mobGriefing": true
-      }
-    },
-    "experience": [
-      5,
-      5
-    ],
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_dark_snow_man_0_tnt_snow_man",
-          "weight": 1,
-          "min": 1,
-          "max": 3,
-          "chance": 0.16666666666666666,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 4,
-            "underground": 3
-          },
-          "peaceful": false
+  "appearance": {
+    "model": "geometry"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_dark_snow_man_0_tnt_snow_man",
+        "weight": 1,
+        "min": 1,
+        "max": 3,
+        "chance": 0.16666666666666666,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 4,
+          "underground": 3
         },
-        {
-          "tag": "dec:spawn_dark_snow_man_1_tnt_snow_man",
-          "weight": 1,
-          "min": 1,
-          "max": 3,
-          "chance": 0.18181818181818182,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        8,
-        15
-      ]
-    }
+        "peaceful": false
+      },
+      {
+        "tag": "dec:spawn_dark_snow_man_1_tnt_snow_man",
+        "weight": 1,
+        "min": 1,
+        "max": 3,
+        "chance": 0.18181818181818182,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      8,
+      15
+    ]
   },
   "client": {
     "geometry": "geometry.snowgolem_have_block",
@@ -9888,8 +9587,9 @@ defineEntity({
 });
 
 // entities/vampire_bat.json
-defineEntity({
+export const entity_vampire_bat = defineEntity({
   "id": "vampire_bat",
+  on: { load(self, scope) { lifecycle.dive(self, scope, 1, 60, 60); } },
   "health": 1,
   "size": {
     "width": 0.4,
@@ -9902,43 +9602,39 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "BAT",
-    "texture": "dec:textures/entity/vampire_bat.png",
-    "swoop": [
-      60,
-      60
-    ],
-    "experience": [
-      10,
-      10
-    ],
-    "spawn": {
-      "category": "ambient",
-      "groups": [
-        {
-          "tag": "dec:spawn_vampire_bat_0_vampire_bat",
-          "weight": 1,
-          "min": 1,
-          "max": 1,
-          "light": [
-            0,
-            7
-          ],
-          "height": [
-            -64,
-            32
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 1,
-            "underground": 5
-          },
-          "exposure": "underground"
-        }
-      ]
-    }
+    "texture": "dec:textures/entity/vampire_bat.png"
+  },
+  "experience": [
+    10,
+    10
+  ],
+  "spawn": {
+    "category": "ambient",
+    "groups": [
+      {
+        "tag": "dec:spawn_vampire_bat_0_vampire_bat",
+        "weight": 1,
+        "min": 1,
+        "max": 1,
+        "light": [
+          0,
+          7
+        ],
+        "height": [
+          -64,
+          32
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 1,
+          "underground": 5
+        },
+        "exposure": "underground"
+      }
+    ]
   },
   "behaviors": [
     {
@@ -9954,8 +9650,9 @@ defineEntity({
 });
 
 // entities/vampire_bat_by_boss.json
-defineEntity({
+export const entity_vampire_bat_by_boss = defineEntity({
   "id": "vampire_bat_by_boss",
+  on: { load(self, scope) { lifecycle.dive(self, scope, 2, 60, 60); } },
   "health": 3,
   "size": {
     "width": 0.4,
@@ -9968,14 +9665,10 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "fly",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "BAT",
-    "texture": "dec:textures/entity/vampire_bat.png",
-    "swoop": [
-      60,
-      60
-    ]
+    "texture": "dec:textures/entity/vampire_bat.png"
   },
   "behaviors": [
     {
@@ -9990,7 +9683,7 @@ defineEntity({
 });
 
 // entities/vindicator_by_boss.json
-defineEntity({
+export const entity_vindicator_by_boss = defineEntity({
   "id": "vindicator_by_boss",
   "health": 24,
   "size": {
@@ -10003,14 +9696,14 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "VINDICATOR",
-    "texture": "dec:textures/entity/vindicator.png",
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_vindicator_gear",
-      "drops": {}
-    }
+    "texture": "dec:textures/entity/vindicator.png"
+  },
+  "equipment": {
+    table: loot.l_entities_vindicator_gear,
+    "drops": {}
   },
   "behaviors": [
     {
@@ -10051,7 +9744,7 @@ defineEntity({
 });
 
 // entities/warped_skeleton.json
-defineEntity({
+export const entity_warped_skeleton = defineEntity({
   "id": "warped_skeleton",
   "health": 18,
   "size": {
@@ -10064,55 +9757,49 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "WITHER_SKELETON",
-    "texture": "dec:textures/entity/skeleton/warped_skeleton.png",
-    "meleeEffect": {
-      "id": "minecraft:wither",
-      "ticks": 120,
-      "amplifier": 0
-    },
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      6
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_warped_skeleton_gear",
-      "drops": {}
-    },
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_warped_skeleton_0_warped_skeleton",
-          "weight": 1,
-          "min": 1,
-          "max": 1,
-          "light": [
-            0,
-            15
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 3,
-            "underground": 4
-          },
-          "exposure": "underground"
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        18,
-        30
-      ]
-    }
+    "texture": "dec:textures/entity/skeleton/warped_skeleton.png"
+  },
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    6
+  ],
+  "equipment": {
+    table: loot.l_entities_warped_skeleton_gear,
+    "drops": {}
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_warped_skeleton_0_warped_skeleton",
+        "weight": 1,
+        "min": 1,
+        "max": 1,
+        "light": [
+          0,
+          15
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 3,
+          "underground": 4
+        },
+        "exposure": "underground"
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      18,
+      30
+    ]
   },
   "damageResistance": {
     "fire": 1
@@ -10155,7 +9842,7 @@ defineEntity({
 });
 
 // entities/watcher.json
-defineEntity({
+export const entity_watcher = defineEntity({
   "id": "watcher",
   "health": 40,
   "size": {
@@ -10168,73 +9855,72 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "ZOMBIE",
-    "texture": "dec:textures/entity/zombie/watcher.png",
-    "variants": [
-      [
-        {
-          "weight": 70,
-          "movement": 0.23,
-          "health": [
-            40,
-            50
-          ]
-        },
-        {
-          "weight": 25,
-          "movement": 0.35,
-          "scale": 0.5,
-          "health": [
-            40,
-            50
-          ]
-        },
-        {
-          "weight": 60,
-          "movement": 0.23,
-          "health": [
-            60,
-            70
-          ]
-        },
-        {
-          "weight": 10,
-          "movement": 0.35,
-          "scale": 0.5,
-          "health": [
-            60,
-            70
-          ]
-        }
-      ]
-    ],
-    "experience": [
-      5,
-      5
-    ],
-    "equipmentExperience": [
-      1,
-      3
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_watcher_attack_equipment",
-      "drops": {
-        "mainhand": 0.0005,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
+    "texture": "dec:textures/entity/zombie/watcher.png"
+  },
+  "variants": [
+    [
+      {
+        "weight": 70,
+        "movement": 0.23,
+        "health": [
+          40,
+          50
+        ]
+      },
+      {
+        "weight": 25,
+        "movement": 0.35,
+        "scale": 0.5,
+        "health": [
+          40,
+          50
+        ]
+      },
+      {
+        "weight": 60,
+        "movement": 0.23,
+        "health": [
+          60,
+          70
+        ]
+      },
+      {
+        "weight": 10,
+        "movement": 0.35,
+        "scale": 0.5,
+        "health": [
+          60,
+          70
+        ]
       }
-    },
-    "nightDespawn": true,
-    "spawnRanges": {
-      "health": [
-        40,
-        50
-      ]
+    ]
+  ],
+  "experience": [
+    5,
+    5
+  ],
+  "equipmentExperience": [
+    1,
+    3
+  ],
+  "equipment": {
+    table: loot.l_entities_watcher_attack_equipment,
+    "drops": {
+      "mainhand": 0.0005,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawnRanges": {
+    "health": [
+      40,
+      50
+    ]
   },
   "rideable": {
     "passengers": [
@@ -10301,7 +9987,7 @@ defineEntity({
 });
 
 // entities/werewolf.json
-defineEntity({
+export const entity_werewolf = defineEntity({
   "id": "werewolf",
   "health": 50,
   "size": {
@@ -10315,55 +10001,54 @@ defineEntity({
   "knockbackResistance": 0.75,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "variants": [
-      [
-        {
-          "weight": 380,
-          "movement": 0.23
+  "appearance": {
+    "model": "geometry"
+  },
+  "variants": [
+    [
+      {
+        "weight": 380,
+        "movement": 0.23
+      },
+      {
+        "weight": 17,
+        "movement": 0.35,
+        "scale": 0.8
+      },
+      {
+        "weight": 3,
+        "movement": 0.35,
+        "scale": 0.8
+      }
+    ]
+  ],
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_werewolf_0_werewolf",
+        "weight": 10,
+        "min": 1,
+        "max": 2,
+        "chance": 0.9800000000000001,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 2,
+          "underground": 1
         },
-        {
-          "weight": 17,
-          "movement": 0.35,
-          "scale": 0.8
-        },
-        {
-          "weight": 3,
-          "movement": 0.35,
-          "scale": 0.8
-        }
-      ]
-    ],
-    "nightDespawn": true,
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_werewolf_0_werewolf",
-          "weight": 10,
-          "min": 1,
-          "max": 2,
-          "chance": 0.9800000000000001,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 2,
-            "underground": 1
-          },
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        50,
-        60
-      ]
-    }
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      50,
+      60
+    ]
   },
   "client": {
     "geometry": "geometry.werewolf",
@@ -10421,7 +10106,7 @@ defineEntity({
 });
 
 // entities/zombie_fish.json
-defineEntity({
+export const entity_zombie_fish = defineEntity({
   "id": "zombie_fish",
   "health": 6,
   "size": {
@@ -10433,62 +10118,62 @@ defineEntity({
   "canClimb": false,
   "spawnable": true,
   "navigation": "swim",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "SALMON",
-    "texture": "dec:textures/entity/fish/zombie_fish.png",
-    "variants": [
-      [
-        {
-          "weight": 30,
-          "scale": 0.5,
-          "health": [
-            6,
-            6
-          ]
-        },
-        {
-          "weight": 50,
-          "scale": 1,
-          "health": [
-            6,
-            6
-          ]
-        },
-        {
-          "weight": 15,
-          "scale": 1.5,
-          "health": [
-            6,
-            6
-          ]
+    "texture": "dec:textures/entity/fish/zombie_fish.png"
+  },
+  "variants": [
+    [
+      {
+        "weight": 30,
+        "scale": 0.5,
+        "health": [
+          6,
+          6
+        ]
+      },
+      {
+        "weight": 50,
+        "scale": 1,
+        "health": [
+          6,
+          6
+        ]
+      },
+      {
+        "weight": 15,
+        "scale": 1.5,
+        "health": [
+          6,
+          6
+        ]
+      }
+    ]
+  ],
+  "experience": [
+    1,
+    3
+  ],
+  "spawn": {
+    "category": "water_creature",
+    "groups": [
+      {
+        "tag": "dec:spawn_zombie_fish_0_zombie_fish",
+        "weight": 3,
+        "min": 1,
+        "max": 2,
+        "medium": "water",
+        "distance": [
+          12,
+          32
+        ],
+        "density": {
+          "surface": 3,
+          "underground": 4
         }
-      ]
-    ],
-    "experience": [
-      1,
-      3
-    ],
-    "spawn": {
-      "category": "water_creature",
-      "groups": [
-        {
-          "tag": "dec:spawn_zombie_fish_0_zombie_fish",
-          "weight": 3,
-          "min": 1,
-          "max": 2,
-          "medium": "water",
-          "distance": [
-            12,
-            32
-          ],
-          "density": {
-            "surface": 3,
-            "underground": 4
-          }
-        }
-      ]
-    }
+      }
+    ]
   },
   "behaviors": [
     {
@@ -10509,7 +10194,7 @@ defineEntity({
 });
 
 // entities/zombie_summoner.json
-defineEntity({
+export const entity_zombie_summoner = defineEntity({
   "id": "zombie_summoner",
   "health": 18,
   "size": {
@@ -10521,71 +10206,53 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "HUSK",
-    "texture": "dec:textures/entity/zombie/zombie_summoner.png",
-    "summons": [
-      {
-        "entity": "dec:illusion_zombie",
-        "weight": 1,
-        "count": 2,
-        "cooldown": 60,
-        "cast": 40,
-        "delay": 20,
-        "interval": 1,
-        "min": 3,
-        "max": 32,
-        "cap": 2147483647,
-        "capRadius": 16,
-        "size": 4,
-        "lifetime": 200,
-        "shape": "line",
-        "target": false
-      }
-    ],
-    "experience": [
-      10,
-      10
-    ],
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_zombie_equipment",
-      "drops": {
-        "mainhand": 0.0005,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
-      }
-    },
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_zombie_0_zombie_summoner",
-          "weight": 1,
-          "min": 2,
-          "max": 4,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 7,
-            "underground": 5
-          },
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        18,
-        30
-      ]
+    "texture": "dec:textures/entity/zombie/zombie_summoner.png"
+  },
+  "experience": [
+    10,
+    10
+  ],
+  "equipment": {
+    table: loot.l_entities_zombie_equipment,
+    "drops": {
+      "mainhand": 0.0005,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
   },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_zombie_0_zombie_summoner",
+        "weight": 1,
+        "min": 2,
+        "max": 4,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 7,
+          "underground": 5
+        },
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      18,
+      30
+    ]
+  },
+  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
   "behaviors": [
     {
       "kind": "float",
@@ -10623,7 +10290,7 @@ defineEntity({
 });
 
 // entities/zombie_warrior.json
-defineEntity({
+export const entity_zombie_warrior = defineEntity({
   "id": "zombie_warrior",
   "health": 18,
   "size": {
@@ -10636,47 +10303,47 @@ defineEntity({
   "canClimb": true,
   "spawnable": true,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "HUSK",
-    "texture": "dec:textures/entity/zombie/zombie_warrior.png",
-    "equipment": {
-      "table": "dec:rimeweave/l_entities_zombie_warrior_gear",
-      "drops": {
-        "mainhand": 0.02,
-        "head": 0.0005,
-        "chest": 0.0005,
-        "legs": 0.0005,
-        "feet": 0.0005
-      }
-    },
-    "spawn": {
-      "category": "monster",
-      "groups": [
-        {
-          "tag": "dec:spawn_zombie_0_zombie_warrior",
-          "weight": 20,
-          "min": 2,
-          "max": 4,
-          "light": [
-            0,
-            7
-          ],
-          "medium": "land",
-          "density": {
-            "surface": 7,
-            "underground": 5
-          },
-          "peaceful": false
-        }
-      ]
-    },
-    "spawnRanges": {
-      "health": [
-        18,
-        30
-      ]
+    "texture": "dec:textures/entity/zombie/zombie_warrior.png"
+  },
+  "equipment": {
+    table: loot.l_entities_zombie_warrior_gear,
+    "drops": {
+      "mainhand": 0.02,
+      "head": 0.0005,
+      "chest": 0.0005,
+      "legs": 0.0005,
+      "feet": 0.0005
     }
+  },
+  "spawn": {
+    "category": "monster",
+    "groups": [
+      {
+        "tag": "dec:spawn_zombie_0_zombie_warrior",
+        "weight": 20,
+        "min": 2,
+        "max": 4,
+        "light": [
+          0,
+          7
+        ],
+        "medium": "land",
+        "density": {
+          "surface": 7,
+          "underground": 5
+        },
+        "peaceful": false
+      }
+    ]
+  },
+  "spawnRanges": {
+    "health": [
+      18,
+      30
+    ]
   },
   "behaviors": [
     {

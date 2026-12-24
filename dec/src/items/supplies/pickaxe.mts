@@ -1,16 +1,14 @@
-import * as digging from "../digging.mts";
+import { item_sharp_coral } from "../melee/sword.mts";
+import { item_coral_ingot, item_glass_ingot } from "./ingots.mts";
+import { item_emerald_nugget } from "./nuggets.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { pickaxe } from "../../creative.mts";
 
 // ex_items/amethyst_pickaxe.json
-defineItem({
+export const item_amethyst_pickaxe = defineItem({
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 20 },
-  bedrockDamage: 3,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.pickaxe_7_wood,
-  tags: [],
-  bedrockToolDefaults: false,
   id: "amethyst_pickaxe",
   displayName: "紫水晶镐",
   texture: "textures/items/amethyst_pickaxe",
@@ -47,14 +45,10 @@ defineItem({
 });
 
 // ex_items/coral_pickaxe.json
-defineItem({
+export const item_coral_pickaxe = defineItem({
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 16 },
-  bedrockDamage: 4,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.pickaxe_5_diamond,
-  tags: [],
-  bedrockToolDefaults: false,
   id: "coral_pickaxe",
   displayName: "珊瑚镐",
   texture: "textures/items/coral_pickaxe",
@@ -76,22 +70,18 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:sharp_coral"], fraction: 1 },
-      { items: ["dec:coral_ingot"], fraction: 0.3 },
+      { items: [item_sharp_coral], fraction: 1 },
+      { items: [item_coral_ingot], fraction: 0.3 },
     ],
-    items: ["dec:sharp_coral", "dec:coral_ingot"],
+    items: [item_sharp_coral, item_coral_ingot],
   },
 });
 
 // ex_items/emerald_pickaxe.json
-defineItem({
+export const item_emerald_pickaxe = defineItem({
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 21 },
-  bedrockDamage: 4,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.pickaxe_7_iron,
-  tags: [],
-  bedrockToolDefaults: false,
   id: "emerald_pickaxe",
   displayName: "绿宝石镐",
   texture: "textures/items/emerald_pickaxe",
@@ -114,21 +104,17 @@ defineItem({
   repair: {
     rates: [
       { items: ["minecraft:emerald"], fraction: 0.3 },
-      { items: ["dec:emerald_nugget"], fraction: 0.03 },
+      { items: [item_emerald_nugget], fraction: 0.03 },
     ],
-    items: ["minecraft:emerald", "dec:emerald_nugget"],
+    items: ["minecraft:emerald", item_emerald_nugget],
   },
 });
 
 // ex_items/glass_pickaxe.json
-defineItem({
+export const item_glass_pickaxe = defineItem({
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 2 },
-  bedrockDamage: 5,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.pickaxe_10_wood,
-  tags: [],
-  bedrockToolDefaults: false,
   id: "glass_pickaxe",
   displayName: "玻璃镐",
   texture: "textures/items/glass_pickaxe",
@@ -154,27 +140,23 @@ defineItem({
       { items: ["minecraft:glass_pane"], fraction: 0.5 },
       { items: ["minecraft:stained_glass"], fraction: 0.7 },
       { items: ["minecraft:stained_glass_pane"], fraction: 0.5 },
-      { items: ["dec:glass_ingot"], fraction: 1 },
+      { items: [item_glass_ingot], fraction: 1 },
     ],
     items: [
       "minecraft:glass",
       "minecraft:glass_pane",
       "minecraft:white_stained_glass",
       "minecraft:white_stained_glass_pane",
-      "dec:glass_ingot",
+      item_glass_ingot,
     ],
   },
 });
 
 // ex_items/slime_pickaxe.json
-defineItem({
+export const item_slime_pickaxe = defineItem({
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 50 },
-  bedrockDamage: 3,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.pickaxe_3_diamond,
-  tags: [],
-  bedrockToolDefaults: false,
   id: "slime_pickaxe",
   displayName: "史莱姆镐",
   texture: "textures/items/slime_pickaxe",

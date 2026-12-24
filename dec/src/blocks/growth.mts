@@ -1,3 +1,6 @@
+import {
+  block_flesh_block,
+} from "../content.mts";
 import { vec, type Dimension, type Vector3 } from "@dec-development/rimeweave/runtime";
 const sides = [
   [1, 0, 0],
@@ -27,7 +30,7 @@ export function spreadFlesh(dim: Dimension, pos: Vector3, age: number) {
   // 草和水参与抽签，但仅空气可以长出新方块。
   const cell = cells[Math.floor(Math.random() * cells.length)];
   if (cell?.typeId === "minecraft:air")
-    dim.setBlock(cell.position, "dec:flesh_block", { age: age + 1 });
+    dim.setBlock(cell.position, block_flesh_block, { age: age + 1 });
 }
 
 export function vines(

@@ -1,13 +1,15 @@
+import { item_lapis_nugget } from "../supplies/nuggets.mts";
+import { item_magic_powder } from "../supplies/decorations.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { mana, setScore, particle, consume } from "../../player.mts";
 import { crystal_nucleus } from "../../creative.mts";
 
 // ex_items/crystal_nucleus.json
-defineItem({
+export const item_crystal_nucleus = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,
-  use: { animation: "eat", bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
   id: "crystal_nucleus",
   glint: true,
   cooldownCategory: "magic_nucleus",
@@ -26,10 +28,10 @@ defineItem({
 });
 
 // ex_items/diamond_crystal_nucleus.json
-defineItem({
+export const item_diamond_crystal_nucleus = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,
-  use: { animation: "eat", bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
   id: "diamond_crystal_nucleus",
   glint: true,
   cooldownCategory: "magic_nucleus",
@@ -48,10 +50,10 @@ defineItem({
 });
 
 // ex_items/ender_crystal_nucleus.json
-defineItem({
+export const item_ender_crystal_nucleus = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,
-  use: { animation: "eat", bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
   id: "ender_crystal_nucleus",
   glint: true,
   cooldownCategory: "magic_nucleus",
@@ -70,10 +72,10 @@ defineItem({
 });
 
 // ex_items/final_crystal_nucleus.json
-defineItem({
+export const item_final_crystal_nucleus = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "final_crystal_nucleus",
   glint: true,
@@ -86,10 +88,10 @@ defineItem({
   repair: {
     rates: [
       { items: ["minecraft:lapis_lazuli"], fraction: 0.3 },
-      { items: ["dec:lapis_nugget"], fraction: 0.03 },
-      { items: ["dec:magic_powder"], fraction: 0.4 },
+      { items: [item_lapis_nugget], fraction: 0.03 },
+      { items: [item_magic_powder], fraction: 0.4 },
     ],
-    items: ["minecraft:lapis_lazuli", "dec:lapis_nugget", "dec:magic_powder"],
+    items: ["minecraft:lapis_lazuli", item_lapis_nugget, item_magic_powder],
   },
   onUse(self, player) {
     if (mana(player) <= 69) {
@@ -105,10 +107,10 @@ defineItem({
 });
 
 // ex_items/infinite_crystal_nucleus_1.json
-defineItem({
+export const item_infinite_crystal_nucleus_1 = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "infinite_crystal_nucleus_1",
   glint: true,
@@ -121,10 +123,10 @@ defineItem({
   repair: {
     rates: [
       { items: ["minecraft:lapis_lazuli"], fraction: 0.3 },
-      { items: ["dec:lapis_nugget"], fraction: 0.03 },
-      { items: ["dec:magic_powder"], fraction: 0.4 },
+      { items: [item_lapis_nugget], fraction: 0.03 },
+      { items: [item_magic_powder], fraction: 0.4 },
     ],
-    items: ["minecraft:lapis_lazuli", "dec:lapis_nugget", "dec:magic_powder"],
+    items: ["minecraft:lapis_lazuli", item_lapis_nugget, item_magic_powder],
   },
   onUse(self, player) {
     if (mana(player) <= 39) {
@@ -140,10 +142,10 @@ defineItem({
 });
 
 // ex_items/infinite_crystal_nucleus_2.json
-defineItem({
+export const item_infinite_crystal_nucleus_2 = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "infinite_crystal_nucleus_2",
   glint: true,
@@ -156,10 +158,10 @@ defineItem({
   repair: {
     rates: [
       { items: ["minecraft:lapis_lazuli"], fraction: 0.3 },
-      { items: ["dec:lapis_nugget"], fraction: 0.03 },
-      { items: ["dec:magic_powder"], fraction: 0.4 },
+      { items: [item_lapis_nugget], fraction: 0.03 },
+      { items: [item_magic_powder], fraction: 0.4 },
     ],
-    items: ["minecraft:lapis_lazuli", "dec:lapis_nugget", "dec:magic_powder"],
+    items: ["minecraft:lapis_lazuli", item_lapis_nugget, item_magic_powder],
   },
   onUse(self, player) {
     if (mana(player) <= 49) {
@@ -175,10 +177,10 @@ defineItem({
 });
 
 // ex_items/infinite_crystal_nucleus_3.json
-defineItem({
+export const item_infinite_crystal_nucleus_3 = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "infinite_crystal_nucleus_3",
   glint: true,
@@ -191,10 +193,10 @@ defineItem({
   repair: {
     rates: [
       { items: ["minecraft:lapis_lazuli"], fraction: 0.3 },
-      { items: ["dec:lapis_nugget"], fraction: 0.03 },
-      { items: ["dec:magic_powder"], fraction: 0.4 },
+      { items: [item_lapis_nugget], fraction: 0.03 },
+      { items: [item_magic_powder], fraction: 0.4 },
     ],
-    items: ["minecraft:lapis_lazuli", "dec:lapis_nugget", "dec:magic_powder"],
+    items: ["minecraft:lapis_lazuli", item_lapis_nugget, item_magic_powder],
   },
   onUse(self, player) {
     if (mana(player) <= 59) {

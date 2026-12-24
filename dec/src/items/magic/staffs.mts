@@ -1,3 +1,38 @@
+import { item_ghost_ingot, item_ice_brick, item_ice_ingot, item_lava_ingot } from "../supplies/ingots.mts";
+import { item_emerald_nugget, item_ice_nugget } from "../supplies/nuggets.mts";
+import { block_ash } from "../../blocks/construction.mts";
+import { item_ghost_essence, item_stream_stone } from "../supplies/decorations.mts";
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
+import {
+  entity_angry_chicken,
+  entity_elf_of_dust,
+  entity_fire_storm,
+  entity_friendly_little_soul,
+  entity_friendly_spider,
+  entity_little_bat,
+  entity_son_of_chaos,
+  entity_son_of_nature,
+  projectile_amethyst_energy_ball,
+  projectile_amethyst_energy_ray,
+  projectile_blizzard_energy,
+  projectile_concentrated_soul_bullet,
+  projectile_deep_energy,
+  projectile_energy_ball,
+  projectile_energy_ray,
+  projectile_frozen_ray,
+  projectile_golden_energy_ball,
+  projectile_growing_energy_ray,
+  projectile_jellyfish_by_jellyfish_staff,
+  projectile_lapis_bullet,
+  projectile_nightmare_ray,
+  projectile_pure_energy_ball,
+  projectile_radiate_cloud,
+  projectile_storm_fuse,
+  projectile_stream_energy_ball,
+  projectile_sun_energy,
+  projectile_thunder_ball,
+  projectile_winter_energy,
+} from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { mana, combo, setScore, sound, particle } from "../../player.mts";
@@ -7,12 +42,12 @@ import { staffs } from "../../creative.mts";
 import * as gestures from "../../gestures.mts";
 
 // ex_items/amethyst_ray_staff.json
-defineItem({
+export const item_amethyst_ray_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 20 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "amethyst_ray_staff",
   cooldownCategory: "staff",
@@ -32,22 +67,22 @@ defineItem({
   },
   onUse(self, player) {
     if (mana(player) > 5) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 5);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:amethyst_energy_ray", 1.4, 1.6);
+      shoot(player, projectile_amethyst_energy_ray, 1.4, 1.6);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/bat_staff.json
-defineItem({
+export const item_bat_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:summon_weapon_:summon_weapon:_"],
+  weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 10 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "bat_staff",
   cooldownCategory: "staff",
@@ -65,7 +100,7 @@ defineItem({
   },
   onUse(self, player) {
     if (mana(player) > 4) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
@@ -73,19 +108,19 @@ defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 4);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:little_bat", 1, 0);
+      shoot(player, entity_little_bat, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/blaze_staff.json
-defineItem({
+export const item_blaze_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:summon_weapon_:summon_weapon:_"],
+  weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 15 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "blaze_staff",
   cooldownCategory: "staff",
@@ -97,13 +132,13 @@ defineItem({
   cooldown: 18,
   repair: {
     rates: [
-      { items: ["dec:lava_ingot"], fraction: 0.6 },
+      { items: [item_lava_ingot], fraction: 0.6 },
     ],
-    items: ["dec:lava_ingot"],
+    items: [item_lava_ingot],
   },
   onUse(self, player) {
     if (mana(player) > 6) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
@@ -111,19 +146,19 @@ defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 6);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:fire_storm", 1, 0);
+      shoot(player, entity_fire_storm, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/blizzard_staff.json
-defineItem({
+export const item_blizzard_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 24 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "blizzard_staff",
   cooldownCategory: "staff",
@@ -135,30 +170,30 @@ defineItem({
   cooldown: 14,
   repair: {
     rates: [
-      { items: ["dec:ice_brick"], fraction: 0.05 },
-      { items: ["dec:ice_nugget"], fraction: 0.1 },
-      { items: ["dec:ice_ingot"], fraction: 0.6 },
+      { items: [item_ice_brick], fraction: 0.05 },
+      { items: [item_ice_nugget], fraction: 0.1 },
+      { items: [item_ice_ingot], fraction: 0.6 },
     ],
-    items: ["dec:ice_brick", "dec:ice_nugget", "dec:ice_ingot"],
+    items: [item_ice_brick, item_ice_nugget, item_ice_ingot],
   },
   onUse(self, player) {
     if (mana(player) > 6) {
-      sound(player.dimension, player.position, "dig.snow");
+      sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
       setScore(player, "magicpoint", mana(player) - 7);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:blizzard_energy", 0.05, 30, 7);
+      shoot(player, projectile_blizzard_energy, 0.05, 30, 7);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/chaos_staff.json
-defineItem({
+export const item_chaos_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:summon_weapon_:summon_weapon:_"],
+  weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 5 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "chaos_staff",
   cooldownCategory: "staff",
@@ -170,13 +205,13 @@ defineItem({
   cooldown: 40,
   repair: {
     rates: [
-      { items: ["dec:ash"], fraction: 0.05 },
+      { items: [block_ash], fraction: 0.05 },
     ],
-    items: ["dec:ash"],
+    items: [block_ash],
   },
   onUse(self, player) {
     if (mana(player) > 10) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
@@ -184,19 +219,19 @@ defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 10);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:son_of_chaos", 1, 0);
+      shoot(player, entity_son_of_chaos, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/chicken_staff.json
-defineItem({
+export const item_chicken_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:summon_weapon_:summon_weapon:_"],
+  weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 5 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "chicken_staff",
   cooldownCategory: "staff",
@@ -214,7 +249,7 @@ defineItem({
   },
   onUse(self, player) {
     if (mana(player) > 3) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
@@ -222,19 +257,19 @@ defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:angry_chicken", 1, 0);
+      shoot(player, entity_angry_chicken, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/deep_staff.json
-defineItem({
+export const item_deep_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 17 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "deep_staff",
   cooldownCategory: "staff",
@@ -246,21 +281,22 @@ defineItem({
   cooldown: 20,
   onUse(self, player) {
     if (mana(player) > 7) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 7);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:deep_energy", 1.9, 10);
+      shoot(player, projectile_deep_energy, 1.9, 10);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/diamond_staff.json
-defineItem({
+export const item_diamond_staff = defineItem({
   creative: staffs,
-  tags: ["use_skill_count","comp:equipment_type:magic_weapon_:staff:_"],
+  tags: ["use_skill_count"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "diamond_staff",
   displayName: "钻石法杖",
@@ -278,10 +314,10 @@ defineItem({
         if (player.gameMode !== "creative") self.damage(1);
       }
       if (combo(player) >= 5) {
-        sound(player.dimension, player.position, "break.amethyst_block");
+        sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
         player.playAnimation(gestures.staff_use);
         setScore(player, "magicpoint", mana(player) - 3);
-        shoot(player, "dec:stream_energy_ball", 1.45, 1.3);
+        shoot(player, projectile_stream_energy_ball, 1.45, 1.3);
         if (player.gameMode !== "creative") self.damage(1);
       }
       if (combo(player) >= 6) {
@@ -292,12 +328,12 @@ defineItem({
 });
 
 // ex_items/dust_staff.json
-defineItem({
+export const item_dust_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:summon_weapon_:summon_staff:_"],
+  weaponClass: { family: "summon", style: "summon_staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 19 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "dust_staff",
   cooldownCategory: "staff",
@@ -309,13 +345,13 @@ defineItem({
   cooldown: 20,
   repair: {
     rates: [
-      { items: ["dec:ash"], fraction: 0.05 },
+      { items: [block_ash], fraction: 0.05 },
     ],
-    items: ["dec:ash"],
+    items: [block_ash],
   },
   onUse(self, player) {
     if (mana(player) > 6) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
@@ -323,19 +359,19 @@ defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 6);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:elf_of_dust", 1, 0);
+      shoot(player, entity_elf_of_dust, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/emerald_staff.json
-defineItem({
+export const item_emerald_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 27 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "emerald_staff",
   cooldownCategory: "staff",
@@ -348,28 +384,28 @@ defineItem({
   repair: {
     rates: [
       { items: ["minecraft:emerald"], fraction: 0.3 },
-      { items: ["dec:emerald_nugget"], fraction: 0.03 },
+      { items: [item_emerald_nugget], fraction: 0.03 },
     ],
-    items: ["minecraft:emerald", "dec:emerald_nugget"],
+    items: ["minecraft:emerald", item_emerald_nugget],
   },
   onUse(self, player) {
     if (mana(player) > 7) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 8);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:pure_energy_ball", 1.7, 2);
+      shoot(player, projectile_pure_energy_ball, 1.7, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/energy_ray_staff.json
-defineItem({
+export const item_energy_ray_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 14 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "energy_ray_staff",
   cooldownCategory: "staff",
@@ -387,22 +423,22 @@ defineItem({
   },
   onUse(self, player) {
     if (mana(player) > 3) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:energy_ray", 1.4, 2);
+      shoot(player, projectile_energy_ray, 1.4, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/everlasting_winter_staff.json
-defineItem({
+export const item_everlasting_winter_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 27 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "everlasting_winter_staff",
   cooldownCategory: "staff",
@@ -414,30 +450,30 @@ defineItem({
   cooldown: 20,
   repair: {
     rates: [
-      { items: ["dec:ice_brick"], fraction: 0.05 },
-      { items: ["dec:ice_nugget"], fraction: 0.1 },
-      { items: ["dec:ice_ingot"], fraction: 0.6 },
+      { items: [item_ice_brick], fraction: 0.05 },
+      { items: [item_ice_nugget], fraction: 0.1 },
+      { items: [item_ice_ingot], fraction: 0.6 },
     ],
-    items: ["dec:ice_brick", "dec:ice_nugget", "dec:ice_ingot"],
+    items: [item_ice_brick, item_ice_nugget, item_ice_ingot],
   },
   onUse(self, player) {
     if (mana(player) > 10) {
-      sound(player.dimension, player.position, "dig.snow");
+      sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
       setScore(player, "magicpoint", mana(player) - 10);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:winter_energy", 1.6, 2);
+      shoot(player, projectile_winter_energy, 1.6, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/frozen_ray_staff.json
-defineItem({
+export const item_frozen_ray_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 15 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "frozen_ray_staff",
   cooldownCategory: "staff",
@@ -449,29 +485,30 @@ defineItem({
   cooldown: 12,
   repair: {
     rates: [
-      { items: ["dec:ice_brick"], fraction: 0.05 },
-      { items: ["dec:ice_nugget"], fraction: 0.1 },
-      { items: ["dec:ice_ingot"], fraction: 0.6 },
+      { items: [item_ice_brick], fraction: 0.05 },
+      { items: [item_ice_nugget], fraction: 0.1 },
+      { items: [item_ice_ingot], fraction: 0.6 },
     ],
-    items: ["dec:ice_brick", "dec:ice_nugget", "dec:ice_ingot"],
+    items: [item_ice_brick, item_ice_nugget, item_ice_ingot],
   },
   onUse(self, player) {
     if (mana(player) > 4) {
-      sound(player.dimension, player.position, "dig.snow");
+      sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
       setScore(player, "magicpoint", mana(player) - 4);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:frozen_ray", 0.3, 2);
+      shoot(player, projectile_frozen_ray, 0.3, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/frozen_staff.json
-defineItem({
+export const item_frozen_staff = defineItem({
   creative: staffs,
-  tags: ["use_skill_count","comp:equipment_type:magic_weapon_:staff:_"],
+  tags: ["use_skill_count"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "frozen_staff",
   displayName: "冰法杖",
@@ -481,11 +518,11 @@ defineItem({
   handEquipped: true,
   repair: {
     rates: [
-      { items: ["dec:ice_brick"], fraction: 0.05 },
-      { items: ["dec:ice_nugget"], fraction: 0.1 },
-      { items: ["dec:ice_ingot"], fraction: 0.6 },
+      { items: [item_ice_brick], fraction: 0.05 },
+      { items: [item_ice_nugget], fraction: 0.1 },
+      { items: [item_ice_ingot], fraction: 0.6 },
     ],
-    items: ["dec:ice_brick", "dec:ice_nugget", "dec:ice_ingot"],
+    items: [item_ice_brick, item_ice_nugget, item_ice_ingot],
   },
   onUse(self, player) {
     if (mana(player) < 1) {
@@ -496,7 +533,7 @@ defineItem({
         setScore(player, "skill_count", combo(player) + 1);
       }
       if (combo(player) >= 4) {
-        sound(player.dimension, player.position, "break.amethyst_block");
+        sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
         player.playAnimation(gestures.staff_use);
         setScore(player, "magicpoint", mana(player) - 3);
         shoot(player, "minecraft:snowball", 1, 0);
@@ -510,12 +547,12 @@ defineItem({
 });
 
 // ex_items/ghost_summoner.json
-defineItem({
+export const item_ghost_summoner = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:summon_weapon_:summon_weapon:_"],
+  weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 27 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "ghost_summoner",
   cooldownCategory: "staff",
@@ -527,33 +564,33 @@ defineItem({
   cooldown: 4,
   repair: {
     rates: [
-      { items: ["dec:ghost_ingot"], fraction: 0.4 },
-      { items: ["dec:ghost_essence"], fraction: 0.3 },
+      { items: [item_ghost_ingot], fraction: 0.4 },
+      { items: [item_ghost_essence], fraction: 0.3 },
     ],
-    items: ["dec:ghost_ingot", "dec:ghost_essence"],
+    items: [item_ghost_ingot, item_ghost_essence],
   },
   onUse(self, player) {
     if (mana(player) > 10) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
         "dec:summon_staff_spawn",
       );
       setScore(player, "magicpoint", mana(player) - 10);
-      shoot(player, "dec:friendly_little_soul", 1, 0);
+      shoot(player, entity_friendly_little_soul, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/giant_ivy.json
-defineItem({
+export const item_giant_ivy = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 25 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "giant_ivy",
   cooldownCategory: "staff",
@@ -565,22 +602,22 @@ defineItem({
   cooldown: 4,
   onUse(self, player) {
     if (mana(player) > 2) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 2);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:growing_energy_ray", 0.6, 4.3);
+      shoot(player, projectile_growing_energy_ray, 0.6, 4.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/god_of_sun.json
-defineItem({
+export const item_god_of_sun = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 24 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "god_of_sun",
   cooldownCategory: "staff",
@@ -592,28 +629,28 @@ defineItem({
   cooldown: 30,
   repair: {
     rates: [
-      { items: ["dec:lava_ingot"], fraction: 0.6 },
+      { items: [item_lava_ingot], fraction: 0.6 },
     ],
-    items: ["dec:lava_ingot"],
+    items: [item_lava_ingot],
   },
   onUse(self, player) {
     if (mana(player) > 7) {
-      sound(player.dimension, player.position, "fire.fire");
+      sound(player.dimension, player.position, vanillaSounds["block.fire.ambient"]);
       setScore(player, "magicpoint", mana(player) - 7);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:sun_energy", 1, 2);
+      shoot(player, projectile_sun_energy, 1, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/golden_staff.json
-defineItem({
+export const item_golden_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 35 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "golden_staff",
   cooldownCategory: "staff",
@@ -625,22 +662,22 @@ defineItem({
   cooldown: 12,
   onUse(self, player) {
     if (mana(player) > 5) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 6);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:golden_energy_ball", 1.3, 2);
+      shoot(player, projectile_golden_energy_ball, 1.3, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/iron_staff.json
-defineItem({
+export const item_iron_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 17 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "iron_staff",
   cooldownCategory: "staff",
@@ -659,22 +696,22 @@ defineItem({
   },
   onUse(self, player) {
     if (mana(player) > 4) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 5);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:amethyst_energy_ball", 1.2, 2);
+      shoot(player, projectile_amethyst_energy_ball, 1.2, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/jellyfish_staff.json
-defineItem({
+export const item_jellyfish_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 32 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "jellyfish_staff",
   cooldownCategory: "staff",
@@ -686,22 +723,22 @@ defineItem({
   cooldown: 6,
   onUse(self, player) {
     if (mana(player) > 2) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 2);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:jellyfish_by_jellyfish_staff", 0.6, 20);
+      shoot(player, projectile_jellyfish_by_jellyfish_staff, 0.6, 20);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/lapis_staff.json
-defineItem({
+export const item_lapis_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 40 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "lapis_staff",
   cooldownCategory: "staff",
@@ -713,22 +750,22 @@ defineItem({
   cooldown: 10,
   onUse(self, player) {
     if (mana(player) > 3) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:lapis_bullet", 0.3, 1.3);
+      shoot(player, projectile_lapis_bullet, 0.3, 1.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/natural_spear.json
-defineItem({
+export const item_natural_spear = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:summon_weapon_:summon_weapon:_"],
+  weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 15 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "natural_spear",
   fuelTicks: 300,
@@ -759,7 +796,7 @@ defineItem({
   },
   onUse(self, player) {
     if (mana(player) > 9) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
@@ -767,19 +804,19 @@ defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 9);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:son_of_nature", 1, 0);
+      shoot(player, entity_son_of_nature, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/nightmare.json
-defineItem({
+export const item_nightmare = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 27 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "nightmare",
   cooldownCategory: "staff",
@@ -791,22 +828,22 @@ defineItem({
   cooldown: 10,
   onUse(self, player) {
     if (mana(player) > 10) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 10);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:nightmare_ray", 0.7, 1.3);
+      shoot(player, projectile_nightmare_ray, 0.7, 1.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/radiate_spreader.json
-defineItem({
+export const item_radiate_spreader = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 11 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "radiate_spreader",
   cooldownCategory: "staff",
@@ -818,22 +855,22 @@ defineItem({
   cooldown: 30,
   onUse(self, player) {
     if (mana(player) > 8) {
-      sound(player.dimension, player.position, "liquid.water");
+      sound(player.dimension, player.position, vanillaSounds["block.water.ambient"]);
       setScore(player, "magicpoint", mana(player) - 8);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:radiate_cloud", 0.4, 2, 3);
+      shoot(player, projectile_radiate_cloud, 0.4, 2, 3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/soul_staff.json
-defineItem({
+export const item_soul_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 14 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "soul_staff",
   cooldownCategory: "staff",
@@ -845,22 +882,22 @@ defineItem({
   cooldown: 18,
   onUse(self, player) {
     if (mana(player) > 3) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:concentrated_soul_bullet", 0.9, 1.3);
+      shoot(player, projectile_concentrated_soul_bullet, 0.9, 1.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/spider_staff.json
-defineItem({
+export const item_spider_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:summon_weapon_:summon_weapon:_"],
+  weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 5 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "spider_staff",
   cooldownCategory: "staff",
@@ -878,7 +915,7 @@ defineItem({
   },
   onUse(self, player) {
     if (mana(player) > 1) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
@@ -886,19 +923,19 @@ defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 1);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:friendly_spider", 1, 0);
+      shoot(player, entity_friendly_spider, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/storm_staff.json
-defineItem({
+export const item_storm_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 24 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "storm_staff",
   cooldownCategory: "staff",
@@ -910,28 +947,28 @@ defineItem({
   cooldown: 16,
   repair: {
     rates: [
-      { items: ["dec:stream_stone"], fraction: 0.3 },
+      { items: [item_stream_stone], fraction: 0.3 },
     ],
-    items: ["dec:stream_stone"],
+    items: [item_stream_stone],
   },
   onUse(self, player) {
     if (mana(player) > 9) {
-      sound(player.dimension, player.position, "conduit.activate");
+      sound(player.dimension, player.position, vanillaSounds["block.conduit.activate"]);
       setScore(player, "magicpoint", mana(player) - 9);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:storm_fuse", 3, 0);
+      shoot(player, projectile_storm_fuse, 3, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/thunder_staff.json
-defineItem({
+export const item_thunder_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 1 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "thunder_staff",
   cooldownCategory: "staff",
@@ -943,22 +980,22 @@ defineItem({
   cooldown: 30,
   onUse(self, player) {
     if (mana(player) > 15) {
-      sound(player.dimension, player.position, "fire.fire");
+      sound(player.dimension, player.position, vanillaSounds["block.fire.ambient"]);
       setScore(player, "magicpoint", mana(player) - 15);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:thunder_ball", 1.2, 2);
+      shoot(player, projectile_thunder_ball, 1.2, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/wooden_staff.json
-defineItem({
+export const item_wooden_staff = defineItem({
   creative: staffs,
-  tags: ["comp:equipment_type:magic_weapon_:staff:_"],
+  weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 15 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "wooden_staff",
   fuelTicks: 200,
@@ -977,10 +1014,10 @@ defineItem({
   },
   onUse(self, player) {
     if (mana(player) > 2) {
-      sound(player.dimension, player.position, "break.amethyst_block");
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 2);
       player.playAnimation(gestures.staff_use);
-      shoot(player, "dec:energy_ball", 0.9, 2);
+      shoot(player, projectile_energy_ball, 0.9, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },

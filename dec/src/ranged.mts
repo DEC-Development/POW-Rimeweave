@@ -1,8 +1,9 @@
+import type { EntityRef } from "@dec-development/rimeweave/runtime";
 import { world, system, vec } from "@dec-development/rimeweave/runtime";
 import type { Player } from "@dec-development/rimeweave/runtime";
 
 /** 速度为格/刻，散布用角度，延时用游戏刻。延迟射击重新读取玩家朝向。 */
-export function shoot(p: Player, id: string, speed: number, spread: number, count = 1, delay = 0) {
+export function shoot(p: Player, id: EntityRef | string, speed: number, spread: number, count = 1, delay = 0) {
   if (delay) {
     const timer = system.runInterval(() => {
       system.clearRun(timer);

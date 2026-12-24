@@ -2,7 +2,7 @@ import { defineItem } from "@dec-development/rimeweave/item";
 import { summon_items } from "../../creative.mts";
 
 // ex_items/ash_key.json
-defineItem({
+export const item_ash_key = defineItem({
   creative: summon_items,
   id: "ash_key",
   glint: false,
@@ -12,7 +12,7 @@ defineItem({
 });
 
 // ex_items/bat_bait.json
-defineItem({
+export const item_bat_bait = defineItem({
   creative: summon_items,
   stackedByData: false,
   id: "bat_bait",
@@ -23,7 +23,7 @@ defineItem({
 });
 
 // ex_items/book_of_deep.json
-defineItem({
+export const item_book_of_deep = defineItem({
   creative: summon_items,
   id: "book_of_deep",
   glint: true,
@@ -33,7 +33,7 @@ defineItem({
 });
 
 // ex_items/challenge_of_ash.json
-defineItem({
+export const item_challenge_of_ash = defineItem({
   creative: summon_items,
   id: "challenge_of_ash",
   glint: true,
@@ -43,7 +43,7 @@ defineItem({
 });
 
 // ex_items/dark_pearl.json
-defineItem({
+export const item_dark_pearl = defineItem({
   creative: summon_items,
   id: "dark_pearl",
   glint: true,
@@ -53,7 +53,7 @@ defineItem({
 });
 
 // ex_items/dark_stone.json
-defineItem({
+export const item_dark_stone = defineItem({
   creative: summon_items,
   stackedByData: false,
   id: "dark_stone",
@@ -64,7 +64,7 @@ defineItem({
 });
 
 // ex_items/entity_soul.json
-defineItem({
+export const item_entity_soul = defineItem({
   creative: summon_items,
   id: "entity_soul",
   glint: true,
@@ -74,7 +74,7 @@ defineItem({
 });
 
 // ex_items/frozen_power.json
-defineItem({
+export const item_frozen_power = defineItem({
   creative: summon_items,
   stackedByData: true,
   id: "frozen_power",
@@ -86,7 +86,7 @@ defineItem({
 });
 
 // ex_items/magic_chest_debris.json
-defineItem({
+export const item_magic_chest_debris = defineItem({
   creative: summon_items,
   stackedByData: false,
   id: "magic_chest_debris",
@@ -97,7 +97,7 @@ defineItem({
 });
 
 // ex_items/mysterious_key.json
-defineItem({
+export const item_mysterious_key = defineItem({
   creative: summon_items,
   stackedByData: false,
   id: "mysterious_key",
@@ -108,7 +108,7 @@ defineItem({
 });
 
 // ex_items/nature_essence.json
-defineItem({
+export const item_nature_essence = defineItem({
   creative: summon_items,
   stackedByData: false,
   id: "nature_essence",
@@ -119,7 +119,7 @@ defineItem({
 });
 
 // ex_items/soul_key.json
-defineItem({
+export const item_soul_key = defineItem({
   creative: summon_items,
   id: "soul_key",
   glint: false,

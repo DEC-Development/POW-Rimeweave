@@ -1,11 +1,12 @@
+import { l_items_hunter_book } from "../../loot/items.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { other_books } from "../../creative.mts";
 import { world } from "@dec-development/rimeweave/runtime";
 
 // ex_items/guide_book.json
-defineItem({
+export const item_guide_book = defineItem({
   creative: other_books,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "guide_book",
   glint: true,
   cooldownCategory: "guide_book",
@@ -25,7 +26,7 @@ defineItem({
 });
 
 // ex_items/hunter_book.json
-defineItem({
+export const item_hunter_book = defineItem({
   creative: other_books,
   stackedByData: false,
   id: "hunter_book",
@@ -49,7 +50,7 @@ defineItem({
     };
     world.data.set(key, next);
     if (target) {
-      player.giveLoot({ java: "dec:rimeweave/l_items_hunter_book", bedrock: "items/hunter_book" });
+      player.giveLoot(l_items_hunter_book);
       player.addExperience(5000 + Math.floor(Math.random() * 4000));
       world.sendMessage("§a" + player.name + " 已到达任务地点");
     }

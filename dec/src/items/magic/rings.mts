@@ -1,3 +1,8 @@
+import {
+  projectile_golden_energy_ball,
+  projectile_pure_energy_ball,
+  projectile_stream_energy_ball,
+} from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { rings } from "../../creative.mts";
 import type { Player } from "@dec-development/rimeweave/runtime";
@@ -21,18 +26,18 @@ export function triggerRing(player: Player) {
   switch (player.equipment.get("offhand")?.typeId) {
     case "dec:gold_ring":
       if (Math.random() >= 0.4) return;
-      shoot(player, "dec:golden_energy_ball", 0.8, 0);
+      shoot(player, projectile_golden_energy_ball, 0.8, 0);
       duration = 20;
       break;
     case "dec:diamond_ring":
       if (Math.random() >= 0.3) return;
-      shoot(player, "dec:stream_energy_ball", 0.8, 0);
-      shoot(player, "dec:stream_energy_ball", 0.8, 0, 1, 4);
+      shoot(player, projectile_stream_energy_ball, 0.8, 0);
+      shoot(player, projectile_stream_energy_ball, 0.8, 0, 1, 4);
       duration = 24;
       break;
     case "dec:emerald_ring":
       if (Math.random() >= 0.2) return;
-      shoot(player, "dec:pure_energy_ball", 0.8, 0);
+      shoot(player, projectile_pure_energy_ball, 0.8, 0);
       duration = 10;
       break;
     case "dec:heart_ring":
@@ -51,7 +56,7 @@ export function triggerRing(player: Player) {
 }
 
 // ex_items/diamond_ring.json
-defineItem({
+export const item_diamond_ring = defineItem({
   creative: rings,
   durabilityDamageChance: "default",
   id: "diamond_ring",
@@ -63,7 +68,7 @@ defineItem({
 });
 
 // ex_items/dust_ring.json
-defineItem({
+export const item_dust_ring = defineItem({
   creative: rings,
   id: "dust_ring",
   displayName: "尘埃戒",
@@ -73,7 +78,7 @@ defineItem({
 });
 
 // ex_items/emerald_ring.json
-defineItem({
+export const item_emerald_ring = defineItem({
   creative: rings,
   durabilityDamageChance: "default",
   id: "emerald_ring",
@@ -85,7 +90,7 @@ defineItem({
 });
 
 // ex_items/ender_ring.json
-defineItem({
+export const item_ender_ring = defineItem({
   creative: rings,
   id: "ender_ring",
   displayName: "末影戒",
@@ -95,7 +100,7 @@ defineItem({
 });
 
 // ex_items/fire_ring.json
-defineItem({
+export const item_fire_ring = defineItem({
   creative: rings,
   id: "fire_ring",
   displayName: "烈焰戒",
@@ -105,7 +110,7 @@ defineItem({
 });
 
 // ex_items/gold_ring.json
-defineItem({
+export const item_gold_ring = defineItem({
   creative: rings,
   durabilityDamageChance: "default",
   id: "gold_ring",
@@ -117,7 +122,7 @@ defineItem({
 });
 
 // ex_items/heart_ring.json
-defineItem({
+export const item_heart_ring = defineItem({
   creative: rings,
   durabilityDamageChance: "default",
   id: "heart_ring",
@@ -129,7 +134,7 @@ defineItem({
 });
 
 // ex_items/natural_ring.json
-defineItem({
+export const item_natural_ring = defineItem({
   creative: rings,
   id: "natural_ring",
   displayName: "自然戒",

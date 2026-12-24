@@ -1,4 +1,10 @@
-import * as digging from "../digging.mts";
+import { item_ice_brick, item_ice_ingot } from "../supplies/ingots.mts";
+import { item_health_nugget, item_ice_nugget } from "../supplies/nuggets.mts";
+import { item_health_stone } from "../supplies/decorations.mts";
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
+import {
+  projectile_blizzard_energy,
+} from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { mana, combo, setScore, sound, particle } from "../../player.mts";
 import { sweep, ahead } from "../../combat.mts";
@@ -7,20 +13,16 @@ import { katanas } from "../../creative.mts";
 import * as gestures from "../../gestures.mts";
 
 // ex_items/absolute_zero.json
-defineItem({
+export const item_absolute_zero = defineItem({
   creative: katanas,
-  tags: ["comp:movement_addition:0.03","comp:equipment_type:melee_weapon_:sword:_"],
+  weaponClass: { family: "melee", style: "sword" },
+  movementBonus: { walking: 0.03 },
   stackedByData: false,
   enchantable: { slot: "sword", value: 10 },
-  bedrockDamage: 11,
-  bedrockMiningSpeed: 1.5,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.swordNoEfficiency,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
-  bedrockToolDefaults: false,
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "absolute_zero",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   cooldownCategory: "katana",
   displayName: "绝对零度",
   texture: "textures/items/absolute_zero",
@@ -29,6 +31,7 @@ defineItem({
   handEquipped: true,
   cooldown: 60,
   tool: {
+    useEfficiency: false,
     kind: "sword",
     tier: "diamond",
     miningSpeed: 1.5,
@@ -43,16 +46,16 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:ice_brick"], fraction: 0.05 },
-      { items: ["dec:ice_nugget"], fraction: 0.1 },
-      { items: ["dec:ice_ingot"], fraction: 0.6 },
+      { items: [item_ice_brick], fraction: 0.05 },
+      { items: [item_ice_nugget], fraction: 0.1 },
+      { items: [item_ice_ingot], fraction: 0.6 },
     ],
-    items: ["dec:ice_brick", "dec:ice_nugget", "dec:ice_ingot"],
+    items: [item_ice_brick, item_ice_nugget, item_ice_ingot],
   },
   // 主动技能至少需要 20 点魔力，扣 19 点。近战范围和五枚冰弹分别结算。
   onUse(self, player) {
     if (mana(player) > 19) {
-      sound(player.dimension, player.position, "dig.snow");
+      sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
       particle(player.dimension, ahead(player, 1), "dec:absolute_zero_particle");
       particle(player.dimension, ahead(player, 1), "dec:absolute_zero_smoke_particle");
       player.playAnimation(gestures.brandish);
@@ -60,13 +63,13 @@ defineItem({
       for (const enemy of sweep(player, 2, 12))
         enemy.addEffect("minecraft:slowness", { duration: 200, amplifier: 0 });
       setScore(player, "magicpoint", mana(player) - 19);
-      shoot(player, "dec:blizzard_energy", 0.05, 30, 5);
+      shoot(player, projectile_blizzard_energy, 0.05, 30, 5);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
   onHitEntity(self, player) {
     if (Math.random() < 1 / 6) {
-      sound(player.dimension, player.position, "dig.snow");
+      sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
       particle(player.dimension, ahead(player, 1), "dec:absolute_zero_particle");
       particle(player.dimension, ahead(player, 1), "dec:absolute_zero_smoke_small_particle");
       player.playAnimation(gestures.brandish);
@@ -78,16 +81,14 @@ defineItem({
 });
 
 // ex_items/bamboo_katana.json
-defineItem({
+export const item_bamboo_katana = defineItem({
   creative: katanas,
-  tags: ["comp:equipment_type:melee_weapon_:katana:_"],
+  weaponClass: { family: "melee", style: "katana" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 10 },
-  bedrockDamage: 5,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockToolDefaults: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "bamboo_katana",
   fuelTicks: 140,
   cooldownCategory: "katana",
@@ -137,20 +138,15 @@ defineItem({
 });
 
 // ex_items/blood_mare.json
-defineItem({
+export const item_blood_mare = defineItem({
   creative: katanas,
-  tags: ["comp:equipment_type:melee_weapon_:katana:_"],
+  weaponClass: { family: "melee", style: "katana" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 15 },
-  bedrockDamage: 7,
-  bedrockMiningSpeed: 1.5,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
-  bedrockToolDefaults: false,
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "blood_mare",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   cooldownCategory: "katana",
   displayName: "血魔",
   texture: "textures/items/blood_mare",
@@ -173,10 +169,10 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:health_stone"], fraction: 0.5 },
-      { items: ["dec:health_nugget"], fraction: 0.3 },
+      { items: [item_health_stone], fraction: 0.5 },
+      { items: [item_health_nugget], fraction: 0.3 },
     ],
-    items: ["dec:health_stone", "dec:health_nugget"],
+    items: [item_health_stone, item_health_nugget],
   },
   onUse(self, player) {
     particle(player.dimension, ahead(player, 1), "dec:blood_mare_particle");
@@ -215,16 +211,14 @@ defineItem({
 });
 
 // ex_items/hard_bamboo_katana.json
-defineItem({
+export const item_hard_bamboo_katana = defineItem({
   creative: katanas,
-  tags: ["comp:equipment_type:melee_weapon_:katana:_"],
+  weaponClass: { family: "melee", style: "katana" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 5 },
-  bedrockDamage: 5,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockToolDefaults: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "hard_bamboo_katana",
   fuelTicks: 280,
   cooldownCategory: "katana",
@@ -274,20 +268,16 @@ defineItem({
 });
 
 // ex_items/illager_sword.json
-defineItem({
+export const item_illager_sword = defineItem({
   creative: katanas,
-  tags: ["comp:movement_addition:0.015","comp:equipment_type:melee_weapon_:katana:_"],
+  weaponClass: { family: "melee", style: "katana" },
+  movementBonus: { walking: 0.015 },
   stackedByData: false,
   enchantable: { slot: "sword", value: 15 },
-  bedrockDamage: 6,
-  bedrockMiningSpeed: 1.5,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
-  bedrockToolDefaults: false,
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "illager_sword",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   cooldownCategory: "katana",
   displayName: "绝望长剑",
   texture: "textures/items/illager_sword",
@@ -334,16 +324,14 @@ defineItem({
 });
 
 // ex_items/the_blade.json
-defineItem({
+export const item_the_blade = defineItem({
   creative: katanas,
-  tags: ["comp:equipment_type:melee_weapon_:katana:_"],
+  weaponClass: { family: "melee", style: "katana" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 10 },
-  bedrockDamage: 6,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockToolDefaults: false,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "the_blade",
   cooldownCategory: "katana",
   displayName: "刃",

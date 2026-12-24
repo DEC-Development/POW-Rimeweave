@@ -1,10 +1,9 @@
 // 从 DecIsland 导入，现直接维护声明。
 import { defineEntity } from "@dec-development/rimeweave/entity";
-import * as loot from "../loot.mts";
 import * as nuke from "../../nuke.mts";
 
 // entities/blackstone_thorn.json
-defineEntity({
+export const entity_blackstone_thorn = defineEntity({
   "id": "blackstone_thorn",
   "health": 27,
   "size": {
@@ -15,17 +14,17 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry",
-    "texture": "minecraft:textures/block/blackstone.png",
-    "fuse": {
-      "ticks": 100,
-      "explosion": {
-        "power": 0,
-        "fire": false,
-        "breaksBlocks": true,
-        "mobGriefing": false
-      }
+    "texture": "minecraft:textures/block/blackstone.png"
+  },
+  "fuse": {
+    "ticks": 100,
+    "explosion": {
+      "power": 0,
+      "fire": false,
+      "breaksBlocks": true,
+      "mobGriefing": false
     }
   },
   "client": {
@@ -36,7 +35,7 @@ defineEntity({
 });
 
 // entities/empty.json
-defineEntity({
+export const entity_empty = defineEntity({
   "id": "empty",
   "health": 20,
   "size": {
@@ -46,24 +45,24 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
-    "layer": "invisible",
-    "fuse": {
-      "ticks": 1,
-      "explosion": {
-        "power": 0,
-        "fire": false,
-        "breaksBlocks": true,
-        "mobGriefing": false
-      }
+    "layer": "invisible"
+  },
+  "fuse": {
+    "ticks": 1,
+    "explosion": {
+      "power": 0,
+      "fire": false,
+      "breaksBlocks": true,
+      "mobGriefing": false
     }
   },
   "behaviors": []
 });
 
 // entities/everlasting_winter_crystal.json
-defineEntity({
+export const entity_everlasting_winter_crystal = defineEntity({
   "id": "everlasting_winter_crystal",
   "health": 100,
   "size": {
@@ -75,16 +74,16 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "fuse": {
-      "ticks": 3600,
-      "explosion": {
-        "power": 0,
-        "fire": false,
-        "breaksBlocks": true,
-        "mobGriefing": false
-      }
+  "appearance": {
+    "model": "geometry"
+  },
+  "fuse": {
+    "ticks": 3600,
+    "explosion": {
+      "power": 0,
+      "fire": false,
+      "breaksBlocks": true,
+      "mobGriefing": false
     }
   },
   "client": {
@@ -95,7 +94,7 @@ defineEntity({
 });
 
 // entities/frozen_laser_small.json
-defineEntity({
+export const entity_frozen_laser_small = defineEntity({
   "id": "frozen_laser_small",
   "health": 100000,
   "size": {
@@ -105,7 +104,7 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "invisible"
   },
@@ -113,7 +112,7 @@ defineEntity({
 });
 
 // entities/gravestone.json
-defineEntity({
+export const entity_gravestone = defineEntity({
   "id": "gravestone",
   "health": 2,
   "size": {
@@ -125,7 +124,7 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry"
   },
   "client": {
@@ -139,7 +138,7 @@ defineEntity({
 });
 
 // entities/group.json
-defineEntity({
+export const entity_group = defineEntity({
   "id": "group",
   "health": 100000,
   "size": {
@@ -151,7 +150,7 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "invisible"
   },
@@ -159,7 +158,7 @@ defineEntity({
 });
 
 // entities/height_judge.json
-defineEntity({
+export const entity_height_judge = defineEntity({
   "id": "height_judge",
   "health": 100000,
   "size": {
@@ -171,24 +170,24 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
-    "layer": "invisible",
-    "fuse": {
-      "ticks": 600,
-      "explosion": {
-        "power": 0,
-        "fire": false,
-        "breaksBlocks": true,
-        "mobGriefing": false
-      }
+    "layer": "invisible"
+  },
+  "fuse": {
+    "ticks": 600,
+    "explosion": {
+      "power": 0,
+      "fire": false,
+      "breaksBlocks": true,
+      "mobGriefing": false
     }
   },
   "behaviors": []
 });
 
 // entities/ice_thorn.json
-defineEntity({
+export const entity_ice_thorn = defineEntity({
   "id": "ice_thorn",
   "health": 6,
   "size": {
@@ -199,17 +198,17 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry",
-    "texture": "minecraft:textures/block/ice.png",
-    "fuse": {
-      "ticks": 100,
-      "explosion": {
-        "power": 0,
-        "fire": false,
-        "breaksBlocks": true,
-        "mobGriefing": false
-      }
+    "texture": "minecraft:textures/block/ice.png"
+  },
+  "fuse": {
+    "ticks": 100,
+    "explosion": {
+      "power": 0,
+      "fire": false,
+      "breaksBlocks": true,
+      "mobGriefing": false
     }
   },
   "client": {
@@ -220,7 +219,7 @@ defineEntity({
 });
 
 // entities/illusioner_blindness.json
-defineEntity({
+export const entity_illusioner_blindness = defineEntity({
   "id": "illusioner_blindness",
   "health": 1,
   "size": {
@@ -230,7 +229,7 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "invisible"
   },
@@ -238,13 +237,9 @@ defineEntity({
 });
 
 // entities/mine.json
-defineEntity({
+export const entity_mine = defineEntity({
   "id": "mine",
-  // 踩中地雷后生成的瞬发爆炸体；尺寸为零，不参与生物 AI。
-  bedrockExplosiveDevice: {
-    family: ["tnt", "inanimate"], collision: { width: 0, height: 0 },
-    fuseSeconds: 0, power: 3, causesFire: true, pushable: false, pushableByPiston: true,
-  },
+  // 踩中地雷时立即引爆。
   "health": 20,
   "size": {
     "width": 0.01,
@@ -253,24 +248,24 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
-    "layer": "invisible",
-    "fuse": {
-      "ticks": 1,
-      "explosion": {
-        "power": 3,
-        "fire": true,
-        "breaksBlocks": true,
-        "mobGriefing": false
-      }
+    "layer": "invisible"
+  },
+  "fuse": {
+    "ticks": 0,
+    "explosion": {
+      "power": 3,
+      "fire": true,
+      "breaksBlocks": true,
+      "mobGriefing": false
     }
   },
   "behaviors": []
 });
 
 // entities/nuke.json
-defineEntity({
+export const entity_nuke = defineEntity({
   "id": "nuke",
   "health": 20,
   "size": {
@@ -280,16 +275,16 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
-    "model": "geometry",
-    "fuse": {
-      "ticks": 300,
-      "explosion": {
-        "power": 1,
-        "fire": true,
-        "breaksBlocks": true,
-        "mobGriefing": true
-      }
+  "appearance": {
+    "model": "geometry"
+  },
+  "fuse": {
+    "ticks": 300,
+    "explosion": {
+      "power": 1,
+      "fire": true,
+      "breaksBlocks": true,
+      "mobGriefing": true
     }
   },
   "client": {
@@ -301,7 +296,7 @@ defineEntity({
 });
 
 // entities/scarecrow.json
-defineEntity({
+export const entity_scarecrow = defineEntity({
   "id": "scarecrow",
   "health": 100000,
   "size": {
@@ -313,7 +308,7 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry"
   },
   "client": {
@@ -324,7 +319,7 @@ defineEntity({
 });
 
 // entities/shadow_fuse.json
-defineEntity({
+export const entity_shadow_fuse = defineEntity({
   "id": "shadow_fuse",
   "health": 100000,
   "size": {
@@ -336,7 +331,7 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "invisible"
   },
@@ -344,7 +339,7 @@ defineEntity({
 });
 
 // entities/shadow_portal.json
-defineEntity({
+export const entity_shadow_portal = defineEntity({
   "id": "shadow_portal",
   "health": 100000,
   "size": {
@@ -356,7 +351,7 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry"
   },
   "client": {
@@ -367,7 +362,7 @@ defineEntity({
 });
 
 // entities/snow_energy_fuse.json
-defineEntity({
+export const entity_snow_energy_fuse = defineEntity({
   "id": "snow_energy_fuse",
   "health": 20,
   "size": {
@@ -377,7 +372,7 @@ defineEntity({
   "canClimb": false,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "layer",
     "layer": "invisible"
   },
@@ -385,7 +380,7 @@ defineEntity({
 });
 
 // entities/village_portal.json
-defineEntity({
+export const entity_village_portal = defineEntity({
   "id": "village_portal",
   "health": 100000,
   "size": {
@@ -397,7 +392,7 @@ defineEntity({
   "knockbackResistance": 1,
   "spawnable": false,
   "navigation": "walk",
-  "java": {
+  "appearance": {
     "model": "geometry"
   },
   "client": {

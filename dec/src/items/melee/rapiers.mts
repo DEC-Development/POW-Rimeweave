@@ -1,4 +1,4 @@
-import * as digging from "../digging.mts";
+import { item_lightning_stone } from "../supplies/decorations.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { combo, setScore } from "../../player.mts";
 import { sustain, dash, nearby } from "../../combat.mts";
@@ -6,21 +6,16 @@ import { rapiers } from "../../creative.mts";
 import * as gestures from "../../gestures.mts";
 
 // ex_items/dead_wood_rapier.json
-defineItem({
+export const item_dead_wood_rapier = defineItem({
   creative: rapiers,
-  tags: ["comp:equipment_type:melee_weapon_:sword:_"],
+  weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 10 },
-  bedrockDamage: 4,
-  bedrockMiningSpeed: 1.5,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
   repair: { items: [] },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
-  bedrockToolDefaults: false,
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "dead_wood_rapier",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   fuelTicks: 100,
   cooldownCategory: "rapier",
   displayName: "枯木之握",
@@ -72,20 +67,15 @@ defineItem({
 });
 
 // ex_items/rapier.json
-defineItem({
+export const item_rapier = defineItem({
   creative: rapiers,
-  tags: ["comp:equipment_type:melee_weapon_:sword:_"],
+  weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 10 },
-  bedrockDamage: 6,
-  bedrockMiningSpeed: 1.5,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
-  bedrockToolDefaults: false,
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "rapier",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   cooldownCategory: "rapier",
   displayName: "刺剑",
   texture: "textures/items/rapier",
@@ -133,20 +123,15 @@ defineItem({
 });
 
 // ex_items/thunder_rapier.json
-defineItem({
+export const item_thunder_rapier = defineItem({
   creative: rapiers,
-  tags: ["comp:equipment_type:melee_weapon_:sword:_"],
+  weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 10 },
-  bedrockDamage: 5,
-  bedrockMiningSpeed: 1.5,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  bedrockDigging: digging.sword,
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
-  bedrockToolDefaults: false,
+  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "thunder_rapier",
-  destroySpeeds: { "minecraft:cobweb": 15, "minecraft:bamboo": 10 },
   cooldownCategory: "rapier",
   displayName: "破雷",
   texture: "textures/items/thunder_rapier",
@@ -169,9 +154,9 @@ defineItem({
   },
   repair: {
     rates: [
-      { items: ["dec:lightning_stone"], fraction: 0.3 },
+      { items: [item_lightning_stone], fraction: 0.3 },
     ],
-    items: ["dec:lightning_stone"],
+    items: [item_lightning_stone],
   },
   onUse(self, player) {
     player.playAnimation(gestures.sprint);

@@ -2,9 +2,8 @@ import { defineItem } from "@dec-development/rimeweave/item";
 import { clothes_leggings } from "../../creative.mts";
 
 // ex_items/black_shorts.json
-defineItem({
+export const item_black_shorts = defineItem({
   creative: clothes_leggings,
-  tags: ["comp:armor_protection:1","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_legs", value: 10 },
   id: "black_shorts",
   displayName: "黑短裤",
@@ -13,6 +12,7 @@ defineItem({
   durabilityDamageChance: { min: 50, max: 100 },
   durability: 202,
   equipment: {
+    category: "decoration",
     slot: "legs",
     protection: 1,
     enchantability: 10,
@@ -36,9 +36,8 @@ defineItem({
 });
 
 // ex_items/es_pants.json
-defineItem({
+export const item_es_pants = defineItem({
   creative: clothes_leggings,
-  tags: ["comp:armor_protection:2","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_legs", value: 20 },
   id: "es_pants",
   displayName: "ES裤子",
@@ -47,6 +46,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 424,
   equipment: {
+    category: "decoration",
     slot: "legs",
     protection: 2,
     enchantability: 20,
@@ -70,9 +70,8 @@ defineItem({
 });
 
 // ex_items/formal_style_pants.json
-defineItem({
+export const item_formal_style_pants = defineItem({
   creative: clothes_leggings,
-  tags: ["comp:armor_protection:2","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_legs", value: 10 },
   id: "formal_style_pants",
   displayName: "西装裤子",
@@ -81,6 +80,7 @@ defineItem({
   durabilityDamageChance: { min: 90, max: 100 },
   durability: 276,
   equipment: {
+    category: "decoration",
     slot: "legs",
     protection: 2,
     enchantability: 10,
@@ -104,9 +104,8 @@ defineItem({
 });
 
 // ex_items/glamor_pants.json
-defineItem({
+export const item_glamor_pants = defineItem({
   creative: clothes_leggings,
-  tags: ["comp:armor_protection:4","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_legs", value: 30 },
   id: "glamor_pants",
   displayName: "嫵裤子",
@@ -115,6 +114,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 401,
   equipment: {
+    category: "decoration",
     slot: "legs",
     protection: 4,
     enchantability: 30,
@@ -138,9 +138,8 @@ defineItem({
 });
 
 // ex_items/hanyi_pants.json
-defineItem({
+export const item_hanyi_pants = defineItem({
   creative: clothes_leggings,
-  tags: ["comp:armor_protection:3","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_legs", value: 35 },
   id: "hanyi_pants",
   displayName: "寒翼裤子",
@@ -149,6 +148,7 @@ defineItem({
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 265,
   equipment: {
+    category: "decoration",
     slot: "legs",
     protection: 3,
     enchantability: 35,
@@ -172,9 +172,8 @@ defineItem({
 });
 
 // ex_items/jiuzhi_pants.json
-defineItem({
+export const item_jiuzhi_pants = defineItem({
   creative: clothes_leggings,
-  tags: ["comp:armor_protection:3","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_legs", value: 25 },
   id: "jiuzhi_pants",
   displayName: "玖治裤子",
@@ -183,6 +182,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 265,
   equipment: {
+    category: "decoration",
     slot: "legs",
     protection: 3,
     enchantability: 25,
@@ -206,9 +206,8 @@ defineItem({
 });
 
 // ex_items/lester_pants.json
-defineItem({
+export const item_lester_pants = defineItem({
   creative: clothes_leggings,
-  tags: ["comp:armor_protection:4","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_legs", value: 40 },
   id: "lester_pants",
   displayName: "里斯特裤子",
@@ -217,6 +216,7 @@ defineItem({
   durabilityDamageChance: { min: 80, max: 100 },
   durability: 593,
   equipment: {
+    category: "decoration",
     slot: "legs",
     protection: 4,
     enchantability: 40,
@@ -240,9 +240,8 @@ defineItem({
 });
 
 // ex_items/stray_leggings.json
-defineItem({
+export const item_stray_leggings = defineItem({
   creative: clothes_leggings,
-  tags: ["comp:armor_protection:2","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_legs", value: 10 },
   durabilityDamageChance: "default",
   id: "stray_leggings",
@@ -251,6 +250,7 @@ defineItem({
   maxStackSize: 1,
   durability: 84,
   equipment: {
+    category: "decoration",
     slot: "legs",
     protection: 2,
     enchantability: 10,
@@ -266,9 +266,8 @@ defineItem({
 });
 
 // ex_items/striped_pants.json
-defineItem({
+export const item_striped_pants = defineItem({
   creative: clothes_leggings,
-  tags: ["comp:armor_protection:4","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_legs", value: 15 },
   id: "striped_pants",
   displayName: "条纹裤",
@@ -277,6 +276,7 @@ defineItem({
   durabilityDamageChance: { min: 40, max: 100 },
   durability: 197,
   equipment: {
+    category: "decoration",
     slot: "legs",
     protection: 4,
     enchantability: 15,
@@ -292,9 +292,8 @@ defineItem({
 });
 
 // ex_items/uniform_pants.json
-defineItem({
+export const item_uniform_pants = defineItem({
   creative: clothes_leggings,
-  tags: ["comp:armor_protection:1","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_legs", value: 10 },
   id: "uniform_pants",
   displayName: "校服裤子",
@@ -303,6 +302,7 @@ defineItem({
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 431,
   equipment: {
+    category: "decoration",
     slot: "legs",
     protection: 1,
     enchantability: 10,

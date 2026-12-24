@@ -1,3 +1,6 @@
+import {
+  item_dust_ring,
+} from "../content.mts";
 import { vec, world, type Dimension, type Vector3 } from "@dec-development/rimeweave/runtime";
 import { destroy } from "../terrain.mts";
 type Corner = [number, number, number];
@@ -65,7 +68,7 @@ export function cage(dim: Dimension, pos: Vector3, kind: "ash" | "frozen") {
     if (!p || p.gameMode !== "survival") continue;
     if (
       ash
-        ? p.inventory?.has("dec:dust_ring")
+        ? p.inventory?.has(item_dust_ring)
         : (["head", "chest", "legs", "feet"] as const).some((slot) =>
             p.equipment.get(slot)?.typeId.startsWith("dec:everlasting_winter_"),
           )

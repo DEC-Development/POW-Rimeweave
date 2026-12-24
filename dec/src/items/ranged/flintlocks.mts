@@ -1,3 +1,18 @@
+import { item_lava_ingot } from "../supplies/ingots.mts";
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
+import {
+  item_bomber_bullet,
+  item_flintlock_bullet,
+  projectile_bullet_by_echo_of_deep,
+  projectile_bullet_by_everlasting_winter_flintlock,
+  projectile_bullet_by_flintlock,
+  projectile_bullet_by_flintlock_pro,
+  projectile_bullet_by_ghost_flintlock,
+  projectile_bullet_by_lava_flintlock,
+  projectile_bullet_by_star_flintlock,
+  projectile_bullet_by_storm_flintlock,
+  projectile_fake_fireball,
+} from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { mana, setScore, sound, particle } from "../../player.mts";
@@ -6,9 +21,9 @@ import { flintlocks } from "../../creative.mts";
 import * as gestures from "../../gestures.mts";
 
 // ex_items/bomber.json
-defineItem({
+export const item_bomber = defineItem({
   creative: flintlocks,
-  tags: ["comp:equipment_type:range_weapon"],
+  weaponClass: { family: "ranged" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 10 },
   durabilityDamageChance: "default",
@@ -22,23 +37,23 @@ defineItem({
   cooldown: 40,
   repair: {
     rates: [
-      { items: ["dec:lava_ingot"], fraction: 0.6 },
+      { items: [item_lava_ingot], fraction: 0.6 },
     ],
-    items: ["dec:lava_ingot"],
+    items: [item_lava_ingot],
   },
   onUse(self, player) {
-    if (!player.inventory?.take("dec:bomber_bullet", 1)) return;
-    shoot(player, "dec:fake_fireball", 3, 5, 3);
+    if (!player.inventory?.take(item_bomber_bullet, 1)) return;
+    shoot(player, projectile_fake_fireball, 3, 5, 3);
     if (player.gameMode !== "creative") self.damage(1);
-    sound(player.dimension, player.position, "random.explode");
+    sound(player.dimension, player.position, vanillaSounds["entity.generic.explode"]);
     player.playAnimation(gestures.shoot);
   },
 });
 
 // ex_items/catapult.json
-defineItem({
+export const item_catapult = defineItem({
   creative: flintlocks,
-  tags: ["comp:equipment_type:range_weapon_:range_weapon:_"],
+  weaponClass: { family: "ranged" },
   enchantable: { slot: "flintsteel", value: 10 },
   durabilityDamageChance: "default",
   id: "catapult",
@@ -61,18 +76,19 @@ defineItem({
         : "dec:bullet_by_catapult_explode";
     shoot(player, bullet, 0.9, 3, 1);
     if (player.gameMode !== "creative") self.damage(1);
-    sound(player.dimension, player.position, "mob.snowgolem.shoot");
+    sound(player.dimension, player.position, vanillaSounds["entity.snow_golem.shoot"]);
     player.playAnimation(gestures.shoot);
   },
 });
 
 // ex_items/echo_of_deep.json
-defineItem({
+export const item_echo_of_deep = defineItem({
   creative: flintlocks,
-  tags: ["comp:sneak_movement_addition:-0.06","comp:equipment_type:range_weapon_:range_weapon:_"],
+  weaponClass: { family: "ranged" },
+  movementBonus: { sneaking: -0.06 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 18 },
-  use: { bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
   id: "echo_of_deep",
   fuelTicks: 200,
@@ -85,7 +101,7 @@ defineItem({
   cooldown: 20,
   onUse(self, player) {
     if (mana(player) > 15) {
-      sound(player.dimension, player.position, "conduit.activate");
+      sound(player.dimension, player.position, vanillaSounds["block.conduit.activate"]);
       setScore(player, "magicpoint", mana(player) - 15);
       player.playAnimation(gestures.shoot);
       particle(
@@ -93,17 +109,18 @@ defineItem({
         vec.add(player.eyePosition, player.viewDirection),
         "dec:flintlock_smoke_particle",
       );
-      shoot(player, "dec:bullet_by_echo_of_deep", 0.8, 0.1);
-      shoot(player, "dec:bullet_by_echo_of_deep", 0.16, 0.1);
+      shoot(player, projectile_bullet_by_echo_of_deep, 0.8, 0.1);
+      shoot(player, projectile_bullet_by_echo_of_deep, 0.16, 0.1);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
 // ex_items/everlasting_winter_flintlock.json
-defineItem({
+export const item_everlasting_winter_flintlock = defineItem({
   creative: flintlocks,
-  tags: ["comp:sneak_movement_addition:-0.06","comp:equipment_type:range_weapon_:range_weapon:_"],
+  weaponClass: { family: "ranged" },
+  movementBonus: { sneaking: -0.06 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 24 },
   durabilityDamageChance: "default",
@@ -116,19 +133,19 @@ defineItem({
   handEquipped: true,
   cooldown: 40,
   onUse(self, player) {
-    if (!player.inventory?.take("dec:flintlock_bullet", 1)) return;
-    shoot(player, "dec:bullet_by_everlasting_winter_flintlock", 6, 0, 1);
-    shoot(player, "dec:bullet_by_everlasting_winter_flintlock", 5, 0.5, 2);
+    if (!player.inventory?.take(item_flintlock_bullet, 1)) return;
+    shoot(player, projectile_bullet_by_everlasting_winter_flintlock, 6, 0, 1);
+    shoot(player, projectile_bullet_by_everlasting_winter_flintlock, 5, 0.5, 2);
     if (player.gameMode !== "creative") self.damage(1);
-    sound(player.dimension, player.position, "random.explode");
+    sound(player.dimension, player.position, vanillaSounds["entity.generic.explode"]);
     player.playAnimation(gestures.shoot);
   },
 });
 
 // ex_items/flintlock.json
-defineItem({
+export const item_flintlock = defineItem({
   creative: flintlocks,
-  tags: ["comp:equipment_type:range_weapon_:range_weapon:_"],
+  weaponClass: { family: "ranged" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 13 },
   durabilityDamageChance: "default",
@@ -142,19 +159,20 @@ defineItem({
   handEquipped: true,
   cooldown: 60,
   onUse(self, player) {
-    if (!player.inventory?.take("dec:flintlock_bullet", 1)) return;
-    shoot(player, "dec:bullet_by_flintlock", 5, 0.1, 1);
-    shoot(player, "dec:bullet_by_flintlock", 4.3, 3, 2);
+    if (!player.inventory?.take(item_flintlock_bullet, 1)) return;
+    shoot(player, projectile_bullet_by_flintlock, 5, 0.1, 1);
+    shoot(player, projectile_bullet_by_flintlock, 4.3, 3, 2);
     if (player.gameMode !== "creative") self.damage(1);
-    sound(player.dimension, player.position, "random.explode");
+    sound(player.dimension, player.position, vanillaSounds["entity.generic.explode"]);
     player.playAnimation(gestures.shoot);
   },
 });
 
 // ex_items/flintlock_pro.json
-defineItem({
+export const item_flintlock_pro = defineItem({
   creative: flintlocks,
-  tags: ["comp:sneak_movement_addition:-0.06","comp:equipment_type:range_weapon_:range_weapon:_"],
+  weaponClass: { family: "ranged" },
+  movementBonus: { sneaking: -0.06 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 14 },
   durabilityDamageChance: "default",
@@ -168,19 +186,20 @@ defineItem({
   handEquipped: true,
   cooldown: 60,
   onUse(self, player) {
-    if (!player.inventory?.take("dec:flintlock_bullet", 1)) return;
-    shoot(player, "dec:bullet_by_flintlock_pro", 5.4, 0, 1);
-    shoot(player, "dec:bullet_by_flintlock_pro", 4.8, 3, 2);
+    if (!player.inventory?.take(item_flintlock_bullet, 1)) return;
+    shoot(player, projectile_bullet_by_flintlock_pro, 5.4, 0, 1);
+    shoot(player, projectile_bullet_by_flintlock_pro, 4.8, 3, 2);
     if (player.gameMode !== "creative") self.damage(1);
-    sound(player.dimension, player.position, "random.explode");
+    sound(player.dimension, player.position, vanillaSounds["entity.generic.explode"]);
     player.playAnimation(gestures.shoot);
   },
 });
 
 // ex_items/ghost_flintlock.json
-defineItem({
+export const item_ghost_flintlock = defineItem({
   creative: flintlocks,
-  tags: ["comp:sneak_movement_addition:-0.06","comp:equipment_type:range_weapon_:range_weapon:_"],
+  weaponClass: { family: "ranged" },
+  movementBonus: { sneaking: -0.06 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 18 },
   durabilityDamageChance: "default",
@@ -193,18 +212,19 @@ defineItem({
   handEquipped: true,
   cooldown: 40,
   onUse(self, player) {
-    if (!player.inventory?.take("dec:flintlock_bullet", 1)) return;
-    shoot(player, "dec:bullet_by_ghost_flintlock", 7.2, 0, 1);
+    if (!player.inventory?.take(item_flintlock_bullet, 1)) return;
+    shoot(player, projectile_bullet_by_ghost_flintlock, 7.2, 0, 1);
     if (player.gameMode !== "creative") self.damage(1);
-    sound(player.dimension, player.position, "random.explode");
+    sound(player.dimension, player.position, vanillaSounds["entity.generic.explode"]);
     player.playAnimation(gestures.shoot);
   },
 });
 
 // ex_items/lava_flintlock.json
-defineItem({
+export const item_lava_flintlock = defineItem({
   creative: flintlocks,
-  tags: ["comp:sneak_movement_addition:-0.06","comp:equipment_type:range_weapon_:range_weapon:_"],
+  weaponClass: { family: "ranged" },
+  movementBonus: { sneaking: -0.06 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 11 },
   durabilityDamageChance: "default",
@@ -217,18 +237,19 @@ defineItem({
   handEquipped: true,
   cooldown: 20,
   onUse(self, player) {
-    if (!player.inventory?.take("dec:flintlock_bullet", 1)) return;
-    shoot(player, "dec:bullet_by_lava_flintlock", 4.8, 6, 4);
+    if (!player.inventory?.take(item_flintlock_bullet, 1)) return;
+    shoot(player, projectile_bullet_by_lava_flintlock, 4.8, 6, 4);
     if (player.gameMode !== "creative") self.damage(1);
-    sound(player.dimension, player.position, "random.explode");
+    sound(player.dimension, player.position, vanillaSounds["entity.generic.explode"]);
     player.playAnimation(gestures.shoot);
   },
 });
 
 // ex_items/short_flintlock.json
-defineItem({
+export const item_short_flintlock = defineItem({
   creative: flintlocks,
-  tags: ["comp:movement_addition:0.01","comp:equipment_type:range_weapon_:range_weapon:_"],
+  weaponClass: { family: "ranged" },
+  movementBonus: { walking: 0.01 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 10 },
   durabilityDamageChance: "default",
@@ -242,18 +263,19 @@ defineItem({
   handEquipped: true,
   cooldown: 40,
   onUse(self, player) {
-    if (!player.inventory?.take("dec:flintlock_bullet", 1)) return;
-    shoot(player, "dec:bullet_by_flintlock", 4.8, 10, 2);
+    if (!player.inventory?.take(item_flintlock_bullet, 1)) return;
+    shoot(player, projectile_bullet_by_flintlock, 4.8, 10, 2);
     if (player.gameMode !== "creative") self.damage(1);
-    sound(player.dimension, player.position, "random.explode");
+    sound(player.dimension, player.position, vanillaSounds["entity.generic.explode"]);
     player.playAnimation(gestures.shoot);
   },
 });
 
 // ex_items/star_flintlock.json
-defineItem({
+export const item_star_flintlock = defineItem({
   creative: flintlocks,
-  tags: ["comp:sneak_movement_addition:-0.06","comp:equipment_type:range_weapon_:range_weapon:_"],
+  weaponClass: { family: "ranged" },
+  movementBonus: { sneaking: -0.06 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 17 },
   durabilityDamageChance: "default",
@@ -266,18 +288,19 @@ defineItem({
   handEquipped: true,
   cooldown: 24,
   onUse(self, player) {
-    if (!player.inventory?.take("dec:flintlock_bullet", 1)) return;
-    shoot(player, "dec:bullet_by_star_flintlock", 5, 4, 5);
+    if (!player.inventory?.take(item_flintlock_bullet, 1)) return;
+    shoot(player, projectile_bullet_by_star_flintlock, 5, 4, 5);
     if (player.gameMode !== "creative") self.damage(1);
-    sound(player.dimension, player.position, "random.explode");
+    sound(player.dimension, player.position, vanillaSounds["entity.generic.explode"]);
     player.playAnimation(gestures.shoot);
   },
 });
 
 // ex_items/storm_flintlock.json
-defineItem({
+export const item_storm_flintlock = defineItem({
   creative: flintlocks,
-  tags: ["comp:sneak_movement_addition:-0.06","comp:equipment_type:range_weapon_:range_weapon:_"],
+  weaponClass: { family: "ranged" },
+  movementBonus: { sneaking: -0.06 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 26 },
   durabilityDamageChance: "default",
@@ -290,11 +313,11 @@ defineItem({
   handEquipped: true,
   cooldown: 40,
   onUse(self, player) {
-    if (!player.inventory?.take("dec:flintlock_bullet", 1)) return;
-    shoot(player, "dec:bullet_by_storm_flintlock", 4.2, 0, 1);
-    shoot(player, "dec:bullet_by_storm_flintlock", 3, 3, 2);
+    if (!player.inventory?.take(item_flintlock_bullet, 1)) return;
+    shoot(player, projectile_bullet_by_storm_flintlock, 4.2, 0, 1);
+    shoot(player, projectile_bullet_by_storm_flintlock, 3, 3, 2);
     if (player.gameMode !== "creative") self.damage(1);
-    sound(player.dimension, player.position, "random.explode");
+    sound(player.dimension, player.position, vanillaSounds["entity.generic.explode"]);
     player.playAnimation(gestures.shoot);
   },
 });

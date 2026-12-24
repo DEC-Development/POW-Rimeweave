@@ -1,10 +1,14 @@
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
+import {
+  entity_gingerbread_man_by_totem,
+} from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { type Player } from "@dec-development/rimeweave/runtime";
 import { mana, setScore, sound } from "../../player.mts";
 import { totems } from "../../creative.mts";
 
 // ex_items/energy_totem.json
-defineItem({
+export const item_energy_totem = defineItem({
   creative: totems,
   stackedByData: false,
   id: "energy_totem",
@@ -15,7 +19,7 @@ defineItem({
 });
 
 // ex_items/fire_totem.json
-defineItem({
+export const item_fire_totem = defineItem({
   creative: totems,
   stackedByData: false,
   id: "fire_totem",
@@ -27,7 +31,7 @@ defineItem({
 });
 
 // ex_items/gingerbread_totem.json
-defineItem({
+export const item_gingerbread_totem = defineItem({
   creative: totems,
   stackedByData: false,
   id: "gingerbread_totem",
@@ -38,7 +42,7 @@ defineItem({
 });
 
 // ex_items/ocean_totem.json
-defineItem({
+export const item_ocean_totem = defineItem({
   creative: totems,
   stackedByData: false,
   id: "ocean_totem",
@@ -54,8 +58,8 @@ export function heldTotems(player: Player, tick: number) {
     player.equipment.get("mainhand")?.typeId === id ||
     player.equipment.get("offhand")?.typeId === id;
   if (tick % 200 === 0 && holds("dec:gingerbread_totem") && mana(player) >= 5) {
-    player.dimension.spawnEntity("dec:gingerbread_man_by_totem", player.position);
-    sound(player.dimension, player.position, "random.eat");
+    player.dimension.spawnEntity(entity_gingerbread_man_by_totem, player.position);
+    sound(player.dimension, player.position, vanillaSounds["entity.generic.eat"]);
     setScore(player, "magicpoint", mana(player) - 5);
   }
   if (tick % 600 === 0) {

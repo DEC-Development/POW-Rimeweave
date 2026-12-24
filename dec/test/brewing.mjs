@@ -1,3 +1,4 @@
+import { vanillaPotions } from "@dec-development/rimeweave/vanilla";
 import { brewingRecipes } from "../src/recipes/brewing.mts";
 
 // 基岩版原生酿造容器使用其专门的配方格式。
@@ -11,7 +12,10 @@ export function addBrewingRecipes(output, prefix) {
       format_version: "1.12",
       "minecraft:recipe_brewing_container": {
         description: { identifier: "dec:" + recipe.id }, tags: ["brewing_stand"],
-        input: recipe.input, reagent: recipe.reagent, output: recipe.output,
+        input: recipe.input === vanillaPotions.awkward ? "minecraft:potion:4" : recipe.input,
+        reagent: "dec:" + recipe.reagent,
+        output: recipe.output.startsWith("minecraft:")
+          ? recipe.output.replace("minecraft:", "minecraft:potion_type:") : "dec:" + recipe.output,
       },
     }, null, 2);
   }

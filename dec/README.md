@@ -54,6 +54,11 @@ npm run build -- bedrock --minecraft 1.26.70
 
 ## 维护位置
 
+- [掉落表](./src/loot/) 按用途拆分。独立掉落用 `drops`，互斥抽取用 `pools`。方块掉落自身用 `dropsSelf`，实体装备直接引用已注册的表。114 个任务保留原有奖励，未使用的空占位表已移除。
+- [配方](./src/recipes/) 按合成方式拆分。产出一件物品时 `result` 可以直接填物品 ID。
+- [植物](./src/blocks/plants.mts) 共享外观。`support` 描述基底和上下株关系。`preferredTool` 标明适用工具，特殊挖掘速度在工具的 `effectiveAgainst` 中配置。
+- 声音使用统一 ID，例如 `minecraft:block.anvil.land`。框架后端负责原生名称映射。
+
 [逐条目索引 catalog.csv](./catalog.csv) 可用 Excel 打开，包含全部 1,127 个源条目。按 ID 或中文名筛选即可找到基础值、原事件、当前声明的文件行号和需要复查的内容。空白备注表示导入器没有标出该行的特定问题，仍需在游戏内核对。
 
 ### 物品、方块与创造栏

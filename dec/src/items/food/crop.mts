@@ -1,8 +1,11 @@
+import {
+  item_cob,
+} from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { crop } from "../../creative.mts";
 
 // ex_items/autumn_leaves.json
-defineItem({
+export const item_autumn_leaves = defineItem({
   creative: crop,
   id: "autumn_leaves",
   compostChance: 0.3,
@@ -12,7 +15,7 @@ defineItem({
 });
 
 // ex_items/bizarre_chilli.json
-defineItem({
+export const item_bizarre_chilli = defineItem({
   creative: crop,
   id: "bizarre_chilli",
   compostChance: 0.65,
@@ -64,7 +67,7 @@ defineItem({
 });
 
 // ex_items/bracken.json
-defineItem({
+export const item_bracken = defineItem({
   creative: crop,
   id: "bracken",
   compostChance: 0.3,
@@ -83,7 +86,7 @@ defineItem({
 });
 
 // ex_items/corn.json
-defineItem({
+export const item_corn = defineItem({
   creative: crop,
   id: "corn",
   compostChance: 0.65,
@@ -100,12 +103,12 @@ defineItem({
     animation: "eat",
   },
   onConsume(self, player) {
-    if (player.gameMode !== "creative") player.inventory?.add("dec:cob", 1);
+    if (player.gameMode !== "creative") player.inventory?.add(item_cob, 1);
   },
 });
 
 // ex_items/diamond_apple.json
-defineItem({
+export const item_diamond_apple = defineItem({
   creative: crop,
   stackedByData: true,
   id: "diamond_apple",
@@ -133,7 +136,7 @@ defineItem({
 });
 
 // ex_items/diamond_apple_enchanted.json
-defineItem({
+export const item_diamond_apple_enchanted = defineItem({
   creative: crop,
   stackedByData: true,
   hoverTextColor: "light_purple",
@@ -166,7 +169,7 @@ defineItem({
 });
 
 // ex_items/emerald_apple.json
-defineItem({
+export const item_emerald_apple = defineItem({
   creative: crop,
   id: "emerald_apple",
   displayName: "绿宝石苹果",
@@ -193,7 +196,7 @@ defineItem({
 });
 
 // ex_items/emerald_apple_enchanted.json
-defineItem({
+export const item_emerald_apple_enchanted = defineItem({
   creative: crop,
   hoverTextColor: "light_purple",
   id: "emerald_apple_enchanted",
@@ -224,7 +227,7 @@ defineItem({
 });
 
 // ex_items/fritillary.json
-defineItem({
+export const item_fritillary = defineItem({
   creative: crop,
   id: "fritillary",
   compostChance: 0.65,
@@ -247,7 +250,7 @@ defineItem({
 });
 
 // ex_items/houttuynia.json
-defineItem({
+export const item_houttuynia = defineItem({
   creative: crop,
   id: "houttuynia",
   compostChance: 0.3,
@@ -270,7 +273,7 @@ defineItem({
 });
 
 // ex_items/iron_apple.json
-defineItem({
+export const item_iron_apple = defineItem({
   creative: crop,
   id: "iron_apple",
   displayName: "铁苹果",
@@ -293,7 +296,7 @@ defineItem({
 });
 
 // ex_items/iron_apple_enchanted.json
-defineItem({
+export const item_iron_apple_enchanted = defineItem({
   creative: crop,
   hoverTextColor: "light_purple",
   id: "iron_apple_enchanted",
@@ -320,7 +323,7 @@ defineItem({
 });
 
 // ex_items/lapis_apple.json
-defineItem({
+export const item_lapis_apple = defineItem({
   creative: crop,
   id: "lapis_apple",
   cooldownCategory: "apple",
@@ -346,7 +349,7 @@ defineItem({
 });
 
 // ex_items/leek.json
-defineItem({
+export const item_leek = defineItem({
   creative: crop,
   id: "leek",
   compostChance: 0.5,
@@ -365,7 +368,7 @@ defineItem({
 });
 
 // ex_items/melon_piece.json
-defineItem({
+export const item_melon_piece = defineItem({
   creative: crop,
   id: "melon_piece",
   compostChance: 0.3,
@@ -384,7 +387,7 @@ defineItem({
 });
 
 // ex_items/mooli.json
-defineItem({
+export const item_mooli = defineItem({
   creative: crop,
   id: "mooli",
   compostChance: 0.5,
@@ -403,7 +406,7 @@ defineItem({
 });
 
 // ex_items/pine_cone.json
-defineItem({
+export const item_pine_cone = defineItem({
   creative: crop,
   id: "pine_cone",
   fuelTicks: 100,
@@ -423,7 +426,7 @@ defineItem({
 });
 
 // ex_items/redstone_apple.json
-defineItem({
+export const item_redstone_apple = defineItem({
   creative: crop,
   id: "redstone_apple",
   displayName: "红石苹果",
@@ -445,7 +448,7 @@ defineItem({
 });
 
 // ex_items/redstone_apple_enchanted.json
-defineItem({
+export const item_redstone_apple_enchanted = defineItem({
   creative: crop,
   hoverTextColor: "light_purple",
   id: "redstone_apple_enchanted",
@@ -471,7 +474,7 @@ defineItem({
 });
 
 // ex_items/uranium_apple.json
-defineItem({
+export const item_uranium_apple = defineItem({
   creative: crop,
   stackedByData: true,
   id: "uranium_apple",

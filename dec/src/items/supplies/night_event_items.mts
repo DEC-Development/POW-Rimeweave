@@ -1,12 +1,22 @@
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
+import {
+  entity_event_cold_wave,
+  entity_event_halloween,
+  entity_event_shadow_night,
+  entity_event_silent_night,
+  entity_event_skeleton_wave,
+  entity_event_zombie_wave,
+} from "../../content.mts";
+import type { EntityRef } from "@dec-development/rimeweave/runtime";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { world } from "@dec-development/rimeweave/runtime";
 import { sound, consume } from "../../player.mts";
 import { night_event_items } from "../../creative.mts";
 
 // ex_items/blood_meat.json
-defineItem({
+export const item_blood_meat = defineItem({
   creative: night_event_items,
-  use: { animation: "eat", bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
   id: "blood_meat",
   cooldownCategory: "night_event",
   displayName: "血腥肉块",
@@ -25,14 +35,14 @@ defineItem({
     world.data.set("dec.night", 1);
     for (const viewer of world.getPlayers()) viewer.sendMessage("§a他们来了......");
     consume(player, self.typeId);
-    sound(player.dimension, player.position, "mob.drowned.say");
+    sound(player.dimension, player.position, vanillaSounds["entity.drowned.ambient"]);
   },
 });
 
 // ex_items/everlasting_winter_heart.json
-defineItem({
+export const item_everlasting_winter_heart = defineItem({
   creative: night_event_items,
-  use: { animation: "eat", bedrockDurationTicks: 200, movementModifier: 0.7 },
+  use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
   id: "everlasting_winter_heart",
   cooldownCategory: "night_event",
   displayName: "永冬之心",
@@ -51,7 +61,7 @@ defineItem({
     world.data.set("dec.night", 4);
     for (const viewer of world.getPlayers()) viewer.sendMessage("§a你的身体开始颤抖......");
     consume(player, self.typeId);
-    sound(player.dimension, player.position, "conduit.activate");
+    sound(player.dimension, player.position, vanillaSounds["block.conduit.activate"]);
   },
 });
 
@@ -59,21 +69,22 @@ function isNight() {
   return (world.getDimension("overworld").getTimeOfDay?.() ?? 0) > 12000;
 }
 // 每晚仅抽签一次，物品可改写当晚结果。寒潮每 200 刻生成，其余每 400 刻。
-const waves: Record<number, [string, number]> = {
-  1: ["dec:event_zombie_wave", 6],
-  2: ["dec:event_skeleton_wave", 6],
-  3: ["dec:event_shadow_night", 3],
-  4: ["dec:event_cold_wave", 7],
-  5: ["dec:event_halloween", 7],
-  6: ["dec:event_silent_night", 2],
+const waves: Record<number, [EntityRef, number]> = {
+  1: [entity_event_zombie_wave, 6],
+  2: [entity_event_skeleton_wave, 6],
+  3: [entity_event_shadow_night, 3],
+  4: [entity_event_cold_wave, 7],
+  5: [entity_event_halloween, 7],
+  6: [entity_event_silent_night, 2],
 };
 export function tickNight(tick: number) {
   let event = world.data.get<number>("dec.night");
   if (!isNight()) {
-    // Java 的夜间波次会标记原版凋灵骷髅。基岩实体使用自己的原生日间消失事件。
-    const overworld = world.getDimension("overworld");
-    for (const skeleton of overworld.getEntities({ typeId: "minecraft:wither_skeleton" }))
-      if (skeleton.tags.includes("rw_night_wave")) skeleton.remove();
+    if (event) {
+      for (const mob of world.getDimension("overworld").getEntities()) {
+        if (mob.tags.includes("dec_night_wave")) mob.remove();
+      }
+    }
     if (event) world.data.delete("dec.night");
     return;
   }

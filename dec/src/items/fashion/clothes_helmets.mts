@@ -2,9 +2,8 @@ import { defineItem } from "@dec-development/rimeweave/item";
 import { clothes_helmets } from "../../creative.mts";
 
 // ex_items/archer_hat.json
-defineItem({
+export const item_archer_hat = defineItem({
   creative: clothes_helmets,
-  tags: ["comp:armor_protection:2","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_head", value: 10 },
   durabilityDamageChance: "default",
   id: "archer_hat",
@@ -13,6 +12,7 @@ defineItem({
   maxStackSize: 1,
   durability: 342,
   equipment: {
+    category: "decoration",
     slot: "head",
     protection: 2,
     enchantability: 10,
@@ -28,9 +28,8 @@ defineItem({
 });
 
 // ex_items/black_courtesy.json
-defineItem({
+export const item_black_courtesy = defineItem({
   creative: clothes_helmets,
-  tags: ["comp:armor_protection:1","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_head", value: 10 },
   durabilityDamageChance: "default",
   id: "black_courtesy",
@@ -39,6 +38,7 @@ defineItem({
   maxStackSize: 1,
   durability: 124,
   equipment: {
+    category: "decoration",
     slot: "head",
     protection: 1,
     enchantability: 10,
@@ -54,9 +54,8 @@ defineItem({
 });
 
 // ex_items/blue_cat_ears.json
-defineItem({
+export const item_blue_cat_ears = defineItem({
   creative: clothes_helmets,
-  tags: ["comp:armor_protection:1","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_head", value: 50 },
   id: "blue_cat_ears",
   displayName: "蓝色猫耳",
@@ -65,6 +64,7 @@ defineItem({
   durabilityDamageChance: { min: 90, max: 100 },
   durability: 105,
   equipment: {
+    category: "decoration",
     slot: "head",
     protection: 1,
     enchantability: 50,
@@ -88,9 +88,8 @@ defineItem({
 });
 
 // ex_items/christmas_cap.json
-defineItem({
+export const item_christmas_cap = defineItem({
   creative: clothes_helmets,
-  tags: ["comp:armor_protection:1","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_head", value: 30 },
   durabilityDamageChance: "default",
   id: "christmas_cap",
@@ -99,6 +98,7 @@ defineItem({
   maxStackSize: 1,
   durability: 64,
   equipment: {
+    category: "decoration",
     slot: "head",
     protection: 1,
     enchantability: 30,
@@ -114,9 +114,8 @@ defineItem({
 });
 
 // ex_items/farmer_hat.json
-defineItem({
+export const item_farmer_hat = defineItem({
   creative: clothes_helmets,
-  tags: ["comp:armor_protection:1","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_head", value: 10 },
   durabilityDamageChance: "default",
   id: "farmer_hat",
@@ -125,6 +124,7 @@ defineItem({
   maxStackSize: 1,
   durability: 225,
   equipment: {
+    category: "decoration",
     slot: "head",
     protection: 1,
     enchantability: 10,
@@ -140,7 +140,7 @@ defineItem({
 });
 
 // ex_items/glass_tank.json
-defineItem({
+export const item_glass_tank = defineItem({
   creative: clothes_helmets,
   enchantable: { slot: "armor_head", value: 30 },
   id: "glass_tank",
@@ -164,9 +164,8 @@ defineItem({
 });
 
 // ex_items/hanyi_hair_accessories.json
-defineItem({
+export const item_hanyi_hair_accessories = defineItem({
   creative: clothes_helmets,
-  tags: ["comp:armor_protection:2","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_head", value: 35 },
   id: "hanyi_hair_accessories",
   displayName: "寒翼发饰",
@@ -175,6 +174,7 @@ defineItem({
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 275,
   equipment: {
+    category: "decoration",
     slot: "head",
     protection: 2,
     enchantability: 35,
@@ -198,9 +198,8 @@ defineItem({
 });
 
 // ex_items/stray_helmet.json
-defineItem({
+export const item_stray_helmet = defineItem({
   creative: clothes_helmets,
-  tags: ["comp:armor_protection:2","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_head", value: 10 },
   durabilityDamageChance: "default",
   id: "stray_helmet",
@@ -209,6 +208,7 @@ defineItem({
   maxStackSize: 1,
   durability: 64,
   equipment: {
+    category: "decoration",
     slot: "head",
     protection: 2,
     enchantability: 10,
@@ -224,9 +224,8 @@ defineItem({
 });
 
 // ex_items/witch_hat.json
-defineItem({
+export const item_witch_hat = defineItem({
   creative: clothes_helmets,
-  tags: ["comp:armor_magic_protection:10","comp:armor_protection:1","comp:armor_type:decorate_"],
   enchantable: { slot: "armor_head", value: 30 },
   durabilityDamageChance: "default",
   id: "witch_hat",
@@ -235,6 +234,8 @@ defineItem({
   maxStackSize: 1,
   durability: 64,
   equipment: {
+    magicProtection: 10,
+    category: "decoration",
     slot: "head",
     protection: 1,
     enchantability: 30,

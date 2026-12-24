@@ -1,9 +1,6 @@
 // 所有注册均通过 SDK 静态声明，资源 ID 保持 dec 命名空间。
-import "./generated/loot.mts";
-import "./generated/entities.mts";
-import "./items/index.mts";
-import "./blocks/index.mts";
-import "./generated/recipes.mts";
+import "./content.mts";
+import "./recipes/index.mts";
 import { events, system, world } from "@dec-development/rimeweave/runtime";
 import { heldTotems } from "./items/magic/totems.mts";
 import { tickNight } from "./items/supplies/night_event_items.mts";
@@ -11,6 +8,7 @@ import { hurtArmor } from "./equipment.mts";
 import { tickPlayer, forgetPlayer } from "./player.mts";
 import { orientBlock } from "./blocks/contact.mts";
 import { bossBarriers, isBarrierBoss } from "./boss-barrier.mts";
+import { onDeath, onMeleeHit } from "./entity-life.mts";
 
 const barriers = bossBarriers(world);
 const pendingBosses = new Map<string, number>();
@@ -24,6 +22,8 @@ if (events.entity.death.supported)
   events.entity.death.subscribe(({ entity, cause }) =>
     barriers.death(entity.id, entity.typeId, cause),
   );
+if (events.entity.death.supported) events.entity.death.subscribe(onDeath);
+if (events.entity.hurt.after.supported) events.entity.hurt.after.subscribe(onMeleeHit);
 if (events.player.join.supported)
   events.player.join.subscribe(({ player }) => {
     const joined = world.getPlayer(player.id);

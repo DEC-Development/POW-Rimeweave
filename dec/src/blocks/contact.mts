@@ -1,4 +1,7 @@
 import {
+  entity_mine,
+} from "../content.mts";
+import {
   vec,
   type Player,
   type BlockSnapshot,
@@ -54,7 +57,7 @@ export function stepOn(p: Player, block: { typeId: string; position: Vector3 }) 
   const { position } = block;
   switch (block.typeId) {
     case "dec:mine":
-      p.dimension.spawnEntity("dec:mine", vec.add(position, vec.of(0, 0.1, 0)));
+      p.dimension.spawnEntity(entity_mine, vec.add(position, vec.of(0, 0.1, 0)));
       destroy(p.dimension, position);
       break;
     case "dec:broken_dirt":

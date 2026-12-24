@@ -1,6 +1,6 @@
 // 从 DecIsland 导入，现直接维护声明。
-import "./entities/bosses.mts";
-import "./entities/waves.mts";
-import "./entities/creatures.mts";
-import "./entities/devices.mts";
-import "./entities/projectiles.mts";
+export * from "./entities/projectiles.mts";
+export * from "./entities/bosses.mts";
+export * from "./entities/waves.mts";
+export * from "./entities/creatures.mts";
+export * from "./entities/devices.mts";
