@@ -60,7 +60,7 @@ function snowPatterns() {
   write("src/generated/snow.json", JSON.stringify(patterns) + "\n");
 }
 import { spawns } from "./spawns.mjs";
-import { targetFamilies } from "../../framework/lib/compiler/entities/ai.mts";
+import { nativeRangedProjectiles, targetFamilies } from "../../framework/lib/compiler/entities/ai.mts";
 
 // 各版本行为包同时存在 camelCase 和 snake_case。这里统一到 SDK 的单位和字段名。
 function explosion(value) {
@@ -168,7 +168,7 @@ function goals(x, entity) {
     }
     if (kind === "rangedAttack") {
       const id = x.c["minecraft:shooter"]?.def;
-      if (!missiles.has(id)) {
+      if (!missiles.has(id) && !nativeRangedProjectiles.has(id)) {
         note(x.path, "远程攻击缺少射弹 " + id);
         continue;
       }
