@@ -2,15 +2,14 @@ import { item_ice_brick, item_ice_ingot } from "../supplies/ingots.mts";
 import { item_health_nugget, item_ice_nugget } from "../supplies/nuggets.mts";
 import { item_health_stone } from "../supplies/decorations.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import {
-  projectile_blizzard_energy,
-} from "../../content.mts";
+import { projectile_blizzard_energy } from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
-import { mana, combo, setScore, sound, particle } from "../../player.mts";
-import { sweep, ahead } from "../../combat.mts";
-import { shoot } from "../../ranged.mts";
+import { mana, combo, setScore } from "../../player/stats.mts";
+import { sound, particle } from "../../effects.mts";
+import { sweep, ahead } from "../../combat/melee.mts";
+import { shoot } from "../../combat/ranged.mts";
 import { katanas } from "../../creative.mts";
-import * as gestures from "../../gestures.mts";
+import * as gestures from "../../player/gestures.mts";
 
 // ex_items/absolute_zero.json
 export const item_absolute_zero = defineItem({

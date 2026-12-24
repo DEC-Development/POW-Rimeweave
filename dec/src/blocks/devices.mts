@@ -1,16 +1,14 @@
 import { block_lurk_end_stone } from "./construction.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import {
-  block_lurk_mushroom,
-  entity_nuke,
-} from "../content.mts";
+import { block_lurk_mushroom, entity_nuke } from "../content.mts";
 import { wildflower } from "./plants.mts";
 import { defineBlock } from "@dec-development/rimeweave/block";
 import { world, vec } from "@dec-development/rimeweave/runtime";
-import { sound, particle, consume } from "../player.mts";
-import { destroy } from "../terrain.mts";
-import { spreadFlesh } from "../blocks/growth.mts";
-import { mining, cage } from "../blocks/area.mts";
+import { sound, particle } from "../effects.mts";
+import { consume } from "../items/use.mts";
+import { destroy } from "./terrain.mts";
+import { spreadFlesh } from "./growth.mts";
+import { mining, cage } from "./area.mts";
 import { devices } from "../creative.mts";
 import * as loot from "../loot/index.mts";
 

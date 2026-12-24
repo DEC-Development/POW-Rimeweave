@@ -1,17 +1,21 @@
-import { item_diamond_nugget, item_emerald_nugget, item_ice_nugget, item_lapis_nugget, item_steel_nugget } from "../supplies/nuggets.mts";
+import {
+  item_diamond_nugget,
+  item_emerald_nugget,
+  item_ice_nugget,
+  item_lapis_nugget,
+  item_steel_nugget,
+} from "../supplies/nuggets.mts";
 import { item_ghost_ingot, item_ice_brick, item_ice_ingot, item_steel_ingot } from "../supplies/ingots.mts";
 import { item_ghost_essence, item_small_stone, item_stream_stone, item_wither_substance } from "../supplies/decorations.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import {
-  projectile_poison_powder,
-  projectile_void_whispering_dagger,
-} from "../../content.mts";
+import { projectile_poison_powder, projectile_void_whispering_dagger } from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
-import { mana, setScore, sound, particle } from "../../player.mts";
-import { stab, nearby } from "../../combat.mts";
-import { shoot } from "../../ranged.mts";
+import { mana, setScore } from "../../player/stats.mts";
+import { sound, particle } from "../../effects.mts";
+import { stab, nearby } from "../../combat/melee.mts";
+import { shoot } from "../../combat/ranged.mts";
 import { daggers } from "../../creative.mts";
-import * as gestures from "../../gestures.mts";
+import * as gestures from "../../player/gestures.mts";
 
 // ex_items/amethyst_dagger.json
 export const item_amethyst_dagger = defineItem({

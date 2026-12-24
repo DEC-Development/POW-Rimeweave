@@ -1,22 +1,10 @@
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import {
-  entity_abyssal_controller,
-  entity_ash_horse,
-  entity_ash_knight,
-  entity_chester,
-  entity_enchant_illager,
-  entity_escaped_soul,
-  entity_everlasting_winter_ghast,
-  entity_host_of_deep,
-  entity_king_of_pillager,
-  entity_leaves_golem,
-  entity_predators,
-  entity_radiate_crystal,
-} from "../content.mts";
+import * as content from "../content.mts";
 import { defineBlock } from "@dec-development/rimeweave/block";
 import { world, vec } from "@dec-development/rimeweave/runtime";
-import { sound, particle, consume } from "../player.mts";
-import { clearArea, abyssOpen } from "../blocks/area.mts";
+import { sound, particle } from "../effects.mts";
+import { consume } from "../items/use.mts";
+import { clearArea, abyssOpen } from "./area.mts";
 import { summoners } from "../creative.mts";
 import * as loot from "../loot/index.mts";
 
@@ -97,7 +85,7 @@ export const block_abyssal_summoner = defineBlock({
     }
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e深海牢笼已被召唤");
-      dim.spawnEntity(entity_abyssal_controller, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(content.entity_abyssal_controller, vec.add(pos, vec.of(0, 1, 0)));
       if (stack) consume(player, stack.typeId);
       dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
@@ -191,8 +179,8 @@ export const block_ash_summoner = defineBlock({
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e灰烬骑士已被召唤");
       const spawn = vec.add(pos, vec.of(0, 1, 0));
-      const knight = dim.spawnEntity(entity_ash_knight, spawn);
-      knight.ride(dim.spawnEntity(entity_ash_horse, spawn));
+      const knight = dim.spawnEntity(content.entity_ash_knight, spawn);
+      knight.ride(dim.spawnEntity(content.entity_ash_horse, spawn));
       particle(dim, vec.add(pos, vec.of(0, 1, 0)), "dec:ash_spawn_particle");
       if (stack) consume(player, stack.typeId);
       dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
@@ -271,7 +259,7 @@ export const block_bat_summoner = defineBlock({
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e扑食者已被召唤");
       particle(dim, pos, "dec:bat_dust_rising_particle");
       particle(dim, vec.add(pos, vec.of(0, 15, 0)), "dec:bat_dust_spurt_big_particle");
-      dim.spawnEntity(entity_predators, vec.add(pos, vec.of(0, 15, 0)));
+      dim.spawnEntity(content.entity_predators, vec.add(pos, vec.of(0, 15, 0)));
       if (stack) consume(player, stack.typeId);
       dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
@@ -348,7 +336,7 @@ export const block_deep_summoner = defineBlock({
     }
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e深渊之主已被召唤");
-      dim.spawnEntity(entity_host_of_deep, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(content.entity_host_of_deep, vec.add(pos, vec.of(0, 1, 0)));
       particle(dim, vec.add(pos, vec.of(0, 1, 0)), "dec:host_of_deep_spawn_particle");
       clearArea(dim, pos, [-4, -1, -4], [-3, 5, 4]);
       clearArea(dim, pos, [0, -1, 3], [4, 5, 4]);
@@ -455,7 +443,7 @@ export const block_enchanted_summoner = defineBlock({
     }
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e附魔师已被召唤");
-      dim.spawnEntity(entity_enchant_illager, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(content.entity_enchant_illager, vec.add(pos, vec.of(0, 1, 0)));
       clearArea(dim, pos, [-2, 0, -2], [-1, 5, 2]);
       clearArea(dim, pos, [0, 0, 1], [2, 5, 2]);
       clearArea(dim, pos, [1, 0, 0], [2, 5, -2]);
@@ -552,7 +540,7 @@ export const block_everlasting_winter_summoner = defineBlock({
     }
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e永冬恶魂已被召唤");
-      dim.spawnEntity(entity_everlasting_winter_ghast, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(content.entity_everlasting_winter_ghast, vec.add(pos, vec.of(0, 1, 0)));
       clearArea(dim, pos, [-4, -1, -4], [4, -1, 4], "minecraft:snow_block");
       if (stack) consume(player, stack.typeId);
       dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
@@ -631,7 +619,7 @@ export const block_forest_summoner = defineBlock({
     }
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e自然精华已被召唤");
-      dim.spawnEntity(entity_leaves_golem, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(content.entity_leaves_golem, vec.add(pos, vec.of(0, 1, 0)));
       clearArea(dim, pos, [-2, 0, -2], [-1, 0, 2]);
       clearArea(dim, pos, [0, 0, 1], [2, 0, 2]);
       clearArea(dim, pos, [1, 0, 0], [2, 0, -2]);
@@ -770,7 +758,7 @@ export const block_plain_tower_summoner = defineBlock({
     }
     if (states.state === "activated" && held === "mysterious_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e掠夺者之王已被召唤");
-      dim.spawnEntity(entity_king_of_pillager, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(content.entity_king_of_pillager, vec.add(pos, vec.of(0, 1, 0)));
       clearArea(dim, pos, [-4, 0, -4], [-1, 9, 4]);
       clearArea(dim, pos, [0, 0, 1], [4, 9, 4]);
       clearArea(dim, pos, [1, 0, 0], [4, 9, -4]);
@@ -912,7 +900,7 @@ export const block_soul_summoner = defineBlock({
     }
     if (states.state === "activated" && held === "soul_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e逃逸之魂已被召唤");
-      dim.spawnEntity(entity_escaped_soul, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(content.entity_escaped_soul, vec.add(pos, vec.of(0, 1, 0)));
       particle(dim, vec.add(pos, vec.of(0, 1, 0)), "dec:ghost_spurt_big_particle");
       clearArea(dim, vec.add(pos, vec.of(24, 3, 0)), [-1, 0, -1], [1, 6, 1]);
       clearArea(dim, vec.add(pos, vec.of(-24, 3, 0)), [-1, 0, -1], [1, 6, 1]);
@@ -960,11 +948,11 @@ export const block_summoner = defineBlock({
     const held = stack?.typeId.split(":").at(-1);
     if (held === "magic_chest_debris") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-      dim.spawnEntity(entity_chester, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(content.entity_chester, vec.add(pos, vec.of(0, 1, 0)));
     }
     if (held === "radiate_crystal") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-      dim.spawnEntity(entity_radiate_crystal, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(content.entity_radiate_crystal, vec.add(pos, vec.of(0, 1, 0)));
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e辐射水晶已被召唤");
     }
   },

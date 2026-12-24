@@ -6,7 +6,7 @@
 
 历史导入、原包对照和平台审计脚本见 [4187252 的工具目录](https://github.com/DEC-Development/POW-Rimeweave/tree/4187252/dec/tools)。复现旧检查时请使用该提交及其对应的依赖。
 
-物品和方块声明位于 [src/items](./src/items) 和 [src/blocks](./src/blocks)。[基岩原生数据](./src/bedrock) 保留在项目内，实际输出以框架构建结果为准。
+物品和方块声明位于 [src/items](./src/items) 和 [src/blocks](./src/blocks)。[基岩原生数据](./legacy/bedrock) 保留在项目内，实际输出以框架构建结果为准。
 
 ## 选择安装包
 
@@ -54,8 +54,18 @@ npm run build -- bedrock --minecraft 1.26.70
 
 ## 维护位置
 
+从 [main.mts](./src/main.mts) 进入游戏逻辑。[content.mts](./src/content.mts) 按顺序加载掉落表、实体、方块、物品和配方。新增声明时，在对应目录的 `index.mts` 中导出或导入文件。掉落表引用稍后注册的物品时，使用延迟读取的 `drops` 或 `pools`。
+
+| 要修改的内容 | 入口 |
+|---|---|
+| 生物与 Boss | [实体分类](./src/entities/index.mts)、[生命周期](./src/entities/lifecycle.mts)、[技能](./src/entities/skills.mts)、[召唤](./src/entities/summons.mts) |
+| 夜间事件 | [事件选择和调度](./src/events/night.mts)、[波次与装备](./src/events/night-waves.mts) |
+| 武器与战斗 | [近战](./src/combat/melee.mts)、[射击](./src/combat/ranged.mts)、[命中](./src/combat/impacts.mts) |
+| 任务与剧情 | [任务及奖励引用](./src/quests/orders.mts)、[卷轴提交](./src/quests/scroll.mts)、[故事](./src/quests/story.mts) |
+| 原生迁移资料 | [基岩资源测试输入](./legacy/bedrock)、[网易回调](./legacy/netease) |
+
 - [掉落表](./src/loot/) 按用途拆分。独立掉落用 `drops`，互斥抽取用 `pools`。方块掉落自身用 `dropsSelf`，实体装备直接引用已注册的表。114 个任务保留原有奖励，未使用的空占位表已移除。
-- [配方](./src/recipes/) 按合成方式拆分。产出一件物品时 `result` 可以直接填物品 ID。
+- [配方](./src/recipes/) 按合成方式拆分。材料和产物直接引用已注册的物品或方块。
 - [植物](./src/blocks/plants.mts) 共享外观。`support` 描述基底和上下株关系。`preferredTool` 标明适用工具，特殊挖掘速度在工具的 `effectiveAgainst` 中配置。
 - 声音使用统一 ID，例如 `minecraft:block.anvil.land`。框架后端负责原生名称映射。
 
@@ -69,25 +79,25 @@ npm run build -- bedrock --minecraft 1.26.70
 | --- | --- | --- |
 | 近战 | [melee](./src/items/melee) | [绝对零度](./src/items/melee/katanas.mts)、[匿潜刃与暗影之风](./src/items/melee/sword.mts) |
 | 远程 | [ranged](./src/items/ranged) | [火器与弹弓](./src/items/ranged/flintlocks.mts) |
-| 魔法 | [magic](./src/items/magic) | [图腾](./src/items/magic/totems.mts)、[破坏法杖](./src/items/magic/destroy_staffs.mts)、[生命蛋](./src/items/magic/heart_eggs.mts) |
+| 魔法 | [magic](./src/items/magic) | [图腾](./src/items/magic/totems.mts)、[破坏法杖](./src/items/magic/destroy-staffs.mts)、[生命蛋](./src/items/magic/heart-eggs.mts) |
 | 护甲 | [armor](./src/items/armor) | [头盔](./src/items/armor/helmet.mts) |
 | 时装 | [fashion](./src/items/fashion) | [面具](./src/items/fashion/masks.mts) |
 | 食物与种植 | [food](./src/items/food) | [种子](./src/items/food/seed.mts)、[作物](./src/items/food/crop.mts) |
-| 工具与材料 | [supplies](./src/items/supplies) | [夜间事件物品](./src/items/supplies/night_event_items.mts)、[战斧](./src/items/supplies/axe.mts) |
+| 工具与材料 | [supplies](./src/items/supplies) | [夜间事件物品](./src/items/supplies/night-event-items.mts)、[战斧](./src/items/supplies/axe.mts) |
 | 方块 | [blocks](./src/blocks) | [种植与收获](./src/blocks/crops.mts)、[召唤台](./src/blocks/summoners.mts)、[机关](./src/blocks/devices.mts) |
 
 修改物品时先按 ID 查找 `defineItem`，直接调整属性或对应方法。例子见 [绝对零度](./src/items/melee/katanas.mts)。主动技能在 `onUse` 中校验魔力、挥砍、扣费和发射冰弹，普攻概率和范围在 `onHitEntity` 中。蓄力完成使用 `onUseComplete`。新增文件要在 [物品入口](./src/items/index.mts) 或 [方块入口](./src/blocks/index.mts) 中静态导入。时间单位为游戏刻，每秒 20 刻。破旧的亚特兰蒂斯没有原生耐久组件，使用工具定义的 `unbreakable` 禁用材料赋予的磨损。Java 内部仍有铁剑的材料上限，玩家持有时没有耐久条。
 
-- [main.mts](./src/main.mts) 接入玩家登录后的周期检查、护甲受伤和放置者朝向。图腾周期效果和夜间波次留在相应物品文件里。[player.mts](./src/player.mts) 管理魔力、连击与放置条件。
-- [任务数据](./src/generated/quests.json) 从原包脚本提取 114 条任务。蓝魔法卷轴首次使用显示当前任务，再次使用翻页，潜行使用提交。提交时会一次性检查并扣除材料和当前卷轴，使用原生掉落表发奖。猎人之书的坐标在世界内共享。网易版猎人之书使用独立 Python 回调，蓝魔法卷轴使用共享任务表，网易实现已在模拟宿主逐项检查。
+- [主入口](./src/main.mts) 绑定事件和周期任务。[玩家更新](./src/player/tick.mts) 负责每刻检查，[玩家属性](./src/player/stats.mts) 管理魔力与连击，[物品使用](./src/items/use.mts) 处理消耗和放置。
+- [任务数据](./src/quests/orders.mts) 从原包脚本提取 114 条任务。蓝魔法卷轴首次使用显示当前任务，再次使用翻页，潜行使用提交。提交时会一次性检查并扣除材料和当前卷轴，使用原生掉落表发奖。猎人之书的坐标在世界内共享。网易版猎人之书使用独立 Python 回调，蓝魔法卷轴使用共享任务表，网易实现已在模拟宿主逐项检查。
 - 原包任务编号 074 重复且缺少 076，按原顺序和中文说明补齐编号。任务 030 的未注册物品使用原版回响碎片，任务 051 纠正奇异椒 ID，任务 078 缺失的人造肉暂用熟牛肉。任务 083 和 103 的消耗物品按实际检测条件修正。部分原包文字与脚本的数量或经验值不同，界面显示脚本的实际值。
-- [combat.mts](./src/combat.mts) 处理短剑判定盒、范围伤害和刺剑突进。[ranged.mts](./src/ranged.mts) 处理弹道，枪械自身定义列出每组射速、散布和数量。[terrain.mts](./src/terrain.mts) 共用破坏与土墙的坐标计算。
-- [迁移后的声明](./src/generated)、[Java 语言与群系映射](./java.json) 和 [结构数据](./worldgen) 在项目内直接维护。[条目索引](./catalog.csv) 和 [复核清单](./migration.json) 记录导入时的状态。
-- [实体声明](./src/generated/entities) 按 Boss、波次、生物、功能实体和射弹拆分。[射弹命中](./src/impacts.mts) 直接编写 21 种命中效果，六种雪阵仅导入相对坐标。基岩实体继续使用原生命中逻辑，禁用重复的脚本命中通知。[故事数据](./src/generated/story.json) 保留原页码和奖励，由 [rewards.mts](./src/rewards.mts) 发放。
+- [近战](./src/combat/melee.mts) 处理短剑判定盒、范围伤害和刺剑突进。[ranged.mts](./src/combat/ranged.mts) 处理弹道，枪械自身定义列出每组射速、散布和数量。[terrain.mts](./src/blocks/terrain.mts) 共用破坏与土墙的坐标计算。
+- [游戏声明与逻辑](./src)、[Java 语言与群系映射](./java.json) 和 [结构数据](./worldgen) 在项目内直接维护。[条目索引](./catalog.csv) 和 [复核清单](./migration.json) 记录导入时的状态。
+- [实体声明](./src/entities) 按 Boss、波次、生物、功能实体和射弹拆分。[射弹命中](./src/combat/impacts.mts) 直接编写 21 种命中效果，六种雪阵仅导入相对坐标。基岩实体继续使用原生命中逻辑，禁用重复的脚本命中通知。[故事数据](./src/quests/story.json) 保留原页码和奖励，由 [故事奖励](./src/quests/story.mts) 发放。
 - 掠夺者之王和掠食者的随机攻击阶段保留原包权重和计时。前者接入阶段召唤，后者在飞行俯冲阶段按动画时点召唤蝙蝠。树叶傀儡补入出生保护、近战和咆哮阶段，咆哮的范围、伤害、击退和怪物豁免按原包提取。Java 物理与动画的细节仍需实机核对。
-- [Boss 结界](./src/boss-barrier.mts) 使用框架实体加载、死亡和玩家事件，管理参战者边界、旁观者模式、阶段接替和玩家死亡。离开边界两秒后返回，结界结束时恢复旁观者原游戏模式。实体丢失两秒后清理结界，玩家下次上线也会清理残留状态。该实现尚未包含原包的结界爆炸保护、音乐和雾效，且需要多人和区块卸载实机验证。网易版尚未接入该共享代码。
-- [核弹](./src/nuke.mts) 由实体定义的加载回调启动，坐标来自原包的 [数据表](./src/generated/nuke.json)。加载 260 游戏刻后开始清除，作业在实体爆炸后继续。每刻最多处理 128 个坐标，因而完成耗时与原脚本不同。未加载区块和超出世界高度的位置沿用忽略错误的处理。网易版在 Python 回调中使用相同坐标和时序，尚需确认目标旧版客户端的实体事件和方块接口，网易版粒子表现未还原。
-- 旧版平台适配曾负责打包。国际基岩版及 LeviLamina 使用框架编译的脚本与创造栏，保留原生模型和基础组件。网易不能执行共享 TypeScript，修改技能后需要同步维护 [Python 回调](./src/netease/skills.py)。打包时不再附带原物品函数和故事函数。世界与实体仍需的命令由 src/bedrock/commands.mjs 输出。
+- [Boss 结界](./src/entities/boss-barrier.mts) 使用框架实体加载、死亡和玩家事件，管理参战者边界、旁观者模式、阶段接替和玩家死亡。离开边界两秒后返回，结界结束时恢复旁观者原游戏模式。实体丢失两秒后清理结界，玩家下次上线也会清理残留状态。该实现尚未包含原包的结界爆炸保护、音乐和雾效，且需要多人和区块卸载实机验证。网易版尚未接入该共享代码。
+- [核弹](./src/entities/nuke.mts) 由实体定义的加载回调启动，坐标来自原包的 [数据表](./src/entities/nuke.json)。加载 260 游戏刻后开始清除，作业在实体爆炸后继续。每刻最多处理 128 个坐标，因而完成耗时与原脚本不同。未加载区块和超出世界高度的位置沿用忽略错误的处理。网易版在 Python 回调中使用相同坐标和时序，尚需确认目标旧版客户端的实体事件和方块接口，网易版粒子表现未还原。
+- 旧版平台适配曾负责打包。国际基岩版及 LeviLamina 使用框架编译的脚本与创造栏，保留原生模型和基础组件。网易不能执行共享 TypeScript，修改技能后需要同步维护 [Python 回调](./legacy/netease/skills.py)。打包时不再附带原物品函数和故事函数。世界与实体仍需的命令由 legacy/bedrock/commands.mjs 输出。
 - 旧版方块掉落逻辑 为 Java 编写三种板条箱和十种作物的状态条件。鱼腥草第二阶段继承原包的经验花掉落表，第三阶段才掉鱼腥草。[掉落转换](https://github.com/DEC-Development/POW-Rimeweave/blob/4187252/dec/tools/java-loot.mjs) 补入药水、抢夺、预损耗、附魔与藏宝图等原生扩展，另转换 53 个嵌套掉落池及 14 个装备等级池。等级池的起始范围和加级概率换算为整数权重，包含越界的空结果。Java 暂用默认概率处理嵌套池中的难度条件，随机装备附魔等级按原版规则近似。五个引用原版实体掉落的生物在 Java 端使用对应原版表。普通、喷溅和滞留衰变药水使用凋零 II（基础时长 40 秒），实际持续时间由 Java 的投掷与药水云规则调整。
 
 ### 世界生成

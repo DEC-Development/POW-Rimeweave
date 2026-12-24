@@ -1,14 +1,14 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import entities from "../src/bedrock/entities/index.mjs";
-import spawns from "../src/bedrock/spawns.mjs";
-import commands from "../src/bedrock/commands.mjs";
+import entities from "../legacy/bedrock/entities/index.mjs";
+import spawns from "../legacy/bedrock/spawns.mjs";
+import commands from "../legacy/bedrock/commands.mjs";
 import { frameworkRecipes } from "./framework-recipes.mjs";
 import { frameworkBlockLoot } from "./framework-blocks.mjs";
 
 const art = fileURLToPath(new URL("../art/", import.meta.url));
-const load = async path => (await import("../src/bedrock/" + path + ".mjs")).default;
+const load = async path => (await import("../legacy/bedrock/" + path + ".mjs")).default;
 const encode = value => JSON.stringify(value, null, 2);
 
 // 未标记的组件使用游戏命名空间。带 @ 的键保留扩展命名空间。

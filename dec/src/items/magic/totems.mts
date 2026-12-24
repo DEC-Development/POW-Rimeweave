@@ -1,10 +1,9 @@
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import {
-  entity_gingerbread_man_by_totem,
-} from "../../content.mts";
+import { entity_gingerbread_man_by_totem } from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { type Player } from "@dec-development/rimeweave/runtime";
-import { mana, setScore, sound } from "../../player.mts";
+import { mana, setScore } from "../../player/stats.mts";
+import { sound } from "../../effects.mts";
 import { totems } from "../../creative.mts";
 
 // ex_items/energy_totem.json

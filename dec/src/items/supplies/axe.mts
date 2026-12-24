@@ -4,10 +4,11 @@ import { item_emerald_nugget, item_steel_nugget } from "./nuggets.mts";
 import { item_stream_stone } from "./decorations.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
-import { combo, setScore, particle } from "../../player.mts";
-import { spin } from "../../combat.mts";
+import { combo, setScore } from "../../player/stats.mts";
+import { particle } from "../../effects.mts";
+import { spin } from "../../combat/melee.mts";
 import { axe } from "../../creative.mts";
-import * as gestures from "../../gestures.mts";
+import * as gestures from "../../player/gestures.mts";
 
 // ex_items/amethyst_axe.json
 export const item_amethyst_axe = defineItem({

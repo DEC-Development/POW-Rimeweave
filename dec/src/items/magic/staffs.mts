@@ -3,43 +3,15 @@ import { item_emerald_nugget, item_ice_nugget } from "../supplies/nuggets.mts";
 import { block_ash } from "../../blocks/construction.mts";
 import { item_ghost_essence, item_stream_stone } from "../supplies/decorations.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import {
-  entity_angry_chicken,
-  entity_elf_of_dust,
-  entity_fire_storm,
-  entity_friendly_little_soul,
-  entity_friendly_spider,
-  entity_little_bat,
-  entity_son_of_chaos,
-  entity_son_of_nature,
-  projectile_amethyst_energy_ball,
-  projectile_amethyst_energy_ray,
-  projectile_blizzard_energy,
-  projectile_concentrated_soul_bullet,
-  projectile_deep_energy,
-  projectile_energy_ball,
-  projectile_energy_ray,
-  projectile_frozen_ray,
-  projectile_golden_energy_ball,
-  projectile_growing_energy_ray,
-  projectile_jellyfish_by_jellyfish_staff,
-  projectile_lapis_bullet,
-  projectile_nightmare_ray,
-  projectile_pure_energy_ball,
-  projectile_radiate_cloud,
-  projectile_storm_fuse,
-  projectile_stream_energy_ball,
-  projectile_sun_energy,
-  projectile_thunder_ball,
-  projectile_winter_energy,
-} from "../../content.mts";
+import * as content from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
-import { mana, combo, setScore, sound, particle } from "../../player.mts";
-import { ahead } from "../../combat.mts";
-import { shoot } from "../../ranged.mts";
+import { mana, combo, setScore } from "../../player/stats.mts";
+import { sound, particle } from "../../effects.mts";
+import { ahead } from "../../combat/melee.mts";
+import { shoot } from "../../combat/ranged.mts";
 import { staffs } from "../../creative.mts";
-import * as gestures from "../../gestures.mts";
+import * as gestures from "../../player/gestures.mts";
 
 // ex_items/amethyst_ray_staff.json
 export const item_amethyst_ray_staff = defineItem({
@@ -70,7 +42,7 @@ export const item_amethyst_ray_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 5);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_amethyst_energy_ray, 1.4, 1.6);
+      shoot(player, content.projectile_amethyst_energy_ray, 1.4, 1.6);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -108,7 +80,7 @@ export const item_bat_staff = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 4);
       player.playAnimation(gestures.staff_use);
-      shoot(player, entity_little_bat, 1, 0);
+      shoot(player, content.entity_little_bat, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -146,7 +118,7 @@ export const item_blaze_staff = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 6);
       player.playAnimation(gestures.staff_use);
-      shoot(player, entity_fire_storm, 1, 0);
+      shoot(player, content.entity_fire_storm, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -181,7 +153,7 @@ export const item_blizzard_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
       setScore(player, "magicpoint", mana(player) - 7);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_blizzard_energy, 0.05, 30, 7);
+      shoot(player, content.projectile_blizzard_energy, 0.05, 30, 7);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -219,7 +191,7 @@ export const item_chaos_staff = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 10);
       player.playAnimation(gestures.staff_use);
-      shoot(player, entity_son_of_chaos, 1, 0);
+      shoot(player, content.entity_son_of_chaos, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -257,7 +229,7 @@ export const item_chicken_staff = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, entity_angry_chicken, 1, 0);
+      shoot(player, content.entity_angry_chicken, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -284,7 +256,7 @@ export const item_deep_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 7);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_deep_energy, 1.9, 10);
+      shoot(player, content.projectile_deep_energy, 1.9, 10);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -317,7 +289,7 @@ export const item_diamond_staff = defineItem({
         sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
         player.playAnimation(gestures.staff_use);
         setScore(player, "magicpoint", mana(player) - 3);
-        shoot(player, projectile_stream_energy_ball, 1.45, 1.3);
+        shoot(player, content.projectile_stream_energy_ball, 1.45, 1.3);
         if (player.gameMode !== "creative") self.damage(1);
       }
       if (combo(player) >= 6) {
@@ -359,7 +331,7 @@ export const item_dust_staff = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 6);
       player.playAnimation(gestures.staff_use);
-      shoot(player, entity_elf_of_dust, 1, 0);
+      shoot(player, content.entity_elf_of_dust, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -393,7 +365,7 @@ export const item_emerald_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 8);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_pure_energy_ball, 1.7, 2);
+      shoot(player, content.projectile_pure_energy_ball, 1.7, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -426,7 +398,7 @@ export const item_energy_ray_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_energy_ray, 1.4, 2);
+      shoot(player, content.projectile_energy_ray, 1.4, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -461,7 +433,7 @@ export const item_everlasting_winter_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
       setScore(player, "magicpoint", mana(player) - 10);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_winter_energy, 1.6, 2);
+      shoot(player, content.projectile_winter_energy, 1.6, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -496,7 +468,7 @@ export const item_frozen_ray_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
       setScore(player, "magicpoint", mana(player) - 4);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_frozen_ray, 0.3, 2);
+      shoot(player, content.projectile_frozen_ray, 0.3, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -578,7 +550,7 @@ export const item_ghost_summoner = defineItem({
         "dec:summon_staff_spawn",
       );
       setScore(player, "magicpoint", mana(player) - 10);
-      shoot(player, entity_friendly_little_soul, 1, 0);
+      shoot(player, content.entity_friendly_little_soul, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -605,7 +577,7 @@ export const item_giant_ivy = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 2);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_growing_energy_ray, 0.6, 4.3);
+      shoot(player, content.projectile_growing_energy_ray, 0.6, 4.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -638,7 +610,7 @@ export const item_god_of_sun = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.fire.ambient"]);
       setScore(player, "magicpoint", mana(player) - 7);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_sun_energy, 1, 2);
+      shoot(player, content.projectile_sun_energy, 1, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -665,7 +637,7 @@ export const item_golden_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 6);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_golden_energy_ball, 1.3, 2);
+      shoot(player, content.projectile_golden_energy_ball, 1.3, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -699,7 +671,7 @@ export const item_iron_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 5);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_amethyst_energy_ball, 1.2, 2);
+      shoot(player, content.projectile_amethyst_energy_ball, 1.2, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -726,7 +698,7 @@ export const item_jellyfish_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 2);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_jellyfish_by_jellyfish_staff, 0.6, 20);
+      shoot(player, content.projectile_jellyfish_by_jellyfish_staff, 0.6, 20);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -753,7 +725,7 @@ export const item_lapis_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_lapis_bullet, 0.3, 1.3);
+      shoot(player, content.projectile_lapis_bullet, 0.3, 1.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -804,7 +776,7 @@ export const item_natural_spear = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 9);
       player.playAnimation(gestures.staff_use);
-      shoot(player, entity_son_of_nature, 1, 0);
+      shoot(player, content.entity_son_of_nature, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -831,7 +803,7 @@ export const item_nightmare = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 10);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_nightmare_ray, 0.7, 1.3);
+      shoot(player, content.projectile_nightmare_ray, 0.7, 1.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -858,7 +830,7 @@ export const item_radiate_spreader = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.water.ambient"]);
       setScore(player, "magicpoint", mana(player) - 8);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_radiate_cloud, 0.4, 2, 3);
+      shoot(player, content.projectile_radiate_cloud, 0.4, 2, 3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -885,7 +857,7 @@ export const item_soul_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_concentrated_soul_bullet, 0.9, 1.3);
+      shoot(player, content.projectile_concentrated_soul_bullet, 0.9, 1.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -923,7 +895,7 @@ export const item_spider_staff = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 1);
       player.playAnimation(gestures.staff_use);
-      shoot(player, entity_friendly_spider, 1, 0);
+      shoot(player, content.entity_friendly_spider, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -956,7 +928,7 @@ export const item_storm_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.conduit.activate"]);
       setScore(player, "magicpoint", mana(player) - 9);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_storm_fuse, 3, 0);
+      shoot(player, content.projectile_storm_fuse, 3, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -983,7 +955,7 @@ export const item_thunder_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.fire.ambient"]);
       setScore(player, "magicpoint", mana(player) - 15);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_thunder_ball, 1.2, 2);
+      shoot(player, content.projectile_thunder_ball, 1.2, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -1017,7 +989,7 @@ export const item_wooden_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 2);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_energy_ball, 0.9, 2);
+      shoot(player, content.projectile_energy_ball, 0.9, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },

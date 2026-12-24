@@ -1,8 +1,6 @@
-import {
-  item_dust_ring,
-} from "../content.mts";
+import { item_dust_ring } from "../content.mts";
 import { vec, world, type Dimension, type Vector3 } from "@dec-development/rimeweave/runtime";
-import { destroy } from "../terrain.mts";
+import { destroy } from "./terrain.mts";
 type Corner = [number, number, number];
 // 召唤台按原结构的包围盒清场。铺设地基时只填空格。
 export function clearArea(dim: Dimension, pos: Vector3, a: Corner, b: Corner, foundation?: string) {

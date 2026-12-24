@@ -3,10 +3,11 @@ import { item_diamond_nugget, item_health_nugget, item_ice_nugget, item_steel_nu
 import { item_ghost_ingot, item_ice_brick, item_ice_ingot, item_steel_ingot } from "../supplies/ingots.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { world, vec } from "@dec-development/rimeweave/runtime";
-import { mana, setScore, particle } from "../../player.mts";
-import { nearby, ahead } from "../../combat.mts";
+import { mana, setScore } from "../../player/stats.mts";
+import { particle } from "../../effects.mts";
+import { nearby, ahead } from "../../combat/melee.mts";
 import { sickles } from "../../creative.mts";
-import * as gestures from "../../gestures.mts";
+import * as gestures from "../../player/gestures.mts";
 
 // ex_items/blood_sickle.json
 export const item_blood_sickle = defineItem({

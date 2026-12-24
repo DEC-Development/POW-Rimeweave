@@ -1,75 +1,43 @@
-import {
-  item_blood_meat,
-  item_blue_gem,
-  item_bone_sword,
-  item_crystal_nucleus,
-  item_diamond_crystal_nucleus,
-  item_ender_bone,
-  item_everlasting_winter_ingot,
-  item_eye_of_nature,
-  item_flower_essence,
-  item_frozen_ball,
-  item_frozen_power_debris,
-  item_glass_ingot,
-  item_grapeshot_frozen_ball,
-  item_health_stone,
-  item_ice_ingot,
-  item_iron_stick,
-  item_lapis_magic_book,
-  item_lava_dart,
-  item_lava_ingot,
-  item_magic_powder,
-  item_magic_scroll_blue,
-  item_mysterious_key_debris,
-  item_pollution_algae,
-  item_red_gem,
-  item_soul,
-  item_soul_blaze_rod,
-  item_soul_fireball,
-  item_soul_staff,
-  item_star_debris,
-  item_the_imperial_sword,
-  item_wither_substance,
-} from "../content.mts";
+import * as content from "../content.mts";
 import { vanillaItems } from "@dec-development/rimeweave/vanilla";
 import type { LootTableDefinition } from "@dec-development/rimeweave/loot";
 import * as template from "./template.mts";
 import { defineLootTable } from "@dec-development/rimeweave/loot";
 
-export const l_tasks_000: LootTableDefinition = defineLootTable({ id: "l_tasks_000", drops: () => [vanillaItems.lava_bucket, { item: item_lava_dart, count: 32 }] });
-export const l_tasks_001: LootTableDefinition = defineLootTable({ id: "l_tasks_001", drops: () => [item_ice_ingot, item_frozen_power_debris] });
-export const l_tasks_002: LootTableDefinition = defineLootTable({ id: "l_tasks_002", drops: () => [item_soul_staff, { item: item_soul_fireball, count: 15 }] });
+export const l_tasks_000: LootTableDefinition = defineLootTable({ id: "l_tasks_000", drops: () => [vanillaItems.lava_bucket, { item: content.item_lava_dart, count: 32 }] });
+export const l_tasks_001: LootTableDefinition = defineLootTable({ id: "l_tasks_001", drops: () => [content.item_ice_ingot, content.item_frozen_power_debris] });
+export const l_tasks_002: LootTableDefinition = defineLootTable({ id: "l_tasks_002", drops: () => [content.item_soul_staff, { item: content.item_soul_fireball, count: 15 }] });
 export const l_tasks_003: LootTableDefinition = defineLootTable({
   id: "l_tasks_003",
-  drops: () => [item_blue_gem, { item: item_crystal_nucleus, count: 7 }, item_diamond_crystal_nucleus],
+  drops: () => [content.item_blue_gem, { item: content.item_crystal_nucleus, count: 7 }, content.item_diamond_crystal_nucleus],
 });
 export const l_tasks_004: LootTableDefinition = defineLootTable({
   id: "l_tasks_004",
-  drops: () => [{ weight: 53, item: vanillaItems.oak_log, count: 46 }, item_eye_of_nature],
+  drops: () => [{ weight: 53, item: vanillaItems.oak_log, count: 46 }, content.item_eye_of_nature],
 });
 export const l_tasks_005: LootTableDefinition = defineLootTable({
   id: "l_tasks_005",
   pools: () => [
-    { entries: [{ item: item_magic_powder, count: 46 }] },
+    { entries: [{ item: content.item_magic_powder, count: 46 }] },
     { rolls: 11, entries: [{ item: vanillaItems.ender_pearl, count: 7 }] },
-    { entries: [{ item: item_health_stone, count: 3 }] },
-    { entries: [{ item: item_lava_ingot, count: 2 }] },
+    { entries: [{ item: content.item_health_stone, count: 3 }] },
+    { entries: [{ item: content.item_lava_ingot, count: 2 }] },
   ],
 });
 export const l_tasks_006: LootTableDefinition = defineLootTable({
   id: "l_tasks_006",
-  drops: () => [{ item: item_iron_stick, count: 3 }, { item: item_glass_ingot, count: 5 }],
+  drops: () => [{ item: content.item_iron_stick, count: 3 }, { item: content.item_glass_ingot, count: 5 }],
 });
 export const l_tasks_007: LootTableDefinition = defineLootTable({
   id: "l_tasks_007",
   drops: () => [
-    { item: item_frozen_ball, count: 165 },
-    { item: item_grapeshot_frozen_ball, count: 31 },
-    { item: item_everlasting_winter_ingot, count: 5 },
-    item_the_imperial_sword,
+    { item: content.item_frozen_ball, count: 165 },
+    { item: content.item_grapeshot_frozen_ball, count: 31 },
+    { item: content.item_everlasting_winter_ingot, count: 5 },
+    content.item_the_imperial_sword,
   ],
 });
-export const l_tasks_008: LootTableDefinition = defineLootTable({ id: "l_tasks_008", drops: () => [item_blood_meat, item_bone_sword] });
+export const l_tasks_008: LootTableDefinition = defineLootTable({ id: "l_tasks_008", drops: () => [content.item_blood_meat, content.item_bone_sword] });
 export const l_tasks_009: LootTableDefinition = defineLootTable({
   id: "l_tasks_009",
   drops: [
@@ -82,20 +50,20 @@ export const l_tasks_009: LootTableDefinition = defineLootTable({
 });
 export const l_tasks_010: LootTableDefinition = defineLootTable({ id: "l_tasks_010", drops: [] });
 export const l_tasks_011: LootTableDefinition = defineLootTable({ id: "l_tasks_011", drops: [] });
-export const l_tasks_012: LootTableDefinition = defineLootTable({ id: "l_tasks_012", drops: () => [item_lapis_magic_book] });
-export const l_tasks_013: LootTableDefinition = defineLootTable({ id: "l_tasks_013", drops: () => [{ item: item_magic_scroll_blue, count: 3 }] });
+export const l_tasks_012: LootTableDefinition = defineLootTable({ id: "l_tasks_012", drops: () => [content.item_lapis_magic_book] });
+export const l_tasks_013: LootTableDefinition = defineLootTable({ id: "l_tasks_013", drops: () => [{ item: content.item_magic_scroll_blue, count: 3 }] });
 export const l_tasks_014: LootTableDefinition = defineLootTable({ id: "l_tasks_014", drops: [] });
 export const l_tasks_015: LootTableDefinition = defineLootTable({ id: "l_tasks_015", drops: [] });
 export const l_tasks_016: LootTableDefinition = defineLootTable({ id: "l_tasks_016", drops: [] });
 export const l_tasks_017: LootTableDefinition = defineLootTable({ id: "l_tasks_017", drops: [] });
 export const l_tasks_018: LootTableDefinition = defineLootTable({ id: "l_tasks_018", drops: [] });
 export const l_tasks_019: LootTableDefinition = defineLootTable({ id: "l_tasks_019", drops: [] });
-export const l_tasks_020: LootTableDefinition = defineLootTable({ id: "l_tasks_020", drops: () => [{ item: item_star_debris, count: [1, 3] }] });
+export const l_tasks_020: LootTableDefinition = defineLootTable({ id: "l_tasks_020", drops: () => [{ item: content.item_star_debris, count: [1, 3] }] });
 export const l_tasks_021: LootTableDefinition = defineLootTable({ id: "l_tasks_021", drops: [{ item: vanillaItems.netherite_scrap, count: [1, 2] }] });
-export const l_tasks_022: LootTableDefinition = defineLootTable({ id: "l_tasks_022", drops: () => [{ item: item_lava_ingot, count: [1, 2] }] });
+export const l_tasks_022: LootTableDefinition = defineLootTable({ id: "l_tasks_022", drops: () => [{ item: content.item_lava_ingot, count: [1, 2] }] });
 export const l_tasks_023: LootTableDefinition = defineLootTable({ id: "l_tasks_023", drops: [{ item: vanillaItems.amethyst_shard, count: [8, 20] }] });
 export const l_tasks_024: LootTableDefinition = defineLootTable({ id: "l_tasks_024", drops: [{ item: vanillaItems.iron_ingot, count: [13, 31] }] });
-export const l_tasks_025: LootTableDefinition = defineLootTable({ id: "l_tasks_025", drops: () => [{ item: item_glass_ingot, count: [2, 4] }] });
+export const l_tasks_025: LootTableDefinition = defineLootTable({ id: "l_tasks_025", drops: () => [{ item: content.item_glass_ingot, count: [2, 4] }] });
 export const l_tasks_026: LootTableDefinition = defineLootTable({ id: "l_tasks_026", drops: [{ item: vanillaItems.netherite_scrap, count: [2, 4] }] });
 export const l_tasks_027: LootTableDefinition = defineLootTable({
   id: "l_tasks_027",
@@ -106,24 +74,24 @@ export const l_tasks_027: LootTableDefinition = defineLootTable({
 });
 export const l_tasks_028: LootTableDefinition = defineLootTable({
   id: "l_tasks_028",
-  drops: () => [{ item: vanillaItems.netherite_ingot, count: [1, 2] }, { item: item_glass_ingot, count: [2, 3] }],
+  drops: () => [{ item: vanillaItems.netherite_ingot, count: [1, 2] }, { item: content.item_glass_ingot, count: [2, 3] }],
 });
 export const l_tasks_029: LootTableDefinition = defineLootTable({ id: "l_tasks_029", drops: [{ item: vanillaItems.netherite_ingot, count: [2, 4] }] });
 export const l_tasks_030: LootTableDefinition = defineLootTable({ id: "l_tasks_030", drops: [{ item: vanillaItems.iron_ingot, count: [21, 48] }] });
-export const l_tasks_031: LootTableDefinition = defineLootTable({ id: "l_tasks_031", drops: () => [item_mysterious_key_debris] });
-export const l_tasks_032: LootTableDefinition = defineLootTable({ id: "l_tasks_032", drops: () => [{ item: item_pollution_algae, count: [1, 4] }] });
-export const l_tasks_033: LootTableDefinition = defineLootTable({ id: "l_tasks_033", drops: () => [{ item: item_crystal_nucleus, count: [9, 13] }] });
-export const l_tasks_034: LootTableDefinition = defineLootTable({ id: "l_tasks_034", drops: () => [{ item: item_ender_bone, count: [1, 4] }] });
-export const l_tasks_035: LootTableDefinition = defineLootTable({ id: "l_tasks_035", drops: () => [{ item: item_eye_of_nature, count: [5, 11] }] });
-export const l_tasks_036: LootTableDefinition = defineLootTable({ id: "l_tasks_036", drops: () => [{ item: item_flower_essence, count: [1, 3] }] });
-export const l_tasks_037: LootTableDefinition = defineLootTable({ id: "l_tasks_037", drops: () => [{ item: item_magic_powder, count: 31 }] });
-export const l_tasks_038: LootTableDefinition = defineLootTable({ id: "l_tasks_038", drops: () => [{ item: item_soul_blaze_rod, count: [3, 8] }] });
-export const l_tasks_039: LootTableDefinition = defineLootTable({ id: "l_tasks_039", drops: () => [{ item: item_wither_substance, count: [3, 7] }] });
-export const l_tasks_040: LootTableDefinition = defineLootTable({ id: "l_tasks_040", drops: () => [{ item: item_soul, count: 2 }] });
-export const l_tasks_041: LootTableDefinition = defineLootTable({ id: "l_tasks_041", drops: () => [{ item: item_blood_meat, count: 2 }] });
+export const l_tasks_031: LootTableDefinition = defineLootTable({ id: "l_tasks_031", drops: () => [content.item_mysterious_key_debris] });
+export const l_tasks_032: LootTableDefinition = defineLootTable({ id: "l_tasks_032", drops: () => [{ item: content.item_pollution_algae, count: [1, 4] }] });
+export const l_tasks_033: LootTableDefinition = defineLootTable({ id: "l_tasks_033", drops: () => [{ item: content.item_crystal_nucleus, count: [9, 13] }] });
+export const l_tasks_034: LootTableDefinition = defineLootTable({ id: "l_tasks_034", drops: () => [{ item: content.item_ender_bone, count: [1, 4] }] });
+export const l_tasks_035: LootTableDefinition = defineLootTable({ id: "l_tasks_035", drops: () => [{ item: content.item_eye_of_nature, count: [5, 11] }] });
+export const l_tasks_036: LootTableDefinition = defineLootTable({ id: "l_tasks_036", drops: () => [{ item: content.item_flower_essence, count: [1, 3] }] });
+export const l_tasks_037: LootTableDefinition = defineLootTable({ id: "l_tasks_037", drops: () => [{ item: content.item_magic_powder, count: 31 }] });
+export const l_tasks_038: LootTableDefinition = defineLootTable({ id: "l_tasks_038", drops: () => [{ item: content.item_soul_blaze_rod, count: [3, 8] }] });
+export const l_tasks_039: LootTableDefinition = defineLootTable({ id: "l_tasks_039", drops: () => [{ item: content.item_wither_substance, count: [3, 7] }] });
+export const l_tasks_040: LootTableDefinition = defineLootTable({ id: "l_tasks_040", drops: () => [{ item: content.item_soul, count: 2 }] });
+export const l_tasks_041: LootTableDefinition = defineLootTable({ id: "l_tasks_041", drops: () => [{ item: content.item_blood_meat, count: 2 }] });
 export const l_tasks_042: LootTableDefinition = defineLootTable({ id: "l_tasks_042", drops: [{ item: vanillaItems.emerald, count: 3 }] });
-export const l_tasks_043: LootTableDefinition = defineLootTable({ id: "l_tasks_043", drops: () => [item_blue_gem] });
-export const l_tasks_044: LootTableDefinition = defineLootTable({ id: "l_tasks_044", drops: () => [item_red_gem] });
+export const l_tasks_043: LootTableDefinition = defineLootTable({ id: "l_tasks_043", drops: () => [content.item_blue_gem] });
+export const l_tasks_044: LootTableDefinition = defineLootTable({ id: "l_tasks_044", drops: () => [content.item_red_gem] });
 export const l_tasks_045: LootTableDefinition = defineLootTable({ id: "l_tasks_045", drops: [] });
 export const l_tasks_046: LootTableDefinition = defineLootTable({ id: "l_tasks_046", drops: [] });
 export const l_tasks_047: LootTableDefinition = defineLootTable({ id: "l_tasks_047", drops: [] });

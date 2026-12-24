@@ -1,13 +1,11 @@
-import {
-  entity_mine,
-} from "../content.mts";
+import { entity_mine } from "../content.mts";
 import {
   vec,
   type Player,
   type BlockSnapshot,
   type Vector3,
 } from "@dec-development/rimeweave/runtime";
-import { destroy } from "../terrain.mts";
+import { destroy } from "./terrain.mts";
 
 // SDK 的 onPlace 不携带放置者。仅以下带方向的方块需要玩家视角。
 export function orientBlock(block: BlockSnapshot, p?: Player) {

@@ -8,10 +8,12 @@ import {
   projectile_levitation_dirt_wall,
 } from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
-import { score, setScore, sound, place, consume } from "../../player.mts";
-import { wall } from "../../terrain.mts";
+import { score, setScore } from "../../player/stats.mts";
+import { sound } from "../../effects.mts";
+import { place, consume } from "../use.mts";
+import { wall } from "../../blocks/terrain.mts";
 import { navigation } from "../../creative.mts";
-import { rollTasks, readTask, submit } from "./quests.mts";
+import { rollTasks, readTask, submit } from "../../quests/scroll.mts";
 
 // ex_items/fire_heart.json
 export const item_fire_heart = defineItem({

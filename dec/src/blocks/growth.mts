@@ -1,6 +1,4 @@
-import {
-  block_flesh_block,
-} from "../content.mts";
+import { block_flesh_block } from "../content.mts";
 import { vec, type Dimension, type Vector3 } from "@dec-development/rimeweave/runtime";
 const sides = [
   [1, 0, 0],

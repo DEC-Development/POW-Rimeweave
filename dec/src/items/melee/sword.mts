@@ -1,32 +1,47 @@
-import { item_coral_ingot, item_ghost_ingot, item_ice_brick, item_ice_ingot, item_lava_ingot, item_pure_ingot, item_steel_ingot } from "../supplies/ingots.mts";
-import { item_emerald_nugget, item_ice_nugget, item_lapis_nugget, item_lava_nugget, item_steel_nugget } from "../supplies/nuggets.mts";
-import { item_dark_debris, item_ender_breath, item_ender_core, item_ender_powder, item_ender_stone, item_enriched_uranium, item_flower_essence, item_ghost_essence, item_high_concentration_uranium, item_star_debris, item_stream_stone, item_uranium, item_wither_substance } from "../supplies/decorations.mts";
-import { item_candy, item_gingerbread_man } from "../food/miscFood.mts";
+import {
+  item_coral_ingot,
+  item_ghost_ingot,
+  item_ice_brick,
+  item_ice_ingot,
+  item_lava_ingot,
+  item_pure_ingot,
+  item_steel_ingot,
+} from "../supplies/ingots.mts";
+import {
+  item_emerald_nugget,
+  item_ice_nugget,
+  item_lapis_nugget,
+  item_lava_nugget,
+  item_steel_nugget,
+} from "../supplies/nuggets.mts";
+import {
+  item_dark_debris,
+  item_ender_breath,
+  item_ender_core,
+  item_ender_powder,
+  item_ender_stone,
+  item_enriched_uranium,
+  item_flower_essence,
+  item_ghost_essence,
+  item_high_concentration_uranium,
+  item_star_debris,
+  item_stream_stone,
+  item_uranium,
+  item_wither_substance,
+} from "../supplies/decorations.mts";
+import { item_candy, item_gingerbread_man } from "../food/misc-food.mts";
 import { block_ash, block_scale_block } from "../../blocks/construction.mts";
 import { item_dandelion } from "../food/flower.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import {
-  entity_pumpkin_bomb,
-  entity_village_portal,
-  projectile_bamboo_yataghan,
-  projectile_growing_energy_ray,
-  projectile_hard_bubble,
-  projectile_nightmare_spore,
-  projectile_radiate_fog,
-  projectile_spots_by_sword,
-  projectile_storm_energy,
-  projectile_storm_energy_a,
-  projectile_storm_energy_b,
-  projectile_storm_energy_d,
-  projectile_wither_cloud,
-} from "../../content.mts";
+import * as content from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { world, vec, items, type Player, type Vector3 } from "@dec-development/rimeweave/runtime";
-import { mana, combo, setScore, sound, particle, wet } from "../../player.mts";
-import { nearby, ahead, bosses } from "../../combat.mts";
-import { shoot } from "../../ranged.mts";
+import { mana, combo, setScore, wet } from "../../player/stats.mts";
+import { sound, particle } from "../../effects.mts";
+import { nearby, ahead, bosses } from "../../combat/melee.mts";
+import { shoot } from "../../combat/ranged.mts";
 import { sword } from "../../creative.mts";
-import * as gestures from "../../gestures.mts";
+import * as gestures from "../../player/gestures.mts";
 
 // ex_items/amethyst_sword.json
 export const item_amethyst_sword = defineItem({
@@ -110,7 +125,7 @@ export const item_bamboo_yataghan = defineItem({
   onUse(self, player) {
     if ((self.durability?.remaining ?? 0) > 7) {
       if (player.gameMode !== "creative") self.damage(7);
-      shoot(player, projectile_bamboo_yataghan, 3, 3);
+      shoot(player, content.projectile_bamboo_yataghan, 3, 3);
     }
   },
 });
@@ -196,9 +211,9 @@ export const item_blue_of_the_sea = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.conduit.activate"]);
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_hard_bubble, 0.9, 12);
-      shoot(player, projectile_hard_bubble, 0.3, 12);
-      shoot(player, projectile_hard_bubble, 0.18, 12, 2);
+      shoot(player, content.projectile_hard_bubble, 0.9, 12);
+      shoot(player, content.projectile_hard_bubble, 0.3, 12);
+      shoot(player, content.projectile_hard_bubble, 0.18, 12, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -528,7 +543,7 @@ export const item_dust_destroyer = defineItem({
       setScore(player, "magicpoint", mana(player) - 1);
       if (mana(player) >= 1)
         for (const distance of [5, 3])
-          player.dimension.spawnEntity(projectile_wither_cloud, ahead(player, distance));
+          player.dimension.spawnEntity(content.projectile_wither_cloud, ahead(player, distance));
       player.playAnimation(gestures.staff_use);
     }
   },
@@ -792,7 +807,7 @@ export const item_growth = defineItem({
     if (mana(player) > 5) {
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 5);
-      shoot(player, projectile_growing_energy_ray, 0.42, 4.3);
+      shoot(player, content.projectile_growing_energy_ray, 0.42, 4.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -801,7 +816,7 @@ export const item_growth = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 4);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_growing_energy_ray, 0.12, 4.3);
+      shoot(player, content.projectile_growing_energy_ray, 0.12, 4.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -1089,9 +1104,9 @@ export const item_night_sword = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       player.playAnimation(gestures.brandish);
       setScore(player, "magicpoint", mana(player) - 25);
-      shoot(player, projectile_nightmare_spore, 3.2, 70, 3);
-      shoot(player, projectile_nightmare_spore, 4, 70, 7);
-      shoot(player, projectile_nightmare_spore, 4.8, 70, 5);
+      shoot(player, content.projectile_nightmare_spore, 3.2, 70, 3);
+      shoot(player, content.projectile_nightmare_spore, 4, 70, 7);
+      shoot(player, content.projectile_nightmare_spore, 4.8, 70, 5);
       if (player.gameMode !== "creative") self.damage(2);
     }
     if (mana(player) > 14 && (time <= 0.25 || time >= 0.75)) {
@@ -1099,9 +1114,9 @@ export const item_night_sword = defineItem({
       player.playAnimation(gestures.brandish);
       setScore(player, "magicpoint", mana(player) - 14);
       player.addEffect("minecraft:invisibility", { duration: 60, amplifier: 0 });
-      shoot(player, projectile_nightmare_spore, 0.4, 70, 3);
-      shoot(player, projectile_nightmare_spore, 0.8, 70, 7);
-      shoot(player, projectile_nightmare_spore, 1.2, 70, 5);
+      shoot(player, content.projectile_nightmare_spore, 0.4, 70, 3);
+      shoot(player, content.projectile_nightmare_spore, 0.8, 70, 7);
+      shoot(player, content.projectile_nightmare_spore, 1.2, 70, 5);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -1149,7 +1164,7 @@ export const item_radiate_sword = defineItem({
     if (mana(player) > 2) {
       sound(player.dimension, player.position, vanillaSounds["block.water.ambient"]);
       setScore(player, "magicpoint", mana(player) - 2);
-      shoot(player, projectile_radiate_fog, 0.4, 15);
+      shoot(player, content.projectile_radiate_fog, 0.4, 15);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -1374,12 +1389,12 @@ export const item_star_sword = defineItem({
         sound(player.dimension, player.position, vanillaSounds["block.fire.ambient"], 1.4);
         sound(player.dimension, player.position, vanillaSounds["entity.blaze.shoot"]);
         setScore(player, "magicpoint", mana(player) - 15);
-        shoot(player, projectile_spots_by_sword, 0.3, 1.7);
-        shoot(player, projectile_spots_by_sword, 0.6, 1.7);
-        shoot(player, projectile_spots_by_sword, 0.75, 1.7);
-        shoot(player, projectile_spots_by_sword, 1.35, 1.7);
-        shoot(player, projectile_spots_by_sword, 2.1, 1.7);
-        shoot(player, projectile_spots_by_sword, 3, 1.7);
+        shoot(player, content.projectile_spots_by_sword, 0.3, 1.7);
+        shoot(player, content.projectile_spots_by_sword, 0.6, 1.7);
+        shoot(player, content.projectile_spots_by_sword, 0.75, 1.7);
+        shoot(player, content.projectile_spots_by_sword, 1.35, 1.7);
+        shoot(player, content.projectile_spots_by_sword, 2.1, 1.7);
+        shoot(player, content.projectile_spots_by_sword, 3, 1.7);
         if (player.gameMode !== "creative") self.damage(1);
       }
       if (combo(player) >= 12) {
@@ -1466,10 +1481,10 @@ export const item_storm_giant_sword = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, projectile_storm_energy_a, 0.08, 0);
-      shoot(player, projectile_storm_energy_b, 0.1, 0);
-      shoot(player, projectile_storm_energy, 0.2, 0);
-      shoot(player, projectile_storm_energy_d, 0.3, 0);
+      shoot(player, content.projectile_storm_energy_a, 0.08, 0);
+      shoot(player, content.projectile_storm_energy_b, 0.1, 0);
+      shoot(player, content.projectile_storm_energy, 0.2, 0);
+      shoot(player, content.projectile_storm_energy_d, 0.3, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -1647,7 +1662,7 @@ export const item_sword_of_halloween = defineItem({
       {
         const victim = world.getEntity(target.id);
         if (victim) {
-          player.dimension.spawnEntity(entity_pumpkin_bomb, victim.position);
+          player.dimension.spawnEntity(content.entity_pumpkin_bomb, victim.position);
           particle(
             player.dimension,
             vec.add(victim.position, vec.of(0, 0.5, 0)),
@@ -1823,7 +1838,7 @@ export const item_village_guardian = defineItem({
         player.sendMessage("§a此剑之力量源于天空");
         return;
       }
-      player.dimension.spawnEntity(entity_village_portal, player.position);
+      player.dimension.spawnEntity(content.entity_village_portal, player.position);
       setScore(player, "magicpoint", mana(player) - 19);
     }
   },

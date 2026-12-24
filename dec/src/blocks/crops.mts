@@ -3,8 +3,9 @@ import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import { wildflower, fieldPlant, wildCrop, fieldCrop } from "./plants.mts";
 import { defineBlock } from "@dec-development/rimeweave/block";
 import { world, system, vec, type ScriptBlock } from "@dec-development/rimeweave/runtime";
-import { sound, particle, consume } from "../player.mts";
-import { vines } from "../blocks/growth.mts";
+import { sound, particle } from "../effects.mts";
+import { consume } from "../items/use.mts";
+import { vines } from "./growth.mts";
 import { crops } from "../creative.mts";
 import * as loot from "../loot/index.mts";
 

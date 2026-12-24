@@ -1,5 +1,5 @@
 export * from "./blocks.mts";
-export * from "./chests.mts";
+export * from "./chests/index.mts";
 export * from "./empty.mts";
 export * from "./entities.mts";
 export * from "./gameplay.mts";

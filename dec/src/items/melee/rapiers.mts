@@ -1,9 +1,9 @@
 import { item_lightning_stone } from "../supplies/decorations.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
-import { combo, setScore } from "../../player.mts";
-import { sustain, dash, nearby } from "../../combat.mts";
+import { combo, setScore } from "../../player/stats.mts";
+import { sustain, dash, nearby } from "../../combat/melee.mts";
 import { rapiers } from "../../creative.mts";
-import * as gestures from "../../gestures.mts";
+import * as gestures from "../../player/gestures.mts";
 
 // ex_items/dead_wood_rapier.json
 export const item_dead_wood_rapier = defineItem({

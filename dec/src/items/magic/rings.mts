@@ -6,8 +6,8 @@ import {
 import { defineItem } from "@dec-development/rimeweave/item";
 import { rings } from "../../creative.mts";
 import type { Player } from "@dec-development/rimeweave/runtime";
-import { shoot } from "../../ranged.mts";
-import { particle } from "../../player.mts";
+import { shoot } from "../../combat/ranged.mts";
+import { particle } from "../../effects.mts";
 
 // 四种戒指共享副手触发冷却，切换戒指不能绕过等待时间。
 const cooldowns = new Map<string, number>();

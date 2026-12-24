@@ -1,12 +1,10 @@
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import { brewingItems } from "../brewing-ids.mts";
-import {
-  block_christmas_gift_block,
-  block_small_stone_block_entity,
-} from "../../content.mts";
+import { block_christmas_gift_block, block_small_stone_block_entity } from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
-import { sound, place, consume } from "../../player.mts";
-import { readPage } from "../../rewards.mts";
+import { sound } from "../../effects.mts";
+import { place, consume } from "../use.mts";
+import { readPage } from "../../quests/story.mts";
 import { decorations } from "../../creative.mts";
 import * as loot from "../../loot/index.mts";
 

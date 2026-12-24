@@ -2,14 +2,12 @@ import { item_dandelion } from "../food/flower.mts";
 import { item_flower_essence } from "../supplies/decorations.mts";
 import { item_pure_ingot } from "../supplies/ingots.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import {
-  projectile_angel_purification_blade,
-} from "../../content.mts";
+import { projectile_angel_purification_blade } from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
-import { sound } from "../../player.mts";
-import { shoot } from "../../ranged.mts";
+import { sound } from "../../effects.mts";
+import { shoot } from "../../combat/ranged.mts";
 import { spears } from "../../creative.mts";
-import * as gestures from "../../gestures.mts";
+import * as gestures from "../../player/gestures.mts";
 
 // ex_items/angel_purification.json
 export const item_angel_purification = defineItem({
