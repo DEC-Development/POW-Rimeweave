@@ -1,4 +1,4 @@
-// 此文件由 tools/import.mjs 从 Dec 生成。修改转换规则后重新生成。
+// 从 DecIsland 导入，现直接维护声明。
 import { defineEntity } from "@dec-development/rimeweave/entity";
 import * as loot from "../loot.mts";
 import * as nuke from "../../nuke.mts";

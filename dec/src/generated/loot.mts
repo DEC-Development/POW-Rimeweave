@@ -1,4 +1,4 @@
-// 此文件由 tools/import.mjs 从 Dec 生成。修改转换规则后重新生成。
+// 从 DecIsland 导入，现直接维护声明。
 import { defineLootTable } from "@dec-development/rimeweave/loot";
 
 // loot_tables/blocks/amethyst_lantern.json

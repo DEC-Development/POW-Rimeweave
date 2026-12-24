@@ -81,7 +81,7 @@ defineBlock({
       bedrockDrop: "block",
     },
   ],
-  // 只有解锁状态掉落内容物，Java 的状态条件见 tools/block-loot.mjs。
+  // 只有解锁状态掉落内容物。
   dropsSelf: false,
   loot: loot.l_blocks_cave_crate,
   onInteract(block, player) {
@@ -133,7 +133,7 @@ defineBlock({
       bedrockDrop: "block",
     },
   ],
-  // 只有解锁状态掉落内容物，Java 的状态条件见 tools/block-loot.mjs。
+  // 只有解锁状态掉落内容物。
   dropsSelf: false,
   loot: loot.l_blocks_crate,
   onInteract(block, player) {
@@ -460,7 +460,7 @@ defineBlock({
       },
     },
   ],
-  // 只有解锁状态掉落内容物，Java 的状态条件见 tools/block-loot.mjs。
+  // 只有解锁状态掉落内容物。
   dropsSelf: false,
   loot: loot.l_blocks_frozen_crate,
   onInteract(block, player) {
