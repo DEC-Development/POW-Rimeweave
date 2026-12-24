@@ -5,7 +5,7 @@ import {
   loadItemGeometry,
   javaArmorMesh,
   javaItemElements,
-} from "../../lib/compiler/models/item-geometry.mts";
+} from "../../framework/lib/compiler/models/item-geometry.mts";
 
 // 原包的衣服和面具复用全身模型。每个 Java 装备槽只渲染相应的骨骼及其子树。
 const anchors = {

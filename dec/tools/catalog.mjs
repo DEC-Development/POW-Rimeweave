@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { readFileSync, existsSync } from "node:fs";
 import { definitions, root, bp, rp, read, json, files, write } from "./source.mjs";
-import { modelGeometries } from "../../lib/compiler/models/geometry-format.mts";
+import { modelGeometries } from "../../framework/lib/compiler/models/geometry-format.mts";
 
 export const items = definitions(bp, "ex_items", "item");
 export const blocks = definitions(bp, "ex_blocks", "block");

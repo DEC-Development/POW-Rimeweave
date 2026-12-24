@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { join } from "node:path";
 import { build } from "esbuild";
-import { config } from "../../lib/project/config.mts";
-import { discoverDeclarations } from "../../lib/compiler/declarations.mts";
-import { validateContent } from "../../lib/compiler/content.mts";
-import { maxDurability } from "../../lib/compiler/tools/tool-profile.mts";
-import { loadEntities } from "../../lib/compiler/entities/registry.mts";
-import { validateLootTables } from "../../lib/compiler/loot/validate.mts";
+import { config } from "../../framework/lib/project/config.mts";
+import { discoverDeclarations } from "../../framework/lib/compiler/declarations.mts";
+import { validateContent } from "../../framework/lib/compiler/content.mts";
+import { maxDurability } from "../../framework/lib/compiler/tools/tool-profile.mts";
+import { loadEntities } from "../../framework/lib/compiler/entities/registry.mts";
+import { validateLootTables } from "../../framework/lib/compiler/loot/validate.mts";
 import { bp, root, write, read, json } from "./source.mjs";
 import { items, blocks, custom, missiles, ticks, variants, label } from "./catalog.mjs";
 import { choose, recoveryDelay } from "../src/logic.mts";
@@ -162,7 +162,7 @@ const bundle = await build({
         b.onLoad({ filter: /.*/, namespace: "test" }, () => ({
           resolveDir: root,
           contents:
-            'export {vec} from "../sdk/game.mts"; export const world={data:new Map(),sendMessage(){},getDimension(){return this.dimension},getPlayers:()=>[],spawnParticle(){},getPlayer(){},getEntity(){}},items={damageHeld(p,n){p.wear+=n}},registry={items:new Map(),blocks:new Map(),shots:new Map()},defineProjectile=x=>registry.shots.set(x.id,x),defineItem=x=>registry.items.set(x.id,x),defineBlock=x=>registry.blocks.set("dec:"+x.id,x),system={};',
+            'export {vec} from "../framework/sdk/game.mts"; export const world={data:new Map(),sendMessage(){},getDimension(){return this.dimension},getPlayers:()=>[],spawnParticle(){},getPlayer(){},getEntity(){}},items={damageHeld(p,n){p.wear+=n}},registry={items:new Map(),blocks:new Map(),shots:new Map()},defineProjectile=x=>registry.shots.set(x.id,x),defineItem=x=>registry.items.set(x.id,x),defineBlock=x=>registry.blocks.set("dec:"+x.id,x),system={};',
         }));
       },
     },

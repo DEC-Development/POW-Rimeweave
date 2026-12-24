@@ -1,9 +1,9 @@
 // 只读原包，比较框架配方生成结果；此脚本不参与正常构建。
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
-import { builtinBackends } from "../../lib/build/backends.mts";
-import { discoverDeclarations } from "../../lib/compiler/declarations.mts";
-import { config } from "../../lib/project/config.mts";
+import { builtinBackends } from "../../framework/lib/build/backends.mts";
+import { discoverDeclarations } from "../../framework/lib/compiler/declarations.mts";
+import { config } from "../../framework/lib/project/config.mts";
 import { bp, definitions, root } from "./source.mjs";
 
 const project = config(root, "bedrock");

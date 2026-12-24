@@ -14,9 +14,9 @@ const temporaryRoot = join(root, ".rimeweave", "tmp");
 mkdirSync(temporaryRoot, { recursive: true });
 const temp = mkdtempSync(join(temporaryRoot, "dec-independent-"));
 try {
-  const result = spawnSync(process.execPath, ["dec/tools/build.mjs", "--offline", target, ...process.argv.slice(3)], {
+  const result = spawnSync(process.execPath, ["framework/lib/cli.mts", "build", "--project", "dec", target, ...process.argv.slice(3)], {
     cwd: resolve(root, ".."),
-    env: { ...process.env, DEC_SOURCE: join(temp, "unavailable") },
+    env: { ...process.env, RIMEWEAVE_OFFLINE: "1", DEC_SOURCE: join(temp, "unavailable") },
     encoding: "utf8",
   });
   if (result.stdout) process.stdout.write(result.stdout);

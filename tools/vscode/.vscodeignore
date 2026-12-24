@@ -1,5 +1,0 @@
-*.mts
-*.vsix
-dist/*.tgz
-ts-preview-plugin/**
-package-lock.json

@@ -1,9 +1,9 @@
 // 只读原包并比较框架输出，用于识别可逐个切换的实体；正常构建不得依赖此脚本。
 import { isDeepStrictEqual } from "node:util";
 import { join } from "node:path";
-import { builtinBackends } from "../../lib/build/backends.mts";
-import { discoverDeclarations } from "../../lib/compiler/declarations.mts";
-import { config } from "../../lib/project/config.mts";
+import { builtinBackends } from "../../framework/lib/build/backends.mts";
+import { discoverDeclarations } from "../../framework/lib/compiler/declarations.mts";
+import { config } from "../../framework/lib/project/config.mts";
 import { custom } from "./catalog.mjs";
 import { root } from "./source.mjs";
 

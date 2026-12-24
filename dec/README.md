@@ -1,10 +1,10 @@
 # DecIsland 1.10.1 迁移工程
 
-本工程基于 Rimeweave 提交 `b5ec048916f12d192b0df965925d7654b4f08145`。本仓库的 `sdk/` 和 `lib/` 同时包含迁移需要的框架改动。正常构建不需要原附加包。请在仓库根目录执行以下命令。
+框架由仓库根目录的 `framework/` 子模块提供。请按[根目录说明](../README.md)安装和构建。下文原六端核查结果及安装包信息均为旧工具链的历史记录，当前框架构建尚未通过。
 
-**当前交付可用于测试。** 已做六端构建、静态数值核对、离线场景模拟、解包审计和 Fabric 数据加载验证。尚未在六个游戏环境中加载存档。计数反映注册覆盖范围，完整行为等价仍待验证。
+**历史交付记录。** 已做六端构建、静态数值核对、离线场景模拟、解包审计和 Fabric 数据加载验证。尚未在六个游戏环境中加载存档。计数反映注册覆盖范围，完整行为等价仍待验证。
 
-**六端已通过独立构建。** 运行 `node dec/tools/check-independent.mjs bedrock --minecraft 1.26.70` 可使用不存在的原目录重新构建。原始附加包仅供历史导入和对照测试使用。
+**旧版六端曾通过独立构建。** 运行 `node dec/tools/check-independent.mjs bedrock --minecraft 1.26.70` 可使用不存在的原目录重新构建。原始附加包仅供历史导入和对照测试使用。
 
 基岩的 651 个物品和 164 个方块由框架声明生成。[原生声明](./src/bedrock) 和 [资源生成器](./tools/native-content.mjs) 补充引擎组件、刷怪、动画、配方、掉落表和世界命令。其中一部分是从原数据转换整理的声明。模型、纹理和结构使用项目内的资产。详见[工作记录](./docs/migration/IN_PROGRESS.md)。
 
@@ -29,17 +29,16 @@
 使用 Node.js 22.18 或更高版本。Java 目标还需 JDK 21、curl 和对应的 Gradle 依赖。以下命令在仓库根目录执行。
 
 ```powershell
+git submodule update --init --remote -- framework
 npm ci
 node --test --test-concurrency=1 dec/tools/independent-assets.test.mjs dec/tools/native-content.test.mjs
 node node_modules/typescript/bin/tsc -p dec --pretty false
-node dec/tools/build.mjs bedrock --minecraft 1.26.70
+npm run build -- bedrock --minecraft 1.26.70
 ```
 
-本机已缓存依赖，低内存时可用 `powershell -NoProfile -File dec/tools/low-memory.ps1 bedrock 1.26.70` 串行构建并监控资源。六个平台参数为 bedrock、levilamina、netease、fabric、neoforge、forge。Forge 使用本机已映射的 52.1.22 开发包时由 tools/forge-cached.gradle 配置编译依赖。
 
 只有与旧版逐项对照时才需要设置 DEC_SOURCE 并运行 `node --test dec/tools/test.mjs` 和 `node dec/tools/audit.mjs`。对照工具需要 Python 3。历史导入器会改写生成文件，正常开发无须执行。
 
-可用 `node dec/tools/build.mjs fabric` 单独编译。当前机器已经缓存依赖，可运行 `node dec/tools/build.mjs --offline`。脚本在子进程中读取 JAVA_HOME、JAVA8_HOME、JAVA25_HOME，自动识别项目缓存中的 JDK 8 和 VS Code Java 扩展内的 JRE 25。本机通过 `dec/.rimeweave/neo-classpath.txt` 指向本地 NeoForge 编译依赖。该文件包含本机绝对路径，在其他机器上可使用框架的在线构建途径。
 
 ### 核查结果
 
@@ -93,7 +92,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File dec/tools/check-fabric.ps1
 - 掠夺者之王和掠食者的随机攻击阶段保留原包权重和计时。前者接入阶段召唤，后者在飞行俯冲阶段按动画时点召唤蝙蝠。树叶傀儡补入出生保护、近战和咆哮阶段，咆哮的范围、伤害、击退和怪物豁免按原包提取。Java 物理与动画的细节仍需实机核对。
 - [Boss 结界](./src/boss-barrier.mts) 使用框架实体加载、死亡和玩家事件，管理参战者边界、旁观者模式、阶段接替和玩家死亡。离开边界两秒后返回，结界结束时恢复旁观者原游戏模式。实体丢失两秒后清理结界，玩家下次上线也会清理残留状态。该实现尚未包含原包的结界爆炸保护、音乐和雾效，且需要多人和区块卸载实机验证。网易版尚未接入该共享代码。
 - [核弹](./src/nuke.mts) 由实体定义的加载回调启动，坐标来自原包的 [数据表](./src/generated/nuke.json)。加载 260 游戏刻后开始清除，作业在实体爆炸后继续。每刻最多处理 128 个坐标，因而完成耗时与原脚本不同。未加载区块和超出世界高度的位置沿用忽略错误的处理。网易版在 Python 回调中使用相同坐标和时序，尚需确认目标旧版客户端的实体事件和方块接口，网易版粒子表现未还原。
-- [平台适配](./tools/platforms.mjs) 负责打包。国际基岩版及 LeviLamina 使用框架编译的脚本与创造栏，保留原生模型和基础组件。网易不能执行共享 TypeScript，修改技能后需要同步维护 [Python 回调](./src/netease/skills.py)。打包时不再附带原物品函数和故事函数。世界与实体仍需的命令由 src/bedrock/commands.mjs 输出。
+- 旧版平台适配 负责打包。国际基岩版及 LeviLamina 使用框架编译的脚本与创造栏，保留原生模型和基础组件。网易不能执行共享 TypeScript，修改技能后需要同步维护 [Python 回调](./src/netease/skills.py)。打包时不再附带原物品函数和故事函数。世界与实体仍需的命令由 src/bedrock/commands.mjs 输出。
 - [方块掉落](./tools/block-loot.mjs) 为 Java 编写三种板条箱和十种作物的状态条件。鱼腥草第二阶段继承原包的经验花掉落表，第三阶段才掉鱼腥草。[掉落转换](./tools/java-loot.mjs) 补入药水、抢夺、预损耗、附魔与藏宝图等原生扩展，另转换 53 个嵌套掉落池及 14 个装备等级池。等级池的起始范围和加级概率换算为整数权重，包含越界的空结果。Java 暂用默认概率处理嵌套池中的难度条件，随机装备附魔等级按原版规则近似。五个引用原版实体掉落的生物在 Java 端使用对应原版表。普通、喷溅和滞留衰变药水使用凋零 II（基础时长 40 秒），实际持续时间由 Java 的投掷与药水云规则调整。
 - [测试](./tools/test.mjs) 对照原包基础值并在模拟宿主中直接执行分类定义的回调。[解包审计](./tools/audit.mjs) 检查入口、资源、创造栏、配方、原生文件和 Python 语法。存在本地 Loom 客户端缓存时还会核对 Java 原版物品 ID。也可以设置 DEC_CLIENT_JAR 指定 1.21.1 客户端 JAR。
 
@@ -104,7 +103,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File dec/tools/check-fabric.ps1
 - [structures.py](./tools/structures.py) 按小端坐标顺序读入基岩模板，写出 Java 1.21.1 大端压缩 NBT。179 个模板含 9 个纯实体模板，共 1,647,184 个方块记录、383 个拼图连接、757 处掉落表引用和 199 个刷怪笼。其中 193 个刷怪笼具有明确实体 ID。永冬城塔底的 tower_buttom 在目标池没有同名端口，Java 转换时改接主塔实际的 tower。
 - [worldgen.mjs](./tools/worldgen.mjs) 转换 35 套拼图、54 个原始模板池和 8 个处理器列表。67 条地物规则中，59 条生成矿脉或单方块类地物，8 条建筑类规则各自使用零深度拼图。产物最终含 43 个结构、43 个结构集、62 个模板池、59 个配置地物和 59 个放置地物。
 - [biomes.mjs](./tools/biomes.mjs) 对群系标签的交集、并集和否定逐层求值。[spawns.mjs](./tools/spawns.mjs) 从 53 份规则中拆出 69 组模组生物生成条件，覆盖 63 种实体。保留末影人等原版候选项所占的权重，由 Java 原版负责这些生物自身的自然生成。
-- [平台适配](./tools/platforms.mjs) 将数据放入三个 Java 包。Fabric 通过 BiomeModifications 注册，Forge 和 NeoForge 使用各自的 biome_modifier。网易 1.19.50 使用首节模板的加权地物，保留群系和平均区块频率，无法在该端完成新版拼图拼接。
+- 旧版平台适配 将数据放入三个 Java 包。Fabric 通过 BiomeModifications 注册，Forge 和 NeoForge 使用各自的 biome_modifier。网易 1.19.50 使用首节模板的加权地物，保留群系和平均区块频率，无法在该端完成新版拼图拼接。
 
 ## 数据范围和已知差异
 

@@ -1,9 +1,0 @@
-{
-  "$schema": "../rules/rimeweave.schema.json",
-  "id": "custom_entity",
-  "name": "自定义霜灵与状态机",
-  "version": "1.0.0",
-  "mode": "runtime",
-  "entry": "src/main.mts",
-  "targets": ["fabric", "neoforge", "bedrock", "forge", "levilamina"]
-}

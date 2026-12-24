@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { strFromU8, unzipSync } from "fflate";
-import { builtinBackends } from "../../lib/build/backends.mts";
-import { discoverDeclarations } from "../../lib/compiler/declarations.mts";
-import { config } from "../../lib/project/config.mts";
+import { builtinBackends } from "../../framework/lib/build/backends.mts";
+import { discoverDeclarations } from "../../framework/lib/compiler/declarations.mts";
+import { config } from "../../framework/lib/project/config.mts";
 import { root } from "./source.mjs";
 import { frameworkBlocks } from "./framework-blocks.mjs";
 

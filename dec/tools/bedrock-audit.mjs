@@ -1,0 +1,148 @@
+// 对照旧版物品及方块的预期组件。
+const ticks = seconds => Math.round(20 * seconds);
+
+// 已核对的简单材料、弹药和副手饰品，由各分类中的 defineItem 生成。
+// 此清单独立于原包；带使用行为或特殊原生组件的物品继续逐项迁移。
+export const frameworkItems = new Set([
+  "bat_wing", "blue_gem_debris", "complete_bat_wing", "coral_ingot", "dark_debris",
+  "diamond_nugget", "emerald_nugget", "empty_totem", "ender_bone", "ender_breath",
+  "ender_core", "ender_powder", "ender_stone", "ender_substance", "enriched_uranium",
+  "everlasting_winter_ingot", "eye_of_nature", "flower_essence", "frozen_power_debris",
+  "ghost_essence", "ghost_ingot", "glass_ingot", "gold_yuanbao", "health_nugget",
+  "health_stone", "hemp_rope", "high_concentration_uranium", "ice_brick", "ice_heart",
+  "ice_ingot", "ice_nugget", "ice_rod", "lapis_nugget", "lava_essence", "lava_ingot",
+  "lava_nugget", "lightning_stone", "magic_powder", "mysterious_key_debris", "pure_ingot",
+  "rough_steel", "shell", "sliver_yuanbao", "soul", "spiral_shell", "steel_ingot",
+  "steel_nugget", "straw_rope", "stream_stone", "sun_stone", "uranium", "waste",
+  "wine_glass", "wither_substance", "ash_key", "book_of_deep", "challenge_of_ash",
+  "dark_pearl", "entity_soul", "iron_key", "magic_article", "soul_key",
+  "alchemic_stone", "archer_bullet_bag", "archer_stones_bag", "blood_bullet_bag",
+  "bomber_bullet", "bullet_bag", "dust_ring", "ender_ring", "exploding_pellets",
+  "fire_heart", "fire_ring", "herb_bag", "hunter_bullet_bag", "lava_bullet_bag",
+  "magic_surge_core", "natural_ring", "pirate_bullet_bag", "shadow_feather",
+  "stones_bag", "tear_from_dream", "time_compass",
+  "diamond_ring", "emerald_ring", "gold_ring", "heart_ring", "firefly_bottle",
+  "autumn_leaves", "ash_pufferfish", "cob", "star_debris", "hook_rope", "ice_hook_rope",
+  "levitation_dirt_wall", "coal_nugget", "soul_blaze_rod",
+  "diamond_apple", "uranium_apple", "haste_potion", "resistance_potion", "nautilus_alive",
+  "sea_urchin", "energy_totem", "fire_totem", "gingerbread_totem", "ocean_totem",
+  "old_book", "pulse_stone", "radiate_crystal", "magic_scroll_blue", "paraffin_bucket",
+  "hunter_book", "bat_bait", "dark_stone", "frozen_power", "magic_chest_debris",
+  "mysterious_key", "nature_essence",
+  "final_crystal_nucleus", "infinite_crystal_nucleus_1", "infinite_crystal_nucleus_2",
+  "infinite_crystal_nucleus_3", "ender_egg", "heart_egg", "spurt_egg", "lapis_magic_book",
+  "diamond_staff", "frozen_staff", "grapeshot_frozen_ball", "poison_bag", "christmas_sock",
+  "magic_mask_bag", "red_bag", "experience_book", "experience_book_empty",
+  "experience_book_pro_empty", "guide_book",
+  "scarecrow", "shadow_crystal", "simple_car", "simple_glider",
+  "diamond_apple_enchanted", "emerald_apple_enchanted", "iron_apple_enchanted", "redstone_apple_enchanted",
+  "steel_boots", "piglin_chestplate", "steel_chestplate", "knight_helmet", "steel_helmet",
+  "piglin_leggings", "steel_leggings",
+]);
+
+// 这些食物的营养、饱和度、使用时长与移动速度均由物品声明给出；
+// 食用效果仍由各物品的 onConsume 回调结算。
+export const frameworkFoods = new Set([
+  "cooked_brain", "crab_leg_cooked", "fried_egg", "fried_melon_seed", "perch_cooked",
+  "tropical_fish_cooked", "emerald_apple", "iron_apple", "redstone_apple", "a_bowl_of_rice",
+  "apple_juice", "apple_pie", "brain_rice", "candy", "chocolate_cookie", "chocolates",
+  "coffee_of_lileyi", "gingerbread_man", "ice_cream", "leek_cooked", "potato_rice",
+  "pumpkin_candy", "rice", "rice_wine", "tofu", "a_piece_of_salmon", "blood_worm",
+  "blue_jellyfish", "crab_leg", "diamond_fish", "emerald_fish", "frozen_fish", "gold_fish",
+  "intestine", "iron_fish", "lamprey", "moon_jellyfish", "muddy_fish", "perch",
+  "pink_jellyfish", "poison_fish", "sardine", "skeleton_fish", "snailfish", "tropical_fish",
+  "yellow_jellyfish", "zombie_brain", "zombie_fish", "poison_gland", "pollution_algae",
+  "bizarre_chilli", "bracken", "corn", "fritillary", "houttuynia", "lapis_apple", "leek",
+  "melon_piece", "mooli", "pine_cone", "magic_ice_cream", "coal_fish", "ender_fish",
+]);
+// 使用声明中的附魔槽、冷却、材料比例和 onUse 实现法杖与远程武器。
+export const frameworkMagic = new Set([
+  "flare_magic_book", "snowball_magic_book", "wave_magic_book", "wooden_enchant_book",
+  "amethyst_ray_staff", "bat_staff", "blaze_staff", "blizzard_staff", "chaos_staff",
+  "chicken_staff", "deep_staff", "dust_staff", "emerald_staff", "energy_ray_staff",
+  "everlasting_winter_staff", "frozen_ray_staff", "ghost_summoner", "giant_ivy", "god_of_sun",
+  "golden_staff", "iron_staff", "jellyfish_staff", "lapis_staff", "natural_spear", "nightmare",
+  "radiate_spreader", "soul_staff", "spider_staff", "storm_staff", "thunder_staff", "wooden_staff",
+  "bomber", "catapult", "echo_of_deep", "everlasting_winter_flintlock", "flintlock", "flintlock_pro",
+  "ghost_flintlock", "lava_flintlock", "short_flintlock", "star_flintlock", "storm_flintlock",
+]);
+// 面具除了弗兰克面具都没有额外原生标签；玻璃缸的组件也已逐项对齐。
+// 根据物品声明中的分类选择，不读取原包来决定构建内容。
+export const frameworkWearables = (declarations) => declarations.items
+  .filter((item) => (item.creative?.id === "masks" && item.id !== "frank_mask") || item.id === "glass_tank")
+  .map((item) => item.id);
+
+// 基岩版原生支持附加包的 AI、动画、结构和生成规则。用原始定义替换有损的通用表示。
+// 同一个标识符只保留一个文件，避免同名资源顺序不同而加载错误。
+export function nativeItem(x, generated) {
+  const doc = structuredClone(x.doc);
+  const item = doc["minecraft:item"],
+    c = item.components;
+  delete item.events;
+  delete c.category;
+  delete c.trade_reference;
+  // 竹长剑只使用投掷动画，由物品方法校验剩余耐久并发射，避免空的原生射弹。
+  if (c["minecraft:throwable"] && !c["minecraft:projectile"]) delete c["minecraft:throwable"];
+  if (c["minecraft:food"]) {
+    delete c["minecraft:food"].on_consume;
+    delete c["minecraft:food"].using_converts_to;
+  }
+  if (c["minecraft:digger"]) delete c["minecraft:digger"].on_dig;
+  if (c["minecraft:on_use"])
+    c["minecraft:use_modifiers"] ??= { use_duration: 10, movement_modifier: 0.7 };
+  for (const k of ["on_use", "weapon", "chargeable"]) delete c["minecraft:" + k];
+  if (generated["minecraft:use_animation"] && !c["minecraft:use_animation"])
+    c["minecraft:use_animation"] = generated["minecraft:use_animation"];
+  const components = generated["minecraft:custom_components"];
+  if (components) c["minecraft:custom_components"] = components;
+  if (generated["minecraft:food"]?.using_converts_to)
+    c["minecraft:food"].using_converts_to = generated["minecraft:food"].using_converts_to;
+  // 放置在此端由原生组件处理，避免脚本和原生同时放置。
+  if (c["minecraft:block_placer"] || c["minecraft:entity_placer"])
+    delete c["minecraft:custom_components"];
+  return doc;
+}
+
+export function nativeBlock(x, generated) {
+  const doc = structuredClone(x.doc);
+  const block = doc["minecraft:block"],
+    base = block.components;
+  delete block.events;
+
+  for (const part of [block, ...(block.permutations ?? [])]) {
+    const c = part.components;
+
+    for (const name of [
+      "on_interact",
+      "on_step_on",
+      "on_player_placing",
+      "on_player_destroyed",
+      "random_ticking",
+      "ticking",
+    ]) {
+      const key = "minecraft:" + name;
+      if (!c[key]) continue;
+      if (name === "ticking")
+        c["minecraft:tick"] = {
+          interval_range: c[key].range.map(ticks),
+          looping: c[key].looping ?? true,
+        };
+
+      delete c[key];
+    }
+    delete c["minecraft:breathability"];
+    if (c["minecraft:unit_cube"]) {
+      delete c["minecraft:unit_cube"];
+      c["minecraft:geometry"] ??= "minecraft:geometry.full_block";
+    }
+    if (c["minecraft:light_emission"] === 0.3) c["minecraft:light_emission"] = 5;
+    for (const tag of c["minecraft:tags"]?.tags ?? []) c["tag:" + tag] = {};
+    delete c["minecraft:tags"];
+  }
+  if (generated["minecraft:random_ticking"]) base["minecraft:random_ticking"] = {};
+  if (generated["minecraft:custom_components"])
+    base["minecraft:custom_components"] = generated["minecraft:custom_components"];
+  for (const [key, value] of Object.entries(generated))
+    if (key.startsWith("dec:rw_")) base[key] = value;
+  return doc;
+}
