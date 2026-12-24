@@ -58,7 +58,7 @@ npm run build -- bedrock --minecraft 1.26.70
 
 | 要修改的内容 | 入口 |
 |---|---|
-| 生物与 Boss | [实体分类](./src/entities/index.mts)、[生命周期](./src/entities/lifecycle.mts)、[技能](./src/entities/skills.mts)、[召唤](./src/entities/summons.mts) |
+| 生物与 Boss | [实体分类](./src/entities/index.mts)、[共用 AI 行为](./src/entities/behaviors.mts)、[生命周期](./src/entities/lifecycle.mts)、[技能](./src/entities/skills.mts)、[召唤](./src/entities/summons.mts) |
 | 夜间事件 | [事件选择和调度](./src/events/night.mts)、[波次与装备](./src/events/night-waves.mts) |
 | 武器与战斗 | [近战](./src/combat/melee.mts)、[射击](./src/combat/ranged.mts)、[命中](./src/combat/impacts.mts) |
 | 任务与剧情 | [任务及奖励引用](./src/quests/orders.mts)、[卷轴提交](./src/quests/scroll.mts)、[故事](./src/quests/story.mts) |
