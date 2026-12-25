@@ -1,12 +1,13 @@
-import { golemPursuit, meleeHunter } from "../behaviors.mts";
+import * as riders from "../riders.mts";
 import {
   projectile_ender_snake_ball,
   projectile_flame_ball,
   projectile_sun_energy,
-} from "../../content.mts";
-import * as skills from "../skills.mts";
+} from "../projectiles.mts";
+import * as entities from "../../loot/entities.mts";
+import { golemPursuit, meleeHunter } from "../behaviors.mts";
+import * as summons from "../summons.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
-import * as loot from "../../loot/index.mts";
 import * as lifecycle from "../lifecycle.mts";
 
 export const entity_ash_blaze = defineEntity({
@@ -59,7 +60,7 @@ export const entity_ash_blaze = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_ash_blaze,
+  loot: entities.l_entities_ash_blaze,
 });
 
 export const entity_ash_bomb = defineEntity({
@@ -72,7 +73,7 @@ export const entity_ash_bomb = defineEntity({
   spawnable: false,
   navigation: "walk",
   appearance: { model: "geometry" },
-  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
+  on: { load: summons.load, tick: summons.ashBomb, unload: summons.unload },
   client: { geometry: "geometry.half_block", texture: "textures/entity/ash_bomb" },
   behaviors: [
     ai.retaliate(1),
@@ -198,7 +199,7 @@ export const entity_end_stone_golem = defineEntity({
     fire: 1,
   },
   behaviors: [...golemPursuit],
-  loot: loot.l_entities_end_stone_golem,
+  loot: entities.l_entities_end_stone_golem,
 });
 
 export const entity_ender_snail = defineEntity({
@@ -291,7 +292,7 @@ export const entity_ender_snake = defineEntity({
     ai.randomLook(7),
     ai.lookAtPlayer(8, { distance: 8 }),
   ],
-  loot: loot.l_entities_ender_snake,
+  loot: entities.l_entities_ender_snake,
 });
 
 export const entity_ender_witch = defineEntity({
@@ -305,7 +306,7 @@ export const entity_ender_witch = defineEntity({
   navigation: "walk",
   appearance: { model: "layer", layer: "WITCH", texture: "dec:textures/entity/ender_witch.png" },
   experience: [78, 78],
-  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
+  on: { load: summons.load, tick: summons.enderWitch, unload: summons.unload },
   behaviors: [
     ai.retaliate(1),
     ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: true }),
@@ -358,7 +359,7 @@ export const entity_lava_lizard = defineEntity({
     ai.lookAtPlayer(9, { distance: 6, probability: 0.02 }),
     ai.randomLook(10),
   ],
-  loot: loot.l_entities_lava_lizard,
+  loot: entities.l_entities_lava_lizard,
 });
 
 export const entity_nether_creeper = defineEntity({
@@ -416,7 +417,7 @@ export const entity_nether_creeper = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_nether_creeper,
+  loot: entities.l_entities_nether_creeper,
 });
 
 export const entity_nether_phantom = defineEntity({
@@ -461,7 +462,7 @@ export const entity_nether_phantom = defineEntity({
   },
   spawnRanges: { health: [18, 25] },
   behaviors: [ai.nearestTarget(1, { targets: ["player"], mustSee: false })],
-  loot: loot.l_entities_nether_phantom,
+  loot: entities.l_entities_nether_phantom,
 });
 
 export const entity_nether_skeleton = defineEntity({
@@ -500,7 +501,7 @@ export const entity_nether_skeleton = defineEntity({
   experience: [5, 5],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_nether_skeleton_gear,
+    table: entities.l_entities_nether_skeleton_gear,
     drops: {
       mainhand: 0.05,
       head: 0.0005,
@@ -533,29 +534,12 @@ export const entity_nether_skeleton = defineEntity({
     fire: 1,
   },
   rideable: {
-    passengers: [
-      "minecraft:skeleton",
-      "dec:lurk_skeleton",
-      "dec:mummy_skeleton",
-      "dec:mystical_skeleton",
-      "dec:nether_skeleton",
-      "dec:nether_skeleton_wizard",
-      "dec:radiate_skeleton",
-      "dec:shadow_skeleton",
-      "dec:shadow_skeleton_puppet",
-      "dec:skeleton_assassin",
-      "dec:skeleton_knight",
-      "dec:skeleton_knight_commander",
-      "dec:skeleton_warrior",
-      "dec:skeleton_wizard",
-      "dec:soul_skeleton",
-      "dec:warped_skeleton",
-    ],
+    passengers: riders.skeleton,
     seat: [0, 1.1, -0.35],
     control: false,
   },
   behaviors: [...meleeHunter],
-  loot: loot.l_entities_nether_skeleton,
+  loot: entities.l_entities_nether_skeleton,
 });
 
 export const entity_nether_skeleton_wizard = defineEntity({
@@ -575,7 +559,7 @@ export const entity_nether_skeleton_wizard = defineEntity({
   experience: [5, 5],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_nether_skeleton_wizard_gear,
+    table: entities.l_entities_nether_skeleton_wizard_gear,
     drops: {
       mainhand: 0.05,
       head: 0.0005,
@@ -618,7 +602,7 @@ export const entity_nether_skeleton_wizard = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_nether_skeleton_wizard,
+  loot: entities.l_entities_nether_skeleton_wizard,
 });
 
 export const entity_warped_skeleton = defineEntity({
@@ -639,7 +623,7 @@ export const entity_warped_skeleton = defineEntity({
   experience: [5, 5],
   equipmentExperience: [1, 6],
   equipment: {
-    table: loot.l_entities_warped_skeleton_gear,
+    table: entities.l_entities_warped_skeleton_gear,
     drops: {},
   },
   spawn: {
@@ -672,5 +656,5 @@ export const entity_warped_skeleton = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_warped_skeleton,
+  loot: entities.l_entities_warped_skeleton,
 });

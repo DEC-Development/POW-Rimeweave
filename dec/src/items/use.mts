@@ -3,7 +3,7 @@ import { vec, type Player, type BlockRef, type EntityRef, type ItemSnapshot, typ
 const qualified = (id: string) => (id.includes(":") ? id : "minecraft:" + id);
 
 export function consume(player: Player, id: string) {
-  if (player.gameMode !== "creative") player.inventory?.take(id, 1);
+  if (player.gameMode !== "creative") player.inventory?.take({ typeId: id }, 1);
 }
 
 export function place(

@@ -1,5 +1,5 @@
+import { item_magic_powder } from "../references.mts";
 import { item_lapis_nugget } from "../supplies/nuggets.mts";
-import { item_magic_powder } from "../supplies/decorations.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { mana, setScore } from "../../player/stats.mts";
@@ -7,7 +7,6 @@ import { particle } from "../../effects.mts";
 import { consume } from "../use.mts";
 import { crystal_nucleus } from "../../creative.mts";
 
-// ex_items/crystal_nucleus.json
 export const item_crystal_nucleus = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,
@@ -29,7 +28,6 @@ export const item_crystal_nucleus = defineItem({
   },
 });
 
-// ex_items/diamond_crystal_nucleus.json
 export const item_diamond_crystal_nucleus = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,
@@ -51,7 +49,6 @@ export const item_diamond_crystal_nucleus = defineItem({
   },
 });
 
-// ex_items/ender_crystal_nucleus.json
 export const item_ender_crystal_nucleus = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,
@@ -73,7 +70,6 @@ export const item_ender_crystal_nucleus = defineItem({
   },
 });
 
-// ex_items/final_crystal_nucleus.json
 export const item_final_crystal_nucleus = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,
@@ -108,7 +104,6 @@ export const item_final_crystal_nucleus = defineItem({
   },
 });
 
-// ex_items/infinite_crystal_nucleus_1.json
 export const item_infinite_crystal_nucleus_1 = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,
@@ -143,7 +138,6 @@ export const item_infinite_crystal_nucleus_1 = defineItem({
   },
 });
 
-// ex_items/infinite_crystal_nucleus_2.json
 export const item_infinite_crystal_nucleus_2 = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,
@@ -178,7 +172,6 @@ export const item_infinite_crystal_nucleus_2 = defineItem({
   },
 });
 
-// ex_items/infinite_crystal_nucleus_3.json
 export const item_infinite_crystal_nucleus_3 = defineItem({
   creative: crystal_nucleus,
   stackedByData: false,

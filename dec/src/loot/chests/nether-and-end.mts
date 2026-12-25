@@ -1,35 +1,47 @@
-import * as content from "../../content.mts";
+import { block_ash } from "../../blocks/construction.mts";
+import { block_lava_ore } from "../../blocks/nature.mts";
+import { item_red_gem_hat } from "../../items/armor/helmet.mts";
+import * as crop from "../../items/food/crop.mts";
+import { item_amethyst_ray_staff, item_iron_staff } from "../../items/magic/staffs.mts";
+import { item_wind_of_shadow } from "../../items/melee/sword.mts";
+import { item_dragon_fireball_by_player, item_sticky_ash } from "../../items/ranged/thrown-sundries.mts";
+import * as decorations from "../../items/supplies/decorations.mts";
+import { item_shadow_crystal } from "../../items/supplies/evil-crystals.mts";
+import { item_lava_ingot } from "../../items/supplies/ingots.mts";
+import { item_magic_crystal } from "../../items/supplies/navigation.mts";
+import { item_health_nugget, item_lava_nugget } from "../../items/supplies/nuggets.mts";
+import { item_ash_key } from "../../items/supplies/summon-items.mts";
 import { vanillaItems } from "@dec-development/rimeweave/vanilla";
 import type { LootTableDefinition } from "@dec-development/rimeweave/loot";
 import { defineLootTable } from "@dec-development/rimeweave/loot";
 
 export const l_chests_ash_castle: LootTableDefinition = defineLootTable({
   id: "l_chests_ash_castle",
-  pools: () => [
-    { entries: [{ item: content.item_sticky_ash, count: [3, 7] }] },
-    { entries: [{ item: content.block_ash, count: [10, 43] }] },
-    { entries: [{ item: content.item_ash_key, count: [1, 2] }] },
+  pools: [
+    { entries: [{ item: item_sticky_ash, count: [3, 7] }] },
+    { entries: [{ item: block_ash, count: [10, 43] }] },
+    { entries: [{ item: item_ash_key, count: [1, 2] }] },
     {
       rolls: [1, 3],
       entries: [
-        { weight: 5, item: content.item_red_gem_debris, count: [3, 8] },
-        { weight: 6, item: content.item_blue_gem_debris, count: [3, 8] },
-        { weight: 10, item: content.item_lava_ingot, count: [1, 3] },
+        { weight: 5, item: decorations.item_red_gem_debris, count: [3, 8] },
+        { weight: 6, item: decorations.item_blue_gem_debris, count: [3, 8] },
+        { weight: 10, item: item_lava_ingot, count: [1, 3] },
         { weight: 10, item: vanillaItems.netherite_ingot },
         { weight: 14, item: vanillaItems.ancient_debris },
         { weight: 10, item: vanillaItems.netherite_scrap },
         { item: vanillaItems.ancient_debris, count: 2 },
         { weight: 5, item: vanillaItems.diamond, count: [1, 3] },
-        { item: content.item_lapis_apple, count: [1, 2] },
-        { item: content.item_emerald_apple, count: [1, 2] },
-        { item: content.item_iron_apple, count: [2, 4] },
+        { item: crop.item_lapis_apple, count: [1, 2] },
+        { item: crop.item_emerald_apple, count: [1, 2] },
+        { item: crop.item_iron_apple, count: [2, 4] },
       ],
     },
     {
       rolls: [2, 7],
       entries: [
-        { item: content.item_iron_apple, count: [2, 4] },
-        { weight: 5, item: content.block_lava_ore, count: 2 },
+        { item: crop.item_iron_apple, count: [2, 4] },
+        { weight: 5, item: block_lava_ore, count: 2 },
         { item: vanillaItems.arrow, count: [5, 21] },
         { item: vanillaItems.gold_block, count: [2, 5] },
         { item: vanillaItems.gold_ingot, count: [3, 9] },
@@ -45,23 +57,23 @@ export const l_chests_ash_castle: LootTableDefinition = defineLootTable({
 });
 export const l_chests_ash_castle_treasure: LootTableDefinition = defineLootTable({
   id: "l_chests_ash_castle_treasure",
-  pools: () => [
-    { entries: [{ item: content.item_sticky_ash, count: [5, 9] }] },
-    { entries: [{ item: content.block_ash, count: [5, 21] }] },
-    { entries: [{ item: content.item_ash_key }] },
+  pools: [
+    { entries: [{ item: item_sticky_ash, count: [5, 9] }] },
+    { entries: [{ item: block_ash, count: [5, 21] }] },
+    { entries: [{ item: item_ash_key }] },
     {
       rolls: [1, 3],
       entries: [
-        { weight: 5, item: content.item_red_gem_debris, count: [3, 8] },
-        { weight: 6, item: content.item_blue_gem_debris, count: [3, 8] },
-        { weight: 10, item: content.item_lava_ingot, count: [1, 3] },
+        { weight: 5, item: decorations.item_red_gem_debris, count: [3, 8] },
+        { weight: 6, item: decorations.item_blue_gem_debris, count: [3, 8] },
+        { weight: 10, item: item_lava_ingot, count: [1, 3] },
         { weight: 10, item: vanillaItems.netherite_ingot },
         { weight: 14, item: vanillaItems.ancient_debris },
         { weight: 10, item: vanillaItems.netherite_scrap },
         { item: vanillaItems.ancient_debris, count: 2 },
         { weight: 10, item: vanillaItems.diamond_sword },
         { weight: 6, item: vanillaItems.diamond_chestplate },
-        { weight: 2, item: content.item_red_gem_hat },
+        { weight: 2, item: item_red_gem_hat },
         { weight: 6, item: vanillaItems.diamond_helmet },
         { weight: 6, item: vanillaItems.diamond_leggings },
         { weight: 6, item: vanillaItems.diamond_boots },
@@ -71,17 +83,17 @@ export const l_chests_ash_castle_treasure: LootTableDefinition = defineLootTable
         { weight: 5, item: vanillaItems.diamond_boots },
         { weight: 5, item: vanillaItems.diamond_leggings },
         { weight: 5, item: vanillaItems.diamond, count: [1, 3] },
-        { item: content.item_diamond_apple, count: [1, 2] },
-        { item: content.item_lapis_apple, count: [1, 2] },
-        { item: content.item_emerald_apple, count: [1, 2] },
-        { item: content.item_iron_apple, count: [2, 4] },
+        { item: crop.item_diamond_apple, count: [1, 2] },
+        { item: crop.item_lapis_apple, count: [1, 2] },
+        { item: crop.item_emerald_apple, count: [1, 2] },
+        { item: crop.item_iron_apple, count: [2, 4] },
       ],
     },
     {
       rolls: [2, 7],
       entries: [
-        { item: content.item_iron_apple, count: [2, 4] },
-        { weight: 5, item: content.block_lava_ore, count: 2 },
+        { item: crop.item_iron_apple, count: [2, 4] },
+        { weight: 5, item: block_lava_ore, count: 2 },
         { item: vanillaItems.arrow, count: [5, 21] },
         { item: vanillaItems.gold_block, count: [2, 5] },
         { item: vanillaItems.gold_ingot, count: [3, 9] },
@@ -97,15 +109,15 @@ export const l_chests_ash_castle_treasure: LootTableDefinition = defineLootTable
 });
 export const l_chests_bastion_bridge: LootTableDefinition = defineLootTable({
   id: "l_chests_bastion_bridge",
-  pools: () => [
+  pools: [
     { entries: [{ item: vanillaItems.lodestone }] },
     {
       rolls: [1, 4],
       entries: [
-        { item: content.item_diamond_apple, count: [1, 2] },
-        { item: content.item_lapis_apple, count: [1, 2] },
-        { item: content.item_emerald_apple, count: [1, 2] },
-        { item: content.item_iron_apple, count: [2, 4] },
+        { item: crop.item_diamond_apple, count: [1, 2] },
+        { item: crop.item_lapis_apple, count: [1, 2] },
+        { item: crop.item_emerald_apple, count: [1, 2] },
+        { item: crop.item_iron_apple, count: [2, 4] },
         { item: vanillaItems.crossbow },
         { item: vanillaItems.arrow, count: [2, 12] },
         { item: vanillaItems.gilded_blackstone, count: [5, 8] },
@@ -123,8 +135,8 @@ export const l_chests_bastion_bridge: LootTableDefinition = defineLootTable({
     {
       rolls: [2, 7],
       entries: [
-        { item: content.item_red_gem_debris, count: [2, 4] },
-        { item: content.item_blue_gem_debris, count: [3, 7] },
+        { item: decorations.item_red_gem_debris, count: [2, 4] },
+        { item: decorations.item_blue_gem_debris, count: [3, 7] },
         { item: vanillaItems.string, count: [1, 6] },
         { item: vanillaItems.leather, count: [1, 3] },
         { item: vanillaItems.arrow, count: [5, 17] },
@@ -139,7 +151,7 @@ export const l_chests_bastion_bridge: LootTableDefinition = defineLootTable({
 });
 export const l_chests_bastion_hoglin_stable: LootTableDefinition = defineLootTable({
   id: "l_chests_bastion_hoglin_stable",
-  pools: () => [
+  pools: [
     {
       entries: [
         { weight: 5, item: vanillaItems.diamond_shovel },
@@ -154,12 +166,12 @@ export const l_chests_bastion_hoglin_stable: LootTableDefinition = defineLootTab
     {
       rolls: [3, 5],
       entries: [
-        { item: content.item_red_gem_debris, count: [2, 4] },
-        { item: content.item_blue_gem_debris, count: [3, 7] },
-        { item: content.item_diamond_apple, count: [1, 2] },
-        { item: content.item_lapis_apple, count: [1, 2] },
-        { item: content.item_emerald_apple, count: [1, 2] },
-        { item: content.item_iron_apple, count: [2, 4] },
+        { item: decorations.item_red_gem_debris, count: [2, 4] },
+        { item: decorations.item_blue_gem_debris, count: [3, 7] },
+        { item: crop.item_diamond_apple, count: [1, 2] },
+        { item: crop.item_lapis_apple, count: [1, 2] },
+        { item: crop.item_emerald_apple, count: [1, 2] },
+        { item: crop.item_iron_apple, count: [2, 4] },
         { item: vanillaItems.glowstone, count: [1, 5] },
         { item: vanillaItems.gilded_blackstone, count: [1, 5] },
         { item: vanillaItems.soul_sand, count: [2, 7] },
@@ -184,7 +196,7 @@ export const l_chests_bastion_hoglin_stable: LootTableDefinition = defineLootTab
 });
 export const l_chests_bastion_other: LootTableDefinition = defineLootTable({
   id: "l_chests_bastion_other",
-  pools: () => [
+  pools: [
     {
       entries: [
         { weight: 3, item: vanillaItems.crossbow },
@@ -196,18 +208,18 @@ export const l_chests_bastion_other: LootTableDefinition = defineLootTable({
         { weight: 3, item: vanillaItems.music_disc_pigstep },
         { weight: 10, item: vanillaItems.book },
         { weight: 50, empty: true },
-        { item: content.item_diamond_apple, count: [1, 2] },
-        { item: content.item_lapis_apple, count: [1, 2] },
+        { item: crop.item_diamond_apple, count: [1, 2] },
+        { item: crop.item_lapis_apple, count: [1, 2] },
       ],
     },
     {
       rolls: [2, 4],
       entries: [
-        { item: content.item_red_gem_debris, count: [2, 4] },
-        { item: content.item_blue_gem_debris, count: [3, 7] },
-        { item: content.item_emerald_apple, count: [1, 2] },
-        { item: content.item_iron_apple, count: [2, 4] },
-        { item: content.block_lava_ore, count: 2 },
+        { item: decorations.item_red_gem_debris, count: [2, 4] },
+        { item: decorations.item_blue_gem_debris, count: [3, 7] },
+        { item: crop.item_emerald_apple, count: [1, 2] },
+        { item: crop.item_iron_apple, count: [2, 4] },
+        { item: block_lava_ore, count: 2 },
         { item: vanillaItems.golden_boots },
         { item: vanillaItems.gold_block },
         { item: vanillaItems.crossbow },
@@ -247,13 +259,13 @@ export const l_chests_bastion_other: LootTableDefinition = defineLootTable({
 });
 export const l_chests_bastion_treasure: LootTableDefinition = defineLootTable({
   id: "l_chests_bastion_treasure",
-  pools: () => [
+  pools: [
     {
       rolls: [1, 3],
       entries: [
-        { weight: 5, item: content.item_red_gem_debris, count: [2, 4] },
-        { weight: 6, item: content.item_blue_gem_debris, count: [3, 7] },
-        { weight: 10, item: content.item_lava_ingot, count: 2 },
+        { weight: 5, item: decorations.item_red_gem_debris, count: [2, 4] },
+        { weight: 6, item: decorations.item_blue_gem_debris, count: [3, 7] },
+        { weight: 10, item: item_lava_ingot, count: 2 },
         { weight: 10, item: vanillaItems.netherite_ingot },
         { weight: 14, item: vanillaItems.ancient_debris },
         { weight: 10, item: vanillaItems.netherite_scrap },
@@ -269,17 +281,17 @@ export const l_chests_bastion_treasure: LootTableDefinition = defineLootTable({
         { weight: 5, item: vanillaItems.diamond_boots },
         { weight: 5, item: vanillaItems.diamond_leggings },
         { weight: 5, item: vanillaItems.diamond, count: [1, 3] },
-        { item: content.item_diamond_apple, count: [1, 2] },
-        { item: content.item_lapis_apple, count: [1, 2] },
-        { item: content.item_emerald_apple, count: [1, 2] },
-        { item: content.item_iron_apple, count: [2, 4] },
+        { item: crop.item_diamond_apple, count: [1, 2] },
+        { item: crop.item_lapis_apple, count: [1, 2] },
+        { item: crop.item_emerald_apple, count: [1, 2] },
+        { item: crop.item_iron_apple, count: [2, 4] },
       ],
     },
     {
       rolls: [2, 7],
       entries: [
-        { item: content.item_iron_apple, count: [2, 4] },
-        { weight: 5, item: content.block_lava_ore, count: 2 },
+        { item: crop.item_iron_apple, count: [2, 4] },
+        { weight: 5, item: block_lava_ore, count: 2 },
         { item: vanillaItems.arrow, count: [5, 21] },
         { item: vanillaItems.gold_block, count: [2, 5] },
         { item: vanillaItems.gold_ingot, count: [3, 9] },
@@ -299,22 +311,22 @@ export const l_chests_bastion_treasure: LootTableDefinition = defineLootTable({
 });
 export const l_chests_end_city_treasure: LootTableDefinition = defineLootTable({
   id: "l_chests_end_city_treasure",
-  pools: () => [
+  pools: [
     {
       rolls: [4, 8],
       entries: [
-        { item: content.item_shadow_crystal },
-        { weight: 5, item: content.item_iron_apple_enchanted, count: [1, 2] },
-        { weight: 5, item: content.item_diamond_apple_enchanted, count: [1, 2] },
-        { weight: 5, item: content.item_emerald_apple_enchanted, count: [1, 2] },
-        { weight: 5, item: content.item_red_gem_debris, count: [4, 9] },
-        { weight: 5, item: content.item_blue_gem_debris, count: [5, 11] },
-        { weight: 10, item: content.item_magic_crystal },
-        { weight: 10, item: content.item_unknow_book, count: [1, 4] },
-        { weight: 5, item: content.item_ender_substance, count: [2, 9] },
-        { weight: 5, item: content.item_ender_breath, count: [2, 3] },
-        { weight: 2, item: content.item_lapis_apple, count: [2, 3] },
-        { weight: 5, item: content.item_ender_stone, count: [1, 3] },
+        { item: item_shadow_crystal },
+        { weight: 5, item: crop.item_iron_apple_enchanted, count: [1, 2] },
+        { weight: 5, item: crop.item_diamond_apple_enchanted, count: [1, 2] },
+        { weight: 5, item: crop.item_emerald_apple_enchanted, count: [1, 2] },
+        { weight: 5, item: decorations.item_red_gem_debris, count: [4, 9] },
+        { weight: 5, item: decorations.item_blue_gem_debris, count: [5, 11] },
+        { weight: 10, item: item_magic_crystal },
+        { weight: 10, item: decorations.item_unknow_book, count: [1, 4] },
+        { weight: 5, item: decorations.item_ender_substance, count: [2, 9] },
+        { weight: 5, item: decorations.item_ender_breath, count: [2, 3] },
+        { weight: 2, item: crop.item_lapis_apple, count: [2, 3] },
+        { weight: 5, item: decorations.item_ender_stone, count: [1, 3] },
         { weight: 5, item: vanillaItems.diamond, count: [2, 7] },
         { weight: 10, item: vanillaItems.iron_ingot, count: [4, 8] },
         { weight: 15, item: vanillaItems.gold_ingot, count: [2, 7] },
@@ -347,25 +359,25 @@ export const l_chests_end_city_treasure: LootTableDefinition = defineLootTable({
 });
 export const l_chests_end_vestiges: LootTableDefinition = defineLootTable({
   id: "l_chests_end_vestiges",
-  pools: () => [
+  pools: [
     {
       rolls: [1, 3],
       entries: [
         { weight: 10, item: vanillaItems.end_stone, count: [10, 23] },
-        { weight: 5, item: content.item_magic_crystal },
+        { weight: 5, item: item_magic_crystal },
         { weight: 10, item: vanillaItems.purpur_block, count: [8, 16] },
       ],
     },
     {
       entries: [
-        { item: content.item_amethyst_ray_staff },
-        { item: content.item_iron_staff },
-        { item: content.item_wind_of_shadow },
+        { item: item_amethyst_ray_staff },
+        { item: item_iron_staff },
+        { item: item_wind_of_shadow },
         { weight: 3, item: vanillaItems.saddle },
         { item: vanillaItems.iron_horse_armor },
         { item: vanillaItems.golden_horse_armor },
         { item: vanillaItems.diamond_horse_armor },
-        { item: content.item_dragon_fireball_by_player, count: [3, 7] },
+        { item: item_dragon_fireball_by_player, count: [3, 7] },
         { item: vanillaItems.diamond_sword },
         { item: vanillaItems.diamond_boots },
         { item: vanillaItems.diamond_chestplate },
@@ -385,21 +397,21 @@ export const l_chests_end_vestiges: LootTableDefinition = defineLootTable({
     {
       rolls: [4, 8],
       entries: [
-        { item: content.item_shadow_crystal },
-        { weight: 9, item: content.item_magic_powder, count: [31, 69] },
-        { weight: 2, item: content.item_ender_bone, count: [2, 9] },
+        { item: item_shadow_crystal },
+        { weight: 9, item: decorations.item_magic_powder, count: [31, 69] },
+        { weight: 2, item: decorations.item_ender_bone, count: [2, 9] },
         { weight: 2, item: vanillaItems.amethyst_shard, count: [7, 15] },
-        { weight: 5, item: content.item_iron_apple_enchanted, count: [1, 2] },
-        { weight: 5, item: content.item_diamond_apple_enchanted, count: [1, 2] },
-        { weight: 5, item: content.item_emerald_apple_enchanted, count: [1, 2] },
-        { weight: 5, item: content.item_red_gem_debris, count: [4, 9] },
-        { weight: 5, item: content.item_blue_gem_debris, count: [5, 11] },
-        { weight: 10, item: content.item_magic_crystal },
-        { weight: 10, item: content.item_unknow_book, count: [1, 4] },
-        { weight: 5, item: content.item_ender_substance, count: [2, 9] },
-        { weight: 5, item: content.item_ender_breath, count: [2, 3] },
-        { weight: 2, item: content.item_lapis_apple, count: [2, 3] },
-        { weight: 5, item: content.item_ender_stone, count: [1, 3] },
+        { weight: 5, item: crop.item_iron_apple_enchanted, count: [1, 2] },
+        { weight: 5, item: crop.item_diamond_apple_enchanted, count: [1, 2] },
+        { weight: 5, item: crop.item_emerald_apple_enchanted, count: [1, 2] },
+        { weight: 5, item: decorations.item_red_gem_debris, count: [4, 9] },
+        { weight: 5, item: decorations.item_blue_gem_debris, count: [5, 11] },
+        { weight: 10, item: item_magic_crystal },
+        { weight: 10, item: decorations.item_unknow_book, count: [1, 4] },
+        { weight: 5, item: decorations.item_ender_substance, count: [2, 9] },
+        { weight: 5, item: decorations.item_ender_breath, count: [2, 3] },
+        { weight: 2, item: crop.item_lapis_apple, count: [2, 3] },
+        { weight: 5, item: decorations.item_ender_stone, count: [1, 3] },
         { weight: 5, item: vanillaItems.diamond, count: [2, 7] },
         { weight: 10, item: vanillaItems.iron_ingot, count: [4, 8] },
         { weight: 15, item: vanillaItems.gold_ingot, count: [2, 7] },
@@ -410,18 +422,18 @@ export const l_chests_end_vestiges: LootTableDefinition = defineLootTable({
 });
 export const l_chests_nether_bridge: LootTableDefinition = defineLootTable({
   id: "l_chests_nether_bridge",
-  pools: () => [
+  pools: [
     {
       rolls: [2, 6],
       entries: [
-        { weight: 2, item: content.item_red_gem_debris, count: [2, 5] },
-        { weight: 4, item: content.item_blue_gem_debris, count: [3, 7] },
-        { weight: 5, item: content.item_unknow_book, count: [1, 3] },
+        { weight: 2, item: decorations.item_red_gem_debris, count: [2, 5] },
+        { weight: 4, item: decorations.item_blue_gem_debris, count: [3, 7] },
+        { weight: 5, item: decorations.item_unknow_book, count: [1, 3] },
         { weight: 5, item: vanillaItems.diamond, count: [1, 3] },
-        { weight: 3, item: content.item_health_stone },
-        { item: content.item_lapis_apple },
-        { weight: 4, item: content.item_health_nugget },
-        { item: content.item_lava_nugget },
+        { weight: 3, item: decorations.item_health_stone },
+        { item: crop.item_lapis_apple },
+        { weight: 4, item: item_health_nugget },
+        { item: item_lava_nugget },
         { weight: 5, item: vanillaItems.iron_ingot, count: [1, 5] },
         { weight: 15, item: vanillaItems.gold_ingot, count: [1, 3] },
         { weight: 5, item: vanillaItems.golden_sword },

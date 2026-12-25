@@ -1,9 +1,11 @@
+import * as refs from "../references.mts";
+import { block_ash } from "../../blocks/references.mts";
+import * as projectiles from "../../entities/projectiles.mts";
+import * as entitiesRefs from "../../entities/references.mts";
+import { item_ghost_essence, item_stream_stone } from "../references.mts";
 import { item_ghost_ingot, item_ice_brick, item_ice_ingot, item_lava_ingot } from "../supplies/ingots.mts";
 import { item_emerald_nugget, item_ice_nugget } from "../supplies/nuggets.mts";
-import { block_ash } from "../../blocks/construction.mts";
-import { item_ghost_essence, item_stream_stone } from "../supplies/decorations.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import * as content from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { mana, combo, setScore } from "../../player/stats.mts";
@@ -13,7 +15,6 @@ import { shoot } from "../../combat/ranged.mts";
 import { staffs } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-// ex_items/amethyst_ray_staff.json
 export const item_amethyst_ray_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -42,13 +43,12 @@ export const item_amethyst_ray_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 5);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_amethyst_energy_ray, 1.4, 1.6);
+      shoot(player, projectiles.projectile_amethyst_energy_ray, 1.4, 1.6);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/bat_staff.json
 export const item_bat_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "summon" },
@@ -80,13 +80,12 @@ export const item_bat_staff = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 4);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.entity_little_bat, 1, 0);
+      shoot(player, entitiesRefs.entity_little_bat, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/blaze_staff.json
 export const item_blaze_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "summon" },
@@ -118,13 +117,12 @@ export const item_blaze_staff = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 6);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.entity_fire_storm, 1, 0);
+      shoot(player, entitiesRefs.entity_fire_storm, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/blizzard_staff.json
 export const item_blizzard_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -153,13 +151,12 @@ export const item_blizzard_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
       setScore(player, "magicpoint", mana(player) - 7);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_blizzard_energy, 0.05, 30, 7);
+      shoot(player, projectiles.projectile_blizzard_energy, 0.05, 30, 7);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/chaos_staff.json
 export const item_chaos_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "summon" },
@@ -191,13 +188,12 @@ export const item_chaos_staff = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 10);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.entity_son_of_chaos, 1, 0);
+      shoot(player, entitiesRefs.entity_son_of_chaos, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/chicken_staff.json
 export const item_chicken_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "summon" },
@@ -229,13 +225,12 @@ export const item_chicken_staff = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.entity_angry_chicken, 1, 0);
+      shoot(player, entitiesRefs.entity_angry_chicken, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/deep_staff.json
 export const item_deep_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -256,13 +251,12 @@ export const item_deep_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 7);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_deep_energy, 1.9, 10);
+      shoot(player, projectiles.projectile_deep_energy, 1.9, 10);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/diamond_staff.json
 export const item_diamond_staff = defineItem({
   creative: staffs,
   tags: ["use_skill_count"],
@@ -270,7 +264,7 @@ export const item_diamond_staff = defineItem({
   stackedByData: false,
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  id: "diamond_staff",
+  ...refs.item_diamond_staff,
   displayName: "钻石法杖",
   texture: "textures/items/diamond_staff",
   maxStackSize: 1,
@@ -289,7 +283,7 @@ export const item_diamond_staff = defineItem({
         sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
         player.playAnimation(gestures.staff_use);
         setScore(player, "magicpoint", mana(player) - 3);
-        shoot(player, content.projectile_stream_energy_ball, 1.45, 1.3);
+        shoot(player, projectiles.projectile_stream_energy_ball, 1.45, 1.3);
         if (player.gameMode !== "creative") self.damage(1);
       }
       if (combo(player) >= 6) {
@@ -299,7 +293,6 @@ export const item_diamond_staff = defineItem({
   },
 });
 
-// ex_items/dust_staff.json
 export const item_dust_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "summon", style: "summon_staff" },
@@ -331,13 +324,12 @@ export const item_dust_staff = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 6);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.entity_elf_of_dust, 1, 0);
+      shoot(player, entitiesRefs.entity_elf_of_dust, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/emerald_staff.json
 export const item_emerald_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -365,13 +357,12 @@ export const item_emerald_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 8);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_pure_energy_ball, 1.7, 2);
+      shoot(player, projectiles.projectile_pure_energy_ball, 1.7, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/energy_ray_staff.json
 export const item_energy_ray_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -398,13 +389,12 @@ export const item_energy_ray_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_energy_ray, 1.4, 2);
+      shoot(player, projectiles.projectile_energy_ray, 1.4, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/everlasting_winter_staff.json
 export const item_everlasting_winter_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -433,13 +423,12 @@ export const item_everlasting_winter_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
       setScore(player, "magicpoint", mana(player) - 10);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_winter_energy, 1.6, 2);
+      shoot(player, projectiles.projectile_winter_energy, 1.6, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/frozen_ray_staff.json
 export const item_frozen_ray_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -468,13 +457,12 @@ export const item_frozen_ray_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
       setScore(player, "magicpoint", mana(player) - 4);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_frozen_ray, 0.3, 2);
+      shoot(player, projectiles.projectile_frozen_ray, 0.3, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/frozen_staff.json
 export const item_frozen_staff = defineItem({
   creative: staffs,
   tags: ["use_skill_count"],
@@ -518,7 +506,6 @@ export const item_frozen_staff = defineItem({
   },
 });
 
-// ex_items/ghost_summoner.json
 export const item_ghost_summoner = defineItem({
   creative: staffs,
   weaponClass: { family: "summon" },
@@ -550,13 +537,12 @@ export const item_ghost_summoner = defineItem({
         "dec:summon_staff_spawn",
       );
       setScore(player, "magicpoint", mana(player) - 10);
-      shoot(player, content.entity_friendly_little_soul, 1, 0);
+      shoot(player, entitiesRefs.entity_friendly_little_soul, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/giant_ivy.json
 export const item_giant_ivy = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -577,13 +563,12 @@ export const item_giant_ivy = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 2);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_growing_energy_ray, 0.6, 4.3);
+      shoot(player, projectiles.projectile_growing_energy_ray, 0.6, 4.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/god_of_sun.json
 export const item_god_of_sun = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -610,13 +595,12 @@ export const item_god_of_sun = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.fire.ambient"]);
       setScore(player, "magicpoint", mana(player) - 7);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_sun_energy, 1, 2);
+      shoot(player, projectiles.projectile_sun_energy, 1, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/golden_staff.json
 export const item_golden_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -637,13 +621,12 @@ export const item_golden_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 6);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_golden_energy_ball, 1.3, 2);
+      shoot(player, projectiles.projectile_golden_energy_ball, 1.3, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/iron_staff.json
 export const item_iron_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -671,13 +654,12 @@ export const item_iron_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 5);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_amethyst_energy_ball, 1.2, 2);
+      shoot(player, projectiles.projectile_amethyst_energy_ball, 1.2, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/jellyfish_staff.json
 export const item_jellyfish_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -698,13 +680,12 @@ export const item_jellyfish_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 2);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_jellyfish_by_jellyfish_staff, 0.6, 20);
+      shoot(player, projectiles.projectile_jellyfish_by_jellyfish_staff, 0.6, 20);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/lapis_staff.json
 export const item_lapis_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -725,13 +706,12 @@ export const item_lapis_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_lapis_bullet, 0.3, 1.3);
+      shoot(player, projectiles.projectile_lapis_bullet, 0.3, 1.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/natural_spear.json
 export const item_natural_spear = defineItem({
   creative: staffs,
   weaponClass: { family: "summon" },
@@ -776,13 +756,12 @@ export const item_natural_spear = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 9);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.entity_son_of_nature, 1, 0);
+      shoot(player, entitiesRefs.entity_son_of_nature, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/nightmare.json
 export const item_nightmare = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -803,13 +782,12 @@ export const item_nightmare = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 10);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_nightmare_ray, 0.7, 1.3);
+      shoot(player, projectiles.projectile_nightmare_ray, 0.7, 1.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/radiate_spreader.json
 export const item_radiate_spreader = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -830,13 +808,12 @@ export const item_radiate_spreader = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.water.ambient"]);
       setScore(player, "magicpoint", mana(player) - 8);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_radiate_cloud, 0.4, 2, 3);
+      shoot(player, projectiles.projectile_radiate_cloud, 0.4, 2, 3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/soul_staff.json
 export const item_soul_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -857,13 +834,12 @@ export const item_soul_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_concentrated_soul_bullet, 0.9, 1.3);
+      shoot(player, projectiles.projectile_concentrated_soul_bullet, 0.9, 1.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/spider_staff.json
 export const item_spider_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "summon" },
@@ -895,13 +871,12 @@ export const item_spider_staff = defineItem({
       );
       setScore(player, "magicpoint", mana(player) - 1);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.entity_friendly_spider, 1, 0);
+      shoot(player, entitiesRefs.entity_friendly_spider, 1, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/storm_staff.json
 export const item_storm_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -928,13 +903,12 @@ export const item_storm_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.conduit.activate"]);
       setScore(player, "magicpoint", mana(player) - 9);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_storm_fuse, 3, 0);
+      shoot(player, projectiles.projectile_storm_fuse, 3, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/thunder_staff.json
 export const item_thunder_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -955,13 +929,12 @@ export const item_thunder_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.fire.ambient"]);
       setScore(player, "magicpoint", mana(player) - 15);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_thunder_ball, 1.2, 2);
+      shoot(player, projectiles.projectile_thunder_ball, 1.2, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/wooden_staff.json
 export const item_wooden_staff = defineItem({
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
@@ -989,7 +962,7 @@ export const item_wooden_staff = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 2);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_energy_ball, 0.9, 2);
+      shoot(player, projectiles.projectile_energy_ball, 0.9, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },

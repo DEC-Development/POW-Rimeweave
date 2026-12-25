@@ -1,9 +1,8 @@
-import * as content from "../../content.mts";
+import * as projectiles from "../../entities/projectiles.mts";
 import { triggerRing } from "../magic/rings.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { darts } from "../../creative.mts";
 
-// ex_items/amethyst_dart.json
 export const item_amethyst_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -13,14 +12,13 @@ export const item_amethyst_dart = defineItem({
   texture: "textures/items/amethyst_dart",
   maxStackSize: 64,
   cooldown: 4,
-  projectile: content.projectile_amethyst_dart,
+  projectile: projectiles.projectile_amethyst_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/copper_dart.json
 export const item_copper_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -30,14 +28,13 @@ export const item_copper_dart = defineItem({
   texture: "textures/items/copper_dart",
   maxStackSize: 64,
   cooldown: 10,
-  projectile: content.projectile_copper_dart,
+  projectile: projectiles.projectile_copper_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/coral_dart.json
 export const item_coral_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -47,14 +44,13 @@ export const item_coral_dart = defineItem({
   texture: "textures/items/coral_dart",
   maxStackSize: 64,
   cooldown: 10,
-  projectile: content.projectile_coral_dart,
+  projectile: projectiles.projectile_coral_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/diamond_dart.json
 export const item_diamond_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -64,14 +60,13 @@ export const item_diamond_dart = defineItem({
   texture: "textures/items/diamond_dart",
   maxStackSize: 64,
   cooldown: 10,
-  projectile: content.projectile_diamond_dart,
+  projectile: projectiles.projectile_diamond_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/emerald_dart.json
 export const item_emerald_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -81,14 +76,13 @@ export const item_emerald_dart = defineItem({
   texture: "textures/items/emerald_dart",
   maxStackSize: 64,
   cooldown: 4,
-  projectile: content.projectile_emerald_dart,
+  projectile: projectiles.projectile_emerald_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/everlasting_winter_dart.json
 export const item_everlasting_winter_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -98,14 +92,13 @@ export const item_everlasting_winter_dart = defineItem({
   texture: "textures/items/everlasting_winter_dart",
   maxStackSize: 64,
   cooldown: 20,
-  projectile: content.projectile_everlasting_winter_dart,
+  projectile: projectiles.projectile_everlasting_winter_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/frozen_dart.json
 export const item_frozen_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -115,14 +108,13 @@ export const item_frozen_dart = defineItem({
   texture: "textures/items/frozen_dart",
   maxStackSize: 64,
   cooldown: 10,
-  projectile: content.projectile_frozen_dart,
+  projectile: projectiles.projectile_frozen_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/gold_dart.json
 export const item_gold_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -132,14 +124,13 @@ export const item_gold_dart = defineItem({
   texture: "textures/items/gold_dart",
   maxStackSize: 64,
   cooldown: 6,
-  projectile: content.projectile_gold_dart,
+  projectile: projectiles.projectile_gold_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/iron_dart.json
 export const item_iron_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -149,11 +140,10 @@ export const item_iron_dart = defineItem({
   texture: "textures/items/iron_dart",
   maxStackSize: 64,
   cooldown: 10,
-  projectile: content.projectile_iron_dart,
+  projectile: projectiles.projectile_iron_dart,
   throwable: {},
 });
 
-// ex_items/lava_dart.json
 export const item_lava_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -163,14 +153,13 @@ export const item_lava_dart = defineItem({
   texture: "textures/items/lava_dart",
   maxStackSize: 64,
   cooldown: 12,
-  projectile: content.projectile_lava_dart,
+  projectile: projectiles.projectile_lava_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/netherite_dart.json
 export const item_netherite_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -180,11 +169,10 @@ export const item_netherite_dart = defineItem({
   texture: "textures/items/netherite_dart",
   maxStackSize: 64,
   cooldown: 10,
-  projectile: content.projectile_netherite_dart,
+  projectile: projectiles.projectile_netherite_dart,
   throwable: {},
 });
 
-// ex_items/poison_dart.json
 export const item_poison_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -194,14 +182,13 @@ export const item_poison_dart = defineItem({
   texture: "textures/items/poison_dart",
   maxStackSize: 64,
   cooldown: 10,
-  projectile: content.projectile_poison_dart,
+  projectile: projectiles.projectile_poison_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/steel_dart.json
 export const item_steel_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -211,14 +198,13 @@ export const item_steel_dart = defineItem({
   texture: "textures/items/steel_dart",
   maxStackSize: 64,
   cooldown: 10,
-  projectile: content.projectile_steel_dart,
+  projectile: projectiles.projectile_steel_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/stone_dart.json
 export const item_stone_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -228,14 +214,13 @@ export const item_stone_dart = defineItem({
   texture: "textures/items/stone_dart",
   maxStackSize: 64,
   cooldown: 12,
-  projectile: content.projectile_stone_dart,
+  projectile: projectiles.projectile_stone_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/stream_dart.json
 export const item_stream_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "dart" },
@@ -245,14 +230,13 @@ export const item_stream_dart = defineItem({
   texture: "textures/items/stream_dart",
   maxStackSize: 64,
   cooldown: 22,
-  projectile: content.projectile_stream_dart,
+  projectile: projectiles.projectile_stream_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/wood_dart.json
 export const item_wood_dart = defineItem({
   creative: darts,
   weaponClass: { family: "thrown", style: "darts" },
@@ -263,7 +247,7 @@ export const item_wood_dart = defineItem({
   texture: "textures/items/wood_dart",
   maxStackSize: 64,
   cooldown: 12,
-  projectile: content.projectile_wood_dart,
+  projectile: projectiles.projectile_wood_dart,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);

@@ -1,20 +1,34 @@
-import { block_broken_dirt } from "../../blocks/devices.mts";
-import { item_emerald_nugget, item_ice_nugget, item_lava_nugget, item_steel_nugget } from "../supplies/nuggets.mts";
+import { block_ancient_ice, block_broken_dirt } from "../../blocks/references.mts";
+import { item_small_stone } from "../references.mts";
 import { item_ice_brick, item_ice_ingot, item_lava_ingot, item_steel_ingot } from "../supplies/ingots.mts";
-import { block_ancient_ice } from "../../blocks/nature.mts";
-import { item_small_stone } from "../supplies/decorations.mts";
+import {
+  item_emerald_nugget,
+  item_ice_nugget,
+  item_lava_nugget,
+  item_steel_nugget,
+} from "../supplies/nuggets.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { boots } from "../../creative.mts";
+import {
+  amethystRepair,
+  cryingObsidianRepair,
+  rupertRepair,
+  turtleScuteRepair,
+  woodRepair,
+} from "../wearable-presets.mts";
 
-// ex_items/amethyst_boots.json
-export const item_amethyst_boots = defineItem({
+const armorBootsDefaults = {
   creative: boots,
+  maxStackSize: 1,
+  durabilityDamageChance: { min: 60, max: 100 },
+} as const;
+
+export const item_amethyst_boots = defineItem({
+  ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 30 },
   id: "amethyst_boots",
   displayName: "紫水晶靴子",
   texture: "textures/items/amethyst_boots",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 180,
   equipment: {
     set: "amethyst",
@@ -24,31 +38,15 @@ export const item_amethyst_boots = defineItem({
     enchantability: 30,
     texture: "textures/models/armor/amethyst_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:amethyst_shard"], fraction: 0.3 },
-      { items: ["minecraft:amethyst_cluster"], fraction: 0.3 },
-      { items: ["minecraft:amethyst_block"], fraction: 0.2 },
-      { items: ["minecraft:budding_amethyst"], fraction: 0.2 },
-    ],
-    items: [
-      "minecraft:amethyst_shard",
-      "minecraft:amethyst_cluster",
-      "minecraft:amethyst_block",
-      "minecraft:budding_amethyst",
-    ],
-  },
+  repair: amethystRepair,
 });
 
-// ex_items/crying_boots.json
 export const item_crying_boots = defineItem({
-  creative: boots,
+  ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 15 },
   id: "crying_boots",
   displayName: "曜泣之靴",
   texture: "textures/items/crying_boots",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 802,
   equipment: {
     set: "crying",
@@ -59,24 +57,16 @@ export const item_crying_boots = defineItem({
     enchantability: 15,
     texture: "textures/models/armor/crying_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:obsidian"], fraction: 0.3 },
-      { items: ["minecraft:crying_obsidian"], fraction: 0.5 },
-    ],
-    items: ["minecraft:obsidian", "minecraft:crying_obsidian"],
-  },
+  repair: cryingObsidianRepair,
 });
 
-// ex_items/dirt_boots.json
 export const item_dirt_boots = defineItem({
-  creative: boots,
+  ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 15 },
   durabilityDamageChance: "default",
   id: "dirt_boots",
   displayName: "泥土靴子",
   texture: "textures/items/dirt_boots",
-  maxStackSize: 1,
   durability: 36,
   equipment: {
     set: "dirt",
@@ -95,15 +85,12 @@ export const item_dirt_boots = defineItem({
   },
 });
 
-// ex_items/emerald_boots.json
 export const item_emerald_boots = defineItem({
-  creative: boots,
+  ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 30 },
   id: "emerald_boots",
   displayName: "绿宝石靴子",
   texture: "textures/items/emerald_boots",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 143,
   equipment: {
     set: "emerald",
@@ -124,15 +111,12 @@ export const item_emerald_boots = defineItem({
   },
 });
 
-// ex_items/everlasting_winter_boots.json
 export const item_everlasting_winter_boots = defineItem({
-  creative: boots,
+  ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 10 },
   id: "everlasting_winter_boots",
   displayName: "永冬靴",
   texture: "textures/items/everlasting_winter_boots",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 951,
   equipment: {
     set: "everlasting_winter",
@@ -154,15 +138,12 @@ export const item_everlasting_winter_boots = defineItem({
   },
 });
 
-// ex_items/frozen_boots.json
 export const item_frozen_boots = defineItem({
-  creative: boots,
+  ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 20 },
   id: "frozen_boots",
   displayName: "霜冻靴",
   texture: "textures/items/frozen_boots",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 289,
   equipment: {
     set: "frozen",
@@ -184,15 +165,12 @@ export const item_frozen_boots = defineItem({
   },
 });
 
-// ex_items/lava_boots.json
 export const item_lava_boots = defineItem({
-  creative: boots,
+  ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 7 },
   id: "lava_boots",
   displayName: "狱岩靴子",
   texture: "textures/items/lava_boots",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 360,
   equipment: {
     set: "lava",
@@ -213,15 +191,12 @@ export const item_lava_boots = defineItem({
   },
 });
 
-// ex_items/rupert_boots.json
 export const item_rupert_boots = defineItem({
-  creative: boots,
+  ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 15 },
   id: "rupert_boots",
   displayName: "鲁伯特靴",
   texture: "textures/items/rupert_boots",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 420,
   equipment: {
     set: "rupert",
@@ -231,23 +206,15 @@ export const item_rupert_boots = defineItem({
     enchantability: 15,
     texture: "textures/models/armor/rupert_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:ghast_tear"], fraction: 0.2 },
-    ],
-    items: ["minecraft:ghast_tear"],
-  },
+  repair: rupertRepair,
 });
 
-// ex_items/steel_boots.json
 export const item_steel_boots = defineItem({
-  creative: boots,
+  ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 10 },
   id: "steel_boots",
   displayName: "钢靴",
   texture: "textures/items/steel_boots",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 265,
   equipment: {
     set: "steel",
@@ -267,14 +234,12 @@ export const item_steel_boots = defineItem({
   },
 });
 
-// ex_items/stone_boots.json
 export const item_stone_boots = defineItem({
-  creative: boots,
+  ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 15 },
   id: "stone_boots",
   displayName: "石头靴子",
   texture: "textures/items/stone_boots",
-  maxStackSize: 1,
   durabilityDamageChance: { min: 95, max: 100 },
   durability: 40,
   equipment: {
@@ -302,15 +267,12 @@ export const item_stone_boots = defineItem({
   },
 });
 
-// ex_items/turtle_boots.json
 export const item_turtle_boots = defineItem({
-  creative: boots,
+  ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 9 },
   id: "turtle_boots",
   displayName: "海龟脚",
   texture: "textures/items/turtle_boots",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 455,
   equipment: {
     set: "turtle",
@@ -320,23 +282,16 @@ export const item_turtle_boots = defineItem({
     enchantability: 9,
     texture: "textures/models/armor/turtle_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:turtle_scute"], fraction: 0.3 },
-    ],
-    items: ["minecraft:turtle_scute"],
-  },
+  repair: turtleScuteRepair,
 });
 
-// ex_items/wood_boots.json
 export const item_wood_boots = defineItem({
-  creative: boots,
+  ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 20 },
   id: "wood_boots",
   fuelTicks: 200,
   displayName: "木叶战靴",
   texture: "textures/items/wood_boots",
-  maxStackSize: 1,
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 126,
   equipment: {
@@ -347,12 +302,5 @@ export const item_wood_boots = defineItem({
     enchantability: 20,
     texture: "textures/models/armor/wood_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:log"], fraction: 0.2 },
-      { items: ["minecraft:log2"], fraction: 0.2 },
-      { items: ["minecraft:planks"], fraction: 0.04 },
-    ],
-    items: ["minecraft:oak_log", "minecraft:acacia_log", "minecraft:oak_planks"],
-  },
+  repair: woodRepair,
 });

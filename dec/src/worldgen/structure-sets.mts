@@ -1,8 +1,5 @@
-/** 按结构指定独立盐值、区块间距与最小分隔。 */
-export type StructureSet = {
-  readonly id: string; readonly salt: number; readonly separation: number; readonly spacing: number;
-  readonly file?: string;
-};
+import type { StructureSet } from "@dec-development/rimeweave/worldgen";
+
 export const structureSets: readonly StructureSet[] = [
   { id: "abyssal_tower", salt: 35328340, separation: 20, spacing: 48 },
   { id: "altar", salt: 66448902, separation: 20, spacing: 48 },
@@ -14,7 +11,7 @@ export const structureSets: readonly StructureSet[] = [
   { id: "challenger_tower", salt: 65027947, separation: 60, spacing: 128 },
   { id: "deep_garden", salt: 26657797, separation: 20, spacing: 48 },
   { id: "enchanted_house", salt: 42710334, separation: 20, spacing: 48 },
-  { id: "end_vestiges", salt: 1336022, separation: 20, spacing: 48, file: "end_vestiges" },
+  { id: "end_vestiges", salt: 1336022, separation: 20, spacing: 48 },
   { id: "end_witch_house", salt: 65087541, separation: 20, spacing: 48 },
   { id: "everlasting_winter_city", salt: 92428639, separation: 30, spacing: 64 },
   { id: "goblin_house", salt: 83225945, separation: 20, spacing: 48 },
@@ -38,5 +35,5 @@ export const structureSets: readonly StructureSet[] = [
   { id: "soul_room", salt: 98131865, separation: 30, spacing: 64 },
   { id: "storehouse_plain", salt: 19323783, separation: 20, spacing: 48 },
   { id: "tower_of_watcher", salt: 10528532, separation: 120, spacing: 256 },
-  { id: "warehouse_of_watcher", salt: 27126888, separation: 20, spacing: 48, file: "warehouse_of_watcher" },
+  { id: "warehouse_of_watcher", salt: 27126888, separation: 20, spacing: 48 },
 ];

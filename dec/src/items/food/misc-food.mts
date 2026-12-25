@@ -1,8 +1,7 @@
-import { item_wine_glass } from "../../content.mts";
+import { item_wine_glass } from "../references.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { miscFood } from "../../creative.mts";
 
-// ex_items/a_bowl_of_rice.json
 export const item_a_bowl_of_rice = defineItem({
   creative: miscFood,
   id: "a_bowl_of_rice",
@@ -21,7 +20,6 @@ export const item_a_bowl_of_rice = defineItem({
   },
 });
 
-// ex_items/apple_juice.json
 export const item_apple_juice = defineItem({
   creative: miscFood,
   id: "apple_juice",
@@ -42,7 +40,6 @@ export const item_apple_juice = defineItem({
   },
 });
 
-// ex_items/apple_pie.json
 export const item_apple_pie = defineItem({
   creative: miscFood,
   id: "apple_pie",
@@ -63,7 +60,6 @@ export const item_apple_pie = defineItem({
   },
 });
 
-// ex_items/brain_rice.json
 export const item_brain_rice = defineItem({
   creative: miscFood,
   id: "brain_rice",
@@ -83,7 +79,6 @@ export const item_brain_rice = defineItem({
   },
 });
 
-// ex_items/candy.json
 export const item_candy = defineItem({
   creative: miscFood,
   id: "candy",
@@ -101,7 +96,6 @@ export const item_candy = defineItem({
   },
 });
 
-// ex_items/chocolate_cookie.json
 export const item_chocolate_cookie = defineItem({
   creative: miscFood,
   id: "chocolate_cookie",
@@ -119,7 +113,6 @@ export const item_chocolate_cookie = defineItem({
   },
 });
 
-// ex_items/chocolates.json
 export const item_chocolates = defineItem({
   creative: miscFood,
   id: "chocolates",
@@ -143,7 +136,6 @@ export const item_chocolates = defineItem({
   },
 });
 
-// ex_items/coffee_of_lileyi.json
 export const item_coffee_of_lileyi = defineItem({
   creative: miscFood,
   id: "coffee_of_lileyi",
@@ -174,7 +166,6 @@ export const item_coffee_of_lileyi = defineItem({
   },
 });
 
-// ex_items/gingerbread_man.json
 export const item_gingerbread_man = defineItem({
   creative: miscFood,
   id: "gingerbread_man",
@@ -195,7 +186,6 @@ export const item_gingerbread_man = defineItem({
   },
 });
 
-// ex_items/ice_cream.json
 export const item_ice_cream = defineItem({
   creative: miscFood,
   id: "ice_cream",
@@ -213,7 +203,6 @@ export const item_ice_cream = defineItem({
   },
 });
 
-// ex_items/leek_cooked.json
 export const item_leek_cooked = defineItem({
   creative: miscFood,
   id: "leek_cooked",
@@ -231,7 +220,6 @@ export const item_leek_cooked = defineItem({
   },
 });
 
-// ex_items/magic_ice_cream.json
 export const item_magic_ice_cream = defineItem({
   creative: miscFood,
   id: "magic_ice_cream",
@@ -256,7 +244,6 @@ export const item_magic_ice_cream = defineItem({
   },
 });
 
-// ex_items/potato_rice.json
 export const item_potato_rice = defineItem({
   creative: miscFood,
   id: "potato_rice",
@@ -276,7 +263,6 @@ export const item_potato_rice = defineItem({
   },
 });
 
-// ex_items/pumpkin_candy.json
 export const item_pumpkin_candy = defineItem({
   creative: miscFood,
   id: "pumpkin_candy",
@@ -294,7 +280,6 @@ export const item_pumpkin_candy = defineItem({
   },
 });
 
-// ex_items/rice.json
 export const item_rice = defineItem({
   creative: miscFood,
   id: "rice",
@@ -312,7 +297,6 @@ export const item_rice = defineItem({
   },
 });
 
-// ex_items/rice_wine.json
 export const item_rice_wine = defineItem({
   creative: miscFood,
   id: "rice_wine",
@@ -337,7 +321,6 @@ export const item_rice_wine = defineItem({
   },
 });
 
-// ex_items/tofu.json
 export const item_tofu = defineItem({
   creative: miscFood,
   id: "tofu",

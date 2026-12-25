@@ -1,11 +1,12 @@
-import { meleeHunter, wanderingCaster } from "../behaviors.mts";
+import * as riders from "../riders.mts";
 import {
   projectile_concentrated_ice,
   projectile_frozen_ball,
   projectile_frozen_ball_inaccurated,
-} from "../../content.mts";
+} from "../projectiles.mts";
+import * as entities from "../../loot/entities.mts";
+import { meleeHunter, wanderingCaster } from "../behaviors.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
-import * as loot from "../../loot/index.mts";
 import * as lifecycle from "../lifecycle.mts";
 
 export const entity_dark_snow_man = defineEntity({
@@ -62,7 +63,7 @@ export const entity_dark_snow_man = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_dark_snow_man,
+  loot: entities.l_entities_dark_snow_man,
 });
 
 export const entity_everlasting_winter_shadow = defineEntity({
@@ -139,7 +140,7 @@ export const entity_evil_snow_man = defineEntity({
     ai.lookAtPlayer(4, { distance: 6 }),
     ai.randomLook(5),
   ],
-  loot: loot.l_entities_evil_snow_man,
+  loot: entities.l_entities_evil_snow_man,
 });
 
 export const entity_frozen_ghast = defineEntity({
@@ -303,25 +304,7 @@ export const entity_frozen_spider = defineEntity({
   },
   spawnRanges: { health: [20, 30] },
   rideable: {
-    passengers: [
-      "minecraft:zombie",
-      "dec:blood_zombie",
-      "dec:ice_zombie",
-      "dec:illusion_zombie",
-      "dec:lurk_zombie",
-      "dec:mummy",
-      "dec:mushroom_zombie",
-      "dec:shadow_zombie",
-      "dec:shadow_zombie_puppet",
-      "dec:skeleton_knight",
-      "dec:skeleton_knight_commander",
-      "dec:soul_zombie",
-      "dec:swamp_drowned",
-      "dec:watcher",
-      "dec:zombie_fish",
-      "dec:zombie_summoner",
-      "dec:zombie_warrior",
-    ],
+    passengers: riders.zombie,
     seat: [0, 0.54, -0.1],
     control: false,
   },
@@ -332,7 +315,7 @@ export const entity_frozen_spider = defineEntity({
     ai.randomLook(7),
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
   ],
-  loot: loot.l_entities_frozen_spider,
+  loot: entities.l_entities_frozen_spider,
 });
 
 export const entity_ice_bat = defineEntity({
@@ -387,7 +370,7 @@ export const entity_ice_blaze = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_ice_blaze,
+  loot: entities.l_entities_ice_blaze,
 });
 
 export const entity_ice_creeper = defineEntity({
@@ -446,7 +429,7 @@ export const entity_ice_monster = defineEntity({
     ai.randomLook(7),
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
   ],
-  loot: loot.l_entities_ice_monster,
+  loot: entities.l_entities_ice_monster,
 });
 
 export const entity_ice_spirit = defineEntity({
@@ -469,7 +452,7 @@ export const entity_ice_spirit = defineEntity({
     ai.randomLook(7),
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
   ],
-  loot: loot.l_entities_ice_spirit,
+  loot: entities.l_entities_ice_spirit,
 });
 
 export const entity_ice_wizard = defineEntity({
@@ -485,7 +468,7 @@ export const entity_ice_wizard = defineEntity({
   experience: [10, 10],
   client: { geometry: "geometry.ice_wizard", texture: "textures/entity/ice_wizard" },
   behaviors: [...wanderingCaster],
-  loot: loot.l_entities_ice_wizard,
+  loot: entities.l_entities_ice_wizard,
 });
 
 export const entity_ice_zombie = defineEntity({
@@ -525,7 +508,7 @@ export const entity_ice_zombie = defineEntity({
   experience: [7, 7],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_zombie_equipment,
+    table: entities.l_entities_zombie_equipment,
     drops: {
       mainhand: 0.0005,
       head: 0.0005,
@@ -555,30 +538,12 @@ export const entity_ice_zombie = defineEntity({
   },
   spawnRanges: { health: [30, 38] },
   rideable: {
-    passengers: [
-      "minecraft:zombie",
-      "dec:blood_zombie",
-      "dec:ice_zombie",
-      "dec:illusion_zombie",
-      "dec:lurk_zombie",
-      "dec:mummy",
-      "dec:mushroom_zombie",
-      "dec:shadow_zombie",
-      "dec:shadow_zombie_puppet",
-      "dec:skeleton_knight",
-      "dec:skeleton_knight_commander",
-      "dec:soul_zombie",
-      "dec:swamp_drowned",
-      "dec:watcher",
-      "dec:zombie_fish",
-      "dec:zombie_summoner",
-      "dec:zombie_warrior",
-    ],
+    passengers: riders.zombie,
     seat: [0, 1.1, -0.35],
     control: false,
   },
   behaviors: [...meleeHunter],
-  loot: loot.l_entities_ice_zombie,
+  loot: entities.l_entities_ice_zombie,
 });
 
 export const entity_polar_wolf = defineEntity({
@@ -623,25 +588,7 @@ export const entity_polar_wolf = defineEntity({
     ],
   },
   rideable: {
-    passengers: [
-      "minecraft:zombie",
-      "dec:blood_zombie",
-      "dec:ice_zombie",
-      "dec:illusion_zombie",
-      "dec:lurk_zombie",
-      "dec:mummy",
-      "dec:mushroom_zombie",
-      "dec:shadow_zombie",
-      "dec:shadow_zombie_puppet",
-      "dec:skeleton_knight",
-      "dec:skeleton_knight_commander",
-      "dec:soul_zombie",
-      "dec:swamp_drowned",
-      "dec:watcher",
-      "dec:zombie_fish",
-      "dec:zombie_summoner",
-      "dec:zombie_warrior",
-    ],
+    passengers: riders.zombie,
     seat: [0, 0.675, -0.1],
     control: false,
   },
@@ -715,5 +662,5 @@ export const entity_tnt_snow_man = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_tnt_snow_man,
+  loot: entities.l_entities_tnt_snow_man,
 });

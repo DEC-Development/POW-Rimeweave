@@ -1,5 +1,5 @@
 import type { Player } from "@dec-development/rimeweave/runtime";
-import pages from "./story.json" with { type: "json" };
+import { pages } from "./pages.mts";
 
 export function readPage(player: Player) {
   const number = (player.data.get<number>("dec.unknow_book") ?? 0) + 1;

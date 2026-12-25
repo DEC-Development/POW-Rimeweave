@@ -1,8 +1,7 @@
-import { brewingItems } from "../brewing-ids.mts";
+import * as refs from "../references.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { ingots } from "../../creative.mts";
 
-// ex_items/coral_ingot.json
 export const item_coral_ingot = defineItem({
   creative: ingots,
   id: "coral_ingot",
@@ -11,7 +10,6 @@ export const item_coral_ingot = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/everlasting_winter_ingot.json
 export const item_everlasting_winter_ingot = defineItem({
   creative: ingots,
   id: "everlasting_winter_ingot",
@@ -20,7 +18,6 @@ export const item_everlasting_winter_ingot = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/ghost_ingot.json
 export const item_ghost_ingot = defineItem({
   creative: ingots,
   id: "ghost_ingot",
@@ -29,7 +26,6 @@ export const item_ghost_ingot = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/glass_ingot.json
 export const item_glass_ingot = defineItem({
   creative: ingots,
   id: "glass_ingot",
@@ -38,7 +34,6 @@ export const item_glass_ingot = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/ice_brick.json
 export const item_ice_brick = defineItem({
   creative: ingots,
   id: "ice_brick",
@@ -47,7 +42,6 @@ export const item_ice_brick = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/ice_ingot.json
 export const item_ice_ingot = defineItem({
   creative: ingots,
   id: "ice_ingot",
@@ -56,7 +50,6 @@ export const item_ice_ingot = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/lava_ingot.json
 export const item_lava_ingot = defineItem({
   creative: ingots,
   id: "lava_ingot",
@@ -65,7 +58,6 @@ export const item_lava_ingot = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/pure_ingot.json
 export const item_pure_ingot = defineItem({
   creative: ingots,
   id: "pure_ingot",
@@ -74,10 +66,9 @@ export const item_pure_ingot = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/steel_ingot.json
 export const item_steel_ingot = defineItem({
   creative: ingots,
-  id: brewingItems.steel_ingot,
+  ...refs.item_steel_ingot,
   displayName: "钢锭",
   texture: "textures/items/steel_ingot",
   maxStackSize: 64,

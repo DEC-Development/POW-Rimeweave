@@ -1,8 +1,6 @@
-import { entity_bat_charger, entity_vampire_bat_by_boss } from "../content.mts";
-import type { EntityRef } from "@dec-development/rimeweave/runtime";
+import { entity_bat_charger, entity_vampire_bat_by_boss } from "./creatures/summons.mts";
 import type { ActionActor } from "@dec-development/rimeweave/entity";
-import { world, type Entity } from "@dec-development/rimeweave/runtime";
-import { spells } from "./summons.mts";
+import type { Entity } from "@dec-development/rimeweave/runtime";
 import immunity from "./roar-immunity.json" with { type: "json" };
 
 type Actor = ActionActor & { waitTicks(ticks: number): Promise<void> };
@@ -55,102 +53,10 @@ export async function predator(self: Actor, phase: Phase, duration: number) {
   self.actions.start(next, { interrupt: true });
 }
 
-interface Wave {
-  count: number; size: number; delay: number; interval: number;
-  shape: string; target: boolean; lifetime?: number;
-}
-interface Spell extends Wave {
-  entity: EntityRef | string; weight: number; cooldown: number; cast: number;
-  min: number; max: number; cap: number; capRadius: number; followUp?: Wave[];
-}
-interface Profile {
-  summons?: Spell[]; summonState?: string; spawnProtection?: number; spawnSlowness?: number;
-}
-interface Caster {
-  profile: Profile;
-  age: number;
-  ready: number;
-  active?: { spell: Spell; wave: number; index: number };
-  expiry: Map<string, number>;
-}
-const casters = new Map<string, Caster>();
-
-export function attach(self: Entity) {
-  const profile: Profile = spells[self.typeId.slice(4) as keyof typeof spells];
-  const first = !self.data.get("dec_spawned");
-  if (first) {
-    if (profile.spawnProtection) self.addEffect("minecraft:resistance", { duration: profile.spawnProtection, amplifier: 5, showParticles: false });
-    if (profile.spawnSlowness) self.addEffect("minecraft:slowness", { duration: profile.spawnSlowness, amplifier: 50, showParticles: false });
-    self.data.set("dec_spawned", true);
-  }
-  if (profile.summons) casters.set(self.id, { profile, age: 0, ready: first ? profile.spawnProtection ?? 0 : 0, expiry: new Map() });
-}
-
-export function detach(self: Entity) {
-  casters.delete(self.id);
-}
-
-function atLimit(self: Entity, spell: Spell) {
-  return spell.cap < 2147483647 && self.dimension.getEntities({
-    location: self.position, radius: spell.capRadius, typeId: spell.entity, exclude: [self],
-  }).length >= spell.cap;
-}
-
-export function tick(self: Entity) {
-  const caster = casters.get(self.id);
-  if (!caster) return;
-  const age = ++caster.age;
-  for (const [id, expires] of caster.expiry) {
-    if (age < expires) continue;
-    caster.expiry.delete(id);
-    world.getEntity(id)?.remove();
-  }
-  const { profile } = caster;
-  if (profile.summonState && self.state !== profile.summonState) {
-    caster.active = undefined;
-    caster.ready = 0;
-    return;
-  }
-  if (age < caster.ready) return;
-  const target = self.attackTarget;
-  if (!target?.isAlive) { caster.active = undefined; return; }
-  const here = self.position, there = target.position;
-  const dx = there.x - here.x, dz = there.z - here.z;
-  if (!caster.active) {
-    const distance = Math.hypot(dx, there.y - here.y, dz);
-    let total = 0;
-    let chosen: Spell | undefined;
-    for (const spell of profile.summons!) {
-      if (distance < spell.min || distance > spell.max || atLimit(self, spell)) continue;
-      total += spell.weight;
-      if (Math.random() * total < spell.weight) chosen = spell;
-    }
-    if (chosen) {
-      caster.active = { spell: chosen, wave: 0, index: 0 };
-      caster.ready = age + chosen.cast + chosen.delay;
-    }
-    return;
-  }
-  const cast = caster.active, spell = cast.spell;
-  const wave = cast.wave === 0 ? spell : spell.followUp![cast.wave - 1];
-  const origin = wave.target ? there : here;
-  while (cast.index < wave.count && !atLimit(self, spell)) {
-    const line = wave.shape === "line";
-    const angle = line ? Math.atan2(dz, dx) : Math.PI * 2 * cast.index / wave.count;
-    const radius = line ? wave.size * (cast.index + 1) / wave.count : wave.size;
-    const child = self.dimension.spawnEntity(spell.entity, {
-      x: origin.x + Math.cos(angle) * radius, y: origin.y, z: origin.z + Math.sin(angle) * radius,
-    }, self);
-    if (wave.lifetime) caster.expiry.set(child.id, age + wave.lifetime);
-    if (++cast.index < wave.count && wave.interval > 0) { caster.ready = age + wave.interval; return; }
-  }
-  const next = spell.followUp?.[cast.wave];
-  if (next) {
-    cast.wave++;
-    cast.index = 0;
-    caster.ready = age + next.delay;
-  } else {
-    caster.active = undefined;
-    caster.ready = age + spell.cooldown;
-  }
+export function protectOnSpawn(self: Entity, resistance = 0, slowness = 0): boolean {
+  if (self.data.get("dec_spawned")) return false;
+  if (resistance) self.addEffect("minecraft:resistance", { duration: resistance, amplifier: 5, showParticles: false });
+  if (slowness) self.addEffect("minecraft:slowness", { duration: slowness, amplifier: 50, showParticles: false });
+  self.data.set("dec_spawned", true);
+  return true;
 }

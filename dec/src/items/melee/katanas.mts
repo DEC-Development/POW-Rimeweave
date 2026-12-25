@@ -1,8 +1,8 @@
+import { projectile_blizzard_energy } from "../../entities/projectiles.mts";
+import { item_health_stone } from "../references.mts";
 import { item_ice_brick, item_ice_ingot } from "../supplies/ingots.mts";
 import { item_health_nugget, item_ice_nugget } from "../supplies/nuggets.mts";
-import { item_health_stone } from "../supplies/decorations.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { projectile_blizzard_energy } from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { mana, combo, setScore } from "../../player/stats.mts";
 import { sound, particle } from "../../effects.mts";
@@ -11,7 +11,6 @@ import { shoot } from "../../combat/ranged.mts";
 import { katanas } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-// ex_items/absolute_zero.json
 export const item_absolute_zero = defineItem({
   creative: katanas,
   weaponClass: { family: "melee", style: "sword" },
@@ -79,7 +78,6 @@ export const item_absolute_zero = defineItem({
   },
 });
 
-// ex_items/bamboo_katana.json
 export const item_bamboo_katana = defineItem({
   creative: katanas,
   weaponClass: { family: "melee", style: "katana" },
@@ -136,7 +134,6 @@ export const item_bamboo_katana = defineItem({
   },
 });
 
-// ex_items/blood_mare.json
 export const item_blood_mare = defineItem({
   creative: katanas,
   weaponClass: { family: "melee", style: "katana" },
@@ -209,7 +206,6 @@ export const item_blood_mare = defineItem({
   },
 });
 
-// ex_items/hard_bamboo_katana.json
 export const item_hard_bamboo_katana = defineItem({
   creative: katanas,
   weaponClass: { family: "melee", style: "katana" },
@@ -266,7 +262,6 @@ export const item_hard_bamboo_katana = defineItem({
   },
 });
 
-// ex_items/illager_sword.json
 export const item_illager_sword = defineItem({
   creative: katanas,
   weaponClass: { family: "melee", style: "katana" },
@@ -322,7 +317,6 @@ export const item_illager_sword = defineItem({
   },
 });
 
-// ex_items/the_blade.json
 export const item_the_blade = defineItem({
   creative: katanas,
   weaponClass: { family: "melee", style: "katana" },

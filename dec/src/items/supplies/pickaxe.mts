@@ -4,7 +4,6 @@ import { item_emerald_nugget } from "./nuggets.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { pickaxe } from "../../creative.mts";
 
-// ex_items/amethyst_pickaxe.json
 export const item_amethyst_pickaxe = defineItem({
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 20 },
@@ -44,7 +43,6 @@ export const item_amethyst_pickaxe = defineItem({
   },
 });
 
-// ex_items/coral_pickaxe.json
 export const item_coral_pickaxe = defineItem({
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 16 },
@@ -77,7 +75,6 @@ export const item_coral_pickaxe = defineItem({
   },
 });
 
-// ex_items/emerald_pickaxe.json
 export const item_emerald_pickaxe = defineItem({
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 21 },
@@ -110,7 +107,6 @@ export const item_emerald_pickaxe = defineItem({
   },
 });
 
-// ex_items/glass_pickaxe.json
 export const item_glass_pickaxe = defineItem({
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 2 },
@@ -152,7 +148,6 @@ export const item_glass_pickaxe = defineItem({
   },
 });
 
-// ex_items/slime_pickaxe.json
 export const item_slime_pickaxe = defineItem({
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 50 },

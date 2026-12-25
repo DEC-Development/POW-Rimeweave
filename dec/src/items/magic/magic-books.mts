@@ -1,14 +1,14 @@
-import { item_magic_powder, item_star_debris, item_stream_stone } from "../supplies/decorations.mts";
-import { item_ice_nugget, item_lapis_nugget } from "../supplies/nuggets.mts";
-import { item_ice_brick, item_ice_ingot } from "../supplies/ingots.mts";
-import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import {
-  entity_ghost_wooden_sword,
   projectile_frozen_energy_ball,
   projectile_spots_by_book,
   projectile_spots_overflow,
   projectile_wave_energy,
-} from "../../content.mts";
+} from "../../entities/projectiles.mts";
+import { entity_ghost_wooden_sword } from "../../entities/references.mts";
+import { item_magic_powder, item_star_debris, item_stream_stone } from "../references.mts";
+import { item_ice_brick, item_ice_ingot } from "../supplies/ingots.mts";
+import { item_ice_nugget, item_lapis_nugget } from "../supplies/nuggets.mts";
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { mana, combo, setScore } from "../../player/stats.mts";
@@ -18,7 +18,6 @@ import { shoot } from "../../combat/ranged.mts";
 import { magic_books } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-// ex_items/flare_magic_book.json
 export const item_flare_magic_book = defineItem({
   creative: magic_books,
   tags: ["use_skill_count"],
@@ -85,7 +84,6 @@ export const item_flare_magic_book = defineItem({
   },
 });
 
-// ex_items/lapis_magic_book.json
 export const item_lapis_magic_book = defineItem({
   creative: magic_books,
   stackedByData: false,
@@ -120,7 +118,6 @@ export const item_lapis_magic_book = defineItem({
   },
 });
 
-// ex_items/snowball_magic_book.json
 export const item_snowball_magic_book = defineItem({
   creative: magic_books,
   weaponClass: { family: "magic", style: "magic_book" },
@@ -156,7 +153,6 @@ export const item_snowball_magic_book = defineItem({
   },
 });
 
-// ex_items/wave_magic_book.json
 export const item_wave_magic_book = defineItem({
   creative: magic_books,
   weaponClass: { family: "magic", style: "magic_book" },
@@ -190,7 +186,6 @@ export const item_wave_magic_book = defineItem({
   },
 });
 
-// ex_items/wooden_enchant_book.json
 export const item_wooden_enchant_book = defineItem({
   creative: magic_books,
   weaponClass: { family: "summon" },

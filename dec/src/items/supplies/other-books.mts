@@ -3,7 +3,6 @@ import { defineItem } from "@dec-development/rimeweave/item";
 import { other_books } from "../../creative.mts";
 import { world } from "@dec-development/rimeweave/runtime";
 
-// ex_items/guide_book.json
 export const item_guide_book = defineItem({
   creative: other_books,
   use: { durationTicks: 200, movementModifier: 0.7 },
@@ -25,7 +24,6 @@ export const item_guide_book = defineItem({
   },
 });
 
-// ex_items/hunter_book.json
 export const item_hunter_book = defineItem({
   creative: other_books,
   stackedByData: false,

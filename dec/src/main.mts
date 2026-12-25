@@ -7,7 +7,7 @@ import { hurtArmor } from "./player/equipment.mts";
 import { tickPlayer, forgetPlayer } from "./player/tick.mts";
 import { orientBlock } from "./blocks/contact.mts";
 import { bossBarriers } from "./entities/boss-barrier.mts";
-import { onDeath, onMeleeHit } from "./entities/lifecycle.mts";
+import { onDeath, onMeleeHit } from "./entities/combat.mts";
 
 const barriers = bossBarriers(world);
 if (events.entity.load.supported) events.entity.load.subscribe(barriers.watch);

@@ -1,15 +1,24 @@
+import * as refs from "./references.mts";
+import {
+  l_blocks_ash,
+  l_blocks_christmas_gift_block,
+  l_blocks_lurk_block,
+  l_blocks_lurk_end_stone,
+  l_blocks_patterned_vase_red,
+  l_blocks_small_stone,
+  l_blocks_snow_brick_block,
+  l_blocks_stone_heap,
+} from "../loot/blocks.mts";
 import { wildflower } from "./plants.mts";
 import { defineBlock } from "@dec-development/rimeweave/block";
 import { construction } from "../creative.mts";
-import * as loot from "../loot/index.mts";
 
-// ex_blocks/ash.json
 export const block_ash = defineBlock({
   creative: construction,
   mapColor: "#383429",
   lightDampening: 15,
   opacity: "cutout",
-  id: "ash",
+  ...refs.block_ash,
   redstoneConductor: true,
   displayName: "灰烬",
   texture: "textures/blocks/ash",
@@ -17,10 +26,9 @@ export const block_ash = defineBlock({
   destroyTime: 0.5,
   explosionResistance: 0,
   dropsSelf: false,
-  loot: loot.l_blocks_ash,
+  loot: l_blocks_ash,
 });
 
-// ex_blocks/candy_block.json
 export const block_candy_block = defineBlock({
   creative: construction,
   mapColor: "#D6A0CF",
@@ -38,13 +46,12 @@ export const block_candy_block = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/christmas_gift.json
 export const block_christmas_gift_block = defineBlock({
   creative: construction,
   mapColor: "#79180C",
   lightDampening: 7,
   opacity: "cutout",
-  id: "christmas_gift_block",
+  ...refs.block_christmas_gift_block,
   redstoneConductor: false,
   displayName: "圣诞礼物",
   texture: "textures/blocks/christmas_gift_block",
@@ -62,10 +69,9 @@ export const block_christmas_gift_block = defineBlock({
   },
   destroyTime: 0.3,
   dropsSelf: false,
-  loot: loot.l_blocks_christmas_gift_block,
+  loot: l_blocks_christmas_gift_block,
 });
 
-// ex_blocks/end_altar.json
 export const block_end_altar = defineBlock({
   creative: construction,
   mapColor: "#F6FABD",
@@ -91,7 +97,6 @@ export const block_end_altar = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/fuse.json
 export const block_fuse = defineBlock({
   creative: construction,
   mapColor: "#8B573D",
@@ -108,13 +113,12 @@ export const block_fuse = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/lurk_block.json
 export const block_lurk_block = defineBlock({
   creative: construction,
   mapColor: "#27C3C2",
   lightDampening: 15,
   opacity: "cutout",
-  id: "lurk_block",
+  ...refs.block_lurk_block,
   redstoneConductor: true,
   displayName: "潜影块",
   texture: "textures/blocks/lurk_block",
@@ -122,10 +126,9 @@ export const block_lurk_block = defineBlock({
   destroyTime: 0.5,
   explosionResistance: 20,
   dropsSelf: false,
-  loot: loot.l_blocks_lurk_block,
+  loot: l_blocks_lurk_block,
 });
 
-// ex_blocks/lurk_end_stone.json
 export const block_lurk_end_stone = defineBlock({
   creative: construction,
   mapColor: "#00847D",
@@ -140,7 +143,7 @@ export const block_lurk_end_stone = defineBlock({
     up: { texture: "textures/blocks/lurk_end_stone_up" },
     down: { textureKey: "end_stone" },
   },
-  id: "lurk_end_stone",
+  ...refs.block_lurk_end_stone,
   preferredTool: "pickaxe",
   redstoneConductor: true,
   displayName: "潜影末地石",
@@ -149,16 +152,15 @@ export const block_lurk_end_stone = defineBlock({
   destroyTime: 3,
   explosionResistance: 30,
   dropsSelf: false,
-  loot: loot.l_blocks_lurk_end_stone,
+  loot: l_blocks_lurk_end_stone,
 });
 
-// ex_blocks/lurk_mushroom.json
 export const block_lurk_mushroom = defineBlock({
   creative: construction,
   mapColor: "#00847D",
   lightDampening: 0,
   ...wildflower,
-  id: "lurk_mushroom",
+  ...refs.block_lurk_mushroom,
   pistonReaction: "destroy",
   redstoneConductor: false,
   support: { face: "up", blocks: ["minecraft:end_stone", block_lurk_end_stone] },
@@ -173,13 +175,12 @@ export const block_lurk_mushroom = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/lurk_spring.json
 export const block_lurk_spring = defineBlock({
   creative: construction,
   mapColor: "#00847D",
   lightDampening: 0,
   ...wildflower,
-  id: "lurk_spring",
+  ...refs.block_lurk_spring,
   pistonReaction: "destroy",
   redstoneConductor: false,
   support: { face: "up", blocks: ["minecraft:end_stone", block_lurk_end_stone] },
@@ -194,7 +195,6 @@ export const block_lurk_spring = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/monitor.json
 export const block_monitor = defineBlock({
   creative: construction,
   mapColor: "#27C3C2",
@@ -209,7 +209,7 @@ export const block_monitor = defineBlock({
     up: { texture: "textures/blocks/lurk_log_up" },
     down: { texture: "textures/blocks/lurk_log_up" },
   },
-  id: "monitor",
+  ...refs.block_monitor,
   preferredTool: "axe",
   redstoneConductor: true,
   displayName: "监察者",
@@ -220,7 +220,6 @@ export const block_monitor = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/patterned_vase_red_block.json
 export const block_patterned_vase_red_block = defineBlock({
   creative: construction,
   mapColor: "#D8C5C4",
@@ -276,10 +275,9 @@ export const block_patterned_vase_red_block = defineBlock({
     },
   ],
   dropsSelf: false,
-  loot: loot.l_blocks_patterned_vase_red,
+  loot: l_blocks_patterned_vase_red,
 });
 
-// ex_blocks/red_patterned_stonebrick.json
 export const block_red_patterned_stonebrick = defineBlock({
   creative: construction,
   mapColor: "#291D10",
@@ -305,7 +303,6 @@ export const block_red_patterned_stonebrick = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/red_stonebrick.json
 export const block_red_stonebrick = defineBlock({
   creative: construction,
   mapColor: "#711B13",
@@ -323,7 +320,6 @@ export const block_red_stonebrick = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/rotten_flesh_block.json
 export const block_rotten_flesh_block = defineBlock({
   creative: construction,
   mapColor: "#532D11",
@@ -339,14 +335,13 @@ export const block_rotten_flesh_block = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/scale_block.json
 export const block_scale_block = defineBlock({
   creative: construction,
   mapColor: "#7BE2D4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "scale_block",
+  ...refs.block_scale_block,
   preferredTool: "pickaxe",
   redstoneConductor: true,
   displayName: "鱼鳞块",
@@ -357,13 +352,12 @@ export const block_scale_block = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/small_stone_block_entity.json
 export const block_small_stone_block_entity = defineBlock({
   creative: construction,
   mapColor: "#A36FD5",
   lightDampening: 0,
   opacity: "cutout",
-  id: "small_stone_block_entity",
+  ...refs.block_small_stone_block_entity,
   pistonReaction: "destroy",
   redstoneConductor: false,
   support: { face: "up" },
@@ -383,10 +377,9 @@ export const block_small_stone_block_entity = defineBlock({
   },
   destroyTime: 0.01,
   dropsSelf: false,
-  loot: loot.l_blocks_small_stone,
+  loot: l_blocks_small_stone,
 });
 
-// ex_blocks/smooth_amethyst_block.json
 export const block_smooth_amethyst_block = defineBlock({
   creative: construction,
   mapColor: "#A36FD5",
@@ -404,14 +397,13 @@ export const block_smooth_amethyst_block = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/snow_brick_block.json
 export const block_snow_brick_block = defineBlock({
   creative: construction,
   mapColor: "#E0ECEC",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "snow_brick_block",
+  ...refs.block_snow_brick_block,
   preferredTool: "pickaxe",
   friction: 0.5,
   redstoneConductor: true,
@@ -421,10 +413,9 @@ export const block_snow_brick_block = defineBlock({
   destroyTime: 1.5,
   explosionResistance: 10,
   dropsSelf: false,
-  loot: loot.l_blocks_snow_brick_block,
+  loot: l_blocks_snow_brick_block,
 });
 
-// ex_blocks/solidified_lava_block.json
 export const block_solidified_lava_block = defineBlock({
   creative: construction,
   mapColor: "#FF9643",
@@ -442,7 +433,6 @@ export const block_solidified_lava_block = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/steel_block.json
 export const block_steel_block = defineBlock({
   creative: construction,
   mapColor: "#565656",
@@ -460,14 +450,13 @@ export const block_steel_block = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/stone_heap.json
 export const block_stone_heap = defineBlock({
   creative: construction,
   mapColor: "#A36FD5",
   lightDampening: 0,
   tags: ["stone"],
   opacity: "cutout",
-  id: "stone_heap",
+  ...refs.block_stone_heap,
   pistonReaction: "destroy",
   redstoneConductor: false,
   support: { face: "up" },
@@ -487,10 +476,9 @@ export const block_stone_heap = defineBlock({
   },
   destroyTime: 0.2,
   dropsSelf: false,
-  loot: loot.l_blocks_stone_heap,
+  loot: l_blocks_stone_heap,
 });
 
-// ex_blocks/stone_road.json
 export const block_stone_road = defineBlock({
   creative: construction,
   mapColor: "#A36FD5",
@@ -517,10 +505,9 @@ export const block_stone_road = defineBlock({
   },
   destroyTime: 0.2,
   dropsSelf: false,
-  loot: loot.l_blocks_stone_heap,
+  loot: l_blocks_stone_heap,
 });
 
-// ex_blocks/sweet_berries_block.json
 export const block_sweet_berries_block = defineBlock({
   creative: construction,
   mapColor: "#184123",
@@ -536,7 +523,6 @@ export const block_sweet_berries_block = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/uranium_block.json
 export const block_uranium_block = defineBlock({
   creative: construction,
   mapColor: "#005900",

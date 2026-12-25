@@ -1,6 +1,7 @@
-// 掉落内容延迟读取。先注册掉落表和实体，再注册引用它们的方块和物品。
+// 这里仅加载注册模块。业务代码从具体模块导入定义。
 import "./loot/index.mts";
-export * from "./entities/index.mts";
-export * from "./blocks/index.mts";
-export * from "./items/index.mts";
+import "./entities/index.mts";
+import "./blocks/index.mts";
+import "./items/index.mts";
 import "./recipes/index.mts";
+import "./worldgen/index.mts";

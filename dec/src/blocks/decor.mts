@@ -1,6 +1,13 @@
+import * as refs from "./references.mts";
+import {
+  l_blocks_golden_bookshelf_frame,
+  l_blocks_golden_fence_block,
+  l_blocks_magic_letter_box_magic_letter_box,
+  l_blocks_magic_letter_box_magic_scroll_blue,
+} from "../loot/blocks.mts";
+import { l_empty } from "../loot/empty.mts";
 import { defineBlock } from "@dec-development/rimeweave/block";
 import { decor } from "../creative.mts";
-import * as loot from "../loot/index.mts";
 
 // 同一组水平朝向用于书架和书架框架。
 const shelfRotations = [
@@ -10,7 +17,6 @@ const shelfRotations = [
   { when: { facing: "east" }, rotation: [0, -90, 0] },
 ] as const;
 
-// ex_blocks/amethyst_lantern.json
 export const block_amethyst_lantern = defineBlock({
   creative: decor,
   mapColor: "#A36FD5",
@@ -27,7 +33,6 @@ export const block_amethyst_lantern = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/crimson_lamp.json
 export const block_crimson_lamp = defineBlock({
   creative: decor,
   mapColor: "#FFA271",
@@ -52,13 +57,12 @@ export const block_crimson_lamp = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/golden_bookshelf.json
 export const block_golden_bookshelf = defineBlock({
   creative: decor,
   mapColor: "#7D5A39",
   lightDampening: 15,
   tags: ["planks","axe_diggable"],
-  id: "golden_bookshelf",
+  ...refs.block_golden_bookshelf,
   materials: {
     north: "front", south: "back", east: "sides", west: "sides",
     sides: { texture: "textures/blocks/golden_bookshelf_side" },
@@ -79,16 +83,15 @@ export const block_golden_bookshelf = defineBlock({
   },
   variants: shelfRotations,
   dropsSelf: false,
-  loot: loot.l_blocks_golden_bookshelf_frame,
+  loot: l_blocks_golden_bookshelf_frame,
 });
 
-// ex_blocks/golden_bookshelf_frame.json
 export const block_golden_bookshelf_frame = defineBlock({
   creative: decor,
   mapColor: "#7D5A39",
   lightDampening: 15,
   tags: ["planks","axe_diggable"],
-  id: "golden_bookshelf_frame",
+  ...refs.block_golden_bookshelf_frame,
   materials: {
     north: "front", south: "back", east: "sides", west: "sides",
     sides: { texture: "textures/blocks/golden_bookshelf_frame_side" },
@@ -111,7 +114,6 @@ export const block_golden_bookshelf_frame = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/golden_chain.json
 export const block_golden_chain = defineBlock({
   creative: decor,
   mapColor: "#252C3D",
@@ -155,7 +157,6 @@ export const block_golden_chain = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/golden_fence_block.json
 export const block_golden_fence_block = defineBlock({
   creative: decor,
   mapColor: "#7D5A39",
@@ -212,10 +213,9 @@ export const block_golden_fence_block = defineBlock({
     { when: { facing: "east" }, rotation: [0, -90, 0] },
   ],
   dropsSelf: false,
-  loot: loot.l_blocks_golden_fence_block,
+  loot: l_blocks_golden_fence_block,
 });
 
-// ex_blocks/golden_lamp.json
 export const block_golden_lamp = defineBlock({
   creative: decor,
   mapColor: "#FFE798",
@@ -240,7 +240,6 @@ export const block_golden_lamp = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/lace_block_black.json
 export const block_lace_block_black = defineBlock({
   creative: decor,
   mapColor: "#4F0608",
@@ -266,7 +265,6 @@ export const block_lace_block_black = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/lace_block_light_red.json
 export const block_lace_block_light_red = defineBlock({
   creative: decor,
   mapColor: "#4F0608",
@@ -292,7 +290,6 @@ export const block_lace_block_light_red = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/lampshade.json
 export const block_lampshade = defineBlock({
   creative: decor,
   mapColor: "#7C8193",
@@ -330,7 +327,6 @@ export const block_lampshade = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/light_obsidian.json
 export const block_light_obsidian = defineBlock({
   creative: decor,
   mapColor: "#59516C",
@@ -348,13 +344,12 @@ export const block_light_obsidian = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/magic_letter_box.json
 export const block_magic_letter_box = defineBlock({
   creative: decor,
   mapColor: "#AF8F55",
   lightDampening: 15,
   tags: ["planks","axe_diggable"],
-  id: "magic_letter_box",
+  ...refs.block_magic_letter_box,
   materials: "variants",
   redstoneConductor: true,
   flammability: { spread: 5, burn: 5 },
@@ -400,14 +395,14 @@ export const block_magic_letter_box = defineBlock({
     },
   ],
   dropsSelf: false,
-  loot: loot.l_blocks_magic_letter_box_magic_letter_box,
+  loot: l_blocks_magic_letter_box_magic_letter_box,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
     if (!states) return;
     if (states.state === "magic_scroll_blue") {
-      player.giveLoot(loot.l_blocks_magic_letter_box_magic_scroll_blue);
-      dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
+      player.giveLoot(l_blocks_magic_letter_box_magic_scroll_blue);
+      dim.setBlock(pos, block, { ...states, state: "empty" });
       return;
     }
   },
@@ -417,21 +412,20 @@ export const block_magic_letter_box = defineBlock({
     if (!states) return;
     if (states.state === "empty") {
       if (Math.random() >= 5 / 6) {
-        dim.setBlock(pos, block.typeId, { ...states, state: "magic_scroll_blue" });
+        dim.setBlock(pos, block, { ...states, state: "magic_scroll_blue" });
       }
       return;
     }
   },
 });
 
-// ex_blocks/red_lantern.json
 export const block_red_lantern = defineBlock({
   creative: decor,
   mapColor: "#FF544F",
   lightDampening: 0,
   opacity: "cutout",
   mesh: "red_lantern",
-  id: "red_lantern",
+  ...refs.block_red_lantern,
   redstoneConductor: true,
   displayName: "红灯笼",
   texture: "textures/blocks/red_lantern",
@@ -448,7 +442,6 @@ export const block_red_lantern = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/thin_rope_block.json
 export const block_thin_rope_block = defineBlock({
   creative: decor,
   mapColor: "#662D11",
@@ -463,5 +456,5 @@ export const block_thin_rope_block = defineBlock({
   destroyTime: 0.01,
   explosionResistance: 0,
   dropsSelf: false,
-  loot: loot.l_empty,
+  loot: l_empty,
 });

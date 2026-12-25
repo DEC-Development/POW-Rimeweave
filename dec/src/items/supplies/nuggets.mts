@@ -1,7 +1,6 @@
 import { defineItem } from "@dec-development/rimeweave/item";
 import { nuggets } from "../../creative.mts";
 
-// ex_items/coal_nugget.json
 export const item_coal_nugget = defineItem({
   creative: nuggets,
   id: "coal_nugget",
@@ -11,7 +10,6 @@ export const item_coal_nugget = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/diamond_nugget.json
 export const item_diamond_nugget = defineItem({
   creative: nuggets,
   id: "diamond_nugget",
@@ -20,7 +18,6 @@ export const item_diamond_nugget = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/emerald_nugget.json
 export const item_emerald_nugget = defineItem({
   creative: nuggets,
   id: "emerald_nugget",
@@ -29,7 +26,6 @@ export const item_emerald_nugget = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/health_nugget.json
 export const item_health_nugget = defineItem({
   creative: nuggets,
   id: "health_nugget",
@@ -38,7 +34,6 @@ export const item_health_nugget = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/ice_nugget.json
 export const item_ice_nugget = defineItem({
   creative: nuggets,
   id: "ice_nugget",
@@ -47,7 +42,6 @@ export const item_ice_nugget = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/lapis_nugget.json
 export const item_lapis_nugget = defineItem({
   creative: nuggets,
   id: "lapis_nugget",
@@ -56,7 +50,6 @@ export const item_lapis_nugget = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/lava_nugget.json
 export const item_lava_nugget = defineItem({
   creative: nuggets,
   id: "lava_nugget",
@@ -65,7 +58,6 @@ export const item_lava_nugget = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/steel_nugget.json
 export const item_steel_nugget = defineItem({
   creative: nuggets,
   id: "steel_nugget",

@@ -1,7 +1,6 @@
 import { defineItem } from "@dec-development/rimeweave/item";
 import { summon_items } from "../../creative.mts";
 
-// ex_items/ash_key.json
 export const item_ash_key = defineItem({
   creative: summon_items,
   id: "ash_key",
@@ -11,7 +10,6 @@ export const item_ash_key = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/bat_bait.json
 export const item_bat_bait = defineItem({
   creative: summon_items,
   stackedByData: false,
@@ -22,7 +20,6 @@ export const item_bat_bait = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/book_of_deep.json
 export const item_book_of_deep = defineItem({
   creative: summon_items,
   id: "book_of_deep",
@@ -32,7 +29,6 @@ export const item_book_of_deep = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/challenge_of_ash.json
 export const item_challenge_of_ash = defineItem({
   creative: summon_items,
   id: "challenge_of_ash",
@@ -42,7 +38,6 @@ export const item_challenge_of_ash = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/dark_pearl.json
 export const item_dark_pearl = defineItem({
   creative: summon_items,
   id: "dark_pearl",
@@ -52,7 +47,6 @@ export const item_dark_pearl = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/dark_stone.json
 export const item_dark_stone = defineItem({
   creative: summon_items,
   stackedByData: false,
@@ -63,7 +57,6 @@ export const item_dark_stone = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/entity_soul.json
 export const item_entity_soul = defineItem({
   creative: summon_items,
   id: "entity_soul",
@@ -73,7 +66,6 @@ export const item_entity_soul = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/frozen_power.json
 export const item_frozen_power = defineItem({
   creative: summon_items,
   stackedByData: true,
@@ -85,7 +77,6 @@ export const item_frozen_power = defineItem({
   handEquipped: true,
 });
 
-// ex_items/magic_chest_debris.json
 export const item_magic_chest_debris = defineItem({
   creative: summon_items,
   stackedByData: false,
@@ -96,7 +87,6 @@ export const item_magic_chest_debris = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/mysterious_key.json
 export const item_mysterious_key = defineItem({
   creative: summon_items,
   stackedByData: false,
@@ -107,7 +97,6 @@ export const item_mysterious_key = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/nature_essence.json
 export const item_nature_essence = defineItem({
   creative: summon_items,
   stackedByData: false,
@@ -118,7 +107,6 @@ export const item_nature_essence = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/soul_key.json
 export const item_soul_key = defineItem({
   creative: summon_items,
   id: "soul_key",

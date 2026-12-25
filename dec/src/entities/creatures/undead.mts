@@ -1,12 +1,14 @@
-import { meleeHunter } from "../behaviors.mts";
+import * as riders from "../riders.mts";
+import * as refs from "../references.mts";
 import {
   projectile_concentrated_soul_bullet,
   projectile_energy_ball,
   projectile_iron_dart,
-} from "../../content.mts";
-import * as skills from "../skills.mts";
+} from "../projectiles.mts";
+import * as entities from "../../loot/entities.mts";
+import { meleeHunter } from "../behaviors.mts";
+import * as summons from "../summons.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
-import * as loot from "../../loot/index.mts";
 
 export const entity_blood_zombie = defineEntity({
   id: "blood_zombie",
@@ -33,11 +35,11 @@ export const entity_blood_zombie = defineEntity({
     ai.randomLook(7),
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
   ],
-  loot: loot.l_entities_blood_zombie,
+  loot: entities.l_entities_blood_zombie,
 });
 
 export const entity_illusion_zombie = defineEntity({
-  id: "illusion_zombie",
+  ...refs.entity_illusion_zombie,
   health: 20,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -100,7 +102,7 @@ export const entity_lurk_zombie = defineEntity({
     ai.wander(9, { speedMultiplier: 0.5 }),
     ai.randomLook(11),
   ],
-  loot: loot.l_entities_lurk_zombie,
+  loot: entities.l_entities_lurk_zombie,
 });
 
 export const entity_mummy = defineEntity({
@@ -136,7 +138,7 @@ export const entity_mummy = defineEntity({
   experience: [5, 5],
   equipmentExperience: [2, 4],
   equipment: {
-    table: loot.l_entities_zombie_equipment,
+    table: entities.l_entities_zombie_equipment,
     drops: {
       mainhand: 0.0005,
       head: 0.0005,
@@ -165,30 +167,12 @@ export const entity_mummy = defineEntity({
   },
   spawnRanges: { health: [28, 40] },
   rideable: {
-    passengers: [
-      "minecraft:zombie",
-      "dec:blood_zombie",
-      "dec:ice_zombie",
-      "dec:illusion_zombie",
-      "dec:lurk_zombie",
-      "dec:mummy",
-      "dec:mushroom_zombie",
-      "dec:shadow_zombie",
-      "dec:shadow_zombie_puppet",
-      "dec:skeleton_knight",
-      "dec:skeleton_knight_commander",
-      "dec:soul_zombie",
-      "dec:swamp_drowned",
-      "dec:watcher",
-      "dec:zombie_fish",
-      "dec:zombie_summoner",
-      "dec:zombie_warrior",
-    ],
+    passengers: riders.zombie,
     seat: [0, 1.1, -0.35],
     control: false,
   },
   behaviors: [...meleeHunter],
-  loot: loot.l_entities_mummy,
+  loot: entities.l_entities_mummy,
 });
 
 export const entity_mummy_skeleton = defineEntity({
@@ -208,7 +192,7 @@ export const entity_mummy_skeleton = defineEntity({
   experience: [5, 5],
   equipmentExperience: [2, 4],
   equipment: {
-    table: loot.l_entities_skeleton_gear,
+    table: entities.l_entities_skeleton_gear,
     drops: {
       mainhand: 0.0005,
       head: 0.0005,
@@ -251,7 +235,7 @@ export const entity_mummy_skeleton = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_mummy_skeleton,
+  loot: entities.l_entities_mummy_skeleton,
 });
 
 export const entity_mushroom_zombie = defineEntity({
@@ -286,7 +270,7 @@ export const entity_mushroom_zombie = defineEntity({
   experience: [5, 5],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_zombie_equipment,
+    table: entities.l_entities_zombie_equipment,
     drops: {
       mainhand: 0.0005,
       head: 0.0005,
@@ -319,25 +303,7 @@ export const entity_mushroom_zombie = defineEntity({
     texture: "textures/entity/zombie/mushroom_zombie",
   },
   rideable: {
-    passengers: [
-      "minecraft:zombie",
-      "dec:blood_zombie",
-      "dec:ice_zombie",
-      "dec:illusion_zombie",
-      "dec:lurk_zombie",
-      "dec:mummy",
-      "dec:mushroom_zombie",
-      "dec:shadow_zombie",
-      "dec:shadow_zombie_puppet",
-      "dec:skeleton_knight",
-      "dec:skeleton_knight_commander",
-      "dec:soul_zombie",
-      "dec:swamp_drowned",
-      "dec:watcher",
-      "dec:zombie_fish",
-      "dec:zombie_summoner",
-      "dec:zombie_warrior",
-    ],
+    passengers: riders.zombie,
     seat: [0, 1.1, -0.35],
     control: false,
   },
@@ -349,7 +315,7 @@ export const entity_mushroom_zombie = defineEntity({
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
     ai.randomLook(9),
   ],
-  loot: loot.l_entities_zombie,
+  loot: entities.l_entities_zombie,
 });
 
 export const entity_mystical_skeleton = defineEntity({
@@ -369,7 +335,7 @@ export const entity_mystical_skeleton = defineEntity({
   experience: [5, 5],
   equipmentExperience: [2, 4],
   equipment: {
-    table: loot.l_entities_skeleton_gear,
+    table: entities.l_entities_skeleton_gear,
     drops: {
       mainhand: 0.0005,
       head: 0.0005,
@@ -412,7 +378,7 @@ export const entity_mystical_skeleton = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_mystical_skeleton,
+  loot: entities.l_entities_mystical_skeleton,
 });
 
 export const entity_radiate_skeleton = defineEntity({
@@ -458,29 +424,12 @@ export const entity_radiate_skeleton = defineEntity({
     fire: 1,
   },
   rideable: {
-    passengers: [
-      "minecraft:skeleton",
-      "dec:lurk_skeleton",
-      "dec:mummy_skeleton",
-      "dec:mystical_skeleton",
-      "dec:nether_skeleton",
-      "dec:nether_skeleton_wizard",
-      "dec:radiate_skeleton",
-      "dec:shadow_skeleton",
-      "dec:shadow_skeleton_puppet",
-      "dec:skeleton_assassin",
-      "dec:skeleton_knight",
-      "dec:skeleton_knight_commander",
-      "dec:skeleton_warrior",
-      "dec:skeleton_wizard",
-      "dec:soul_skeleton",
-      "dec:warped_skeleton",
-    ],
+    passengers: riders.skeleton,
     seat: [0, 1.1, -0.35],
     control: false,
   },
   behaviors: [...meleeHunter],
-  loot: loot.l_entities_radiate_skeleton,
+  loot: entities.l_entities_radiate_skeleton,
 });
 
 export const entity_shadow_skeleton = defineEntity({
@@ -507,7 +456,7 @@ export const entity_shadow_skeleton = defineEntity({
     ai.retaliate(2),
     ai.randomLook(6),
   ],
-  loot: loot.l_entities_shadow_skeleton,
+  loot: entities.l_entities_shadow_skeleton,
 });
 
 export const entity_shadow_zombie = defineEntity({
@@ -534,7 +483,7 @@ export const entity_shadow_zombie = defineEntity({
     ai.randomLook(7),
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
   ],
-  loot: loot.l_entities_shadow_zombie,
+  loot: entities.l_entities_shadow_zombie,
 });
 
 export const entity_skeleton_assassin = defineEntity({
@@ -592,7 +541,7 @@ export const entity_skeleton_assassin = defineEntity({
   experience: [5, 5],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_skeleton_assassin_iron_dart_gear,
+    table: entities.l_entities_skeleton_assassin_iron_dart_gear,
     drops: {
       mainhand: 0.1,
       head: 0.0005,
@@ -603,24 +552,7 @@ export const entity_skeleton_assassin = defineEntity({
   },
   spawnRanges: { health: [38, 45] },
   rideable: {
-    passengers: [
-      "minecraft:skeleton",
-      "dec:lurk_skeleton",
-      "dec:mummy_skeleton",
-      "dec:mystical_skeleton",
-      "dec:nether_skeleton",
-      "dec:nether_skeleton_wizard",
-      "dec:radiate_skeleton",
-      "dec:shadow_skeleton",
-      "dec:shadow_skeleton_puppet",
-      "dec:skeleton_assassin",
-      "dec:skeleton_knight",
-      "dec:skeleton_knight_commander",
-      "dec:skeleton_warrior",
-      "dec:skeleton_wizard",
-      "dec:soul_skeleton",
-      "dec:warped_skeleton",
-    ],
+    passengers: riders.skeleton,
     seat: [0, 1.6, -0.35],
     control: false,
   },
@@ -638,7 +570,7 @@ export const entity_skeleton_assassin = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 64 }),
   ],
-  loot: loot.l_entities_skeleton_assassin_iron_dart_,
+  loot: entities.l_entities_skeleton_assassin_iron_dart_,
 });
 
 export const entity_skeleton_knight = defineEntity({
@@ -657,7 +589,7 @@ export const entity_skeleton_knight = defineEntity({
   },
   experience: [10, 10],
   equipment: {
-    table: loot.l_entities_skeleton_gear,
+    table: entities.l_entities_skeleton_gear,
     drops: {
       mainhand: 0.0005,
       head: 0.0005,
@@ -714,7 +646,7 @@ export const entity_skeleton_warrior = defineEntity({
   experience: [12, 12],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_skeleton_warrior_gear,
+    table: entities.l_entities_skeleton_warrior_gear,
     drops: {
       mainhand: 0.07,
       head: 0.0005,
@@ -770,7 +702,7 @@ export const entity_skeleton_wizard = defineEntity({
   experience: [5, 5],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_skeleton_wizard_gear,
+    table: entities.l_entities_skeleton_wizard_gear,
     drops: {
       mainhand: 0.05,
       head: 0.0005,
@@ -814,7 +746,7 @@ export const entity_skeleton_wizard = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_skeleton_wizard,
+  loot: entities.l_entities_skeleton_wizard,
 });
 
 export const entity_soul_skeleton = defineEntity({
@@ -834,7 +766,7 @@ export const entity_soul_skeleton = defineEntity({
   experience: [5, 5],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_soul_skeleton_gear,
+    table: entities.l_entities_soul_skeleton_gear,
     drops: {
       mainhand: 0.03,
     },
@@ -932,7 +864,7 @@ export const entity_swamp_drowned = defineEntity({
     texture: "dec:textures/entity/zombie/swamp_drowned.png",
   },
   equipment: {
-    table: loot.l_entities_zombie_equipment,
+    table: entities.l_entities_zombie_equipment,
     drops: {
       mainhand: 0.0005,
       head: 0.0005,
@@ -1025,7 +957,7 @@ export const entity_zombie_fish = defineEntity({
     ai.avoid(1, { targets: ["player"], distance: 3 }),
     ai.wander(3, { speedMultiplier: 1 }),
   ],
-  loot: loot.l_entities_zombie_fish_normal,
+  loot: entities.l_entities_zombie_fish_normal,
 });
 
 export const entity_zombie_summoner = defineEntity({
@@ -1044,7 +976,7 @@ export const entity_zombie_summoner = defineEntity({
   },
   experience: [10, 10],
   equipment: {
-    table: loot.l_entities_zombie_equipment,
+    table: entities.l_entities_zombie_equipment,
     drops: {
       mainhand: 0.0005,
       head: 0.0005,
@@ -1072,7 +1004,7 @@ export const entity_zombie_summoner = defineEntity({
     ],
   },
   spawnRanges: { health: [18, 30] },
-  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
+  on: { load: summons.load, tick: summons.zombieSummoner, unload: summons.unload },
   behaviors: [
     ai.float(0),
     ai.retaliate(2),
@@ -1081,7 +1013,7 @@ export const entity_zombie_summoner = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_zombie,
+  loot: entities.l_entities_zombie,
 });
 
 export const entity_zombie_warrior = defineEntity({
@@ -1100,7 +1032,7 @@ export const entity_zombie_warrior = defineEntity({
     texture: "dec:textures/entity/zombie/zombie_warrior.png",
   },
   equipment: {
-    table: loot.l_entities_zombie_warrior_gear,
+    table: entities.l_entities_zombie_warrior_gear,
     drops: {
       mainhand: 0.02,
       head: 0.0005,
@@ -1136,5 +1068,5 @@ export const entity_zombie_warrior = defineEntity({
     ai.randomLook(7),
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
   ],
-  loot: loot.l_entities_zombie,
+  loot: entities.l_entities_zombie,
 });

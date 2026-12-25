@@ -2,7 +2,7 @@ import {
   projectile_golden_energy_ball,
   projectile_pure_energy_ball,
   projectile_stream_energy_ball,
-} from "../../content.mts";
+} from "../../entities/projectiles.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { rings } from "../../creative.mts";
 import type { Player } from "@dec-development/rimeweave/runtime";
@@ -55,7 +55,6 @@ export function triggerRing(player: Player) {
   player.equipment.damage("offhand", 1);
 }
 
-// ex_items/diamond_ring.json
 export const item_diamond_ring = defineItem({
   creative: rings,
   durabilityDamageChance: "default",
@@ -67,7 +66,6 @@ export const item_diamond_ring = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/dust_ring.json
 export const item_dust_ring = defineItem({
   creative: rings,
   id: "dust_ring",
@@ -77,7 +75,6 @@ export const item_dust_ring = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/emerald_ring.json
 export const item_emerald_ring = defineItem({
   creative: rings,
   durabilityDamageChance: "default",
@@ -89,7 +86,6 @@ export const item_emerald_ring = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/ender_ring.json
 export const item_ender_ring = defineItem({
   creative: rings,
   id: "ender_ring",
@@ -99,7 +95,6 @@ export const item_ender_ring = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/fire_ring.json
 export const item_fire_ring = defineItem({
   creative: rings,
   id: "fire_ring",
@@ -109,7 +104,6 @@ export const item_fire_ring = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/gold_ring.json
 export const item_gold_ring = defineItem({
   creative: rings,
   durabilityDamageChance: "default",
@@ -121,7 +115,6 @@ export const item_gold_ring = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/heart_ring.json
 export const item_heart_ring = defineItem({
   creative: rings,
   durabilityDamageChance: "default",
@@ -133,7 +126,6 @@ export const item_heart_ring = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/natural_ring.json
 export const item_natural_ring = defineItem({
   creative: rings,
   id: "natural_ring",

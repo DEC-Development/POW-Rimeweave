@@ -1,10 +1,13 @@
+import * as riders from "../riders.mts";
+import * as refs from "../references.mts";
+import { l_empty } from "../../loot/empty.mts";
+import * as entities from "../../loot/entities.mts";
 import { meleeHunter } from "../behaviors.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
-import * as loot from "../../loot/index.mts";
 import * as lifecycle from "../lifecycle.mts";
 
 export const entity_angry_chicken = defineEntity({
-  id: "angry_chicken",
+  ...refs.entity_angry_chicken,
   health: 4,
   size: { width: 0.6, height: 0.8 },
   movement: 0.4,
@@ -76,25 +79,7 @@ export const entity_brown_bear = defineEntity({
   },
   spawnRanges: { health: [30, 40] },
   rideable: {
-    passengers: [
-      "minecraft:zombie",
-      "dec:blood_zombie",
-      "dec:ice_zombie",
-      "dec:illusion_zombie",
-      "dec:lurk_zombie",
-      "dec:mummy",
-      "dec:mushroom_zombie",
-      "dec:shadow_zombie",
-      "dec:shadow_zombie_puppet",
-      "dec:skeleton_knight",
-      "dec:skeleton_knight_commander",
-      "dec:soul_zombie",
-      "dec:swamp_drowned",
-      "dec:watcher",
-      "dec:zombie_fish",
-      "dec:zombie_summoner",
-      "dec:zombie_warrior",
-    ],
+    passengers: riders.zombie,
     seat: [0, 1.4, 0],
     control: false,
   },
@@ -105,7 +90,7 @@ export const entity_brown_bear = defineEntity({
     ai.lookAtPlayer(6, { probability: 0.02 }),
     ai.randomLook(7),
   ],
-  loot: loot.l_entities_brown_bear,
+  loot: entities.l_entities_brown_bear,
 });
 
 export const entity_clam = defineEntity({
@@ -170,7 +155,7 @@ export const entity_clam = defineEntity({
     ai.meleeAttack(2, { speedMultiplier: 1, trackTarget: false }),
     ai.nearestTarget(3, { targets: ["player", "villager", "monster"], mustSee: true }),
   ],
-  loot: loot.l_entities_clam,
+  loot: entities.l_entities_clam,
 });
 
 export const entity_crab = defineEntity({
@@ -244,7 +229,7 @@ export const entity_crab = defineEntity({
     ai.meleeAttack(2, { speedMultiplier: 1, trackTarget: false }),
     ai.nearestTarget(3, { targets: ["player", "villager", "monster"], mustSee: true }),
   ],
-  loot: loot.l_empty,
+  loot: l_empty,
 });
 
 export const entity_jungle_spider = defineEntity({
@@ -277,25 +262,7 @@ export const entity_jungle_spider = defineEntity({
   },
   spawnRanges: { health: [8, 15] },
   rideable: {
-    passengers: [
-      "minecraft:zombie",
-      "dec:blood_zombie",
-      "dec:ice_zombie",
-      "dec:illusion_zombie",
-      "dec:lurk_zombie",
-      "dec:mummy",
-      "dec:mushroom_zombie",
-      "dec:shadow_zombie",
-      "dec:shadow_zombie_puppet",
-      "dec:skeleton_knight",
-      "dec:skeleton_knight_commander",
-      "dec:soul_zombie",
-      "dec:swamp_drowned",
-      "dec:watcher",
-      "dec:zombie_fish",
-      "dec:zombie_summoner",
-      "dec:zombie_warrior",
-    ],
+    passengers: riders.zombie,
     seat: [0, 0.3, 0],
     control: false,
   },
@@ -306,11 +273,11 @@ export const entity_jungle_spider = defineEntity({
     ai.randomLook(7),
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
   ],
-  loot: loot.l_entities_jungle_spider,
+  loot: entities.l_entities_jungle_spider,
 });
 
 export const entity_little_bat = defineEntity({
-  id: "little_bat",
+  ...refs.entity_little_bat,
   on: {
     load(self, scope) {
       lifecycle.dive(self, scope, 6, 60, 60);
@@ -361,7 +328,7 @@ export const entity_nautilus = defineEntity({
     ai.avoid(1, { targets: ["player"], distance: 6 }),
     ai.wander(3, { speedMultiplier: 1 }),
   ],
-  loot: loot.l_entities_nautilus,
+  loot: entities.l_entities_nautilus,
 });
 
 export const entity_radiate_spider = defineEntity({
@@ -380,25 +347,7 @@ export const entity_radiate_spider = defineEntity({
   experience: [5, 5],
   spawnRanges: { health: [32, 40] },
   rideable: {
-    passengers: [
-      "minecraft:zombie",
-      "dec:blood_zombie",
-      "dec:ice_zombie",
-      "dec:illusion_zombie",
-      "dec:lurk_zombie",
-      "dec:mummy",
-      "dec:mushroom_zombie",
-      "dec:shadow_zombie",
-      "dec:shadow_zombie_puppet",
-      "dec:skeleton_knight",
-      "dec:skeleton_knight_commander",
-      "dec:soul_zombie",
-      "dec:swamp_drowned",
-      "dec:watcher",
-      "dec:zombie_fish",
-      "dec:zombie_summoner",
-      "dec:zombie_warrior",
-    ],
+    passengers: riders.zombie,
     seat: [0, 0.3, 0],
     control: false,
   },
@@ -409,7 +358,7 @@ export const entity_radiate_spider = defineEntity({
     ai.randomLook(7),
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
   ],
-  loot: loot.l_entities_radiate_spider,
+  loot: entities.l_entities_radiate_spider,
 });
 
 export const entity_sardine = defineEntity({
@@ -459,7 +408,7 @@ export const entity_sardine = defineEntity({
     ai.meleeAttack(3, { speedMultiplier: 1, trackTarget: false }),
     ai.wander(4, { speedMultiplier: 1 }),
   ],
-  loot: loot.l_entities_sardine,
+  loot: entities.l_entities_sardine,
 });
 
 export const entity_sea_urchin = defineEntity({
@@ -497,7 +446,7 @@ export const entity_sea_urchin = defineEntity({
     ai.nearestTarget(3, { targets: ["player", "villager", "monster"], mustSee: true }),
     ai.wander(4, { speedMultiplier: 1 }),
   ],
-  loot: loot.l_entities_sea_urchin,
+  loot: entities.l_entities_sea_urchin,
 });
 
 export const entity_vampire_bat = defineEntity({
@@ -538,7 +487,7 @@ export const entity_vampire_bat = defineEntity({
     ],
   },
   behaviors: [ai.nearestTarget(1, { targets: ["player"], mustSee: false })],
-  loot: loot.l_entities_vampire_bat,
+  loot: entities.l_entities_vampire_bat,
 });
 
 export const entity_werewolf = defineEntity({
@@ -593,7 +542,7 @@ export const entity_werewolf = defineEntity({
   spawnRanges: { health: [50, 60] },
   client: { geometry: "geometry.werewolf", texture: "textures/entity/werewolf" },
   rideable: {
-    passengers: ["minecraft:werewolf", "dec:dark_werewolf", "dec:werewolf"],
+    passengers: riders.werewolf,
     seat: [0, 1.1, -0.35],
     control: false,
   },

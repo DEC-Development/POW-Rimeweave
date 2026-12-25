@@ -1,4 +1,4 @@
-import { block_dirt_ghost_block } from "../content.mts";
+import type { BlockRef } from "@dec-development/rimeweave/runtime";
 import { vec } from "@dec-development/rimeweave/runtime";
 import type { Dimension, Vector3 } from "@dec-development/rimeweave/runtime";
 
@@ -58,7 +58,7 @@ export function excavate(dim: Dimension, pos: Vector3, filters: string[]) {
       }
 }
 /** 四面各宽三格、高五格，冒险模式下只能填充空气。 */
-export function wall(dim: Dimension, pos: Vector3, adventure: boolean) {
+export function wall(dim: Dimension, pos: Vector3, adventure: boolean, material: BlockRef) {
   const filters = adventure ? ["air"] : ["air", "tallgrass", "red_flower", "yellow_flower", "vine"];
   for (const side of [-2, 2])
     for (let i = -1; i <= 1; i++)
@@ -67,6 +67,6 @@ export function wall(dim: Dimension, pos: Vector3, adventure: boolean) {
           const at = grid(vec.add(pos, delta)),
             block = dim.getBlock(at);
           if (block && filters.some((name) => matches(block.typeId, name)))
-            dim.setBlock(at, block_dirt_ghost_block);
+            dim.setBlock(at, material);
         }
 }

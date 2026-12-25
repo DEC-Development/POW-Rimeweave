@@ -3,10 +3,10 @@ import {
   projectile_bullet_by_short_flintlock,
   projectile_golden_energy_ball,
   projectile_wave_energy,
-} from "../../content.mts";
-import * as skills from "../skills.mts";
+} from "../projectiles.mts";
+import * as entities from "../../loot/entities.mts";
+import * as summons from "../summons.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
-import * as loot from "../../loot/index.mts";
 
 export const entity_archer = defineEntity({
   id: "archer",
@@ -20,7 +20,7 @@ export const entity_archer = defineEntity({
   appearance: { model: "layer", layer: "PILLAGER", texture: "dec:textures/entity/archer.png" },
   experience: [5, 5],
   equipment: {
-    table: loot.l_entities_archer_gear,
+    table: entities.l_entities_archer_gear,
     drops: {},
   },
   behaviors: [
@@ -55,7 +55,7 @@ export const entity_carnager = defineEntity({
     texture: "dec:textures/entity/illager/carnager.png",
   },
   equipment: {
-    table: loot.l_entities_carnager_gear,
+    table: entities.l_entities_carnager_gear,
     drops: {},
   },
   spawn: {
@@ -85,7 +85,7 @@ export const entity_carnager = defineEntity({
     ai.wander(9, { speedMultiplier: 1 }),
     ai.lookAtPlayer(10, { distance: 8, probability: 0.02 }),
   ],
-  loot: loot.l_entities_carnager,
+  loot: entities.l_entities_carnager,
 });
 
 export const entity_doctor = defineEntity({
@@ -120,7 +120,7 @@ export const entity_goblin = defineEntity({
   experience: [12, 12],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_goblin_gear,
+    table: entities.l_entities_goblin_gear,
     drops: {},
   },
   spawn: {
@@ -153,7 +153,7 @@ export const entity_goblin = defineEntity({
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
     ai.randomLook(9),
   ],
-  loot: loot.l_entities_goblin,
+  loot: entities.l_entities_goblin,
 });
 
 export const entity_goblin_sniper = defineEntity({
@@ -170,7 +170,7 @@ export const entity_goblin_sniper = defineEntity({
   experience: [40, 40],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_goblin_sniper_gear,
+    table: entities.l_entities_goblin_sniper_gear,
     drops: {},
   },
   spawn: {
@@ -208,7 +208,7 @@ export const entity_goblin_sniper = defineEntity({
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
     ai.randomLook(9),
   ],
-  loot: loot.l_entities_goblin_sniper,
+  loot: entities.l_entities_goblin_sniper,
 });
 
 export const entity_goblin_wizard = defineEntity({
@@ -225,7 +225,7 @@ export const entity_goblin_wizard = defineEntity({
   experience: [12, 12],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_goblin_wizard_gear,
+    table: entities.l_entities_goblin_wizard_gear,
     drops: {},
   },
   spawn: {
@@ -265,7 +265,7 @@ export const entity_goblin_wizard = defineEntity({
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
     ai.randomLook(9),
   ],
-  loot: loot.l_entities_goblin_wizard,
+  loot: entities.l_entities_goblin_wizard,
 });
 
 export const entity_illusioner = defineEntity({
@@ -280,7 +280,7 @@ export const entity_illusioner = defineEntity({
   appearance: { model: "geometry" },
   experience: [10, 10],
   equipment: {
-    table: loot.l_entities_illusioner_gear,
+    table: entities.l_entities_illusioner_gear,
     drops: {},
   },
   spawn: {
@@ -301,7 +301,7 @@ export const entity_illusioner = defineEntity({
       },
     ],
   },
-  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
+  on: { load: summons.load, tick: summons.illusioner, unload: summons.unload },
   client: { geometry: "geometry.illusioner", texture: "textures/entity/illager/illusioner" },
   behaviors: [
     ai.float(0),
@@ -370,7 +370,7 @@ export const entity_murloc = defineEntity({
     ai.lookAtPlayer(8, { distance: 12, probability: 0.01 }),
     ai.randomLook(9),
   ],
-  loot: loot.l_entities_murloc,
+  loot: entities.l_entities_murloc,
 });
 
 export const entity_murloc_wizard = defineEntity({
@@ -430,7 +430,7 @@ export const entity_murloc_wizard = defineEntity({
     ai.lookAtPlayer(8, { distance: 12, probability: 0.01 }),
     ai.randomLook(9),
   ],
-  loot: loot.l_entities_murloc,
+  loot: entities.l_entities_murloc,
 });
 
 export const entity_pirate = defineEntity({
@@ -445,7 +445,7 @@ export const entity_pirate = defineEntity({
   appearance: { model: "layer", layer: "PILLAGER", texture: "dec:textures/entity/pirate.png" },
   experience: [5, 5],
   equipment: {
-    table: loot.l_entities_pirate_ranged_gear,
+    table: entities.l_entities_pirate_ranged_gear,
     drops: {},
   },
   behaviors: [
@@ -462,7 +462,7 @@ export const entity_pirate = defineEntity({
     ai.lookAtPlayer(9, { distance: 32 }),
     ai.randomLook(10),
   ],
-  loot: loot.l_entities_pirate,
+  loot: entities.l_entities_pirate,
 });
 
 export const entity_rumorer = defineEntity({
@@ -504,7 +504,7 @@ export const entity_rumorer = defineEntity({
     ai.wander(4, { speedMultiplier: 0.6 }),
     ai.randomLook(5),
   ],
-  loot: loot.l_entities_rumorer,
+  loot: entities.l_entities_rumorer,
 });
 
 export const entity_soldier = defineEntity({
@@ -520,7 +520,7 @@ export const entity_soldier = defineEntity({
   appearance: { model: "layer", layer: "VINDICATOR", texture: "dec:textures/entity/soldier.png" },
   experience: [5, 5],
   equipment: {
-    table: loot.l_entities_soldier_gear,
+    table: entities.l_entities_soldier_gear,
     drops: {
       mainhand: 0.06,
     },

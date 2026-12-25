@@ -1,12 +1,11 @@
+import { entity_gingerbread_man_by_totem } from "../../entities/references.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { entity_gingerbread_man_by_totem } from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { type Player } from "@dec-development/rimeweave/runtime";
 import { mana, setScore } from "../../player/stats.mts";
 import { sound } from "../../effects.mts";
 import { totems } from "../../creative.mts";
 
-// ex_items/energy_totem.json
 export const item_energy_totem = defineItem({
   creative: totems,
   stackedByData: false,
@@ -17,7 +16,6 @@ export const item_energy_totem = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/fire_totem.json
 export const item_fire_totem = defineItem({
   creative: totems,
   stackedByData: false,
@@ -29,7 +27,6 @@ export const item_fire_totem = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/gingerbread_totem.json
 export const item_gingerbread_totem = defineItem({
   creative: totems,
   stackedByData: false,
@@ -40,7 +37,6 @@ export const item_gingerbread_totem = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/ocean_totem.json
 export const item_ocean_totem = defineItem({
   creative: totems,
   stackedByData: false,

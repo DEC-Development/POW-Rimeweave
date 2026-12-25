@@ -1,8 +1,7 @@
-import { brewingItems } from "../brewing-ids.mts";
+import * as refs from "../references.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { rawFood } from "../../creative.mts";
 
-// ex_items/a_piece_of_salmon.json
 export const item_a_piece_of_salmon = defineItem({
   creative: rawFood,
   id: "a_piece_of_salmon",
@@ -20,7 +19,6 @@ export const item_a_piece_of_salmon = defineItem({
   },
 });
 
-// ex_items/blood_worm.json
 export const item_blood_worm = defineItem({
   creative: rawFood,
   id: "blood_worm",
@@ -41,7 +39,6 @@ export const item_blood_worm = defineItem({
   },
 });
 
-// ex_items/blue_jellyfish.json
 export const item_blue_jellyfish = defineItem({
   creative: rawFood,
   id: "blue_jellyfish",
@@ -67,7 +64,6 @@ export const item_blue_jellyfish = defineItem({
   },
 });
 
-// ex_items/coal_fish.json
 export const item_coal_fish = defineItem({
   creative: rawFood,
   id: "coal_fish",
@@ -86,7 +82,6 @@ export const item_coal_fish = defineItem({
   },
 });
 
-// ex_items/crab_leg.json
 export const item_crab_leg = defineItem({
   creative: rawFood,
   id: "crab_leg",
@@ -104,7 +99,6 @@ export const item_crab_leg = defineItem({
   },
 });
 
-// ex_items/diamond_fish.json
 export const item_diamond_fish = defineItem({
   creative: rawFood,
   id: "diamond_fish",
@@ -122,7 +116,6 @@ export const item_diamond_fish = defineItem({
   },
 });
 
-// ex_items/emerald_fish.json
 export const item_emerald_fish = defineItem({
   creative: rawFood,
   id: "emerald_fish",
@@ -140,7 +133,6 @@ export const item_emerald_fish = defineItem({
   },
 });
 
-// ex_items/ender_fish.json
 export const item_ender_fish = defineItem({
   creative: rawFood,
   id: "ender_fish",
@@ -161,7 +153,6 @@ export const item_ender_fish = defineItem({
   },
 });
 
-// ex_items/frozen_fish.json
 export const item_frozen_fish = defineItem({
   creative: rawFood,
   id: "frozen_fish",
@@ -182,7 +173,6 @@ export const item_frozen_fish = defineItem({
   },
 });
 
-// ex_items/gold_fish.json
 export const item_gold_fish = defineItem({
   creative: rawFood,
   id: "gold_fish",
@@ -200,7 +190,6 @@ export const item_gold_fish = defineItem({
   },
 });
 
-// ex_items/intestine.json
 export const item_intestine = defineItem({
   creative: rawFood,
   id: "intestine",
@@ -229,7 +218,6 @@ export const item_intestine = defineItem({
   },
 });
 
-// ex_items/iron_fish.json
 export const item_iron_fish = defineItem({
   creative: rawFood,
   id: "iron_fish",
@@ -247,7 +235,6 @@ export const item_iron_fish = defineItem({
   },
 });
 
-// ex_items/lamprey.json
 export const item_lamprey = defineItem({
   creative: rawFood,
   id: "lamprey",
@@ -270,7 +257,6 @@ export const item_lamprey = defineItem({
   },
 });
 
-// ex_items/moon_jellyfish.json
 export const item_moon_jellyfish = defineItem({
   creative: rawFood,
   id: "moon_jellyfish",
@@ -296,7 +282,6 @@ export const item_moon_jellyfish = defineItem({
   },
 });
 
-// ex_items/muddy_fish.json
 export const item_muddy_fish = defineItem({
   creative: rawFood,
   id: "muddy_fish",
@@ -319,7 +304,6 @@ export const item_muddy_fish = defineItem({
   },
 });
 
-// ex_items/nautilus_alive.json
 export const item_nautilus_alive = defineItem({
   creative: rawFood,
   stackedByData: true,
@@ -339,7 +323,6 @@ export const item_nautilus_alive = defineItem({
   },
 });
 
-// ex_items/perch.json
 export const item_perch = defineItem({
   creative: rawFood,
   id: "perch",
@@ -357,7 +340,6 @@ export const item_perch = defineItem({
   },
 });
 
-// ex_items/pink_jellyfish.json
 export const item_pink_jellyfish = defineItem({
   creative: rawFood,
   id: "pink_jellyfish",
@@ -380,7 +362,6 @@ export const item_pink_jellyfish = defineItem({
   },
 });
 
-// ex_items/poison_fish.json
 export const item_poison_fish = defineItem({
   creative: rawFood,
   id: "poison_fish",
@@ -403,7 +384,6 @@ export const item_poison_fish = defineItem({
   },
 });
 
-// ex_items/sardine.json
 export const item_sardine = defineItem({
   creative: rawFood,
   id: "sardine",
@@ -421,7 +401,6 @@ export const item_sardine = defineItem({
   },
 });
 
-// ex_items/sea_urchin.json
 export const item_sea_urchin = defineItem({
   creative: rawFood,
   stackedByData: false,
@@ -445,7 +424,6 @@ export const item_sea_urchin = defineItem({
   },
 });
 
-// ex_items/skeleton_fish.json
 export const item_skeleton_fish = defineItem({
   creative: rawFood,
   id: "skeleton_fish",
@@ -465,10 +443,9 @@ export const item_skeleton_fish = defineItem({
   },
 });
 
-// ex_items/snailfish.json
 export const item_snailfish = defineItem({
   creative: rawFood,
-  id: brewingItems.snailfish,
+  ...refs.item_snailfish,
   displayName: "狮子鱼",
   texture: "textures/items/snailfish",
   maxStackSize: 64,
@@ -488,7 +465,6 @@ export const item_snailfish = defineItem({
   },
 });
 
-// ex_items/tropical_fish.json
 export const item_tropical_fish = defineItem({
   creative: rawFood,
   id: "tropical_fish",
@@ -506,7 +482,6 @@ export const item_tropical_fish = defineItem({
   },
 });
 
-// ex_items/yellow_jellyfish.json
 export const item_yellow_jellyfish = defineItem({
   creative: rawFood,
   id: "yellow_jellyfish",
@@ -529,7 +504,6 @@ export const item_yellow_jellyfish = defineItem({
   },
 });
 
-// ex_items/zombie_brain.json
 export const item_zombie_brain = defineItem({
   creative: rawFood,
   id: "zombie_brain",
@@ -555,7 +529,6 @@ export const item_zombie_brain = defineItem({
   },
 });
 
-// ex_items/zombie_fish.json
 export const item_zombie_fish = defineItem({
   creative: rawFood,
   id: "zombie_fish",

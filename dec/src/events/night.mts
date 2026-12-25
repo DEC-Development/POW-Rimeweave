@@ -1,4 +1,3 @@
-import { world } from "@dec-development/rimeweave/runtime";
 import {
   entity_event_cold_wave,
   entity_event_halloween,
@@ -7,6 +6,7 @@ import {
   entity_event_skeleton_wave,
   entity_event_zombie_wave,
 } from "../entities/waves.mts";
+import { world } from "@dec-development/rimeweave/runtime";
 import type { EntityRef } from "@dec-development/rimeweave/runtime";
 
 export function isNight() {

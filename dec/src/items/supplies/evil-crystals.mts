@@ -1,9 +1,8 @@
-import { entity_shadow_crystal } from "../../content.mts";
+import { entity_shadow_crystal } from "../../entities/references.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { place } from "../use.mts";
 import { evil_crystals } from "../../creative.mts";
 
-// ex_items/radiate_crystal.json
 export const item_radiate_crystal = defineItem({
   creative: evil_crystals,
   stackedByData: false,
@@ -14,7 +13,6 @@ export const item_radiate_crystal = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/shadow_crystal.json
 export const item_shadow_crystal = defineItem({
   creative: evil_crystals,
   stackedByData: false,

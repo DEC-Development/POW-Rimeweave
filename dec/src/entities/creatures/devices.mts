@@ -1,6 +1,7 @@
-import { projectile_ender_breath, projectile_saucer_ray } from "../../content.mts";
+import * as refs from "../references.mts";
+import { projectile_ender_breath, projectile_saucer_ray } from "../projectiles.mts";
+import { l_entities_saucer, l_entities_simple_car, l_entities_simple_glider } from "../../loot/entities.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
-import * as loot from "../../loot/index.mts";
 
 export const entity_dragon_head = defineEntity({
   id: "dragon_head",
@@ -41,7 +42,7 @@ export const entity_dragon_head = defineEntity({
 });
 
 export const entity_fire_storm = defineEntity({
-  id: "fire_storm",
+  ...refs.entity_fire_storm,
   health: 20,
   size: { width: 0.25, height: 0.9 },
   movement: 0.23,
@@ -71,7 +72,7 @@ export const entity_fire_storm = defineEntity({
 });
 
 export const entity_pumpkin_bomb = defineEntity({
-  id: "pumpkin_bomb",
+  ...refs.entity_pumpkin_bomb,
   health: 1,
   size: { width: 0.5, height: 0.5 },
   canClimb: false,
@@ -134,7 +135,7 @@ export const entity_saucer = defineEntity({
     ai.nearestTarget(3, { targets: ["player"], mustSee: true }),
     ai.wander(4),
   ],
-  loot: loot.l_entities_saucer,
+  loot: l_entities_saucer,
 });
 
 export const entity_simple_car = defineEntity({
@@ -152,7 +153,7 @@ export const entity_simple_car = defineEntity({
     control: true,
   },
   behaviors: [],
-  loot: loot.l_entities_simple_car,
+  loot: l_entities_simple_car,
 });
 
 export const entity_simple_glider = defineEntity({
@@ -170,5 +171,5 @@ export const entity_simple_glider = defineEntity({
     control: true,
   },
   behaviors: [],
-  loot: loot.l_entities_simple_glider,
+  loot: l_entities_simple_glider,
 });

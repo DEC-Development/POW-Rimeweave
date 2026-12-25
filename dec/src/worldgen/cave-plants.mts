@@ -1,13 +1,20 @@
-/** 地下花卉：仅在地面生长，群系与垂直范围各自指定。 */
-export interface CavePlant {
-  readonly id: string;
-  readonly biome: "lush_caves" | "crimson_forest";
-  readonly attempts: number;
-}
+import { vanillaBlocks as vanilla } from "@dec-development/rimeweave/vanilla";
+import * as blocks from "../blocks/references.mts";
+import type { CavePlant } from "@dec-development/rimeweave/worldgen";
+
+const lushCaves = {
+  biomes: b => b.lushCaves, height: [-63, 64], avoidWater: true,
+  ground: [vanilla.grass_block, vanilla.dirt, vanilla.clay, vanilla.moss_block],
+} as const satisfies Omit<CavePlant, "block" | "attempts">;
+const crimsonForest = {
+  biomes: b => b.crimsonForest, height: [0, 128],
+  ground: [vanilla.netherrack, vanilla.nether_wart_block, vanilla.crimson_nylium],
+} as const satisfies Omit<CavePlant, "block" | "attempts">;
+
 export const cavePlants: readonly CavePlant[] = [
-  { id: "fan_flower_crop", biome: "lush_caves", attempts: 50 },
-  { id: "leaves_flower_crop", biome: "lush_caves", attempts: 50 },
-  { id: "gold_flower_crop", biome: "crimson_forest", attempts: 10 },
-  { id: "nether_dandelion_crop", biome: "crimson_forest", attempts: 20 },
-  { id: "nether_stick_flower_crop", biome: "crimson_forest", attempts: 20 },
+  { block: blocks.block_fan_flower_crop, ...lushCaves, attempts: 50 },
+  { block: blocks.block_leaves_flower_crop, ...lushCaves, attempts: 50 },
+  { block: blocks.block_gold_flower_crop, ...crimsonForest, attempts: 10 },
+  { block: blocks.block_nether_dandelion_crop, ...crimsonForest, attempts: 20 },
+  { block: blocks.block_nether_stick_flower_crop, ...crimsonForest, attempts: 20 },
 ];

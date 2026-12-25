@@ -1,5 +1,12 @@
+import {
+  block_ash,
+  block_flower_ghost_block,
+  block_ghost_ice,
+  block_nightmare_block,
+} from "../blocks/references.mts";
+import { entity_friendly_little_soul, projectile_snow_energy } from "../entities/references.mts";
+import type { BlockRef } from "@dec-development/rimeweave/runtime";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { entity_friendly_little_soul, projectile_snow_energy } from "../content.mts";
 import {
   world,
   system,
@@ -74,7 +81,7 @@ export function gas(e: ProjectileEvent) {
 }
 
 // fill 的两端都向下取整，负坐标和小于一格的范围也会跨越方块边界。
-function fill(e: ProjectileEvent, radius: number, block: string, replace = "minecraft:air") {
+function fill(e: ProjectileEvent, radius: number, block: BlockRef, replace = "minecraft:air") {
   const pos = e.location,
     dim = world.getDimension(pos.dimensionId);
   for (let x = Math.floor(pos.x - radius); x <= Math.floor(pos.x + radius); x++)
@@ -88,22 +95,22 @@ function fill(e: ProjectileEvent, radius: number, block: string, replace = "mine
       }
 }
 export function ice(e: ProjectileEvent) {
-  fill(e, 0.5, "dec:ghost_ice");
+  fill(e, 0.5, block_ghost_ice);
 }
 export function largeIce(e: ProjectileEvent) {
-  fill(e, 2, "dec:ghost_ice");
+  fill(e, 2, block_ghost_ice);
 }
 export function blossom(e: ProjectileEvent) {
-  fill(e, 0.5, "dec:flower_ghost_block");
+  fill(e, 0.5, block_flower_ghost_block);
 }
 export function nightmareRay(e: ProjectileEvent) {
-  fill(e, 0.7, "dec:nightmare_block");
+  fill(e, 0.7, block_nightmare_block);
 }
 export function nightmareSpore(e: ProjectileEvent) {
-  fill(e, 0.3, "dec:nightmare_block");
+  fill(e, 0.3, block_nightmare_block);
 }
 export function stickyAsh(e: ProjectileEvent) {
-  fill(e, 2, "dec:ash", "minecraft:lava");
+  fill(e, 2, block_ash, "minecraft:lava");
 }
 
 export function snowBullet(e: ProjectileEvent) {

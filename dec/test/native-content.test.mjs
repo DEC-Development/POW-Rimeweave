@@ -11,15 +11,15 @@ import { readFileSync } from "node:fs";
 test("结构集、入口、模板池、后备池、处理器和模板必须能逐层解析", () => {
   const manifest = JSON.parse(readFileSync(new URL("../worldgen/bedrock/structures.sha256.json", import.meta.url)));
   const ids = list => new Set(list.map(x => "dec:" + x.id));
-  const pools = ids(templatePools);
-  const processors = ids(structureProcessors);
+  const pools = new Set(templatePools);
+  const processors = new Set(structureProcessors);
   assert.deepEqual(ids(structureSets), ids(structureStarts));
   for (const start of structureStarts) assert.ok(pools.has(start.pool), start.id);
   for (const pool of templatePools) {
     if (pool.fallback) assert.ok(pools.has(pool.fallback), pool.id);
     for (const part of pool.elements) {
       assert.ok(manifest[part.template + ".mcstructure"], part.template);
-      assert.ok(processors.has(part.processor ?? "dec:empty"), part.processor);
+      if (part.processor) assert.ok(processors.has(part.processor), part.processor.id);
       assert.ok((part.weight ?? 1) > 0);
     }
   }

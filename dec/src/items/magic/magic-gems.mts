@@ -3,7 +3,6 @@ import { score, setScore } from "../../player/stats.mts";
 import { consume } from "../use.mts";
 import { magic_gems } from "../../creative.mts";
 
-// ex_items/blue_gem.json
 export const item_blue_gem = defineItem({
   creative: magic_gems,
   stackedByData: false,
@@ -27,7 +26,6 @@ export const item_blue_gem = defineItem({
   },
 });
 
-// ex_items/red_gem.json
 export const item_red_gem = defineItem({
   creative: magic_gems,
   stackedByData: false,

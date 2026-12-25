@@ -1,3 +1,4 @@
+import * as refs from "./references.mts";
 import { defineProjectile } from "@dec-development/rimeweave/item";
 import * as impacts from "../combat/impacts.mts";
 
@@ -952,7 +953,7 @@ export const projectile_smoke_bomb = defineProjectile({
 });
 
 export const projectile_snow_energy = defineProjectile({
-  id: "snow_energy",
+  ...refs.projectile_snow_energy,
   texture: "textures/items/ice_ingot",
   damage: 4,
   speed: 0,

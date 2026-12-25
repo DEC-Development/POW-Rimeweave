@@ -1,767 +1,779 @@
-{
+import { block_ash } from "../blocks/references.mts";
+import { item_old_book, item_pollution_algae, item_soul, item_waste } from "../items/references.mts";
+import { item_steel_ingot } from "../items/supplies/ingots.mts";
+import {
+  item_dark_pearl,
+  item_entity_soul,
+  item_frozen_power,
+  item_mysterious_key,
+  item_nature_essence,
+} from "../items/supplies/summon-items.mts";
+import { vanillaItems } from "@dec-development/rimeweave/vanilla";
+
+export const pages = {
   "1": {
-    "lines": [
+    lines: [
       "大自然的愤怒…"
     ],
-    "rewards": []
+    rewards: []
   },
   "2": {
-    "lines": [
+    lines: [
       "在掠夺者之王的土地不断的扩张之下，他们砍伐了众多的树木。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:oak_log",
-        "count": 2
+        item: vanillaItems.oak_log,
+        count: 2
       }
     ]
   },
   "3": {
-    "lines": [
+    lines: [
       "就像大多数被欺压已久的人民一样，绿叶们也开始了反抗。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:oak_leaves",
-        "count": 4
+        item: vanillaItems.oak_leaves,
+        count: 4
       }
     ]
   },
   "4": {
-    "lines": [
+    lines: [
       "他们学着村民，制造了绿叶精华。虽然是植物做的，但是仍然拥有着不比钢差的强度。"
     ],
-    "rewards": []
+    rewards: []
   },
   "5": {
-    "lines": [
+    lines: [
       "这难道不是大自然的奇迹吗？"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "dec:nature_essence",
-        "count": 1
+        item: item_nature_essence,
+        count: 1
       }
     ]
   },
   "6": {
-    "lines": [
+    lines: [
       "一位暴君和他最忠诚的伙伴。"
     ],
-    "rewards": []
+    rewards: []
   },
   "7": {
-    "lines": [
+    lines: [
       "很久以前村庄里面出生了一个绿衣服的村民。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:green_wool",
-        "count": 1
+        item: vanillaItems.green_wool,
+        count: 1
       }
     ]
   },
   "8": {
-    "lines": [
+    lines: [
       "小时候只是因为衣服颜色与众不同，被其他村民孩子排挤。"
     ],
-    "rewards": []
+    rewards: []
   },
   "9": {
-    "lines": [
+    lines: [
       "长大以后，所有村民都学会的经商，他也没有学会，只是天天在摆弄那些古籍。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "dec:old_book",
-        "count": 1
+        item: item_old_book,
+        count: 1
       }
     ]
   },
   "10": {
-    "lines": [
+    lines: [
       "大家都亲切的称呼他为“傻子村民”。"
     ],
-    "rewards": []
+    rewards: []
   },
   "11": {
-    "lines": [
+    lines: [
       "没人愿意给他传授知识"
     ],
-    "rewards": []
+    rewards: []
   },
   "12": {
-    "lines": [
+    lines: [
       "他没有学会经商，所以只能在村里面混饭吃。"
     ],
-    "rewards": []
+    rewards: []
   },
   "13": {
-    "lines": [
+    lines: [
       "村长觉得这样下去也不是办法，于是就想了个方法解决。"
     ],
-    "rewards": []
+    rewards: []
   },
   "14": {
-    "lines": [
+    lines: [
       "傻子村民迷恋着村里的一个故事，一个关于另一个世界的故事。"
     ],
-    "rewards": []
+    rewards: []
   },
   "15": {
-    "lines": [
+    lines: [
       "他经常研究古籍，就是为了，更了解那个世界；去到那个世界；得到力量。"
     ],
-    "rewards": []
+    rewards: []
   },
   "16": {
-    "lines": [
+    lines: [
       "在一次外出之中他被苦力怕迫害了，但他没有死，而且还发现了一个黑曜石组成的破损遗迹。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:gunpowder",
-        "count": 1
+        item: vanillaItems.gunpowder,
+        count: 1
       }
     ]
   },
   "17": {
-    "lines": [
+    lines: [
       "他高兴的都跪下来了，双手颤抖着，他知道那是什么东西，那是村长家祖传的古典上提到过的传送门，可以把他送到梦中的传送门。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:flint_and_steel",
-        "count": 1
+        item: vanillaItems.flint_and_steel,
+        count: 1
       }
     ]
   },
   "18": {
-    "lines": [
+    lines: [
       "他偷走了全村仅有的几个黑曜石去修复那个梦的传送门。?"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:obsidian",
-        "count": 1
+        item: vanillaItems.obsidian,
+        count: 1
       }
     ]
   },
   "19": {
-    "lines": [
+    lines: [
       "可是总感觉背后凉飕飕的，回头一看，却没有人。"
     ],
-    "rewards": []
+    rewards: []
   },
   "20": {
-    "lines": [
+    lines: [
       "到了那个遗迹之后，他按照记忆中的样子熟练地把传送门复原了，就快要完成时，他的背后中了一箭，箭里有毒。"
     ],
-    "rewards": []
+    rewards: []
   },
   "21": {
-    "lines": [
+    lines: [
       "他依靠着顽强的意志力，接着复原出了整个传送门，并用打火石开启了传送门。"
     ],
-    "rewards": []
+    rewards: []
   },
   "22": {
-    "lines": [
+    lines: [
       "他昏倒了，就在他马上就可以完成他的梦想时。"
     ],
-    "rewards": []
+    rewards: []
   },
   "23": {
-    "lines": [
+    lines: [
       "古老的传送门开启之时，往往预示着灾难降临之时。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "dec:waste",
-        "count": 2
+        item: item_waste,
+        count: 2
       }
     ]
   },
   "24": {
-    "lines": [
+    lines: [
       "以前傻瓜村民曾经养过一头小牛。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:beef",
-        "count": 3
+        item: vanillaItems.beef,
+        count: 3
       }
     ]
   },
   "25": {
-    "lines": [
+    lines: [
       "那头牛是他从山洞里救出来的，当时这只牛都快饿死了。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:wheat_seeds",
-        "count": 4
+        item: vanillaItems.wheat_seeds,
+        count: 4
       }
     ]
   },
   "26": {
-    "lines": [
+    lines: [
       "其他村民不和傻子玩，所以孤独他常常找这只牛来玩，喂它吃东西，和它一起追逐打闹，和它说心里话。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:wheat",
-        "count": 2
+        item: vanillaItems.wheat,
+        count: 2
       }
     ]
   },
   "27": {
-    "lines": [
+    lines: [
       "可是其他村民的孩子看他和一头牛玩的这么高兴，于是就把牛棚的栅栏打开了。"
     ],
-    "rewards": []
+    rewards: []
   },
   "28": {
-    "lines": [
+    lines: [
       "牛跑了，傻子村民没找到牛。"
     ],
-    "rewards": []
+    rewards: []
   },
   "29": {
-    "lines": [
+    lines: [
       "这只牛误入了传送门，处于鼎盛状态的灰烬骑士大军发现了这只牛，但灰烬骑士并没有像平常一样杀死这些外来生物，而是给它吃了一些玄武岩提取出来的“玩具”。"
     ],
-    "rewards": []
+    rewards: []
   },
   "30": {
-    "lines": [
+    lines: [
       "这灰灰的东西源于生命的残骸"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "dec:ash",
-        "count": 2
+        item: block_ash,
+        count: 2
       }
     ]
   },
   "31": {
-    "lines": [
+    lines: [
       "这只牛渐膨胀，变大变灰，直到和骑马的灰烬骑士差不多高位为止。"
     ],
-    "rewards": []
+    rewards: []
   },
   "32": {
-    "lines": [
+    lines: [
       "它的眼睛也变红了，似乎会碾碎一切阻挡它的人。"
     ],
-    "rewards": []
+    rewards: []
   },
   "33": {
-    "lines": [
+    lines: [
       "后来灰烬骑士关闭了传送门，走了，留下了这头猛兽在这里。"
     ],
-    "rewards": []
+    rewards: []
   },
   "34": {
-    "lines": [
+    lines: [
       "这头猛兽把这里当做家，每当外面有倒霉蛋开启传送门时，它就会冲出去让他们感受这只庞然巨兽的狂躁。"
     ],
-    "rewards": []
+    rewards: []
   },
   "35": {
-    "lines": [
+    lines: [
       "傻瓜村民醒了，他以为他在天堂。"
     ],
-    "rewards": []
+    rewards: []
   },
   "36": {
-    "lines": [
+    lines: [
       "因为这个地方和他做梦梦到的地方是一样的。"
     ],
-    "rewards": []
+    rewards: []
   },
   "37": {
-    "lines": [
+    lines: [
       "很快地狱千万恶灵的压抑和燥热使他意识到这不是在天堂，而是现实。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "dec:soul",
-        "count": 1
+        item: item_soul,
+        count: 1
       }
     ]
   },
   "38": {
-    "lines": [
+    lines: [
       "他回忆了半天，也只是隐约的记得，晕倒之后先是很吵，后来经历了像骑马一样的晃动。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:saddle",
-        "count": 1
+        item: vanillaItems.saddle,
+        count: 1
       }
     ]
   },
   "39": {
-    "lines": [
+    lines: [
       "他发现自己坐在一只庞然巨兽身上，附近是左右两排整整齐齐的亡灵，正前方有个身披铠甲的亡灵。"
     ],
-    "rewards": []
+    rewards: []
   },
   "40": {
-    "lines": [
+    lines: [
       "看情况，好像是这只巨兽把他带到了这里，并且救了他。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:emerald",
-        "count": 1
+        item: vanillaItems.emerald,
+        count: 1
       }
     ]
   },
   "41": {
-    "lines": [
+    lines: [
       "骑士走到他跟前，傻瓜村民感觉压迫感更沉重了。"
     ],
-    "rewards": []
+    rewards: []
   },
   "42": {
-    "lines": [
+    lines: [
       "我……我这是在……做梦吗？"
     ],
-    "rewards": []
+    rewards: []
   },
   "43": {
-    "lines": [
+    lines: [
       "骑士开口说：“想要报仇吗？那就把这个东西喝下去”骑士不知从哪里拿出了一瓶灰色的药水。"
     ],
-    "rewards": []
+    rewards: []
   },
   "44": {
-    "lines": [
+    lines: [
       "傻瓜村民喝了下去，发现自己变灰了也变强了。"
     ],
-    "rewards": []
+    rewards: []
   },
   "45": {
-    "lines": [
+    lines: [
       "骑士嘴角微微一笑，教了他一些东西之后就放他们回去了。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:arrow",
-        "count": 3
+        item: vanillaItems.arrow,
+        count: 3
       }
     ]
   },
   "46": {
-    "lines": [
+    lines: [
       "回去之后真正的灾难降临了。"
     ],
-    "rewards": []
+    rewards: []
   },
   "47": {
-    "lines": [
+    lines: [
       "傻瓜村民和这只巨兽对村庄进行了报复。"
     ],
-    "rewards": []
+    rewards: []
   },
   "48": {
-    "lines": [
+    lines: [
       "但这似乎还不够，他想灭绝村民。"
     ],
-    "rewards": []
+    rewards: []
   },
   "49": {
-    "lines": [
+    lines: [
       "他逼村民们喝下自己的血，而产生更多同类。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:glass_bottle",
-        "count": 1
+        item: vanillaItems.glass_bottle,
+        count: 1
       }
     ]
   },
   "51": {
-    "lines": [
+    lines: [
       "他一步步扩大自己的力量与领土。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:bread",
-        "count": 2
+        item: vanillaItems.bread,
+        count: 2
       }
     ]
   },
   "52": {
-    "lines": [
+    lines: [
       "还用魔法隐藏了自己的基地。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:stone",
-        "count": 3
+        item: vanillaItems.stone,
+        count: 3
       }
     ]
   },
   "53": {
-    "lines": [
+    lines: [
       "修建了无数的掠夺者哨所，以更好的达到自己的目的。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:dark_oak_planks",
-        "count": 2
+        item: vanillaItems.dark_oak_planks,
+        count: 2
       }
     ]
   },
   "54": {
-    "lines": [
+    lines: [
       "傻子村民被称作掠夺者之王，那种庞然巨兽也被称为掠夺兽。"
     ],
-    "rewards": []
+    rewards: []
   },
   "55": {
-    "lines": [
+    lines: [
       "掠夺之王战不胜，更可怕的是他的下一个目标就是你！"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "dec:mysterious_key",
-        "count": 1
+        item: item_mysterious_key,
+        count: 1
       }
     ]
   },
   "56": {
-    "lines": [
+    lines: [
       "爱情？只不过是个名字罢了"
     ],
-    "rewards": []
+    rewards: []
   },
   "57": {
-    "lines": [
+    lines: [
       "一对恩爱的情侣被掠夺之王丢到了下界。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:netherrack",
-        "count": 6
+        item: vanillaItems.netherrack,
+        count: 6
       }
     ]
   },
   "58": {
-    "lines": [
+    lines: [
       "一群恶魂不知道从何处冒了出来，那个男人把女人丢下跑了。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:ghast_tear",
-        "count": 2
+        item: vanillaItems.ghast_tear,
+        count: 2
       }
     ]
   },
   "59": {
-    "lines": [
+    lines: [
       "女人被火球的爆炸炸晕了，男人逃过了一劫，可是后来到岩浆里面游泳被烧成焦炭了。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:fire_charge",
-        "count": 1
+        item: vanillaItems.fire_charge,
+        count: 1
       }
     ]
   },
   "60": {
-    "lines": [
+    lines: [
       "下界不少生物死亡之后便会化成不可见，几乎毫无威胁的灵魂。"
     ],
-    "rewards": []
+    rewards: []
   },
   "61": {
-    "lines": [
+    lines: [
       "灵魂并非无所事事，他们会侵入意识薄弱的躯体， 比如说一具尸体或一具骷髅。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:bone",
-        "count": 1
+        item: vanillaItems.bone,
+        count: 1
       }
     ]
   },
   "62": {
-    "lines": [
+    lines: [
       "这个男人早上还说要爱她，保护她一辈子。"
     ],
-    "rewards": []
+    rewards: []
   },
   "63": {
-    "lines": [
+    lines: [
       "而晚上她就被抛弃在这个地方，她正在处于人生的低谷之中。"
     ],
-    "rewards": []
+    rewards: []
   },
   "64": {
-    "lines": [
+    lines: [
       "地狱的亡灵并不会放过这个机会，大量的恶魂侵入了躯体当中。"
     ],
-    "rewards": []
+    rewards: []
   },
   "65": {
-    "lines": [
+    lines: [
       "在那个女孩想通之后，她变得相当坚强，心也变得冰冷了。"
     ],
-    "rewards": []
+    rewards: []
   },
   "66": {
-    "lines": [
+    lines: [
       "可是恶魂们出不去了，发现自己被困在一个冰冷的容器之中。"
     ],
-    "rewards": []
+    rewards: []
   },
   "67": {
-    "lines": [
+    lines: [
       "那个女孩也发现了异样，发现了自己获得了力量。"
     ],
-    "rewards": []
+    rewards: []
   },
   "68": {
-    "lines": [
+    lines: [
       "她将这份力量带了回去，并且还这个世界带来了一份大礼——魔力与魔法。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:amethyst_cluster",
-        "count": 1
+        item: vanillaItems.amethyst_cluster,
+        count: 1
       }
     ]
   },
   "69": {
-    "lines": [
+    lines: [
       "这都是他回去之后对这种力量的研究成果。"
     ],
-    "rewards": []
+    rewards: []
   },
   "70": {
-    "lines": [
+    lines: [
       "可她的内心早已变得冰冷而丑陋"
     ],
-    "rewards": []
+    rewards: []
   },
   "71": {
-    "lines": [
+    lines: [
       "她不喜欢被人打扰，特别是男性。"
     ],
-    "rewards": []
+    rewards: []
   },
   "72": {
-    "lines": [
+    lines: [
       "如果你敢靠打扰她的研究，你的下场就会像那些她的追求者一样，成为他美丽冰库的一个新冰雕，这很棒不是吗？"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "dec:frozen_power",
-        "count": 1
+        item: item_frozen_power,
+        count: 1
       }
     ]
   },
   "74": {
-    "lines": [
+    lines: [
       "掠夺者之王手下的平凡工匠"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:iron_ingot",
-        "count": 1
+        item: vanillaItems.iron_ingot,
+        count: 1
       }
     ]
   },
   "75": {
-    "lines": [
+    lines: [
       "附魔师德莱斯这是一个尊敬力量的人，"
     ],
-    "rewards": []
+    rewards: []
   },
   "76": {
-    "lines": [
+    lines: [
       "他的掠夺者之王那强大的力量所深深着迷，于是他找到了值得他奉献一生的王。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:gold_ingot",
-        "count": 1
+        item: vanillaItems.gold_ingot,
+        count: 1
       }
     ]
   },
   "77": {
-    "lines": [
+    lines: [
       "他一生中最值得自己自豪的是他做出了“绝望长剑”，并且把这把剑献给了自己的王。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "dec:steel_ingot",
-        "count": 1
+        item: item_steel_ingot,
+        count: 1
       }
     ]
   },
   "78": {
-    "lines": [
+    lines: [
       "他相信这把剑的灵魂有王才配得上，其他人用都是糟蹋东西。"
     ],
-    "rewards": []
+    rewards: []
   },
   "79": {
-    "lines": [
+    lines: [
       "为什么他制造出来的剑有灵魂呢？因为他以前曾经在地牢里面参加过一个神秘项目，"
     ],
-    "rewards": []
+    rewards: []
   },
   "80": {
-    "lines": [
+    lines: [
       "去往另一个世界又回来了，当时那个世界则无穷的黑暗，"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:end_stone",
-        "count": 5
+        item: vanillaItems.end_stone,
+        count: 5
       }
     ]
   },
   "81": {
-    "lines": [
+    lines: [
       "只有少部分人逃回来了但是这并不代表他们就安全了，他们也被黑暗感染了。"
     ],
-    "rewards": []
+    rewards: []
   },
   "82": {
-    "lines": [
+    lines: [
       "刚开始人们只是皮肤有点异样，慢慢发现都获得了瞬移的能力，然后变得越来越黑， 越来越高，不过最后都失去了理智。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:ender_eye",
-        "count": 1
+        item: vanillaItems.ender_eye,
+        count: 1
       }
     ]
   },
   "83": {
-    "lines": [
+    lines: [
       "但也不是全都是这样，有一个人保持着理智，那就是我们的附魔师德莱斯。"
     ],
-    "rewards": []
+    rewards: []
   },
   "84": {
-    "lines": [
+    lines: [
       "他也有特殊能力，以至于可以涛制剑的灵魂。"
     ],
-    "rewards": []
+    rewards: []
   },
   "85": {
-    "lines": [
+    lines: [
       "但是德莱斯之所以能保持理智，是靠着吸收之前的黑暗能量。"
     ],
-    "rewards": []
+    rewards: []
   },
   "86": {
-    "lines": [
+    lines: [
       "传送门关闭了，那哪来的黑暗能量呢？"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:crying_obsidian",
-        "count": 2
+        item: vanillaItems.crying_obsidian,
+        count: 2
       }
     ]
   },
   "87": {
-    "lines": [
+    lines: [
       "之前的同伴们身上不是有吗，杀了他们不就有了，"
     ],
-    "rewards": []
+    rewards: []
   },
   "88": {
-    "lines": [
+    lines: [
       "他的想法和行动都十分“干脆利落”。"
     ],
-    "rewards": []
+    rewards: []
   },
   "89": {
-    "lines": [
+    lines: [
       "虽然这种活性嗨呀物质似乎会逐渐繁殖扩散感染，但还是十分稀少。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "dec:pollution_algae",
-        "count": 2
+        item: item_pollution_algae,
+        count: 2
       },
       {
-        "item": "dec:dark_pearl",
-        "count": 2
+        item: item_dark_pearl,
+        count: 2
       }
     ]
   },
   "90": {
-    "lines": [
+    lines: [
       "如果你身上也携带着类似这种东西走在他隐居的神秘森林里面被他发现，估计他也会“干脆利落”的得到得到他想要的东西。"
     ],
-    "rewards": []
+    rewards: []
   },
   "91": {
-    "lines": [
+    lines: [
       "真希望你能知道它的真正能力，并且活着回来呢！"
     ],
-    "rewards": []
+    rewards: []
   },
   "93": {
-    "lines": [
+    lines: [
       "最具野心和威胁性的东西。"
     ],
-    "rewards": []
+    rewards: []
   },
   "94": {
-    "lines": [
+    lines: [
       "实体灵魂生前是掠夺者之王手下最强大战士之一，实力远超掠夺者之王。"
     ],
-    "rewards": []
+    rewards: []
   },
   "95": {
-    "lines": [
+    lines: [
       "但在挑战掠夺者之王时，由于掠夺者之王耍阴招而亡。"
     ],
-    "rewards": []
+    rewards: []
   },
   "96": {
-    "lines": [
+    lines: [
       "他们之中有一个规矩，只有强者才配当王。"
     ],
-    "rewards": []
+    rewards: []
   },
   "97": {
-    "lines": [
+    lines: [
       "他的灵魂本来是不足以化作实体的，但是由于它吞噬了太多的灵魂，逐渐出现了实体。"
     ],
-    "rewards": []
+    rewards: []
   },
   "98": {
-    "lines": [
+    lines: [
       "而且还创造了暗影射手和真实之魂来帮助他消除潜在的威胁。"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "minecraft:bow",
-        "count": 1
+        item: vanillaItems.bow,
+        count: 1
       }
     ]
   },
   "99": {
-    "lines": [
+    lines: [
       "或许有一天他会吞噬整个地狱的灵魂，但那时他将强大到无法被阻挡！"
     ],
-    "rewards": [
+    rewards: [
       {
-        "item": "dec:entity_soul",
-        "count": 1
+        item: item_entity_soul,
+        count: 1
       }
     ]
   }
-}
+};

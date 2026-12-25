@@ -1,12 +1,11 @@
-import {
-  item_coral_ingot,
-  item_ghost_ingot,
-  item_ice_brick,
-  item_ice_ingot,
-  item_lava_ingot,
-  item_pure_ingot,
-  item_steel_ingot,
-} from "../supplies/ingots.mts";
+import * as refs from "../references.mts";
+import { block_ash, block_scale_block } from "../../blocks/references.mts";
+import { entity_village_portal } from "../../entities/devices.mts";
+import * as projectiles from "../../entities/projectiles.mts";
+import { entity_pumpkin_bomb } from "../../entities/references.mts";
+import { item_candy, item_gingerbread_man } from "../food/misc-food.mts";
+import * as itemsRefs from "../references.mts";
+import * as ingots from "../supplies/ingots.mts";
 import {
   item_emerald_nugget,
   item_ice_nugget,
@@ -14,26 +13,7 @@ import {
   item_lava_nugget,
   item_steel_nugget,
 } from "../supplies/nuggets.mts";
-import {
-  item_dark_debris,
-  item_ender_breath,
-  item_ender_core,
-  item_ender_powder,
-  item_ender_stone,
-  item_enriched_uranium,
-  item_flower_essence,
-  item_ghost_essence,
-  item_high_concentration_uranium,
-  item_star_debris,
-  item_stream_stone,
-  item_uranium,
-  item_wither_substance,
-} from "../supplies/decorations.mts";
-import { item_candy, item_gingerbread_man } from "../food/misc-food.mts";
-import { block_ash, block_scale_block } from "../../blocks/construction.mts";
-import { item_dandelion } from "../food/flower.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import * as content from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { world, vec, items, type Player, type Vector3 } from "@dec-development/rimeweave/runtime";
 import { mana, combo, setScore, wet } from "../../player/stats.mts";
@@ -43,7 +23,6 @@ import { shoot } from "../../combat/ranged.mts";
 import { sword } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-// ex_items/amethyst_sword.json
 export const item_amethyst_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -86,7 +65,6 @@ export const item_amethyst_sword = defineItem({
   },
 });
 
-// ex_items/bamboo_yataghan.json
 export const item_bamboo_yataghan = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -125,12 +103,11 @@ export const item_bamboo_yataghan = defineItem({
   onUse(self, player) {
     if ((self.durability?.remaining ?? 0) > 7) {
       if (player.gameMode !== "creative") self.damage(7);
-      shoot(player, content.projectile_bamboo_yataghan, 3, 3);
+      shoot(player, projectiles.projectile_bamboo_yataghan, 3, 3);
     }
   },
 });
 
-// ex_items/blizzard_sword.json
 export const item_blizzard_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -161,15 +138,14 @@ export const item_blizzard_sword = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_ice_brick], fraction: 0.05 },
+      { items: [ingots.item_ice_brick], fraction: 0.05 },
       { items: [item_ice_nugget], fraction: 0.1 },
-      { items: [item_ice_ingot], fraction: 0.6 },
+      { items: [ingots.item_ice_ingot], fraction: 0.6 },
     ],
-    items: [item_ice_brick, item_ice_nugget, item_ice_ingot],
+    items: [ingots.item_ice_brick, item_ice_nugget, ingots.item_ice_ingot],
   },
 });
 
-// ex_items/blue_of_the_sea.json
 export const item_blue_of_the_sea = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -178,7 +154,7 @@ export const item_blue_of_the_sea = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "blue_of_the_sea",
+  ...refs.item_blue_of_the_sea,
   cooldownCategory: "sword",
   displayName: "海之忧伤",
   texture: "textures/items/blue_of_the_sea",
@@ -202,24 +178,23 @@ export const item_blue_of_the_sea = defineItem({
   repair: {
     rates: [
       { items: ["minecraft:gold_ingot"], fraction: 0.3 },
-      { items: [item_stream_stone], fraction: 0.6 },
+      { items: [itemsRefs.item_stream_stone], fraction: 0.6 },
     ],
-    items: ["minecraft:gold_ingot", item_stream_stone],
+    items: ["minecraft:gold_ingot", itemsRefs.item_stream_stone],
   },
   onUse(self, player) {
     if (mana(player) > 3) {
       sound(player.dimension, player.position, vanillaSounds["block.conduit.activate"]);
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_hard_bubble, 0.9, 12);
-      shoot(player, content.projectile_hard_bubble, 0.3, 12);
-      shoot(player, content.projectile_hard_bubble, 0.18, 12, 2);
+      shoot(player, projectiles.projectile_hard_bubble, 0.9, 12);
+      shoot(player, projectiles.projectile_hard_bubble, 0.3, 12);
+      shoot(player, projectiles.projectile_hard_bubble, 0.18, 12, 2);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/bone_sword.json
 export const item_bone_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -258,7 +233,6 @@ export const item_bone_sword = defineItem({
   },
 });
 
-// ex_items/cactus_sword.json
 export const item_cactus_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -293,7 +267,6 @@ export const item_cactus_sword = defineItem({
   },
 });
 
-// ex_items/candy_cane.json
 export const item_candy_cane = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -301,7 +274,7 @@ export const item_candy_cane = defineItem({
   enchantable: { slot: "sword", value: 25 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "candy_cane",
+  ...refs.item_candy_cane,
   displayName: "拐棍糖",
   texture: "textures/items/candy_cane",
   maxStackSize: 1,
@@ -340,7 +313,6 @@ export const item_candy_cane = defineItem({
   },
 });
 
-// ex_items/sharp_coral.json
 export const item_sharp_coral = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -349,7 +321,7 @@ export const item_sharp_coral = defineItem({
   enchantable: { slot: "sword", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "sharp_coral",
+  ...refs.item_sharp_coral,
   displayName: "尖锐珊瑚",
   texture: "textures/items/sharp_coral",
   maxStackSize: 1,
@@ -370,13 +342,12 @@ export const item_sharp_coral = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_coral_ingot], fraction: 0.3 },
+      { items: [ingots.item_coral_ingot], fraction: 0.3 },
     ],
-    items: [item_coral_ingot],
+    items: [ingots.item_coral_ingot],
   },
 });
 
-// ex_items/coral_sword.json
 export const item_coral_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -407,13 +378,12 @@ export const item_coral_sword = defineItem({
   repair: {
     rates: [
       { items: [item_sharp_coral], fraction: 1 },
-      { items: [item_coral_ingot], fraction: 0.3 },
+      { items: [ingots.item_coral_ingot], fraction: 0.3 },
     ],
-    items: [item_sharp_coral, item_coral_ingot],
+    items: [item_sharp_coral, ingots.item_coral_ingot],
   },
 });
 
-// ex_items/corrupted_sword.json
 export const item_corrupted_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -444,7 +414,6 @@ export const item_corrupted_sword = defineItem({
   },
 });
 
-// ex_items/cudgel.json
 export const item_cudgel = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -475,13 +444,12 @@ export const item_cudgel = defineItem({
   },
 });
 
-// ex_items/decrepit_atlantis.json
 export const item_decrepit_atlantis = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 15 },
-  id: "decrepit_atlantis",
+  ...refs.item_decrepit_atlantis,
   displayName: "破旧的亚特兰蒂斯",
   texture: "textures/items/decrepit_atlantis",
   maxStackSize: 1,
@@ -502,7 +470,6 @@ export const item_decrepit_atlantis = defineItem({
   },
 });
 
-// ex_items/dust_destroyer.json
 export const item_dust_destroyer = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -543,13 +510,12 @@ export const item_dust_destroyer = defineItem({
       setScore(player, "magicpoint", mana(player) - 1);
       if (mana(player) >= 1)
         for (const distance of [5, 3])
-          player.dimension.spawnEntity(content.projectile_wither_cloud, ahead(player, distance));
+          player.dimension.spawnEntity(projectiles.projectile_wither_cloud, ahead(player, distance));
       player.playAnimation(gestures.staff_use);
     }
   },
 });
 
-// ex_items/emerald_sword.json
 export const item_emerald_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -586,7 +552,6 @@ export const item_emerald_sword = defineItem({
   },
 });
 
-// ex_items/everlasting_winter_sword.json
 export const item_everlasting_winter_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -619,11 +584,11 @@ export const item_everlasting_winter_sword = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_ice_brick], fraction: 0.05 },
+      { items: [ingots.item_ice_brick], fraction: 0.05 },
       { items: [item_ice_nugget], fraction: 0.1 },
-      { items: [item_ice_ingot], fraction: 0.6 },
+      { items: [ingots.item_ice_ingot], fraction: 0.6 },
     ],
-    items: [item_ice_brick, item_ice_nugget, item_ice_ingot],
+    items: [ingots.item_ice_brick, item_ice_nugget, ingots.item_ice_ingot],
   },
   onUse(self, player) {
     if (mana(player) > 1) {
@@ -635,7 +600,6 @@ export const item_everlasting_winter_sword = defineItem({
   },
 });
 
-// ex_items/fang_mace.json
 export const item_fang_mace = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -666,7 +630,6 @@ export const item_fang_mace = defineItem({
   },
 });
 
-// ex_items/ghost_sword.json
 export const item_ghost_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -695,10 +658,10 @@ export const item_ghost_sword = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_ghost_ingot], fraction: 0.4 },
-      { items: [item_ghost_essence], fraction: 0.3 },
+      { items: [ingots.item_ghost_ingot], fraction: 0.4 },
+      { items: [itemsRefs.item_ghost_essence], fraction: 0.3 },
     ],
-    items: [item_ghost_ingot, item_ghost_essence],
+    items: [ingots.item_ghost_ingot, itemsRefs.item_ghost_essence],
   },
   onHitEntity(self, player, { target }) {
     if (Math.random() < 1 / 6) {
@@ -718,7 +681,6 @@ export const item_ghost_sword = defineItem({
   },
 });
 
-// ex_items/gingerbread_sword.json
 export const item_gingerbread_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -726,7 +688,7 @@ export const item_gingerbread_sword = defineItem({
   enchantable: { slot: "sword", value: 30 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "gingerbread_sword",
+  ...refs.item_gingerbread_sword,
   displayName: "姜饼剑",
   texture: "textures/items/gingerbread_sword",
   maxStackSize: 1,
@@ -765,7 +727,6 @@ export const item_gingerbread_sword = defineItem({
   },
 });
 
-// ex_items/growth.json
 export const item_growth = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -797,17 +758,17 @@ export const item_growth = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_dandelion], fraction: 0.1 },
-      { items: [item_flower_essence], fraction: 0.5 },
-      { items: [item_pure_ingot], fraction: 0.7 },
+      { items: [itemsRefs.item_dandelion], fraction: 0.1 },
+      { items: [itemsRefs.item_flower_essence], fraction: 0.5 },
+      { items: [ingots.item_pure_ingot], fraction: 0.7 },
     ],
-    items: [item_dandelion, item_flower_essence, item_pure_ingot],
+    items: [itemsRefs.item_dandelion, itemsRefs.item_flower_essence, ingots.item_pure_ingot],
   },
   onUse(self, player) {
     if (mana(player) > 5) {
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 5);
-      shoot(player, content.projectile_growing_energy_ray, 0.42, 4.3);
+      shoot(player, projectiles.projectile_growing_energy_ray, 0.42, 4.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
@@ -816,13 +777,12 @@ export const item_growth = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 4);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_growing_energy_ray, 0.12, 4.3);
+      shoot(player, projectiles.projectile_growing_energy_ray, 0.12, 4.3);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/hard_lollipop.json
 export const item_hard_lollipop = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -864,7 +824,6 @@ export const item_hard_lollipop = defineItem({
   },
 });
 
-// ex_items/ice_sword.json
 export const item_ice_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -895,15 +854,14 @@ export const item_ice_sword = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_ice_brick], fraction: 0.05 },
+      { items: [ingots.item_ice_brick], fraction: 0.05 },
       { items: [item_ice_nugget], fraction: 0.1 },
-      { items: [item_ice_ingot], fraction: 0.6 },
+      { items: [ingots.item_ice_ingot], fraction: 0.6 },
     ],
-    items: [item_ice_brick, item_ice_nugget, item_ice_ingot],
+    items: [ingots.item_ice_brick, item_ice_nugget, ingots.item_ice_ingot],
   },
 });
 
-// ex_items/lapis_sword.json
 export const item_lapis_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -940,7 +898,6 @@ export const item_lapis_sword = defineItem({
   },
 });
 
-// ex_items/lava_sword.json
 export const item_lava_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -969,15 +926,14 @@ export const item_lava_sword = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_lava_ingot], fraction: 0.4 },
+      { items: [ingots.item_lava_ingot], fraction: 0.4 },
       { items: [item_lava_nugget], fraction: 0.04 },
       { items: ["minecraft:lava_bucket"], fraction: 0.03 },
     ],
-    items: [item_lava_ingot, item_lava_nugget, "minecraft:lava_bucket"],
+    items: [ingots.item_lava_ingot, item_lava_nugget, "minecraft:lava_bucket"],
   },
 });
 
-// ex_items/lollipop.json
 export const item_lollipop = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1019,7 +975,6 @@ export const item_lollipop = defineItem({
   },
 });
 
-// ex_items/long_bread.json
 export const item_long_bread = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1061,7 +1016,6 @@ export const item_long_bread = defineItem({
   },
 });
 
-// ex_items/night_sword.json
 export const item_night_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1094,9 +1048,9 @@ export const item_night_sword = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_dark_debris], fraction: 0.4 },
+      { items: [itemsRefs.item_dark_debris], fraction: 0.4 },
     ],
-    items: [item_dark_debris],
+    items: [itemsRefs.item_dark_debris],
   },
   onUse(self, player) {
     const time = (player.dimension.getTimeOfDay?.() ?? 0) / 24000;
@@ -1104,9 +1058,9 @@ export const item_night_sword = defineItem({
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       player.playAnimation(gestures.brandish);
       setScore(player, "magicpoint", mana(player) - 25);
-      shoot(player, content.projectile_nightmare_spore, 3.2, 70, 3);
-      shoot(player, content.projectile_nightmare_spore, 4, 70, 7);
-      shoot(player, content.projectile_nightmare_spore, 4.8, 70, 5);
+      shoot(player, projectiles.projectile_nightmare_spore, 3.2, 70, 3);
+      shoot(player, projectiles.projectile_nightmare_spore, 4, 70, 7);
+      shoot(player, projectiles.projectile_nightmare_spore, 4.8, 70, 5);
       if (player.gameMode !== "creative") self.damage(2);
     }
     if (mana(player) > 14 && (time <= 0.25 || time >= 0.75)) {
@@ -1114,15 +1068,14 @@ export const item_night_sword = defineItem({
       player.playAnimation(gestures.brandish);
       setScore(player, "magicpoint", mana(player) - 14);
       player.addEffect("minecraft:invisibility", { duration: 60, amplifier: 0 });
-      shoot(player, content.projectile_nightmare_spore, 0.4, 70, 3);
-      shoot(player, content.projectile_nightmare_spore, 0.8, 70, 7);
-      shoot(player, content.projectile_nightmare_spore, 1.2, 70, 5);
+      shoot(player, projectiles.projectile_nightmare_spore, 0.4, 70, 3);
+      shoot(player, projectiles.projectile_nightmare_spore, 0.8, 70, 7);
+      shoot(player, projectiles.projectile_nightmare_spore, 1.2, 70, 5);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/radiate_sword.json
 export const item_radiate_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1154,23 +1107,22 @@ export const item_radiate_sword = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_uranium], fraction: 0.1 },
-      { items: [item_high_concentration_uranium], fraction: 0.3 },
-      { items: [item_enriched_uranium], fraction: 0.3 },
+      { items: [itemsRefs.item_uranium], fraction: 0.1 },
+      { items: [itemsRefs.item_high_concentration_uranium], fraction: 0.3 },
+      { items: [itemsRefs.item_enriched_uranium], fraction: 0.3 },
     ],
-    items: [item_uranium, item_high_concentration_uranium, item_enriched_uranium],
+    items: [itemsRefs.item_uranium, itemsRefs.item_high_concentration_uranium, itemsRefs.item_enriched_uranium],
   },
   onUse(self, player) {
     if (mana(player) > 2) {
       sound(player.dimension, player.position, vanillaSounds["block.water.ambient"]);
       setScore(player, "magicpoint", mana(player) - 2);
-      shoot(player, content.projectile_radiate_fog, 0.4, 15);
+      shoot(player, projectiles.projectile_radiate_fog, 0.4, 15);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/scale_sword.json
 export const item_scale_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1203,11 +1155,11 @@ export const item_scale_sword = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_coral_ingot], fraction: 0.2 },
+      { items: [ingots.item_coral_ingot], fraction: 0.2 },
       { items: [item_sharp_coral], fraction: 0.3 },
       { items: [block_scale_block], fraction: 0.7 },
     ],
-    items: [item_coral_ingot, item_sharp_coral, block_scale_block],
+    items: [ingots.item_coral_ingot, item_sharp_coral, block_scale_block],
   },
   onUse(self, player) {
     if (mana(player) > 6 && wet(player)) {
@@ -1290,7 +1242,6 @@ export const item_scale_sword = defineItem({
   },
 });
 
-// ex_items/scimitar.json
 export const item_scimitar = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1327,7 +1278,6 @@ export const item_scimitar = defineItem({
 });
 
 
-// ex_items/star_sword.json
 export const item_star_sword = defineItem({
   creative: sword,
   tags: ["use_skill_count"],
@@ -1358,9 +1308,9 @@ export const item_star_sword = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_star_debris], fraction: 0.6 },
+      { items: [itemsRefs.item_star_debris], fraction: 0.6 },
     ],
-    items: [item_star_debris],
+    items: [itemsRefs.item_star_debris],
   },
   onUse(self, player) {
     if (mana(player) < 15) {
@@ -1389,12 +1339,12 @@ export const item_star_sword = defineItem({
         sound(player.dimension, player.position, vanillaSounds["block.fire.ambient"], 1.4);
         sound(player.dimension, player.position, vanillaSounds["entity.blaze.shoot"]);
         setScore(player, "magicpoint", mana(player) - 15);
-        shoot(player, content.projectile_spots_by_sword, 0.3, 1.7);
-        shoot(player, content.projectile_spots_by_sword, 0.6, 1.7);
-        shoot(player, content.projectile_spots_by_sword, 0.75, 1.7);
-        shoot(player, content.projectile_spots_by_sword, 1.35, 1.7);
-        shoot(player, content.projectile_spots_by_sword, 2.1, 1.7);
-        shoot(player, content.projectile_spots_by_sword, 3, 1.7);
+        shoot(player, projectiles.projectile_spots_by_sword, 0.3, 1.7);
+        shoot(player, projectiles.projectile_spots_by_sword, 0.6, 1.7);
+        shoot(player, projectiles.projectile_spots_by_sword, 0.75, 1.7);
+        shoot(player, projectiles.projectile_spots_by_sword, 1.35, 1.7);
+        shoot(player, projectiles.projectile_spots_by_sword, 2.1, 1.7);
+        shoot(player, projectiles.projectile_spots_by_sword, 3, 1.7);
         if (player.gameMode !== "creative") self.damage(1);
       }
       if (combo(player) >= 12) {
@@ -1404,7 +1354,6 @@ export const item_star_sword = defineItem({
   },
 });
 
-// ex_items/steel_sword.json
 export const item_steel_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1433,14 +1382,13 @@ export const item_steel_sword = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_steel_ingot], fraction: 0.3 },
+      { items: [ingots.item_steel_ingot], fraction: 0.3 },
       { items: [item_steel_nugget], fraction: 0.03 },
     ],
-    items: [item_steel_ingot, item_steel_nugget],
+    items: [ingots.item_steel_ingot, item_steel_nugget],
   },
 });
 
-// ex_items/storm_giant_sword.json
 export const item_storm_giant_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1472,25 +1420,24 @@ export const item_storm_giant_sword = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_stream_stone], fraction: 0.3 },
+      { items: [itemsRefs.item_stream_stone], fraction: 0.3 },
     ],
-    items: [item_stream_stone],
+    items: [itemsRefs.item_stream_stone],
   },
   onUse(self, player) {
     if (mana(player) > 3) {
       sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
-      shoot(player, content.projectile_storm_energy_a, 0.08, 0);
-      shoot(player, content.projectile_storm_energy_b, 0.1, 0);
-      shoot(player, content.projectile_storm_energy, 0.2, 0);
-      shoot(player, content.projectile_storm_energy_d, 0.3, 0);
+      shoot(player, projectiles.projectile_storm_energy_a, 0.08, 0);
+      shoot(player, projectiles.projectile_storm_energy_b, 0.1, 0);
+      shoot(player, projectiles.projectile_storm_energy, 0.2, 0);
+      shoot(player, projectiles.projectile_storm_energy_d, 0.3, 0);
       if (player.gameMode !== "creative") self.damage(1);
     }
   },
 });
 
-// ex_items/sword_fish.json
 export const item_sword_fish = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1529,7 +1476,6 @@ export const item_sword_fish = defineItem({
   },
 });
 
-// ex_items/sword_of_deep.json
 export const item_sword_of_deep = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1562,9 +1508,9 @@ export const item_sword_of_deep = defineItem({
   repair: {
     rates: [
       { items: ["minecraft:wither_rose"], fraction: 0.25 },
-      { items: [item_wither_substance], fraction: 0.4 },
+      { items: [itemsRefs.item_wither_substance], fraction: 0.4 },
     ],
-    items: ["minecraft:wither_rose", item_wither_substance],
+    items: ["minecraft:wither_rose", itemsRefs.item_wither_substance],
   },
   onUse(self, player) {
     if (mana(player) > 4) {
@@ -1577,7 +1523,6 @@ export const item_sword_of_deep = defineItem({
   },
 });
 
-// ex_items/sword_of_guard.json
 export const item_sword_of_guard = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1623,7 +1568,6 @@ export const item_sword_of_guard = defineItem({
   },
 });
 
-// ex_items/sword_of_halloween.json
 export const item_sword_of_halloween = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1662,7 +1606,7 @@ export const item_sword_of_halloween = defineItem({
       {
         const victim = world.getEntity(target.id);
         if (victim) {
-          player.dimension.spawnEntity(content.entity_pumpkin_bomb, victim.position);
+          player.dimension.spawnEntity(entity_pumpkin_bomb, victim.position);
           particle(
             player.dimension,
             vec.add(victim.position, vec.of(0, 0.5, 0)),
@@ -1674,7 +1618,6 @@ export const item_sword_of_halloween = defineItem({
   },
 });
 
-// ex_items/the_imperial_sword.json
 export const item_the_imperial_sword = defineItem({
   creative: sword,
   tags: ["use_skill_count"],
@@ -1706,11 +1649,11 @@ export const item_the_imperial_sword = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_ice_brick], fraction: 0.05 },
+      { items: [ingots.item_ice_brick], fraction: 0.05 },
       { items: [item_ice_nugget], fraction: 0.1 },
-      { items: [item_ice_ingot], fraction: 0.6 },
+      { items: [ingots.item_ice_ingot], fraction: 0.6 },
     ],
-    items: [item_ice_brick, item_ice_nugget, item_ice_ingot],
+    items: [ingots.item_ice_brick, item_ice_nugget, ingots.item_ice_ingot],
   },
   onUse(self, player) {
     if (mana(player) < 15) {
@@ -1748,7 +1691,6 @@ export const item_the_imperial_sword = defineItem({
   },
 });
 
-// ex_items/turtle_sword.json
 export const item_turtle_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1785,7 +1727,6 @@ export const item_turtle_sword = defineItem({
   },
 });
 
-// ex_items/village_guardian.json
 export const item_village_guardian = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1794,7 +1735,7 @@ export const item_village_guardian = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "village_guardian",
+  ...refs.item_village_guardian,
   cooldownCategory: "village_portal",
   displayName: "村庄守卫",
   texture: "textures/items/village_guardian",
@@ -1838,7 +1779,7 @@ export const item_village_guardian = defineItem({
         player.sendMessage("§a此剑之力量源于天空");
         return;
       }
-      player.dimension.spawnEntity(content.entity_village_portal, player.position);
+      player.dimension.spawnEntity(entity_village_portal, player.position);
       setScore(player, "magicpoint", mana(player) - 19);
     }
   },
@@ -1853,7 +1794,6 @@ export const item_village_guardian = defineItem({
   },
 });
 
-// ex_items/vortex.json
 export const item_vortex = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -1863,7 +1803,7 @@ export const item_vortex = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "vortex",
+  ...refs.item_vortex,
   cooldownCategory: "sword",
   displayName: "旋涡",
   texture: "textures/items/vortex",
@@ -1886,10 +1826,10 @@ export const item_vortex = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_coral_ingot], fraction: 0.3 },
+      { items: [ingots.item_coral_ingot], fraction: 0.3 },
       { items: [item_sharp_coral], fraction: 0.4 },
     ],
-    items: [item_coral_ingot, item_sharp_coral],
+    items: [ingots.item_coral_ingot, item_sharp_coral],
   },
   onUse(self, player) {
     if (mana(player) > 7 && wet(player)) {
@@ -1946,7 +1886,6 @@ export const item_vortex = defineItem({
   },
 });
 
-// ex_items/warden_sword.json
 export const item_warden_sword = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -2000,7 +1939,6 @@ export const item_warden_sword = defineItem({
   },
 });
 
-// ex_items/wind_of_shadow.json
 export const item_wind_of_shadow = defineItem({
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
@@ -2042,12 +1980,12 @@ export const item_wind_of_shadow = defineItem({
   },
   repair: {
     rates: [
-      { items: [item_ender_core], fraction: 0.4 },
-      { items: [item_ender_breath], fraction: 0.3 },
-      { items: [item_ender_powder], fraction: 0.1 },
-      { items: [item_ender_stone], fraction: 0.2 },
+      { items: [itemsRefs.item_ender_core], fraction: 0.4 },
+      { items: [itemsRefs.item_ender_breath], fraction: 0.3 },
+      { items: [itemsRefs.item_ender_powder], fraction: 0.1 },
+      { items: [itemsRefs.item_ender_stone], fraction: 0.2 },
     ],
-    items: [item_ender_core, item_ender_breath, item_ender_powder, item_ender_stone],
+    items: [itemsRefs.item_ender_core, itemsRefs.item_ender_breath, itemsRefs.item_ender_powder, itemsRefs.item_ender_stone],
   },
   onUse(self, player) {
     if (mana(player) > 10) {

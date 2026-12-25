@@ -1,6 +1,11 @@
-import { item_ghost_essence, item_health_stone } from "../supplies/decorations.mts";
-import { item_diamond_nugget, item_health_nugget, item_ice_nugget, item_steel_nugget } from "../supplies/nuggets.mts";
+import { item_ghost_essence, item_health_stone } from "../references.mts";
 import { item_ghost_ingot, item_ice_brick, item_ice_ingot, item_steel_ingot } from "../supplies/ingots.mts";
+import {
+  item_diamond_nugget,
+  item_health_nugget,
+  item_ice_nugget,
+  item_steel_nugget,
+} from "../supplies/nuggets.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { world, vec } from "@dec-development/rimeweave/runtime";
 import { mana, setScore } from "../../player/stats.mts";
@@ -9,7 +14,6 @@ import { nearby, ahead } from "../../combat/melee.mts";
 import { sickles } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-// ex_items/blood_sickle.json
 export const item_blood_sickle = defineItem({
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
@@ -96,7 +100,6 @@ export const item_blood_sickle = defineItem({
   },
 });
 
-// ex_items/copper_sickle.json
 export const item_copper_sickle = defineItem({
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
@@ -148,7 +151,6 @@ export const item_copper_sickle = defineItem({
   },
 });
 
-// ex_items/diamond_sickle.json
 export const item_diamond_sickle = defineItem({
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
@@ -200,7 +202,6 @@ export const item_diamond_sickle = defineItem({
   },
 });
 
-// ex_items/everlasting_winter_sickle.json
 export const item_everlasting_winter_sickle = defineItem({
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
@@ -271,7 +272,6 @@ export const item_everlasting_winter_sickle = defineItem({
   },
 });
 
-// ex_items/ghost_sickle.json
 export const item_ghost_sickle = defineItem({
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
@@ -332,7 +332,6 @@ export const item_ghost_sickle = defineItem({
   },
 });
 
-// ex_items/gold_sickle.json
 export const item_gold_sickle = defineItem({
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
@@ -384,7 +383,6 @@ export const item_gold_sickle = defineItem({
   },
 });
 
-// ex_items/iron_sickle.json
 export const item_iron_sickle = defineItem({
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
@@ -436,7 +434,6 @@ export const item_iron_sickle = defineItem({
   },
 });
 
-// ex_items/netherite_sickle.json
 export const item_netherite_sickle = defineItem({
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
@@ -487,7 +484,6 @@ export const item_netherite_sickle = defineItem({
   },
 });
 
-// ex_items/steel_sickle.json
 export const item_steel_sickle = defineItem({
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },

@@ -1,11 +1,20 @@
-import { meleeHunter } from "../behaviors.mts";
+import * as riders from "../riders.mts";
+import * as refs from "../references.mts";
 import {
   projectile_ender_breath,
   projectile_energy_ball,
   projectile_stream_energy_ball,
-} from "../../content.mts";
+} from "../projectiles.mts";
+import { l_empty } from "../../loot/empty.mts";
+import {
+  l_entities_enchant_armor_gear,
+  l_entities_enchant_diamond_armor_gear,
+  l_entities_gingerbread_man,
+  l_entities_illusioner_gear,
+  l_entities_vindicator_gear,
+} from "../../loot/entities.mts";
+import { meleeHunter } from "../behaviors.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
-import * as loot from "../../loot/index.mts";
 import * as lifecycle from "../lifecycle.mts";
 
 export const entity_bat_charger = defineEntity({
@@ -65,7 +74,7 @@ export const entity_enchant_armor = defineEntity({
   ],
   experience: [10, 10],
   equipment: {
-    table: loot.l_entities_enchant_armor_gear,
+    table: l_entities_enchant_armor_gear,
     drops: {
       head: 0,
       chest: 0,
@@ -74,30 +83,12 @@ export const entity_enchant_armor = defineEntity({
     },
   },
   rideable: {
-    passengers: [
-      "minecraft:zombie",
-      "dec:blood_zombie",
-      "dec:ice_zombie",
-      "dec:illusion_zombie",
-      "dec:lurk_zombie",
-      "dec:mummy",
-      "dec:mushroom_zombie",
-      "dec:shadow_zombie",
-      "dec:shadow_zombie_puppet",
-      "dec:skeleton_knight",
-      "dec:skeleton_knight_commander",
-      "dec:soul_zombie",
-      "dec:swamp_drowned",
-      "dec:watcher",
-      "dec:zombie_fish",
-      "dec:zombie_summoner",
-      "dec:zombie_warrior",
-    ],
+    passengers: riders.zombie,
     seat: [0, 1.1, -0.35],
     control: false,
   },
   behaviors: [...meleeHunter],
-  loot: loot.l_empty,
+  loot: l_empty,
 });
 
 export const entity_enchant_armor_by_boss = defineEntity({
@@ -113,7 +104,7 @@ export const entity_enchant_armor_by_boss = defineEntity({
   appearance: { model: "layer", layer: "HUSK", texture: "dec:textures/entity/enchant_armor.png" },
   experience: [10, 10],
   equipment: {
-    table: loot.l_entities_enchant_armor_gear,
+    table: l_entities_enchant_armor_gear,
     drops: {
       head: 0,
       chest: 0,
@@ -137,7 +128,7 @@ export const entity_enchant_diamond_armor = defineEntity({
   appearance: { model: "layer", layer: "HUSK", texture: "dec:textures/entity/enchant_armor.png" },
   experience: [10, 10],
   equipment: {
-    table: loot.l_entities_enchant_diamond_armor_gear,
+    table: l_entities_enchant_diamond_armor_gear,
     drops: {
       head: 0,
       chest: 0,
@@ -182,7 +173,7 @@ export const entity_ender_witch_puppet = defineEntity({
 });
 
 export const entity_friendly_little_soul = defineEntity({
-  id: "friendly_little_soul",
+  ...refs.entity_friendly_little_soul,
   health: 8,
   size: { width: 0.6, height: 1.5 },
   movement: 0.2,
@@ -204,7 +195,7 @@ export const entity_friendly_little_soul = defineEntity({
 });
 
 export const entity_friendly_spider = defineEntity({
-  id: "friendly_spider",
+  ...refs.entity_friendly_spider,
   health: 15,
   size: { width: 0.7, height: 0.45 },
   movement: 0.3,
@@ -393,7 +384,7 @@ export const entity_ghost_wooden_staff = defineEntity({
 });
 
 export const entity_ghost_wooden_sword = defineEntity({
-  id: "ghost_wooden_sword",
+  ...refs.entity_ghost_wooden_sword,
   on: {
     load(self, scope) {
       lifecycle.dive(self, scope, 4, 10, 10);
@@ -417,7 +408,7 @@ export const entity_ghost_wooden_sword = defineEntity({
 });
 
 export const entity_gingerbread_man_by_totem = defineEntity({
-  id: "gingerbread_man_by_totem",
+  ...refs.entity_gingerbread_man_by_totem,
   health: 3,
   size: { width: 0.18, height: 0.54 },
   movement: 0.25,
@@ -428,7 +419,7 @@ export const entity_gingerbread_man_by_totem = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   equipment: {
-    table: loot.l_entities_gingerbread_man,
+    table: l_entities_gingerbread_man,
     drops: {
       head: 0,
       mainhand: 0,
@@ -470,7 +461,7 @@ export const entity_illusioner_puppet = defineEntity({
   experience: [5, 5],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_illusioner_gear,
+    table: l_entities_illusioner_gear,
     drops: {
       mainhand: 0,
     },
@@ -619,7 +610,7 @@ export const entity_vindicator_by_boss = defineEntity({
     texture: "dec:textures/entity/vindicator.png",
   },
   equipment: {
-    table: loot.l_entities_vindicator_gear,
+    table: l_entities_vindicator_gear,
     drops: {},
   },
   behaviors: [

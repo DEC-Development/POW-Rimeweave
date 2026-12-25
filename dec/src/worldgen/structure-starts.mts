@@ -1,115 +1,189 @@
-/** 群系标签前缀 + 表示包含，- 表示排除。高度范围包含两端。 */
-export type BiomeFilter = string | { readonly any: readonly BiomeFilter[] } | { readonly all: readonly BiomeFilter[] };
-export interface StructureStart {
-  readonly id: string; readonly file?: string; readonly biomes: readonly BiomeFilter[];
-  readonly pool: string; readonly step: string; readonly depth: number;
-  readonly height: number | readonly [number, number]; readonly adaptation?: string;
-  readonly projection?: string; readonly padding?: readonly [number, number]; readonly maxDistance?: number;
-}
+import * as pools from "./template-pools.mts";
+import type { StructureStart } from "@dec-development/rimeweave/worldgen";
+
+const flatPlains: StructureStart["biomes"] = b => b.overworld && b.plains && !b.river && !b.lakes && !b.ocean && !b.mountain && !b.hills;
+const dryMesa: StructureStart["biomes"] = b => b.overworld && b.mesa && !b.river && !b.lakes && !b.ocean;
+const dryTaiga: StructureStart["biomes"] = b => b.overworld && b.taiga && !b.river && !b.lakes && !b.ocean;
+const crimsonForest: StructureStart["biomes"] = b => b.crimsonForest;
+const dryJungle: StructureStart["biomes"] = b => b.overworld && b.jungle && !b.river && !b.lakes && !b.ocean;
+const theEnd: StructureStart["biomes"] = b => b.end;
+const mangrove: StructureStart["biomes"] = b => b.overworld && b.mangroveSwamp && !b.ocean;
+const plains: StructureStart["biomes"] = b => b.overworld && b.plains && !b.ocean;
+
 export const structureStarts: readonly StructureStart[] = [
-  { id: "abyssal_tower",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+ocean", "-frozen"],
-    pool: "dec:abyssal_tower_pool", step: "surface_structures", depth: 10, height: -121, adaptation: "none", projection: "world_surface" },
-  { id: "altar",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+plains", "-river", "-lakes", "-ocean", "-mountain", "-hills"],
-    pool: "dec:altar_pool", step: "surface_structures", depth: 10, height: 1, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "ash_castle",
-    biomes: ["+basalt_deltas"],
-    pool: "dec:ash_castle_pool", step: "surface_structures", depth: 11, height: [-124, -120] },
-  { id: "bamboo_raft",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, {"any": ["+river", "+lakes"]}, "-frozen", "-beach"],
-    pool: "dec:bamboo_raft_pool", step: "surface_structures", depth: 4, height: 1, adaptation: "none", projection: "world_surface" },
-  { id: "bat_cave",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+mesa", "-river", "-lakes", "-ocean"],
-    pool: "dec:bat_cave_pool", step: "surface_structures", depth: 10, height: -24, projection: "world_surface" },
-  { id: "camp_fire",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+taiga", "-river", "-lakes", "-ocean"],
-    pool: "dec:camp_fire_pool", step: "surface_structures", depth: 10, height: 0, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "cemetery",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+forest", "-hill", "-extreme_hills", "-river", "-lakes", "-ocean", "-mountain", "-hills"],
-    pool: "dec:cemetery/building_pool", step: "raw_generation", depth: 4, height: 0, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "challenger_tower",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "-river", "-lakes", "-ocean"],
-    pool: "dec:challenger_tower_pool", step: "surface_structures", depth: 10, height: -65, projection: "world_surface" },
-  { id: "deep_garden",
-    biomes: ["+crimson_forest"],
-    pool: "dec:deep_garden_pool", step: "surface_structures", depth: 11, height: [-110, -42] },
-  { id: "enchanted_house",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+jungle", "-river", "-lakes", "-ocean"],
-    pool: "dec:enchanted_house_pool", step: "surface_structures", depth: 10, height: -2, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "end_vestiges",
-    biomes: ["+the_end"],
-    pool: "dec:end_vestiges_pool", step: "raw_generation", depth: 10, height: 0, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "end_witch_house",
-    biomes: ["+the_end"],
-    pool: "dec:end_witch_house_pool", step: "raw_generation", depth: 10, height: -2, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "everlasting_winter_city",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, {"any": [{"all": ["+ocean", "+frozen"]}, {"all": ["-ocean", "+cold"]}, "+ice"]}, "+frozen"],
-    pool: "dec:everlasting_winter_city/tower_pool", step: "surface_structures", depth: 20, height: 2, projection: "world_surface", maxDistance: 128, padding: [0, 0] },
-  { id: "goblin_house",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+mesa", "-river", "-lakes", "-ocean"],
-    pool: "dec:goblin_house_pool", step: "surface_structures", depth: 10, height: -2, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "guard_tower",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+plains", "-river", "-lakes", "-ocean", "-mountain", "-hills"],
-    pool: "dec:guard_tower_pool", step: "surface_structures", depth: 10, height: 0, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "haunted_house",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+forest", "-river", "-lakes", "-ocean", "-mountain", "-hills"],
-    pool: "dec:haunted_house_pool", step: "surface_structures", depth: 10, height: -1, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "hunter_house",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+taiga", "-river", "-lakes", "-ocean"],
-    pool: "dec:hunter_house_pool", step: "surface_structures", depth: 10, height: -1, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "illusioner_house",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+jungle", "-river", "-lakes", "-ocean"],
-    pool: "dec:illusioner_house_pool", step: "surface_structures", depth: 10, height: 1, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "magic_forest",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+forest", "-taiga", "-frozen", "-dark_oak", "-river", "-lakes", "-ocean"],
-    pool: "dec:magic_forest/magic_tree_pool", step: "raw_generation", depth: 4, height: -10, projection: "world_surface" },
-  { id: "muddy_altar", file: "muddy_alter",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+mangrove_swamp", "-ocean"],
-    pool: "dec:muddy_altar_pool", step: "surface_structures", depth: 10, height: 0, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "nether_library",
-    biomes: ["+crimson_forest"],
-    pool: "dec:nether_library_pool", step: "surface_structures", depth: 11, height: [-61, -25] },
-  { id: "pirate_fleet_dark_oak",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+cold", "-frozen", "+ocean", "-river", "-lakes", "-beach"],
-    pool: "dec:pirate_fleet/ship_dark_oak_start_pool", step: "surface_structures", depth: 4, height: 1, adaptation: "none", projection: "world_surface" },
-  { id: "pirate_fleet_oak",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+warm", "-frozen", "+ocean", "-river", "-lakes", "-beach"],
-    pool: "dec:pirate_fleet/ship_oak_pool", step: "surface_structures", depth: 4, height: 1, adaptation: "none", projection: "world_surface" },
-  { id: "pirate_fleet_spruce",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "-frozen", "+ocean", "-river", "-lakes", "-beach"],
-    pool: "dec:pirate_fleet/ship_spruce_pool", step: "surface_structures", depth: 4, height: 1, adaptation: "none", projection: "world_surface" },
-  { id: "plain_tower",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+plains", "-river", "-lakes", "-ocean", "-mountain", "-hills"],
-    pool: "dec:plain_tower_pool", step: "surface_structures", depth: 10, height: -13, adaptation: "beard_thin", projection: "world_surface", padding: [0, 0] },
-  { id: "ruined_house",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+mangrove_swamp", "-ocean"],
-    pool: "dec:ruined_house_pool", step: "surface_structures", depth: 10, height: 1, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "ruined_mangrove",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+mangrove_swamp", "-ocean"],
-    pool: "dec:ruined_mangrove_pool", step: "surface_structures", depth: 10, height: -1, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "ruined_muddy",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+mangrove_swamp", "-ocean"],
-    pool: "dec:ruined_muddy_pool", step: "underground_structures", depth: 10, height: [-50, -20], adaptation: "bury", projection: "world_surface" },
-  { id: "ruined_oak",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+plains", "-ocean"],
-    pool: "dec:ruined_oak_pool", step: "surface_structures", depth: 10, height: 0, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "ruined_stable",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+plains", "-ocean"],
-    pool: "dec:ruined_stable_pool", step: "surface_structures", depth: 10, height: 0, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "shadow_altar",
-    biomes: ["+the_end"],
-    pool: "dec:shadow_altar_pool", step: "raw_generation", depth: 10, height: 0, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "soul_room",
-    biomes: ["+soulsand_valley"],
-    pool: "dec:soul_room/room_boss_pool", step: "surface_structures", depth: 11, height: -125 },
-  { id: "storehouse_plain",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+plains", "-river", "-lakes", "-ocean", "-mountain", "-hills"],
-    pool: "dec:storehouse_plain_pool", step: "surface_structures", depth: 10, height: 0, adaptation: "beard_thin", projection: "world_surface" },
-  { id: "tower_of_watcher",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+plains", "-river", "-lakes", "-ocean", "-mountain", "-hills"],
-    pool: "dec:tower_of_watcher_pool", step: "surface_structures", depth: 10, height: -12, adaptation: "beard_thin", projection: "world_surface", padding: [0, 0] },
-  { id: "warehouse_of_watcher",
-    biomes: [{"any": ["+overworld", "+overworld_generation"]}, "+mesa", "-river", "-lakes", "-ocean"],
-    pool: "dec:warehouse_of_watcher_pool", step: "surface_structures", depth: 10, height: -1, adaptation: "beard_thin", projection: "world_surface" },
+  {
+    id: "abyssal_tower",
+    biomes: b => b.overworld && b.ocean && !b.frozen,
+    pool: pools.abyssalTower, depth: 10, height: -121, terrain: "none", surface: true
+  },
+  {
+    id: "altar",
+    biomes: flatPlains,
+    pool: pools.altar, depth: 10, height: 1, terrain: "blend", surface: true
+  },
+  {
+    id: "ash_castle",
+    biomes: b => b.basaltDeltas,
+    pool: pools.ashCastle, depth: 11, height: [-124, -120]
+  },
+  {
+    id: "bamboo_raft",
+    biomes: b => b.overworld && (b.river || b.lakes) && !b.frozen && !b.beach,
+    pool: pools.bambooRaft, depth: 4, height: 1, terrain: "none", surface: true
+  },
+  {
+    id: "bat_cave",
+    biomes: dryMesa,
+    pool: pools.batCave, depth: 10, height: -24, surface: true
+  },
+  {
+    id: "camp_fire",
+    biomes: dryTaiga,
+    pool: pools.campFire, depth: 10, height: 0, terrain: "blend", surface: true
+  },
+  {
+    id: "cemetery",
+    biomes: b => b.overworld && b.forest && !b.hill && !b.extremeHills && !b.river && !b.lakes && !b.ocean && !b.mountain && !b.hills,
+    pool: pools.cemeteryBuilding, phase: "terrain", depth: 4, height: 0, terrain: "blend", surface: true
+  },
+  {
+    id: "challenger_tower",
+    biomes: b => b.overworld && !b.river && !b.lakes && !b.ocean,
+    pool: pools.challengerTower, depth: 10, height: -65, surface: true
+  },
+  {
+    id: "deep_garden",
+    biomes: crimsonForest,
+    pool: pools.deepGarden, depth: 11, height: [-110, -42]
+  },
+  {
+    id: "enchanted_house",
+    biomes: dryJungle,
+    pool: pools.enchantedHouse, depth: 10, height: -2, terrain: "blend", surface: true
+  },
+  {
+    id: "end_vestiges",
+    biomes: theEnd,
+    pool: pools.endVestiges, phase: "terrain", depth: 10, height: 0, terrain: "blend", surface: true
+  },
+  {
+    id: "end_witch_house",
+    biomes: theEnd,
+    pool: pools.endWitchHouse, phase: "terrain", depth: 10, height: -2, terrain: "blend", surface: true
+  },
+  {
+    id: "everlasting_winter_city",
+    biomes: b => b.overworld && ((b.ocean && b.frozen) || (!b.ocean && b.cold) || b.ice) && b.frozen,
+    pool: pools.everlastingWinterCityTower, depth: 20, height: 2, surface: true, maxDistance: 128, padding: [0, 0]
+  },
+  {
+    id: "goblin_house",
+    biomes: dryMesa,
+    pool: pools.goblinHouse, depth: 10, height: -2, terrain: "blend", surface: true
+  },
+  {
+    id: "guard_tower",
+    biomes: flatPlains,
+    pool: pools.guardTower, depth: 10, height: 0, terrain: "blend", surface: true
+  },
+  {
+    id: "haunted_house",
+    biomes: b => b.overworld && b.forest && !b.river && !b.lakes && !b.ocean && !b.mountain && !b.hills,
+    pool: pools.hauntedHouse, depth: 10, height: -1, terrain: "blend", surface: true
+  },
+  {
+    id: "hunter_house",
+    biomes: dryTaiga,
+    pool: pools.hunterHouse, depth: 10, height: -1, terrain: "blend", surface: true
+  },
+  {
+    id: "illusioner_house",
+    biomes: dryJungle,
+    pool: pools.illusionerHouse, depth: 10, height: 1, terrain: "blend", surface: true
+  },
+  {
+    id: "magic_forest",
+    biomes: b => b.overworld && b.forest && !b.taiga && !b.frozen && !b.darkOak && !b.river && !b.lakes && !b.ocean,
+    pool: pools.magicForestMagicTree, phase: "terrain", depth: 4, height: -10, surface: true
+  },
+  {
+    id: "muddy_altar",
+    biomes: mangrove,
+    pool: pools.muddyAltar, depth: 10, height: 0, terrain: "blend", surface: true
+  },
+  {
+    id: "nether_library",
+    biomes: crimsonForest,
+    pool: pools.netherLibrary, depth: 11, height: [-61, -25]
+  },
+  {
+    id: "pirate_fleet_dark_oak",
+    biomes: b => b.overworld && b.cold && !b.frozen && b.ocean && !b.river && !b.lakes && !b.beach,
+    pool: pools.pirateFleetShipDarkOakStart, depth: 4, height: 1, terrain: "none", surface: true
+  },
+  {
+    id: "pirate_fleet_oak",
+    biomes: b => b.overworld && b.warm && !b.frozen && b.ocean && !b.river && !b.lakes && !b.beach,
+    pool: pools.pirateFleetShipOak, depth: 4, height: 1, terrain: "none", surface: true
+  },
+  {
+    id: "pirate_fleet_spruce",
+    biomes: b => b.overworld && !b.frozen && b.ocean && !b.river && !b.lakes && !b.beach,
+    pool: pools.pirateFleetShipSpruce, depth: 4, height: 1, terrain: "none", surface: true
+  },
+  {
+    id: "plain_tower",
+    biomes: flatPlains,
+    pool: pools.plainTower, depth: 10, height: -13, terrain: "blend", surface: true, padding: [0, 0]
+  },
+  {
+    id: "ruined_house",
+    biomes: mangrove,
+    pool: pools.ruinedHouse, depth: 10, height: 1, terrain: "blend", surface: true
+  },
+  {
+    id: "ruined_mangrove",
+    biomes: mangrove,
+    pool: pools.ruinedMangrove, depth: 10, height: -1, terrain: "blend", surface: true
+  },
+  {
+    id: "ruined_muddy",
+    biomes: mangrove,
+    pool: pools.ruinedMuddy, phase: "underground", depth: 10, height: [-50, -20], terrain: "bury", surface: true
+  },
+  {
+    id: "ruined_oak",
+    biomes: plains,
+    pool: pools.ruinedOak, depth: 10, height: 0, terrain: "blend", surface: true
+  },
+  {
+    id: "ruined_stable",
+    biomes: plains,
+    pool: pools.ruinedStable, depth: 10, height: 0, terrain: "blend", surface: true
+  },
+  {
+    id: "shadow_altar",
+    biomes: theEnd,
+    pool: pools.shadowAltar, phase: "terrain", depth: 10, height: 0, terrain: "blend", surface: true
+  },
+  {
+    id: "soul_room",
+    biomes: b => b.soulsandValley,
+    pool: pools.soulRoomRoomBoss, depth: 11, height: -125
+  },
+  {
+    id: "storehouse_plain",
+    biomes: flatPlains,
+    pool: pools.storehousePlain, depth: 10, height: 0, terrain: "blend", surface: true
+  },
+  {
+    id: "tower_of_watcher",
+    biomes: flatPlains,
+    pool: pools.towerOfWatcher, depth: 10, height: -12, terrain: "blend", surface: true, padding: [0, 0]
+  },
+  {
+    id: "warehouse_of_watcher",
+    biomes: dryMesa,
+    pool: pools.warehouseOfWatcher, depth: 10, height: -1, terrain: "blend", surface: true
+  },
 ];

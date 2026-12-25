@@ -1,8 +1,7 @@
-import { projectile_firefly_bottle } from "../../content.mts";
+import { projectile_firefly_bottle } from "../../entities/projectiles.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { out } from "../../creative.mts";
 
-// ex_items/firefly_bottle.json
 export const item_firefly_bottle = defineItem({
   creative: out,
   id: "firefly_bottle",

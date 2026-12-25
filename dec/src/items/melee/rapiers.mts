@@ -1,11 +1,10 @@
-import { item_lightning_stone } from "../supplies/decorations.mts";
+import { item_lightning_stone } from "../references.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { combo, setScore } from "../../player/stats.mts";
 import { sustain, dash, nearby } from "../../combat/melee.mts";
 import { rapiers } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-// ex_items/dead_wood_rapier.json
 export const item_dead_wood_rapier = defineItem({
   creative: rapiers,
   weaponClass: { family: "melee", style: "sword" },
@@ -66,7 +65,6 @@ export const item_dead_wood_rapier = defineItem({
   },
 });
 
-// ex_items/rapier.json
 export const item_rapier = defineItem({
   creative: rapiers,
   weaponClass: { family: "melee", style: "sword" },
@@ -122,7 +120,6 @@ export const item_rapier = defineItem({
   },
 });
 
-// ex_items/thunder_rapier.json
 export const item_thunder_rapier = defineItem({
   creative: rapiers,
   weaponClass: { family: "melee", style: "sword" },

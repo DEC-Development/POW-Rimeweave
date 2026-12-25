@@ -1,7 +1,6 @@
 import { defineItem } from "@dec-development/rimeweave/item";
 import { sticks_and_rods } from "../../creative.mts";
 
-// ex_items/everlasting_winter_stick.json
 export const item_everlasting_winter_stick = defineItem({
   creative: sticks_and_rods,
   use: { animation: "eat" },
@@ -12,7 +11,6 @@ export const item_everlasting_winter_stick = defineItem({
   handEquipped: true,
 });
 
-// ex_items/ice_rod.json
 export const item_ice_rod = defineItem({
   creative: sticks_and_rods,
   id: "ice_rod",
@@ -21,7 +19,6 @@ export const item_ice_rod = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/iron_stick.json
 export const item_iron_stick = defineItem({
   creative: sticks_and_rods,
   use: { animation: "eat" },
@@ -31,7 +28,6 @@ export const item_iron_stick = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/soul_blaze_rod.json
 export const item_soul_blaze_rod = defineItem({
   creative: sticks_and_rods,
   id: "soul_blaze_rod",

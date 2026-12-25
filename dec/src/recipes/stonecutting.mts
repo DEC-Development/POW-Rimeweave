@@ -1,6 +1,6 @@
-import { vanillaItems } from "@dec-development/rimeweave/vanilla";
 import { block_smooth_amethyst_block, block_stone_road } from "../blocks/construction.mts";
 import { block_broken_dirt } from "../blocks/devices.mts";
+import { vanillaItems } from "@dec-development/rimeweave/vanilla";
 import { defineRecipe } from "@dec-development/rimeweave/recipe";
 
 defineRecipe({

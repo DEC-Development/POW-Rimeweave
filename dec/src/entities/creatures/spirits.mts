@@ -1,11 +1,9 @@
+import * as refs from "../references.mts";
+import { projectile_ash_energy, projectile_soul_fireball, projectile_wave_energy } from "../projectiles.mts";
+import { l_empty } from "../../loot/empty.mts";
+import * as entities from "../../loot/entities.mts";
 import { hostilePatrol, meleeHunter } from "../behaviors.mts";
-import {
-  projectile_ash_energy,
-  projectile_soul_fireball,
-  projectile_wave_energy,
-} from "../../content.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
-import * as loot from "../../loot/index.mts";
 import * as lifecycle from "../lifecycle.mts";
 
 export const entity_abyssal_shadow = defineEntity({
@@ -110,11 +108,11 @@ export const entity_elf_of_deep = defineEntity({
     ai.nearestTarget(3, { targets: ["player", "villager"], mustSee: true }),
     ai.lookAtPlayer(9, { distance: 6, probability: 0.02 }),
   ],
-  loot: loot.l_entities_elf_of_deep,
+  loot: entities.l_entities_elf_of_deep,
 });
 
 export const entity_elf_of_dust = defineEntity({
-  id: "elf_of_dust",
+  ...refs.entity_elf_of_dust,
   health: 20,
   size: { width: 0.4, height: 0.8 },
   movement: 0.005,
@@ -236,7 +234,7 @@ export const entity_shadow_archer = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   equipment: {
-    table: loot.l_entities_shadow_archer_gear,
+    table: entities.l_entities_shadow_archer_gear,
     drops: {
       mainhand: 0,
     },
@@ -257,7 +255,7 @@ export const entity_shadow_archer = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 64 }),
   ],
-  loot: loot.l_empty,
+  loot: l_empty,
 });
 
 export const entity_shadow_creeper = defineEntity({
@@ -310,7 +308,7 @@ export const entity_shadow_of_deep = defineEntity({
     ai.lookAtPlayer(7, { distance: 8 }),
     ai.randomLook(8),
   ],
-  loot: loot.l_entities_shadow_of_deep,
+  loot: entities.l_entities_shadow_of_deep,
 });
 
 export const entity_shadow_of_sea = defineEntity({
@@ -357,7 +355,7 @@ export const entity_shadow_of_sea = defineEntity({
 });
 
 export const entity_son_of_chaos = defineEntity({
-  id: "son_of_chaos",
+  ...refs.entity_son_of_chaos,
   health: 40,
   size: { width: 0.7, height: 1.45 },
   movement: 0.22,
@@ -381,7 +379,7 @@ export const entity_son_of_chaos = defineEntity({
 });
 
 export const entity_son_of_nature = defineEntity({
-  id: "son_of_nature",
+  ...refs.entity_son_of_nature,
   health: 20,
   size: { width: 0.7, height: 1.45 },
   movement: 0.2,
@@ -521,7 +519,7 @@ export const entity_soul_insect = defineEntity({
     fire: 1,
   },
   behaviors: [ai.float(1), ai.retaliate(2), ai.nearestTarget(3, { targets: ["player"] })],
-  loot: loot.l_entities_soul_insect,
+  loot: entities.l_entities_soul_insect,
 });
 
 export const entity_soul_soldier = defineEntity({
@@ -559,7 +557,7 @@ export const entity_soul_soldier = defineEntity({
     ],
   ],
   equipment: {
-    table: loot.l_entities_soul_soldier_sickle_or_sword_equipment,
+    table: entities.l_entities_soul_soldier_sickle_or_sword_equipment,
     drops: {
       mainhand: 0,
     },
@@ -577,5 +575,5 @@ export const entity_soul_soldier = defineEntity({
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
     ai.randomLook(9),
   ],
-  loot: loot.l_entities_soul_soldier,
+  loot: entities.l_entities_soul_soldier,
 });

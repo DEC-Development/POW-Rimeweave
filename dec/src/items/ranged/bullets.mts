@@ -1,7 +1,6 @@
 import { defineItem } from "@dec-development/rimeweave/item";
 import { bullets } from "../../creative.mts";
 
-// ex_items/bomber_bullet.json
 export const item_bomber_bullet = defineItem({
   creative: bullets,
   id: "bomber_bullet",
@@ -11,7 +10,6 @@ export const item_bomber_bullet = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/exploding_pellets.json
 export const item_exploding_pellets = defineItem({
   creative: bullets,
   id: "exploding_pellets",
@@ -21,7 +19,6 @@ export const item_exploding_pellets = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/flintlock_bullet.json
 export const item_flintlock_bullet = defineItem({
   creative: bullets,
   use: { animation: "eat" },

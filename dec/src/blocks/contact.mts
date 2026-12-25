@@ -1,4 +1,4 @@
-import { entity_mine } from "../content.mts";
+import { entity_mine } from "../entities/devices.mts";
 import {
   vec,
   type Player,
@@ -47,7 +47,7 @@ export function orientBlock(block: BlockSnapshot, p?: Player) {
   }
   const cell = p.dimension.getBlock(pos);
   if (cell?.typeId === block.typeId)
-    p.dimension.setBlock(pos, block.typeId, { ...cell.states, facing });
+    p.dimension.setBlock(pos, block, { ...cell.states, facing });
 }
 
 // 同一格内站立只触发一次，离开再进入才重新判定。

@@ -1,14 +1,14 @@
+import * as bosses from "../entities/bosses.mts";
+import { entity_chester } from "../entities/creatures/monsters.mts";
+import { l_empty } from "../loot/empty.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import * as content from "../content.mts";
 import { defineBlock } from "@dec-development/rimeweave/block";
 import { world, vec } from "@dec-development/rimeweave/runtime";
 import { sound, particle } from "../effects.mts";
 import { consume } from "../items/use.mts";
 import { clearArea, abyssOpen } from "./area.mts";
 import { summoners } from "../creative.mts";
-import * as loot from "../loot/index.mts";
 
-// ex_blocks/abyssal_summoner.json
 export const block_abyssal_summoner = defineBlock({
   creative: summoners,
   mapColor: "#A2FFFF",
@@ -60,7 +60,7 @@ export const block_abyssal_summoner = defineBlock({
   dropsSelf: false,
   tickInterval: 12000,
   tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: loot.l_empty,
+  loot: l_empty,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
@@ -70,7 +70,7 @@ export const block_abyssal_summoner = defineBlock({
     if (states.state === "locked" && held === "iron_key") {
       if (abyssOpen(dim, pos)) {
         sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-        dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
+        dim.setBlock(pos, block, { ...states, state: "empty" });
       } else {
         for (const viewer of world.getPlayers()) viewer.sendMessage("§a下层的鱼鳞封印未被解开");
         sound(dim, pos, vanillaSounds["block.anvil.destroy"]);
@@ -80,14 +80,14 @@ export const block_abyssal_summoner = defineBlock({
     if (states.state === "empty" && held === "dark_stone") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e深海牢笼已被召唤");
-      dim.spawnEntity(content.entity_abyssal_controller, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(bosses.entity_abyssal_controller, vec.add(pos, vec.of(0, 1, 0)));
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
+      dim.setBlock(pos, block, { ...states, state: "empty" });
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       return;
     }
@@ -98,13 +98,12 @@ export const block_abyssal_summoner = defineBlock({
     if (!states) return;
     if (states.state === "empty") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
   },
 });
 
-// ex_blocks/ash_summoner.json
 export const block_ash_summoner = defineBlock({
   creative: summoners,
   mapColor: "#7D3E34",
@@ -156,7 +155,7 @@ export const block_ash_summoner = defineBlock({
   dropsSelf: false,
   tickInterval: 12000,
   tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: loot.l_empty,
+  loot: l_empty,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
@@ -167,23 +166,23 @@ export const block_ash_summoner = defineBlock({
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       particle(dim, pos, "minecraft:critical_hit_emitter");
       sound(dim, pos, vanillaSounds["block.anvil.destroy"]);
-      dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
+      dim.setBlock(pos, block, { ...states, state: "empty" });
       return;
     }
     if (states.state === "empty" && held === "challenge_of_ash") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e灰烬骑士已被召唤");
       const spawn = vec.add(pos, vec.of(0, 1, 0));
-      const knight = dim.spawnEntity(content.entity_ash_knight, spawn);
-      knight.ride(dim.spawnEntity(content.entity_ash_horse, spawn));
+      const knight = dim.spawnEntity(bosses.entity_ash_knight, spawn);
+      knight.ride(dim.spawnEntity(bosses.entity_ash_horse, spawn));
       particle(dim, vec.add(pos, vec.of(0, 1, 0)), "dec:ash_spawn_particle");
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
+      dim.setBlock(pos, block, { ...states, state: "empty" });
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       return;
     }
@@ -194,13 +193,12 @@ export const block_ash_summoner = defineBlock({
     if (!states) return;
     if (states.state === "empty") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
   },
 });
 
-// ex_blocks/bat_summoner.json
 export const block_bat_summoner = defineBlock({
   creative: summoners,
   mapColor: "#63513C",
@@ -242,7 +240,7 @@ export const block_bat_summoner = defineBlock({
   dropsSelf: false,
   tickInterval: 12000,
   tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: loot.l_empty,
+  loot: l_empty,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
@@ -252,16 +250,16 @@ export const block_bat_summoner = defineBlock({
     if (states.state === "empty" && held === "bat_bait") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e扑食者已被召唤");
       particle(dim, pos, "dec:bat_dust_rising_particle");
       particle(dim, vec.add(pos, vec.of(0, 15, 0)), "dec:bat_dust_spurt_big_particle");
-      dim.spawnEntity(content.entity_predators, vec.add(pos, vec.of(0, 15, 0)));
+      dim.spawnEntity(bosses.entity_predators, vec.add(pos, vec.of(0, 15, 0)));
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
+      dim.setBlock(pos, block, { ...states, state: "empty" });
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       return;
     }
@@ -272,13 +270,12 @@ export const block_bat_summoner = defineBlock({
     if (!states) return;
     if (states.state === "empty") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
   },
 });
 
-// ex_blocks/deep_summoner.json
 export const block_deep_summoner = defineBlock({
   creative: summoners,
   mapColor: "#63513C",
@@ -321,7 +318,7 @@ export const block_deep_summoner = defineBlock({
   dropsSelf: false,
   tickInterval: 12000,
   tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: loot.l_empty,
+  loot: l_empty,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
@@ -331,12 +328,12 @@ export const block_deep_summoner = defineBlock({
     if (states.state === "empty" && held === "book_of_deep") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e深渊之主已被召唤");
-      dim.spawnEntity(content.entity_host_of_deep, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(bosses.entity_host_of_deep, vec.add(pos, vec.of(0, 1, 0)));
       particle(dim, vec.add(pos, vec.of(0, 1, 0)), "dec:host_of_deep_spawn_particle");
       clearArea(dim, pos, [-4, -1, -4], [-3, 5, 4]);
       clearArea(dim, pos, [0, -1, 3], [4, 5, 4]);
@@ -349,7 +346,7 @@ export const block_deep_summoner = defineBlock({
       clearArea(dim, pos, [0, 1, 0], [0, 5, 0]);
       clearArea(dim, pos, [-1, -1, -1], [1, -1, 1], "minecraft:crimson_nylium");
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
+      dim.setBlock(pos, block, { ...states, state: "empty" });
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       return;
     }
@@ -360,13 +357,12 @@ export const block_deep_summoner = defineBlock({
     if (!states) return;
     if (states.state === "empty") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
   },
 });
 
-// ex_blocks/enchanted_summoner.json
 export const block_enchanted_summoner = defineBlock({
   creative: summoners,
   mapColor: "#63513C",
@@ -428,7 +424,7 @@ export const block_enchanted_summoner = defineBlock({
   dropsSelf: false,
   tickInterval: 12000,
   tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: loot.l_empty,
+  loot: l_empty,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
@@ -438,19 +434,19 @@ export const block_enchanted_summoner = defineBlock({
     if (states.state === "empty" && held === "dark_pearl") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e附魔师已被召唤");
-      dim.spawnEntity(content.entity_enchant_illager, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(bosses.entity_enchant_illager, vec.add(pos, vec.of(0, 1, 0)));
       clearArea(dim, pos, [-2, 0, -2], [-1, 5, 2]);
       clearArea(dim, pos, [0, 0, 1], [2, 5, 2]);
       clearArea(dim, pos, [1, 0, 0], [2, 5, -2]);
       clearArea(dim, pos, [0, 0, -1], [0, 5, -2]);
       clearArea(dim, pos, [0, 1, 0], [0, 5, 0]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
+      dim.setBlock(pos, block, { ...states, state: "empty" });
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       return;
     }
@@ -461,13 +457,12 @@ export const block_enchanted_summoner = defineBlock({
     if (!states) return;
     if (states.state === "empty") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
   },
 });
 
-// ex_blocks/everlasting_winter_summoner.json
 export const block_everlasting_winter_summoner = defineBlock({
   creative: summoners,
   mapColor: "#BBDBFF",
@@ -529,21 +524,21 @@ export const block_everlasting_winter_summoner = defineBlock({
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       particle(dim, pos, "minecraft:critical_hit_emitter");
       sound(dim, pos, vanillaSounds["block.anvil.destroy"]);
-      dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
+      dim.setBlock(pos, block, { ...states, state: "empty" });
       return;
     }
     if (states.state === "empty" && held === "ice_ingot") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e永冬恶魂已被召唤");
-      dim.spawnEntity(content.entity_everlasting_winter_ghast, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(bosses.entity_everlasting_winter_ghast, vec.add(pos, vec.of(0, 1, 0)));
       clearArea(dim, pos, [-4, -1, -4], [4, -1, 4], "minecraft:snow_block");
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
+      dim.setBlock(pos, block, { ...states, state: "empty" });
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       return;
     }
@@ -554,13 +549,12 @@ export const block_everlasting_winter_summoner = defineBlock({
     if (!states) return;
     if (states.state === "empty") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
   },
 });
 
-// ex_blocks/forest_summoner.json
 export const block_forest_summoner = defineBlock({
   creative: summoners,
   mapColor: "#081908",
@@ -604,7 +598,7 @@ export const block_forest_summoner = defineBlock({
   dropsSelf: false,
   tickInterval: 12000,
   tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: loot.l_empty,
+  loot: l_empty,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
@@ -614,12 +608,12 @@ export const block_forest_summoner = defineBlock({
     if (states.state === "empty" && held === "nature_essence") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e自然精华已被召唤");
-      dim.spawnEntity(content.entity_leaves_golem, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(bosses.entity_leaves_golem, vec.add(pos, vec.of(0, 1, 0)));
       clearArea(dim, pos, [-2, 0, -2], [-1, 0, 2]);
       clearArea(dim, pos, [0, 0, 1], [2, 0, 2]);
       clearArea(dim, pos, [1, 0, 0], [2, 0, -2]);
@@ -627,7 +621,7 @@ export const block_forest_summoner = defineBlock({
       clearArea(dim, pos, [-3, 1, -3], [3, 1, 3]);
       clearArea(dim, pos, [-5, 2, -5], [5, 6, 5]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
+      dim.setBlock(pos, block, { ...states, state: "empty" });
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       return;
     }
@@ -638,13 +632,12 @@ export const block_forest_summoner = defineBlock({
     if (!states) return;
     if (states.state === "empty") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
   },
 });
 
-// ex_blocks/lightning_summoner.json
 export const block_lightning_summoner = defineBlock({
   creative: summoners,
   mapColor: "#ECECEC",
@@ -680,7 +673,6 @@ export const block_lightning_summoner = defineBlock({
   },
 });
 
-// ex_blocks/plain_tower_summoner.json
 export const block_plain_tower_summoner = defineBlock({
   creative: summoners,
   mapColor: "#719EF2",
@@ -743,7 +735,7 @@ export const block_plain_tower_summoner = defineBlock({
   dropsSelf: false,
   tickInterval: 12000,
   tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: loot.l_empty,
+  loot: l_empty,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
@@ -753,19 +745,19 @@ export const block_plain_tower_summoner = defineBlock({
     if (states.state === "empty" && held === "lapis_lazuli") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
     if (states.state === "activated" && held === "mysterious_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e掠夺者之王已被召唤");
-      dim.spawnEntity(content.entity_king_of_pillager, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(bosses.entity_king_of_pillager, vec.add(pos, vec.of(0, 1, 0)));
       clearArea(dim, pos, [-4, 0, -4], [-1, 9, 4]);
       clearArea(dim, pos, [0, 0, 1], [4, 9, 4]);
       clearArea(dim, pos, [1, 0, 0], [4, 9, -4]);
       clearArea(dim, pos, [0, 0, -1], [0, 9, -4]);
       clearArea(dim, pos, [0, 1, 0], [0, 9, 0]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
+      dim.setBlock(pos, block, { ...states, state: "empty" });
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       return;
     }
@@ -776,13 +768,12 @@ export const block_plain_tower_summoner = defineBlock({
     if (!states) return;
     if (states.state === "empty") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
   },
 });
 
-// ex_blocks/purpur_summoner.json
 export const block_purpur_summoner = defineBlock({
   creative: summoners,
   mapColor: "#270E3C",
@@ -805,7 +796,6 @@ export const block_purpur_summoner = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/raining_summoner.json
 export const block_raining_summoner = defineBlock({
   creative: summoners,
   mapColor: "#ECECEC",
@@ -841,7 +831,6 @@ export const block_raining_summoner = defineBlock({
   },
 });
 
-// ex_blocks/soul_summoner.json
 export const block_soul_summoner = defineBlock({
   creative: summoners,
   mapColor: "#27221C",
@@ -885,7 +874,7 @@ export const block_soul_summoner = defineBlock({
   dropsSelf: false,
   tickInterval: 12000,
   tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: loot.l_empty,
+  loot: l_empty,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
@@ -895,12 +884,12 @@ export const block_soul_summoner = defineBlock({
     if (states.state === "empty" && held === "entity_soul") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
     if (states.state === "activated" && held === "soul_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e逃逸之魂已被召唤");
-      dim.spawnEntity(content.entity_escaped_soul, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(bosses.entity_escaped_soul, vec.add(pos, vec.of(0, 1, 0)));
       particle(dim, vec.add(pos, vec.of(0, 1, 0)), "dec:ghost_spurt_big_particle");
       clearArea(dim, vec.add(pos, vec.of(24, 3, 0)), [-1, 0, -1], [1, 6, 1]);
       clearArea(dim, vec.add(pos, vec.of(-24, 3, 0)), [-1, 0, -1], [1, 6, 1]);
@@ -911,7 +900,7 @@ export const block_soul_summoner = defineBlock({
       clearArea(dim, vec.add(pos, vec.of(17, 3, -17)), [-1, 0, -1], [1, 6, 1]);
       clearArea(dim, vec.add(pos, vec.of(-17, 3, 17)), [-1, 0, -1], [1, 6, 1]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, state: "empty" });
+      dim.setBlock(pos, block, { ...states, state: "empty" });
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       return;
     }
@@ -922,13 +911,12 @@ export const block_soul_summoner = defineBlock({
     if (!states) return;
     if (states.state === "empty") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-      dim.setBlock(pos, block.typeId, { ...states, state: "activated" });
+      dim.setBlock(pos, block, { ...states, state: "activated" });
       return;
     }
   },
 });
 
-// ex_blocks/summoner.json
 export const block_summoner = defineBlock({
   creative: summoners,
   mapColor: "#79553A",
@@ -948,17 +936,16 @@ export const block_summoner = defineBlock({
     const held = stack?.typeId.split(":").at(-1);
     if (held === "magic_chest_debris") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-      dim.spawnEntity(content.entity_chester, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(entity_chester, vec.add(pos, vec.of(0, 1, 0)));
     }
     if (held === "radiate_crystal") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
-      dim.spawnEntity(content.entity_radiate_crystal, vec.add(pos, vec.of(0, 1, 0)));
+      dim.spawnEntity(bosses.entity_radiate_crystal, vec.add(pos, vec.of(0, 1, 0)));
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e辐射水晶已被召唤");
     }
   },
 });
 
-// ex_blocks/sunny_summoner.json
 export const block_sunny_summoner = defineBlock({
   creative: summoners,
   mapColor: "#ECECEC",

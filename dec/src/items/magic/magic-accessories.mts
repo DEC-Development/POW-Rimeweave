@@ -1,7 +1,6 @@
 import { defineItem } from "@dec-development/rimeweave/item";
 import { magic_accessories } from "../../creative.mts";
 
-// ex_items/alchemic_stone.json
 export const item_alchemic_stone = defineItem({
   creative: magic_accessories,
   id: "alchemic_stone",
@@ -11,7 +10,6 @@ export const item_alchemic_stone = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/herb_bag.json
 export const item_herb_bag = defineItem({
   creative: magic_accessories,
   id: "herb_bag",
@@ -21,7 +19,6 @@ export const item_herb_bag = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/magic_surge_core.json
 export const item_magic_surge_core = defineItem({
   creative: magic_accessories,
   id: "magic_surge_core",
@@ -31,7 +28,6 @@ export const item_magic_surge_core = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/shadow_feather.json
 export const item_shadow_feather = defineItem({
   creative: magic_accessories,
   id: "shadow_feather",
@@ -41,7 +37,6 @@ export const item_shadow_feather = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/tear_from_dream.json
 export const item_tear_from_dream = defineItem({
   creative: magic_accessories,
   id: "tear_from_dream",
@@ -51,7 +46,6 @@ export const item_tear_from_dream = defineItem({
   allowOffhand: true,
 });
 
-// ex_items/time_compass.json
 export const item_time_compass = defineItem({
   creative: magic_accessories,
   id: "time_compass",

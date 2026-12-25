@@ -1,20 +1,34 @@
-import { block_broken_dirt } from "../../blocks/devices.mts";
-import { item_emerald_nugget, item_ice_nugget, item_lava_nugget, item_steel_nugget } from "../supplies/nuggets.mts";
+import { block_ancient_ice, block_broken_dirt } from "../../blocks/references.mts";
+import { item_small_stone, item_wither_substance } from "../references.mts";
 import { item_ice_brick, item_ice_ingot, item_lava_ingot, item_steel_ingot } from "../supplies/ingots.mts";
-import { block_ancient_ice } from "../../blocks/nature.mts";
-import { item_small_stone, item_wither_substance } from "../supplies/decorations.mts";
+import {
+  item_emerald_nugget,
+  item_ice_nugget,
+  item_lava_nugget,
+  item_steel_nugget,
+} from "../supplies/nuggets.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { chestplate } from "../../creative.mts";
+import {
+  amethystRepair,
+  cryingObsidianRepair,
+  rupertRepair,
+  turtleScuteRepair,
+  woodRepair,
+} from "../wearable-presets.mts";
 
-// ex_items/amethyst_chestplate.json
-export const item_amethyst_chestplate = defineItem({
+const armorChestplateDefaults = {
   creative: chestplate,
+  maxStackSize: 1,
+  durabilityDamageChance: { min: 60, max: 100 },
+} as const;
+
+export const item_amethyst_chestplate = defineItem({
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 30 },
   id: "amethyst_chestplate",
   displayName: "紫水晶胸甲",
   texture: "textures/items/amethyst_chestplate",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 237,
   equipment: {
     set: "amethyst",
@@ -24,31 +38,15 @@ export const item_amethyst_chestplate = defineItem({
     enchantability: 30,
     texture: "textures/models/armor/amethyst_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:amethyst_shard"], fraction: 0.3 },
-      { items: ["minecraft:amethyst_cluster"], fraction: 0.3 },
-      { items: ["minecraft:amethyst_block"], fraction: 0.2 },
-      { items: ["minecraft:budding_amethyst"], fraction: 0.2 },
-    ],
-    items: [
-      "minecraft:amethyst_shard",
-      "minecraft:amethyst_cluster",
-      "minecraft:amethyst_block",
-      "minecraft:budding_amethyst",
-    ],
-  },
+  repair: amethystRepair,
 });
 
-// ex_items/crying_chestplate.json
 export const item_crying_chestplate = defineItem({
-  creative: chestplate,
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 15 },
   id: "crying_chestplate",
   displayName: "曜泣胸甲",
   texture: "textures/items/crying_chestplate",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 996,
   equipment: {
     set: "crying",
@@ -59,24 +57,16 @@ export const item_crying_chestplate = defineItem({
     enchantability: 15,
     texture: "textures/models/armor/crying_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:obsidian"], fraction: 0.3 },
-      { items: ["minecraft:crying_obsidian"], fraction: 0.5 },
-    ],
-    items: ["minecraft:obsidian", "minecraft:crying_obsidian"],
-  },
+  repair: cryingObsidianRepair,
 });
 
-// ex_items/dirt_chestplate.json
 export const item_dirt_chestplate = defineItem({
-  creative: chestplate,
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 15 },
   durabilityDamageChance: "default",
   id: "dirt_chestplate",
   displayName: "泥土胸甲",
   texture: "textures/items/dirt_chestplate",
-  maxStackSize: 1,
   durability: 60,
   equipment: {
     set: "dirt",
@@ -95,15 +85,12 @@ export const item_dirt_chestplate = defineItem({
   },
 });
 
-// ex_items/emerald_chestplate.json
 export const item_emerald_chestplate = defineItem({
-  creative: chestplate,
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 30 },
   id: "emerald_chestplate",
   displayName: "绿宝石胸甲",
   texture: "textures/items/emerald_chestplate",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 233,
   equipment: {
     set: "emerald",
@@ -124,15 +111,12 @@ export const item_emerald_chestplate = defineItem({
   },
 });
 
-// ex_items/everlasting_winter_chestplate.json
 export const item_everlasting_winter_chestplate = defineItem({
-  creative: chestplate,
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 10 },
   id: "everlasting_winter_chestplate",
   displayName: "永冬胸甲",
   texture: "textures/items/everlasting_winter_chestplate",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 2050,
   equipment: {
     set: "everlasting_winter",
@@ -154,15 +138,12 @@ export const item_everlasting_winter_chestplate = defineItem({
   },
 });
 
-// ex_items/frozen_chestplate.json
 export const item_frozen_chestplate = defineItem({
-  creative: chestplate,
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 20 },
   id: "frozen_chestplate",
   displayName: "霜冻甲",
   texture: "textures/items/frozen_chestplate",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 321,
   equipment: {
     set: "frozen",
@@ -184,15 +165,12 @@ export const item_frozen_chestplate = defineItem({
   },
 });
 
-// ex_items/lava_chestplate.json
 export const item_lava_chestplate = defineItem({
-  creative: chestplate,
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 7 },
   id: "lava_chestplate",
   displayName: "狱岩胸甲",
   texture: "textures/items/lava_chestplate",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 460,
   equipment: {
     set: "lava",
@@ -213,15 +191,12 @@ export const item_lava_chestplate = defineItem({
   },
 });
 
-// ex_items/piglin_chestplate.json
 export const item_piglin_chestplate = defineItem({
-  creative: chestplate,
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 15 },
   id: "piglin_chestplate",
   displayName: "猪灵护甲",
   texture: "textures/items/piglin_chestplate",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 414,
   equipment: {
     resilience: 3,
@@ -235,15 +210,12 @@ export const item_piglin_chestplate = defineItem({
   },
 });
 
-// ex_items/rupert_chestplate.json
 export const item_rupert_chestplate = defineItem({
-  creative: chestplate,
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 15 },
   id: "rupert_chestplate",
   displayName: "鲁伯特胸甲",
   texture: "textures/items/rupert_chestplate",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 420,
   equipment: {
     set: "rupert",
@@ -253,23 +225,15 @@ export const item_rupert_chestplate = defineItem({
     enchantability: 15,
     texture: "textures/models/armor/rupert_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:ghast_tear"], fraction: 0.2 },
-    ],
-    items: ["minecraft:ghast_tear"],
-  },
+  repair: rupertRepair,
 });
 
-// ex_items/steel_chestplate.json
 export const item_steel_chestplate = defineItem({
-  creative: chestplate,
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 10 },
   id: "steel_chestplate",
   displayName: "钢胸甲",
   texture: "textures/items/steel_chestplate",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 620,
   equipment: {
     set: "steel",
@@ -289,14 +253,12 @@ export const item_steel_chestplate = defineItem({
   },
 });
 
-// ex_items/stone_chestplate.json
 export const item_stone_chestplate = defineItem({
-  creative: chestplate,
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 15 },
   id: "stone_chestplate",
   displayName: "石头胸甲",
   texture: "textures/items/stone_chestplate",
-  maxStackSize: 1,
   durabilityDamageChance: { min: 95, max: 100 },
   durability: 65,
   equipment: {
@@ -324,15 +286,12 @@ export const item_stone_chestplate = defineItem({
   },
 });
 
-// ex_items/turtle_chestplate.json
 export const item_turtle_chestplate = defineItem({
-  creative: chestplate,
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 9 },
   id: "turtle_chestplate",
   displayName: "海龟甲",
   texture: "textures/items/turtle_chestplate",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 570,
   equipment: {
     set: "turtle",
@@ -342,23 +301,15 @@ export const item_turtle_chestplate = defineItem({
     enchantability: 9,
     texture: "textures/models/armor/turtle_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:turtle_scute"], fraction: 0.3 },
-    ],
-    items: ["minecraft:turtle_scute"],
-  },
+  repair: turtleScuteRepair,
 });
 
-// ex_items/wings_from_deep.json
 export const item_wings_from_deep = defineItem({
-  creative: chestplate,
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 5 },
   id: "wings_from_deep",
   displayName: "深渊之翼",
   texture: "textures/items/wings_from_deep",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 420,
   equipment: {
     category: "standalone",
@@ -377,15 +328,13 @@ export const item_wings_from_deep = defineItem({
   },
 });
 
-// ex_items/wood_chestplate.json
 export const item_wood_chestplate = defineItem({
-  creative: chestplate,
+  ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 20 },
   id: "wood_chestplate",
   fuelTicks: 200,
   displayName: "木叶衣甲",
   texture: "textures/items/wood_chestplate",
-  maxStackSize: 1,
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 204,
   equipment: {
@@ -396,12 +345,5 @@ export const item_wood_chestplate = defineItem({
     enchantability: 20,
     texture: "textures/models/armor/wood_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:log"], fraction: 0.2 },
-      { items: ["minecraft:log2"], fraction: 0.2 },
-      { items: ["minecraft:planks"], fraction: 0.04 },
-    ],
-    items: ["minecraft:oak_log", "minecraft:acacia_log", "minecraft:oak_planks"],
-  },
+  repair: woodRepair,
 });

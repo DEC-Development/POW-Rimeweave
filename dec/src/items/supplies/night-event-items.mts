@@ -1,3 +1,4 @@
+import * as refs from "../references.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import { isNight } from "../../events/night.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
@@ -6,11 +7,10 @@ import { sound } from "../../effects.mts";
 import { consume } from "../use.mts";
 import { night_event_items } from "../../creative.mts";
 
-// ex_items/blood_meat.json
 export const item_blood_meat = defineItem({
   creative: night_event_items,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  id: "blood_meat",
+  ...refs.item_blood_meat,
   cooldownCategory: "night_event",
   displayName: "血腥肉块",
   texture: "textures/items/blood_meat",
@@ -32,11 +32,10 @@ export const item_blood_meat = defineItem({
   },
 });
 
-// ex_items/everlasting_winter_heart.json
 export const item_everlasting_winter_heart = defineItem({
   creative: night_event_items,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  id: "everlasting_winter_heart",
+  ...refs.item_everlasting_winter_heart,
   cooldownCategory: "night_event",
   displayName: "永冬之心",
   texture: "textures/items/everlasting_winter_heart",

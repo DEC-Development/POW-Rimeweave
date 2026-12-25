@@ -1,7 +1,6 @@
-import { item_sharp_coral } from "../melee/sword.mts";
+import { item_sharp_coral, item_stream_stone } from "../references.mts";
 import { item_coral_ingot, item_glass_ingot, item_steel_ingot } from "./ingots.mts";
 import { item_emerald_nugget, item_steel_nugget } from "./nuggets.mts";
-import { item_stream_stone } from "./decorations.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { combo, setScore } from "../../player/stats.mts";
@@ -10,7 +9,6 @@ import { spin } from "../../combat/melee.mts";
 import { axe } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-// ex_items/amethyst_axe.json
 export const item_amethyst_axe = defineItem({
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
@@ -51,7 +49,6 @@ export const item_amethyst_axe = defineItem({
   },
 });
 
-// ex_items/copper_battleaxe.json
 export const item_copper_battleaxe = defineItem({
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
@@ -130,7 +127,6 @@ export const item_copper_battleaxe = defineItem({
   },
 });
 
-// ex_items/coral_axe.json
 export const item_coral_axe = defineItem({
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
@@ -164,7 +160,6 @@ export const item_coral_axe = defineItem({
   },
 });
 
-// ex_items/emerald_axe.json
 export const item_emerald_axe = defineItem({
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
@@ -198,7 +193,6 @@ export const item_emerald_axe = defineItem({
   },
 });
 
-// ex_items/glass_axe.json
 export const item_glass_axe = defineItem({
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
@@ -241,7 +235,6 @@ export const item_glass_axe = defineItem({
   },
 });
 
-// ex_items/slime_axe.json
 export const item_slime_axe = defineItem({
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
@@ -275,7 +268,6 @@ export const item_slime_axe = defineItem({
   },
 });
 
-// ex_items/steel_battleaxe.json
 export const item_steel_battleaxe = defineItem({
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
@@ -354,7 +346,6 @@ export const item_steel_battleaxe = defineItem({
   },
 });
 
-// ex_items/storm_battleaxe.json
 export const item_storm_battleaxe = defineItem({
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },

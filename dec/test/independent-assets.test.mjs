@@ -63,9 +63,24 @@ test("project assets and declared special recipes do not use the source director
     assert.equal(set.placement.spacing, 256);
     assert.equal(set.placement.separation, 120);
     assert.match(files["RP/texts/zh_CN.lang"], /item\.dec:rice\.name=大米/);
-    const recipe = JSON.parse(files["BP/recipes/brew_steel_ingot.json"])["minecraft:recipe_brewing_container"];
-    assert.equal(recipe.reagent, "dec:steel_ingot");
-    assert.equal(recipe.output, "dec:haste_potion");
+    for (const [reagent, output] of Object.entries({
+      shell: "dec:resistance_potion",
+      snailfish: "minecraft:potion_type:poison",
+      spiral_shell: "dec:resistance_potion",
+      steel_ingot: "dec:haste_potion",
+    })) {
+      const id = "brew_" + reagent;
+      assert.deepEqual(JSON.parse(files[`BP/recipes/${id}.json`]), {
+        format_version: "1.12",
+        "minecraft:recipe_brewing_container": {
+          description: { identifier: "dec:" + id },
+          tags: ["brewing_stand"],
+          input: "minecraft:potion:4",
+          reagent: "dec:" + reagent,
+          output,
+        },
+      }, id);
+    }
   } finally {
     if (previous === undefined) delete process.env.DEC_SOURCE;
     else process.env.DEC_SOURCE = previous;

@@ -1,20 +1,34 @@
-import { block_broken_dirt } from "../../blocks/devices.mts";
-import { item_emerald_nugget, item_ice_nugget, item_lava_nugget, item_steel_nugget } from "../supplies/nuggets.mts";
+import { block_ancient_ice, block_broken_dirt } from "../../blocks/references.mts";
+import { item_small_stone } from "../references.mts";
 import { item_ice_brick, item_ice_ingot, item_lava_ingot, item_steel_ingot } from "../supplies/ingots.mts";
-import { block_ancient_ice } from "../../blocks/nature.mts";
-import { item_small_stone } from "../supplies/decorations.mts";
+import {
+  item_emerald_nugget,
+  item_ice_nugget,
+  item_lava_nugget,
+  item_steel_nugget,
+} from "../supplies/nuggets.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { helmet } from "../../creative.mts";
+import {
+  amethystRepair,
+  cryingObsidianRepair,
+  rupertRepair,
+  woodRepair,
+  woolRepair,
+} from "../wearable-presets.mts";
 
-// ex_items/amethyst_helmet.json
-export const item_amethyst_helmet = defineItem({
+const armorHelmetDefaults = {
   creative: helmet,
+  maxStackSize: 1,
+  durabilityDamageChance: { min: 60, max: 100 },
+} as const;
+
+export const item_amethyst_helmet = defineItem({
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 30 },
   id: "amethyst_helmet",
   displayName: "紫水晶头盔",
   texture: "textures/items/amethyst_helmet",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 152,
   equipment: {
     set: "amethyst",
@@ -24,31 +38,16 @@ export const item_amethyst_helmet = defineItem({
     enchantability: 30,
     texture: "textures/models/armor/amethyst_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:amethyst_shard"], fraction: 0.3 },
-      { items: ["minecraft:amethyst_cluster"], fraction: 0.3 },
-      { items: ["minecraft:amethyst_block"], fraction: 0.2 },
-      { items: ["minecraft:budding_amethyst"], fraction: 0.2 },
-    ],
-    items: [
-      "minecraft:amethyst_shard",
-      "minecraft:amethyst_cluster",
-      "minecraft:amethyst_block",
-      "minecraft:budding_amethyst",
-    ],
-  },
+  repair: amethystRepair,
 });
 
-// ex_items/blue_gem_hat.json
 export const item_blue_gem_hat = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 37 },
   durabilityDamageChance: "default",
   id: "blue_gem_hat",
   displayName: "蓝宝石帽",
   texture: "textures/items/blue_gem_hat",
-  maxStackSize: 1,
   durability: 441,
   equipment: {
     magicProtection: 15,
@@ -59,23 +58,15 @@ export const item_blue_gem_hat = defineItem({
     texture: "textures/models/armor/blue_gem_hat",
     geometry: "models/armor/head_geometry.humanoid.armor.hat.geo.json",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:wool"], fraction: 0.3 },
-    ],
-    items: ["minecraft:white_wool"],
-  },
+  repair: woolRepair,
 });
 
-// ex_items/crying_helmet.json
 export const item_crying_helmet = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 15 },
   id: "crying_helmet",
   displayName: "曜泣头盔",
   texture: "textures/items/crying_helmet",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 648,
   equipment: {
     set: "crying",
@@ -86,24 +77,16 @@ export const item_crying_helmet = defineItem({
     enchantability: 15,
     texture: "textures/models/armor/crying_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:obsidian"], fraction: 0.3 },
-      { items: ["minecraft:crying_obsidian"], fraction: 0.5 },
-    ],
-    items: ["minecraft:obsidian", "minecraft:crying_obsidian"],
-  },
+  repair: cryingObsidianRepair,
 });
 
-// ex_items/dirt_helmet.json
 export const item_dirt_helmet = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 15 },
   durabilityDamageChance: "default",
   id: "dirt_helmet",
   displayName: "泥土头盔",
   texture: "textures/items/dirt_helmet",
-  maxStackSize: 1,
   durability: 32,
   equipment: {
     set: "dirt",
@@ -122,15 +105,12 @@ export const item_dirt_helmet = defineItem({
   },
 });
 
-// ex_items/emerald_helmet.json
 export const item_emerald_helmet = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 30 },
   id: "emerald_helmet",
   displayName: "绿宝石头盔",
   texture: "textures/items/emerald_helmet",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 144,
   equipment: {
     set: "emerald",
@@ -151,15 +131,12 @@ export const item_emerald_helmet = defineItem({
   },
 });
 
-// ex_items/everlasting_winter_helmet.json
 export const item_everlasting_winter_helmet = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 10 },
   id: "everlasting_winter_helmet",
   displayName: "永冬头盔",
   texture: "textures/items/everlasting_winter_helmet",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 1612,
   equipment: {
     set: "everlasting_winter",
@@ -181,15 +158,12 @@ export const item_everlasting_winter_helmet = defineItem({
   },
 });
 
-// ex_items/frozen_helmet.json
 export const item_frozen_helmet = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 20 },
   id: "frozen_helmet",
   displayName: "霜冻头盔",
   texture: "textures/items/frozen_helmet",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 245,
   equipment: {
     set: "frozen",
@@ -211,15 +185,12 @@ export const item_frozen_helmet = defineItem({
   },
 });
 
-// ex_items/knight_helmet.json
 export const item_knight_helmet = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 30 },
   id: "knight_helmet",
   displayName: "骑士头盔",
   texture: "textures/items/knight_helmet",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 231,
   equipment: {
     category: "decoration",
@@ -238,15 +209,12 @@ export const item_knight_helmet = defineItem({
   },
 });
 
-// ex_items/lava_helmet.json
 export const item_lava_helmet = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 7 },
   id: "lava_helmet",
   displayName: "狱岩头盔",
   texture: "textures/items/lava_helmet",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 300,
   equipment: {
     set: "lava",
@@ -267,15 +235,13 @@ export const item_lava_helmet = defineItem({
   },
 });
 
-// ex_items/red_gem_hat.json
 export const item_red_gem_hat = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 45 },
   durabilityDamageChance: "default",
   id: "red_gem_hat",
   displayName: "红宝石帽",
   texture: "textures/items/red_gem_hat",
-  maxStackSize: 1,
   durability: 741,
   equipment: {
     magicProtection: 18,
@@ -286,23 +252,15 @@ export const item_red_gem_hat = defineItem({
     texture: "textures/models/armor/red_gem_hat",
     geometry: "models/armor/head_geometry.humanoid.armor.hat.geo.json",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:wool"], fraction: 0.3 },
-    ],
-    items: ["minecraft:white_wool"],
-  },
+  repair: woolRepair,
 });
 
-// ex_items/rupert_helmet.json
 export const item_rupert_helmet = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 15 },
   id: "rupert_helmet",
   displayName: "鲁伯特头盔",
   texture: "textures/items/rupert_helmet",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 260,
   equipment: {
     set: "rupert",
@@ -312,22 +270,15 @@ export const item_rupert_helmet = defineItem({
     enchantability: 15,
     texture: "textures/models/armor/rupert_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:ghast_tear"], fraction: 0.2 },
-    ],
-    items: ["minecraft:ghast_tear"],
-  },
+  repair: rupertRepair,
 });
 
-// ex_items/shulker_helmet.json
 export const item_shulker_helmet = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 15 },
   id: "shulker_helmet",
   displayName: "潜影头盔",
   texture: "textures/items/shulker_helmet",
-  maxStackSize: 1,
   durabilityDamageChance: { min: 90, max: 100 },
   durability: 120,
   equipment: {
@@ -346,15 +297,12 @@ export const item_shulker_helmet = defineItem({
   },
 });
 
-// ex_items/steel_helmet.json
 export const item_steel_helmet = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 10 },
   id: "steel_helmet",
   displayName: "钢头盔",
   texture: "textures/items/steel_helmet",
-  maxStackSize: 1,
-  durabilityDamageChance: { min: 60, max: 100 },
   durability: 205,
   equipment: {
     set: "steel",
@@ -374,14 +322,12 @@ export const item_steel_helmet = defineItem({
   },
 });
 
-// ex_items/stone_helmet.json
 export const item_stone_helmet = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 15 },
   id: "stone_helmet",
   displayName: "石头头盔",
   texture: "textures/items/stone_helmet",
-  maxStackSize: 1,
   durabilityDamageChance: { min: 95, max: 100 },
   durability: 40,
   equipment: {
@@ -409,15 +355,13 @@ export const item_stone_helmet = defineItem({
   },
 });
 
-// ex_items/wood_helmet.json
 export const item_wood_helmet = defineItem({
-  creative: helmet,
+  ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 20 },
   id: "wood_helmet",
   fuelTicks: 200,
   displayName: "木叶头冠",
   texture: "textures/items/wood_helmet",
-  maxStackSize: 1,
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 137,
   equipment: {
@@ -428,12 +372,5 @@ export const item_wood_helmet = defineItem({
     enchantability: 20,
     texture: "textures/models/armor/wood_1",
   },
-  repair: {
-    rates: [
-      { items: ["minecraft:log"], fraction: 0.2 },
-      { items: ["minecraft:log2"], fraction: 0.2 },
-      { items: ["minecraft:planks"], fraction: 0.04 },
-    ],
-    items: ["minecraft:oak_log", "minecraft:acacia_log", "minecraft:oak_planks"],
-  },
+  repair: woodRepair,
 });

@@ -1,17 +1,45 @@
-import * as content from "../content.mts";
+import * as boots from "../items/armor/boots.mts";
+import * as chestplate from "../items/armor/chestplate.mts";
+import * as helmet from "../items/armor/helmet.mts";
+import * as leggings from "../items/armor/leggings.mts";
+import * as masks from "../items/fashion/masks.mts";
+import * as crystalNucleus from "../items/magic/crystal-nucleus.mts";
+import {
+  item_flare_magic_book,
+  item_lapis_magic_book,
+  item_snowball_magic_book,
+  item_wave_magic_book,
+  item_wooden_enchant_book,
+} from "../items/magic/magic-books.mts";
+import * as staffs from "../items/magic/staffs.mts";
+import * as daggers from "../items/melee/daggers.mts";
+import * as katanas from "../items/melee/katanas.mts";
+import { item_dead_wood_rapier, item_rapier, item_thunder_rapier } from "../items/melee/rapiers.mts";
+import * as sickles from "../items/melee/sickles.mts";
+import * as sword from "../items/melee/sword.mts";
+import * as darts from "../items/ranged/darts.mts";
+import * as flintlocks from "../items/ranged/flintlocks.mts";
+import * as thrownSundries from "../items/ranged/thrown-sundries.mts";
+import {
+  item_angel_purification,
+  item_ghost_dirt_wall,
+  item_hook_rope,
+  item_ice_hook_rope,
+} from "../items/references.mts";
+import * as axe from "../items/supplies/axe.mts";
 import { vanillaItems } from "@dec-development/rimeweave/vanilla";
 import type { LootTableDefinition } from "@dec-development/rimeweave/loot";
 import { defineLootTable } from "@dec-development/rimeweave/loot";
 
 export const l_template_armor_amethyst: LootTableDefinition = defineLootTable({
   id: "l_template_armor_amethyst",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_amethyst_helmet },
-        { item: content.item_amethyst_chestplate },
-        { item: content.item_amethyst_leggings },
-        { item: content.item_amethyst_boots },
+        { item: helmet.item_amethyst_helmet },
+        { item: chestplate.item_amethyst_chestplate },
+        { item: leggings.item_amethyst_leggings },
+        { item: boots.item_amethyst_boots },
       ],
     },
   ],
@@ -31,130 +59,130 @@ export const l_template_armor_copper: LootTableDefinition = defineLootTable({
 });
 export const l_template_armor_crying: LootTableDefinition = defineLootTable({
   id: "l_template_armor_crying",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_crying_helmet },
-        { item: content.item_crying_chestplate },
-        { item: content.item_crying_leggings },
-        { item: content.item_crying_boots },
+        { item: helmet.item_crying_helmet },
+        { item: chestplate.item_crying_chestplate },
+        { item: leggings.item_crying_leggings },
+        { item: boots.item_crying_boots },
       ],
     },
   ],
 });
 export const l_template_armor_dirt: LootTableDefinition = defineLootTable({
   id: "l_template_armor_dirt",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_dirt_helmet },
-        { item: content.item_dirt_chestplate },
-        { item: content.item_dirt_leggings },
-        { item: content.item_dirt_boots },
+        { item: helmet.item_dirt_helmet },
+        { item: chestplate.item_dirt_chestplate },
+        { item: leggings.item_dirt_leggings },
+        { item: boots.item_dirt_boots },
       ],
     },
   ],
 });
 export const l_template_armor_emerald: LootTableDefinition = defineLootTable({
   id: "l_template_armor_emerald",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_emerald_helmet },
-        { item: content.item_emerald_chestplate },
-        { item: content.item_emerald_leggings },
-        { item: content.item_emerald_boots },
+        { item: helmet.item_emerald_helmet },
+        { item: chestplate.item_emerald_chestplate },
+        { item: leggings.item_emerald_leggings },
+        { item: boots.item_emerald_boots },
       ],
     },
   ],
 });
 export const l_template_armor_everlasting_winter: LootTableDefinition = defineLootTable({
   id: "l_template_armor_everlasting_winter",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_everlasting_winter_helmet },
-        { item: content.item_everlasting_winter_chestplate },
-        { item: content.item_everlasting_winter_leggings },
-        { item: content.item_everlasting_winter_boots },
+        { item: helmet.item_everlasting_winter_helmet },
+        { item: chestplate.item_everlasting_winter_chestplate },
+        { item: leggings.item_everlasting_winter_leggings },
+        { item: boots.item_everlasting_winter_boots },
       ],
     },
   ],
 });
 export const l_template_armor_frozen: LootTableDefinition = defineLootTable({
   id: "l_template_armor_frozen",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_frozen_helmet },
-        { item: content.item_frozen_chestplate },
-        { item: content.item_frozen_leggings },
-        { item: content.item_frozen_boots },
+        { item: helmet.item_frozen_helmet },
+        { item: chestplate.item_frozen_chestplate },
+        { item: leggings.item_frozen_leggings },
+        { item: boots.item_frozen_boots },
       ],
     },
   ],
 });
 export const l_template_armor_lava: LootTableDefinition = defineLootTable({
   id: "l_template_armor_lava",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_lava_helmet },
-        { item: content.item_lava_chestplate },
-        { item: content.item_lava_leggings },
-        { item: content.item_lava_boots },
+        { item: helmet.item_lava_helmet },
+        { item: chestplate.item_lava_chestplate },
+        { item: leggings.item_lava_leggings },
+        { item: boots.item_lava_boots },
       ],
     },
   ],
 });
 export const l_template_armor_rupert: LootTableDefinition = defineLootTable({
   id: "l_template_armor_rupert",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_rupert_helmet },
-        { item: content.item_rupert_chestplate },
-        { item: content.item_rupert_leggings },
-        { item: content.item_rupert_boots },
+        { item: helmet.item_rupert_helmet },
+        { item: chestplate.item_rupert_chestplate },
+        { item: leggings.item_rupert_leggings },
+        { item: boots.item_rupert_boots },
       ],
     },
   ],
 });
 export const l_template_armor_steel: LootTableDefinition = defineLootTable({
   id: "l_template_armor_steel",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_steel_helmet },
-        { item: content.item_steel_chestplate },
-        { item: content.item_steel_leggings },
-        { item: content.item_steel_boots },
+        { item: helmet.item_steel_helmet },
+        { item: chestplate.item_steel_chestplate },
+        { item: leggings.item_steel_leggings },
+        { item: boots.item_steel_boots },
       ],
     },
   ],
 });
 export const l_template_armor_stone: LootTableDefinition = defineLootTable({
   id: "l_template_armor_stone",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_stone_helmet },
-        { item: content.item_stone_chestplate },
-        { item: content.item_stone_leggings },
-        { item: content.item_stone_boots },
+        { item: helmet.item_stone_helmet },
+        { item: chestplate.item_stone_chestplate },
+        { item: leggings.item_stone_leggings },
+        { item: boots.item_stone_boots },
       ],
     },
   ],
 });
 export const l_template_armor_wood: LootTableDefinition = defineLootTable({
   id: "l_template_armor_wood",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_wood_helmet },
-        { item: content.item_wood_chestplate },
-        { item: content.item_wood_leggings },
-        { item: content.item_wood_boots },
+        { item: helmet.item_wood_helmet },
+        { item: chestplate.item_wood_chestplate },
+        { item: leggings.item_wood_leggings },
+        { item: boots.item_wood_boots },
       ],
     },
   ],
@@ -266,26 +294,26 @@ export const l_template_armor: LootTableDefinition = defineLootTable({
 });
 export const l_template_magic_recover_consume: LootTableDefinition = defineLootTable({
   id: "l_template_magic_recover_consume",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_crystal_nucleus, count: [1, 4] },
-        { item: content.item_diamond_crystal_nucleus, count: [1, 4] },
-        { item: content.item_ender_crystal_nucleus, count: [1, 4] },
+        { item: crystalNucleus.item_crystal_nucleus, count: [1, 4] },
+        { item: crystalNucleus.item_diamond_crystal_nucleus, count: [1, 4] },
+        { item: crystalNucleus.item_ender_crystal_nucleus, count: [1, 4] },
       ],
     },
   ],
 });
 export const l_template_magic_recover_sustained: LootTableDefinition = defineLootTable({
   id: "l_template_magic_recover_sustained",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_final_crystal_nucleus },
-        { item: content.item_infinite_crystal_nucleus_1 },
-        { item: content.item_infinite_crystal_nucleus_2 },
-        { item: content.item_infinite_crystal_nucleus_3 },
-        { item: content.item_lapis_magic_book },
+        { item: crystalNucleus.item_final_crystal_nucleus },
+        { item: crystalNucleus.item_infinite_crystal_nucleus_1 },
+        { item: crystalNucleus.item_infinite_crystal_nucleus_2 },
+        { item: crystalNucleus.item_infinite_crystal_nucleus_3 },
+        { item: item_lapis_magic_book },
       ],
     },
   ],
@@ -300,125 +328,125 @@ export const l_template_magic_recover: LootTableDefinition = defineLootTable({
 });
 export const l_template_mask: LootTableDefinition = defineLootTable({
   id: "l_template_mask",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_abyssal_controller_mask },
-        { item: content.item_agent_mask },
-        { item: content.item_alex_mask },
-        { item: content.item_allay_mask },
-        { item: content.item_arctic_fox_mask },
-        { item: content.item_ash_blaze_mask },
-        { item: content.item_ash_knight_mask },
-        { item: content.item_ash_pufferfish_mask },
-        { item: content.item_axolotl_blue_mask },
-        { item: content.item_axolotl_cyan_mask },
-        { item: content.item_axolotl_gold_mask },
-        { item: content.item_axolotl_lucy_mask },
-        { item: content.item_axolotl_wild_mask },
-        { item: content.item_bat_mask },
-        { item: content.item_bee_mask },
-        { item: content.item_blaze_mask },
-        { item: content.item_boomber_mask },
-        { item: content.item_brown_bear_mask },
-        { item: content.item_brown_mooshroom_mask },
-        { item: content.item_cave_spider_mask },
-        { item: content.item_chicken_mask },
-        { item: content.item_cow_mask },
-        { item: content.item_creeper_mask },
-        { item: content.item_crimson_slime_mask },
-        { item: content.item_dark_snow_man_mask },
-        { item: content.item_dark_werewolf_mask },
-        { item: content.item_dark_zombie_mask },
-        { item: content.item_dolphin_mask },
-        { item: content.item_drowned_mask },
-        { item: content.item_elf_of_ash_mask },
-        { item: content.item_elf_of_chaos_mask },
-        { item: content.item_elf_of_deep_mask },
-        { item: content.item_elf_of_leaves_mask },
-        { item: content.item_end_stone_golem_mask },
-        { item: content.item_ender_witch_mask },
-        { item: content.item_enderman_mask },
-        { item: content.item_entity_soul_mask },
-        { item: content.item_everlasting_winter_ghast_mask },
-        { item: content.item_evil_snow_man_mask },
-        { item: content.item_fox_mask },
-        { item: content.item_frozen_spider_mask },
-        { item: content.item_gargoyle_mask },
-        { item: content.item_ghast_mask },
-        { item: content.item_gingerbread_man_mask },
-        { item: content.item_goblin_mask },
-        { item: content.item_guardian_elder_mask },
-        { item: content.item_guardian_mask },
-        { item: content.item_host_of_deep_mask },
-        { item: content.item_husk_mask },
-        { item: content.item_ice_blaze_mask },
-        { item: content.item_ice_zombie_mask },
-        { item: content.item_illager_mask },
-        { item: content.item_iron_golem_mask },
-        { item: content.item_leaves_golem_mask },
-        { item: content.item_magma_cube_mask },
-        { item: content.item_mooshroom_mask },
-        { item: content.item_mummy_mask },
-        { item: content.item_mummy_skeleton_mask },
-        { item: content.item_mushroom_mask },
-        { item: content.item_mystical_skeleton_mask },
-        { item: content.item_nether_creeper_mask },
-        { item: content.item_nether_golem_mask },
-        { item: content.item_nether_phantom_mask },
-        { item: content.item_nether_skeleton_mask },
-        { item: content.item_nether_skeleton_wizard_mask },
-        { item: content.item_obsidian_golem_mask },
-        { item: content.item_old_monster_mask },
-        { item: content.item_phantom_mask },
-        { item: content.item_pig_mask },
-        { item: content.item_pigzombie_mask },
-        { item: content.item_player_ghost_mask },
-        { item: content.item_polar_wolf_mask },
-        { item: content.item_polarbear_mask },
-        { item: content.item_predators_mask },
-        { item: content.item_prehistoric_monster_mask },
-        { item: content.item_pufferfish_mask },
-        { item: content.item_radiate_creeper_mask },
-        { item: content.item_radiate_enderman_mask },
-        { item: content.item_rumorer_mask },
-        { item: content.item_sea_turtle_mask },
-        { item: content.item_shadow_creeper_mask },
-        { item: content.item_shadow_of_sea_mask },
-        { item: content.item_shadow_skeleton_mask },
-        { item: content.item_shadow_zombie_mask },
-        { item: content.item_shulker_mask },
-        { item: content.item_skeleton_assassin_mask },
-        { item: content.item_skeleton_knight_mask },
-        { item: content.item_skeleton_mask },
-        { item: content.item_slime_mask },
-        { item: content.item_soul_blaze_mask },
-        { item: content.item_soul_skeleton_mask },
-        { item: content.item_soul_zombie_mask },
-        { item: content.item_spider_mask },
-        { item: content.item_squid_mask },
-        { item: content.item_steve_mask },
-        { item: content.item_stray_mask },
-        { item: content.item_strider_mask },
-        { item: content.item_swamp_drowned_mask },
-        { item: content.item_swamp_golem_mask },
-        { item: content.item_tnt_creeper_mask },
-        { item: content.item_vengeful_ghost_mask },
-        { item: content.item_vex_mask },
-        { item: content.item_villager_mask },
-        { item: content.item_wandering_trader_mask },
-        { item: content.item_warped_skeleton_mask },
-        { item: content.item_werewolf_mask },
-        { item: content.item_witch_mask },
-        { item: content.item_wither_invulnerable_mask },
-        { item: content.item_wither_mask },
-        { item: content.item_wither_skeleton_mask },
-        { item: content.item_wolf_mask },
-        { item: content.item_zombie_mask },
-        { item: content.item_zombie_summoner_mask },
-        { item: content.item_zombie_villager_mask },
-        { item: content.item_zombie_warrior_mask },
-        { item: content.item_frank_mask },
+        { item: masks.item_abyssal_controller_mask },
+        { item: masks.item_agent_mask },
+        { item: masks.item_alex_mask },
+        { item: masks.item_allay_mask },
+        { item: masks.item_arctic_fox_mask },
+        { item: masks.item_ash_blaze_mask },
+        { item: masks.item_ash_knight_mask },
+        { item: masks.item_ash_pufferfish_mask },
+        { item: masks.item_axolotl_blue_mask },
+        { item: masks.item_axolotl_cyan_mask },
+        { item: masks.item_axolotl_gold_mask },
+        { item: masks.item_axolotl_lucy_mask },
+        { item: masks.item_axolotl_wild_mask },
+        { item: masks.item_bat_mask },
+        { item: masks.item_bee_mask },
+        { item: masks.item_blaze_mask },
+        { item: masks.item_boomber_mask },
+        { item: masks.item_brown_bear_mask },
+        { item: masks.item_brown_mooshroom_mask },
+        { item: masks.item_cave_spider_mask },
+        { item: masks.item_chicken_mask },
+        { item: masks.item_cow_mask },
+        { item: masks.item_creeper_mask },
+        { item: masks.item_crimson_slime_mask },
+        { item: masks.item_dark_snow_man_mask },
+        { item: masks.item_dark_werewolf_mask },
+        { item: masks.item_dark_zombie_mask },
+        { item: masks.item_dolphin_mask },
+        { item: masks.item_drowned_mask },
+        { item: masks.item_elf_of_ash_mask },
+        { item: masks.item_elf_of_chaos_mask },
+        { item: masks.item_elf_of_deep_mask },
+        { item: masks.item_elf_of_leaves_mask },
+        { item: masks.item_end_stone_golem_mask },
+        { item: masks.item_ender_witch_mask },
+        { item: masks.item_enderman_mask },
+        { item: masks.item_entity_soul_mask },
+        { item: masks.item_everlasting_winter_ghast_mask },
+        { item: masks.item_evil_snow_man_mask },
+        { item: masks.item_fox_mask },
+        { item: masks.item_frozen_spider_mask },
+        { item: masks.item_gargoyle_mask },
+        { item: masks.item_ghast_mask },
+        { item: masks.item_gingerbread_man_mask },
+        { item: masks.item_goblin_mask },
+        { item: masks.item_guardian_elder_mask },
+        { item: masks.item_guardian_mask },
+        { item: masks.item_host_of_deep_mask },
+        { item: masks.item_husk_mask },
+        { item: masks.item_ice_blaze_mask },
+        { item: masks.item_ice_zombie_mask },
+        { item: masks.item_illager_mask },
+        { item: masks.item_iron_golem_mask },
+        { item: masks.item_leaves_golem_mask },
+        { item: masks.item_magma_cube_mask },
+        { item: masks.item_mooshroom_mask },
+        { item: masks.item_mummy_mask },
+        { item: masks.item_mummy_skeleton_mask },
+        { item: masks.item_mushroom_mask },
+        { item: masks.item_mystical_skeleton_mask },
+        { item: masks.item_nether_creeper_mask },
+        { item: masks.item_nether_golem_mask },
+        { item: masks.item_nether_phantom_mask },
+        { item: masks.item_nether_skeleton_mask },
+        { item: masks.item_nether_skeleton_wizard_mask },
+        { item: masks.item_obsidian_golem_mask },
+        { item: masks.item_old_monster_mask },
+        { item: masks.item_phantom_mask },
+        { item: masks.item_pig_mask },
+        { item: masks.item_pigzombie_mask },
+        { item: masks.item_player_ghost_mask },
+        { item: masks.item_polar_wolf_mask },
+        { item: masks.item_polarbear_mask },
+        { item: masks.item_predators_mask },
+        { item: masks.item_prehistoric_monster_mask },
+        { item: masks.item_pufferfish_mask },
+        { item: masks.item_radiate_creeper_mask },
+        { item: masks.item_radiate_enderman_mask },
+        { item: masks.item_rumorer_mask },
+        { item: masks.item_sea_turtle_mask },
+        { item: masks.item_shadow_creeper_mask },
+        { item: masks.item_shadow_of_sea_mask },
+        { item: masks.item_shadow_skeleton_mask },
+        { item: masks.item_shadow_zombie_mask },
+        { item: masks.item_shulker_mask },
+        { item: masks.item_skeleton_assassin_mask },
+        { item: masks.item_skeleton_knight_mask },
+        { item: masks.item_skeleton_mask },
+        { item: masks.item_slime_mask },
+        { item: masks.item_soul_blaze_mask },
+        { item: masks.item_soul_skeleton_mask },
+        { item: masks.item_soul_zombie_mask },
+        { item: masks.item_spider_mask },
+        { item: masks.item_squid_mask },
+        { item: masks.item_steve_mask },
+        { item: masks.item_stray_mask },
+        { item: masks.item_strider_mask },
+        { item: masks.item_swamp_drowned_mask },
+        { item: masks.item_swamp_golem_mask },
+        { item: masks.item_tnt_creeper_mask },
+        { item: masks.item_vengeful_ghost_mask },
+        { item: masks.item_vex_mask },
+        { item: masks.item_villager_mask },
+        { item: masks.item_wandering_trader_mask },
+        { item: masks.item_warped_skeleton_mask },
+        { item: masks.item_werewolf_mask },
+        { item: masks.item_witch_mask },
+        { item: masks.item_wither_invulnerable_mask },
+        { item: masks.item_wither_mask },
+        { item: masks.item_wither_skeleton_mask },
+        { item: masks.item_wolf_mask },
+        { item: masks.item_zombie_mask },
+        { item: masks.item_zombie_summoner_mask },
+        { item: masks.item_zombie_villager_mask },
+        { item: masks.item_zombie_warrior_mask },
+        { item: masks.item_frank_mask },
       ],
     },
   ],
@@ -628,43 +656,43 @@ export const l_template_potion_all: LootTableDefinition = defineLootTable({
 });
 export const l_template_weapon_magic_weapon_book: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_magic_weapon_book",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_flare_magic_book },
-        { item: content.item_snowball_magic_book },
-        { item: content.item_wave_magic_book },
+        { item: item_flare_magic_book },
+        { item: item_snowball_magic_book },
+        { item: item_wave_magic_book },
       ],
     },
   ],
 });
 export const l_template_weapon_magic_weapon_staff: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_magic_weapon_staff",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_amethyst_ray_staff },
-        { item: content.item_blizzard_staff },
-        { item: content.item_deep_staff },
-        { item: content.item_diamond_staff },
-        { item: content.item_emerald_staff },
-        { item: content.item_energy_ray_staff },
-        { item: content.item_everlasting_winter_staff },
-        { item: content.item_frozen_ray_staff },
-        { item: content.item_frozen_staff },
-        { item: content.item_giant_ivy },
-        { item: content.item_god_of_sun },
-        { item: content.item_golden_staff },
-        { item: content.item_iron_staff },
-        { item: content.item_jellyfish_staff },
-        { item: content.item_lapis_staff },
-        { item: content.item_nightmare },
-        { item: content.item_radiate_spreader },
-        { item: content.item_soul_staff },
-        { item: content.item_storm_staff },
-        { item: content.item_thunder_staff },
-        { item: content.item_wooden_staff },
-        { item: content.item_echo_of_deep },
+        { item: staffs.item_amethyst_ray_staff },
+        { item: staffs.item_blizzard_staff },
+        { item: staffs.item_deep_staff },
+        { item: staffs.item_diamond_staff },
+        { item: staffs.item_emerald_staff },
+        { item: staffs.item_energy_ray_staff },
+        { item: staffs.item_everlasting_winter_staff },
+        { item: staffs.item_frozen_ray_staff },
+        { item: staffs.item_frozen_staff },
+        { item: staffs.item_giant_ivy },
+        { item: staffs.item_god_of_sun },
+        { item: staffs.item_golden_staff },
+        { item: staffs.item_iron_staff },
+        { item: staffs.item_jellyfish_staff },
+        { item: staffs.item_lapis_staff },
+        { item: staffs.item_nightmare },
+        { item: staffs.item_radiate_spreader },
+        { item: staffs.item_soul_staff },
+        { item: staffs.item_storm_staff },
+        { item: staffs.item_thunder_staff },
+        { item: staffs.item_wooden_staff },
+        { item: flintlocks.item_echo_of_deep },
       ],
     },
   ],
@@ -682,132 +710,132 @@ export const l_template_weapon_magic_weapon: LootTableDefinition = defineLootTab
 });
 export const l_template_weapon_melee_weapon_axe: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_melee_weapon_axe",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_amethyst_axe },
-        { item: content.item_copper_battleaxe },
-        { item: content.item_coral_axe },
-        { item: content.item_emerald_axe },
-        { item: content.item_glass_axe },
-        { item: content.item_slime_axe },
-        { item: content.item_steel_battleaxe },
-        { item: content.item_storm_battleaxe },
+        { item: axe.item_amethyst_axe },
+        { item: axe.item_copper_battleaxe },
+        { item: axe.item_coral_axe },
+        { item: axe.item_emerald_axe },
+        { item: axe.item_glass_axe },
+        { item: axe.item_slime_axe },
+        { item: axe.item_steel_battleaxe },
+        { item: axe.item_storm_battleaxe },
       ],
     },
   ],
 });
 export const l_template_weapon_melee_weapon_dagger: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_melee_weapon_dagger",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_amethyst_dagger },
-        { item: content.item_copper_dagger },
-        { item: content.item_diamond_dagger },
-        { item: content.item_emerald_dagger },
-        { item: content.item_everlasting_winter_dagger },
-        { item: content.item_ghost_dagger },
-        { item: content.item_golden_dagger },
-        { item: content.item_iron_dagger },
-        { item: content.item_lapis_dagger },
-        { item: content.item_leaves_dagger },
-        { item: content.item_netherite_dagger },
-        { item: content.item_steel_dagger },
-        { item: content.item_stone_dagger },
-        { item: content.item_void_whispering_dagger },
-        { item: content.item_wind_dagger },
-        { item: content.item_wooden_dagger },
-        { item: content.item_dead_wood_dagger },
+        { item: daggers.item_amethyst_dagger },
+        { item: daggers.item_copper_dagger },
+        { item: daggers.item_diamond_dagger },
+        { item: daggers.item_emerald_dagger },
+        { item: daggers.item_everlasting_winter_dagger },
+        { item: daggers.item_ghost_dagger },
+        { item: daggers.item_golden_dagger },
+        { item: daggers.item_iron_dagger },
+        { item: daggers.item_lapis_dagger },
+        { item: daggers.item_leaves_dagger },
+        { item: daggers.item_netherite_dagger },
+        { item: daggers.item_steel_dagger },
+        { item: daggers.item_stone_dagger },
+        { item: daggers.item_void_whispering_dagger },
+        { item: daggers.item_wind_dagger },
+        { item: daggers.item_wooden_dagger },
+        { item: daggers.item_dead_wood_dagger },
       ],
     },
   ],
 });
 export const l_template_weapon_melee_weapon_katana: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_melee_weapon_katana",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_absolute_zero },
-        { item: content.item_blood_mare },
-        { item: content.item_illager_sword },
-        { item: content.item_the_blade },
-        { item: content.item_bamboo_katana },
-        { item: content.item_hard_bamboo_katana },
+        { item: katanas.item_absolute_zero },
+        { item: katanas.item_blood_mare },
+        { item: katanas.item_illager_sword },
+        { item: katanas.item_the_blade },
+        { item: katanas.item_bamboo_katana },
+        { item: katanas.item_hard_bamboo_katana },
       ],
     },
   ],
 });
 export const l_template_weapon_melee_weapon_sickle: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_melee_weapon_sickle",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_blood_sickle },
-        { item: content.item_copper_sickle },
-        { item: content.item_diamond_sickle },
-        { item: content.item_everlasting_winter_sickle },
-        { item: content.item_ghost_sickle },
-        { item: content.item_gold_sickle },
-        { item: content.item_iron_sickle },
-        { item: content.item_netherite_sickle },
-        { item: content.item_steel_sickle },
+        { item: sickles.item_blood_sickle },
+        { item: sickles.item_copper_sickle },
+        { item: sickles.item_diamond_sickle },
+        { item: sickles.item_everlasting_winter_sickle },
+        { item: sickles.item_ghost_sickle },
+        { item: sickles.item_gold_sickle },
+        { item: sickles.item_iron_sickle },
+        { item: sickles.item_netherite_sickle },
+        { item: sickles.item_steel_sickle },
       ],
     },
   ],
 });
-export const l_template_weapon_melee_weapon_spear: LootTableDefinition = defineLootTable({ id: "l_template_weapon_melee_weapon_spear", drops: () => [content.item_angel_purification] });
+export const l_template_weapon_melee_weapon_spear: LootTableDefinition = defineLootTable({ id: "l_template_weapon_melee_weapon_spear", drops: [item_angel_purification] });
 export const l_template_weapon_melee_weapon_sword: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_melee_weapon_sword",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_amethyst_sword },
-        { item: content.item_bamboo_yataghan },
-        { item: content.item_blizzard_sword },
-        { item: content.item_blue_of_the_sea },
-        { item: content.item_bone_sword },
-        { item: content.item_cactus_sword },
-        { item: content.item_candy_cane },
+        { item: sword.item_amethyst_sword },
+        { item: sword.item_bamboo_yataghan },
+        { item: sword.item_blizzard_sword },
+        { item: sword.item_blue_of_the_sea },
+        { item: sword.item_bone_sword },
+        { item: sword.item_cactus_sword },
+        { item: sword.item_candy_cane },
         { item: vanillaItems.copper_sword },
-        { item: content.item_coral_sword },
-        { item: content.item_corrupted_sword },
-        { item: content.item_cudgel },
-        { item: content.item_decrepit_atlantis },
-        { item: content.item_emerald_sword },
-        { item: content.item_dust_destroyer },
-        { item: content.item_everlasting_winter_sword },
-        { item: content.item_ghost_sword },
-        { item: content.item_gingerbread_sword },
-        { item: content.item_growth },
-        { item: content.item_hard_lollipop },
-        { item: content.item_ice_sword },
-        { item: content.item_lava_sword },
-        { item: content.item_lapis_sword },
-        { item: content.item_lollipop },
-        { item: content.item_long_bread },
-        { item: content.item_fang_mace },
-        { item: content.item_night_sword },
-        { item: content.item_radiate_sword },
-        { item: content.item_scale_sword },
-        { item: content.item_scimitar },
-        { item: content.item_sharp_coral },
-        { item: content.item_star_sword },
-        { item: content.item_steel_sword },
-        { item: content.item_storm_giant_sword },
-        { item: content.item_sword_fish },
-        { item: content.item_sword_of_deep },
-        { item: content.item_sword_of_guard },
-        { item: content.item_sword_of_halloween },
-        { item: content.item_the_imperial_sword },
-        { item: content.item_thunder_rapier },
-        { item: content.item_turtle_sword },
-        { item: content.item_village_guardian },
-        { item: content.item_vortex },
-        { item: content.item_warden_sword },
-        { item: content.item_wind_of_shadow },
-        { item: content.item_rapier },
-        { item: content.item_dead_wood_rapier },
+        { item: sword.item_coral_sword },
+        { item: sword.item_corrupted_sword },
+        { item: sword.item_cudgel },
+        { item: sword.item_decrepit_atlantis },
+        { item: sword.item_emerald_sword },
+        { item: sword.item_dust_destroyer },
+        { item: sword.item_everlasting_winter_sword },
+        { item: sword.item_ghost_sword },
+        { item: sword.item_gingerbread_sword },
+        { item: sword.item_growth },
+        { item: sword.item_hard_lollipop },
+        { item: sword.item_ice_sword },
+        { item: sword.item_lava_sword },
+        { item: sword.item_lapis_sword },
+        { item: sword.item_lollipop },
+        { item: sword.item_long_bread },
+        { item: sword.item_fang_mace },
+        { item: sword.item_night_sword },
+        { item: sword.item_radiate_sword },
+        { item: sword.item_scale_sword },
+        { item: sword.item_scimitar },
+        { item: sword.item_sharp_coral },
+        { item: sword.item_star_sword },
+        { item: sword.item_steel_sword },
+        { item: sword.item_storm_giant_sword },
+        { item: sword.item_sword_fish },
+        { item: sword.item_sword_of_deep },
+        { item: sword.item_sword_of_guard },
+        { item: sword.item_sword_of_halloween },
+        { item: sword.item_the_imperial_sword },
+        { item: item_thunder_rapier },
+        { item: sword.item_turtle_sword },
+        { item: sword.item_village_guardian },
+        { item: sword.item_vortex },
+        { item: sword.item_warden_sword },
+        { item: sword.item_wind_of_shadow },
+        { item: item_rapier },
+        { item: item_dead_wood_rapier },
       ],
     },
   ],
@@ -829,19 +857,19 @@ export const l_template_weapon_melee_weapon: LootTableDefinition = defineLootTab
 });
 export const l_template_weapon_range_weapon_range_weapon: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_range_weapon_range_weapon",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_bomber },
-        { item: content.item_catapult },
-        { item: content.item_storm_flintlock },
-        { item: content.item_ghost_flintlock },
-        { item: content.item_star_flintlock },
-        { item: content.item_lava_flintlock },
-        { item: content.item_everlasting_winter_flintlock },
-        { item: content.item_flintlock_pro },
-        { item: content.item_flintlock },
-        { item: content.item_short_flintlock },
+        { item: flintlocks.item_bomber },
+        { item: flintlocks.item_catapult },
+        { item: flintlocks.item_storm_flintlock },
+        { item: flintlocks.item_ghost_flintlock },
+        { item: flintlocks.item_star_flintlock },
+        { item: flintlocks.item_lava_flintlock },
+        { item: flintlocks.item_everlasting_winter_flintlock },
+        { item: flintlocks.item_flintlock_pro },
+        { item: flintlocks.item_flintlock },
+        { item: flintlocks.item_short_flintlock },
       ],
     },
   ],
@@ -852,18 +880,18 @@ export const l_template_weapon_range_weapon: LootTableDefinition = defineLootTab
 });
 export const l_template_weapon_summon_weapon_summon_weapon: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_summon_weapon_summon_weapon",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_bat_staff },
-        { item: content.item_blaze_staff },
-        { item: content.item_chaos_staff },
-        { item: content.item_chicken_staff },
-        { item: content.item_dust_staff },
-        { item: content.item_ghost_summoner },
-        { item: content.item_natural_spear },
-        { item: content.item_spider_staff },
-        { item: content.item_wooden_enchant_book },
+        { item: staffs.item_bat_staff },
+        { item: staffs.item_blaze_staff },
+        { item: staffs.item_chaos_staff },
+        { item: staffs.item_chicken_staff },
+        { item: staffs.item_dust_staff },
+        { item: staffs.item_ghost_summoner },
+        { item: staffs.item_natural_spear },
+        { item: staffs.item_spider_staff },
+        { item: item_wooden_enchant_book },
       ],
     },
   ],
@@ -874,45 +902,45 @@ export const l_template_weapon_summon_weapon: LootTableDefinition = defineLootTa
 });
 export const l_template_weapon_thrown_weapon_dart: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_thrown_weapon_dart",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_amethyst_dart, count: [16, 32] },
-        { item: content.item_copper_dart, count: [16, 32] },
-        { item: content.item_coral_dart, count: [16, 32] },
-        { item: content.item_diamond_dart, count: [16, 32] },
-        { item: content.item_emerald_dart, count: [16, 32] },
-        { item: content.item_everlasting_winter_dart, count: [16, 32] },
-        { item: content.item_frozen_dart, count: [16, 32] },
-        { item: content.item_gold_dart, count: [16, 32] },
-        { item: content.item_iron_dart, count: [16, 32] },
-        { item: content.item_lava_dart, count: [16, 32] },
-        { item: content.item_netherite_dart, count: [16, 32] },
-        { item: content.item_steel_dart, count: [16, 32] },
-        { item: content.item_stream_dart, count: [16, 32] },
-        { item: content.item_wood_dart, count: [16, 32] },
-        { item: content.item_stone_dart, count: [16, 32] },
-        { item: content.item_poison_dart, count: [16, 32] },
+        { item: darts.item_amethyst_dart, count: [16, 32] },
+        { item: darts.item_copper_dart, count: [16, 32] },
+        { item: darts.item_coral_dart, count: [16, 32] },
+        { item: darts.item_diamond_dart, count: [16, 32] },
+        { item: darts.item_emerald_dart, count: [16, 32] },
+        { item: darts.item_everlasting_winter_dart, count: [16, 32] },
+        { item: darts.item_frozen_dart, count: [16, 32] },
+        { item: darts.item_gold_dart, count: [16, 32] },
+        { item: darts.item_iron_dart, count: [16, 32] },
+        { item: darts.item_lava_dart, count: [16, 32] },
+        { item: darts.item_netherite_dart, count: [16, 32] },
+        { item: darts.item_steel_dart, count: [16, 32] },
+        { item: darts.item_stream_dart, count: [16, 32] },
+        { item: darts.item_wood_dart, count: [16, 32] },
+        { item: darts.item_stone_dart, count: [16, 32] },
+        { item: darts.item_poison_dart, count: [16, 32] },
       ],
     },
   ],
 });
 export const l_template_weapon_thrown_weapon_sundries: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_thrown_weapon_sundries",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_ash_pufferfish, count: [16, 32] },
-        { item: content.item_dragon_fireball_by_player, count: [4, 8] },
-        { item: content.item_frozen_ball, count: [16, 32] },
-        { item: content.item_grapeshot_frozen_ball, count: [16, 32] },
-        { item: content.item_leaves_knife, count: [16, 32] },
-        { item: content.item_levitation_cloud, count: [16, 32] },
-        { item: content.item_mind_controller, count: [16, 32] },
-        { item: content.item_poison_bag, count: [16, 32] },
-        { item: content.item_small_stone_block, count: [16, 32] },
-        { item: content.item_soul_fireball, count: [4, 8] },
-        { item: content.item_throwable_bomb, count: [16, 32] },
+        { item: thrownSundries.item_ash_pufferfish, count: [16, 32] },
+        { item: thrownSundries.item_dragon_fireball_by_player, count: [4, 8] },
+        { item: thrownSundries.item_frozen_ball, count: [16, 32] },
+        { item: thrownSundries.item_grapeshot_frozen_ball, count: [16, 32] },
+        { item: thrownSundries.item_leaves_knife, count: [16, 32] },
+        { item: thrownSundries.item_levitation_cloud, count: [16, 32] },
+        { item: thrownSundries.item_mind_controller, count: [16, 32] },
+        { item: thrownSundries.item_poison_bag, count: [16, 32] },
+        { item: thrownSundries.item_small_stone_block, count: [16, 32] },
+        { item: thrownSundries.item_soul_fireball, count: [4, 8] },
+        { item: thrownSundries.item_throwable_bomb, count: [16, 32] },
       ],
     },
   ],
@@ -944,10 +972,10 @@ export const l_template_weapon: LootTableDefinition = defineLootTable({
 });
 export const l_template_weapon_assist_item_blocking_item: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_assist_item_blocking_item",
-  pools: () => [
+  pools: [
     {
       entries: [
-        { item: content.item_ghost_dirt_wall, count: [2, 4] },
+        { item: item_ghost_dirt_wall, count: [2, 4] },
         { item: vanillaItems.wind_charge, count: [6, 10] },
       ],
     },
@@ -955,7 +983,7 @@ export const l_template_weapon_assist_item_blocking_item: LootTableDefinition = 
 });
 export const l_template_weapon_assist_item_cover_item: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_assist_item_cover_item",
-  pools: () => [{ entries: [{ item: content.item_smoke_bomb, count: [2, 3] }, { item: content.item_gas_bomb, count: [1, 2] }] }],
+  pools: [{ entries: [{ item: thrownSundries.item_smoke_bomb, count: [2, 3] }, { item: thrownSundries.item_gas_bomb, count: [1, 2] }] }],
 });
 export const l_template_weapon_assist_item: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_assist_item",
@@ -970,9 +998,9 @@ export const l_template_weapon_assist_item: LootTableDefinition = defineLootTabl
 });
 export const l_template_weapon_assist_item_assult_item: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_assist_item_assult_item",
-  pools: () => [
+  pools: [
     {
-      entries: [{ item: content.item_hook_rope, count: [1, 2] }, { item: content.item_ice_hook_rope, count: [1, 2] }],
+      entries: [{ item: item_hook_rope, count: [1, 2] }, { item: item_ice_hook_rope, count: [1, 2] }],
     },
   ],
 });

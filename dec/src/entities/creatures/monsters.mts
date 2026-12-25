@@ -1,6 +1,7 @@
+import * as riders from "../riders.mts";
+import * as entities from "../../loot/entities.mts";
 import { golemPursuit } from "../behaviors.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
-import * as loot from "../../loot/index.mts";
 import * as lifecycle from "../lifecycle.mts";
 
 export const entity_bomber = defineEntity({
@@ -16,7 +17,7 @@ export const entity_bomber = defineEntity({
   experience: [5, 5],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_zombie_equipment,
+    table: entities.l_entities_zombie_equipment,
     drops: {
       mainhand: 0.0005,
       head: 0.0005,
@@ -59,7 +60,7 @@ export const entity_bomber = defineEntity({
     ai.lookAtPlayer(7, { distance: 8 }),
     ai.randomLook(8),
   ],
-  loot: loot.l_entities_bomber,
+  loot: entities.l_entities_bomber,
 });
 
 export const entity_chest_monster = defineEntity({
@@ -130,7 +131,7 @@ export const entity_gargoyle = defineEntity({
   appearance: { model: "layer", layer: "BAT", texture: "dec:textures/entity/gargoyle.png" },
   experience: [10, 10],
   behaviors: [ai.nearestTarget(1, { targets: ["player", "villager"], mustSee: false })],
-  loot: loot.l_entities_gargoyle,
+  loot: entities.l_entities_gargoyle,
 });
 
 export const entity_mushroom_monster = defineEntity({
@@ -272,7 +273,7 @@ export const entity_radiate_creeper = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_radiate_creeper,
+  loot: entities.l_entities_radiate_creeper,
 });
 
 export const entity_radiate_enderman = defineEntity({
@@ -299,7 +300,7 @@ export const entity_radiate_enderman = defineEntity({
     ai.randomLook(8),
     ai.lookAtPlayer(9, { distance: 8, probability: 1 }),
   ],
-  loot: loot.l_entities_radiate_enderman,
+  loot: entities.l_entities_radiate_enderman,
 });
 
 export const entity_stone_golem = defineEntity({
@@ -337,7 +338,7 @@ export const entity_stone_golem = defineEntity({
   spawnRanges: { health: [60, 70], attackDamage: [3, 6] },
   client: { geometry: "geometry.irongolem", texture: "textures/entity/stone_golem" },
   behaviors: [...golemPursuit],
-  loot: loot.l_entities_stone_golem,
+  loot: entities.l_entities_stone_golem,
 });
 
 export const entity_tnt_creeper = defineEntity({
@@ -392,7 +393,7 @@ export const entity_tnt_creeper = defineEntity({
     ai.wander(8, { speedMultiplier: 0.6 }),
     ai.lookAtPlayer(9, { distance: 3, probability: 1 }),
   ],
-  loot: loot.l_entities_tnt_creeper,
+  loot: entities.l_entities_tnt_creeper,
 });
 
 export const entity_watcher = defineEntity({
@@ -439,7 +440,7 @@ export const entity_watcher = defineEntity({
   experience: [5, 5],
   equipmentExperience: [1, 3],
   equipment: {
-    table: loot.l_entities_watcher_attack_equipment,
+    table: entities.l_entities_watcher_attack_equipment,
     drops: {
       mainhand: 0.0005,
       head: 0.0005,
@@ -450,25 +451,7 @@ export const entity_watcher = defineEntity({
   },
   spawnRanges: { health: [40, 50] },
   rideable: {
-    passengers: [
-      "minecraft:zombie",
-      "dec:blood_zombie",
-      "dec:ice_zombie",
-      "dec:illusion_zombie",
-      "dec:lurk_zombie",
-      "dec:mummy",
-      "dec:mushroom_zombie",
-      "dec:shadow_zombie",
-      "dec:shadow_zombie_puppet",
-      "dec:skeleton_knight",
-      "dec:skeleton_knight_commander",
-      "dec:soul_zombie",
-      "dec:swamp_drowned",
-      "dec:watcher",
-      "dec:zombie_fish",
-      "dec:zombie_summoner",
-      "dec:zombie_warrior",
-    ],
+    passengers: riders.zombie,
     seat: [0, 1.1, -0.35],
     control: false,
   },
@@ -480,5 +463,5 @@ export const entity_watcher = defineEntity({
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
     ai.randomLook(9),
   ],
-  loot: loot.l_entities_zombie,
+  loot: entities.l_entities_zombie,
 });

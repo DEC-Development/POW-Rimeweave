@@ -1,5 +1,5 @@
+import * as projectiles from "../../entities/projectiles.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import * as content from "../../content.mts";
 import { triggerRing } from "../magic/rings.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { sound, particle } from "../../effects.mts";
@@ -7,7 +7,6 @@ import { consume } from "../use.mts";
 import { shoot } from "../../combat/ranged.mts";
 import { thrown_sundries } from "../../creative.mts";
 
-// ex_items/ash_pufferfish.json
 export const item_ash_pufferfish = defineItem({
   creative: thrown_sundries,
   id: "ash_pufferfish",
@@ -16,14 +15,13 @@ export const item_ash_pufferfish = defineItem({
   texture: "textures/items/ash_pufferfish",
   maxStackSize: 16,
   cooldown: 60,
-  projectile: content.projectile_thrown_ash_pufferfish,
+  projectile: projectiles.projectile_thrown_ash_pufferfish,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/dragon_fireball_by_player.json
 export const item_dragon_fireball_by_player = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
@@ -33,14 +31,13 @@ export const item_dragon_fireball_by_player = defineItem({
   texture: "textures/items/dragon_fireball_by_player",
   maxStackSize: 64,
   cooldown: 60,
-  projectile: content.projectile_dragon_fireball_by_player,
+  projectile: projectiles.projectile_dragon_fireball_by_player,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/frozen_ball.json
 export const item_frozen_ball = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
@@ -48,11 +45,10 @@ export const item_frozen_ball = defineItem({
   displayName: "冰霜魔法球",
   texture: "textures/items/frozen_ball",
   maxStackSize: 64,
-  projectile: content.projectile_frozen_ball,
+  projectile: projectiles.projectile_frozen_ball,
   throwable: {},
 });
 
-// ex_items/gas_bomb.json
 export const item_gas_bomb = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
@@ -62,14 +58,13 @@ export const item_gas_bomb = defineItem({
   texture: "textures/items/gas_bomb",
   maxStackSize: 64,
   cooldown: 80,
-  projectile: content.projectile_gas_bomb,
+  projectile: projectiles.projectile_gas_bomb,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/grapeshot_frozen_ball.json
 export const item_grapeshot_frozen_ball = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
@@ -84,13 +79,12 @@ export const item_grapeshot_frozen_ball = defineItem({
     particle(player.dimension, player.position, "dec:everlasting_winter_seep_particle");
     sound(player.dimension, player.position, vanillaSounds["entity.snow_golem.shoot"]);
     consume(player, self.typeId);
-    shoot(player, content.projectile_frozen_ball, 1.9, 3);
-    shoot(player, content.projectile_frozen_ball_inaccurated, 1.8, 40, 5);
+    shoot(player, projectiles.projectile_frozen_ball, 1.9, 3);
+    shoot(player, projectiles.projectile_frozen_ball_inaccurated, 1.8, 40, 5);
     triggerRing(player);
   },
 });
 
-// ex_items/leaves_knife.json
 export const item_leaves_knife = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
@@ -100,11 +94,10 @@ export const item_leaves_knife = defineItem({
   texture: "textures/items/leaves_knife",
   maxStackSize: 64,
   cooldown: 10,
-  projectile: content.projectile_leaves_knife,
+  projectile: projectiles.projectile_leaves_knife,
   throwable: {},
 });
 
-// ex_items/levitation_cloud.json
 export const item_levitation_cloud = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
@@ -114,14 +107,13 @@ export const item_levitation_cloud = defineItem({
   texture: "textures/items/levitation_cloud",
   maxStackSize: 64,
   cooldown: 40,
-  projectile: content.projectile_levitation_cloud,
+  projectile: projectiles.projectile_levitation_cloud,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/mind_controller.json
 export const item_mind_controller = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
@@ -129,11 +121,10 @@ export const item_mind_controller = defineItem({
   displayName: "束缚者",
   texture: "textures/items/mind_controller",
   maxStackSize: 64,
-  projectile: content.projectile_mind_controller,
+  projectile: projectiles.projectile_mind_controller,
   throwable: {},
 });
 
-// ex_items/muddy_ball.json
 export const item_muddy_ball = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown" },
@@ -143,14 +134,13 @@ export const item_muddy_ball = defineItem({
   texture: "textures/items/muddy_ball",
   maxStackSize: 64,
   cooldown: 20,
-  projectile: content.projectile_muddy_ball,
+  projectile: projectiles.projectile_muddy_ball,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/poison_bag.json
 export const item_poison_bag = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown" },
@@ -164,12 +154,11 @@ export const item_poison_bag = defineItem({
   onUse(self, player) {
     sound(player.dimension, player.position, vanillaSounds["entity.snow_golem.shoot"]);
     consume(player, self.typeId);
-    shoot(player, content.projectile_poison_powder, 0.9, 20, 20);
+    shoot(player, projectiles.projectile_poison_powder, 0.9, 20, 20);
     triggerRing(player);
   },
 });
 
-// ex_items/small_stone_block.json
 export const item_small_stone_block = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown" },
@@ -179,14 +168,13 @@ export const item_small_stone_block = defineItem({
   texture: "textures/items/small_stone_block",
   maxStackSize: 64,
   cooldown: 80,
-  projectile: content.projectile_throwing_stone,
+  projectile: projectiles.projectile_throwing_stone,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/smoke_bomb.json
 export const item_smoke_bomb = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown" },
@@ -196,14 +184,13 @@ export const item_smoke_bomb = defineItem({
   texture: "textures/items/smoke_bomb",
   maxStackSize: 64,
   cooldown: 60,
-  projectile: content.projectile_smoke_bomb,
+  projectile: projectiles.projectile_smoke_bomb,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/soul_fireball.json
 export const item_soul_fireball = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
@@ -213,14 +200,13 @@ export const item_soul_fireball = defineItem({
   texture: "textures/items/soul_fireball",
   maxStackSize: 64,
   cooldown: 30,
-  projectile: content.projectile_soul_fireball,
+  projectile: projectiles.projectile_soul_fireball,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/sticky_ash.json
 export const item_sticky_ash = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
@@ -231,14 +217,13 @@ export const item_sticky_ash = defineItem({
   texture: "textures/items/sticky_ash",
   maxStackSize: 64,
   cooldown: 20,
-  projectile: content.projectile_sticky_ash,
+  projectile: projectiles.projectile_sticky_ash,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);
   },
 });
 
-// ex_items/throwable_bomb.json
 export const item_throwable_bomb = defineItem({
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
@@ -249,7 +234,7 @@ export const item_throwable_bomb = defineItem({
   maxStackSize: 64,
   handEquipped: false,
   cooldown: 24,
-  projectile: content.projectile_thrown_bomb,
+  projectile: projectiles.projectile_thrown_bomb,
   throwable: {},
   onUse(self, player) {
     triggerRing(player);

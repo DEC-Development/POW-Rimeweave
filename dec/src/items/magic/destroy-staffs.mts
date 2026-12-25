@@ -2,7 +2,6 @@ import { defineItem } from "@dec-development/rimeweave/item";
 import { excavate } from "../../blocks/terrain.mts";
 import { destroy_staffs } from "../../creative.mts";
 
-// ex_items/destroy_staff.json
 export const item_destroy_staff = defineItem({
   creative: destroy_staffs,
   stackedByData: false,
@@ -43,7 +42,6 @@ export const item_destroy_staff = defineItem({
   },
 });
 
-// ex_items/god_of_destroy.json
 export const item_god_of_destroy = defineItem({
   creative: destroy_staffs,
   stackedByData: false,

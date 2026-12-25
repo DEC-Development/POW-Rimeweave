@@ -1,3 +1,11 @@
+import { projectile_poison_powder, projectile_void_whispering_dagger } from "../../entities/projectiles.mts";
+import {
+  item_ghost_essence,
+  item_small_stone,
+  item_stream_stone,
+  item_wither_substance,
+} from "../references.mts";
+import { item_ghost_ingot, item_ice_brick, item_ice_ingot, item_steel_ingot } from "../supplies/ingots.mts";
 import {
   item_diamond_nugget,
   item_emerald_nugget,
@@ -5,10 +13,7 @@ import {
   item_lapis_nugget,
   item_steel_nugget,
 } from "../supplies/nuggets.mts";
-import { item_ghost_ingot, item_ice_brick, item_ice_ingot, item_steel_ingot } from "../supplies/ingots.mts";
-import { item_ghost_essence, item_small_stone, item_stream_stone, item_wither_substance } from "../supplies/decorations.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { projectile_poison_powder, projectile_void_whispering_dagger } from "../../content.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { mana, setScore } from "../../player/stats.mts";
 import { sound, particle } from "../../effects.mts";
@@ -17,7 +22,6 @@ import { shoot } from "../../combat/ranged.mts";
 import { daggers } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-// ex_items/amethyst_dagger.json
 export const item_amethyst_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -69,7 +73,6 @@ export const item_amethyst_dagger = defineItem({
   },
 });
 
-// ex_items/copper_dagger.json
 export const item_copper_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -114,7 +117,6 @@ export const item_copper_dagger = defineItem({
   },
 });
 
-// ex_items/dead_wood_dagger.json
 export const item_dead_wood_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -157,7 +159,6 @@ export const item_dead_wood_dagger = defineItem({
   },
 });
 
-// ex_items/diamond_dagger.json
 export const item_diamond_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -202,7 +203,6 @@ export const item_diamond_dagger = defineItem({
   },
 });
 
-// ex_items/emerald_dagger.json
 export const item_emerald_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -247,7 +247,6 @@ export const item_emerald_dagger = defineItem({
   },
 });
 
-// ex_items/everlasting_winter_dagger.json
 export const item_everlasting_winter_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -298,7 +297,6 @@ export const item_everlasting_winter_dagger = defineItem({
   },
 });
 
-// ex_items/ghost_dagger.json
 export const item_ghost_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -345,7 +343,6 @@ export const item_ghost_dagger = defineItem({
   },
 });
 
-// ex_items/golden_dagger.json
 export const item_golden_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -390,7 +387,6 @@ export const item_golden_dagger = defineItem({
   },
 });
 
-// ex_items/iron_dagger.json
 export const item_iron_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -435,7 +431,6 @@ export const item_iron_dagger = defineItem({
   },
 });
 
-// ex_items/lapis_dagger.json
 export const item_lapis_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -480,7 +475,6 @@ export const item_lapis_dagger = defineItem({
   },
 });
 
-// ex_items/leaves_dagger.json
 export const item_leaves_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -541,7 +535,6 @@ export const item_leaves_dagger = defineItem({
   },
 });
 
-// ex_items/netherite_dagger.json
 export const item_netherite_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -585,7 +578,6 @@ export const item_netherite_dagger = defineItem({
   },
 });
 
-// ex_items/steel_dagger.json
 export const item_steel_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -630,7 +622,6 @@ export const item_steel_dagger = defineItem({
   },
 });
 
-// ex_items/stone_dagger.json
 export const item_stone_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -684,7 +675,6 @@ export const item_stone_dagger = defineItem({
   },
 });
 
-// ex_items/void_whispering_dagger.json
 export const item_void_whispering_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -733,7 +723,6 @@ export const item_void_whispering_dagger = defineItem({
   },
 });
 
-// ex_items/wind_dagger.json
 export const item_wind_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
@@ -777,7 +766,6 @@ export const item_wind_dagger = defineItem({
   },
 });
 
-// ex_items/wooden_dagger.json
 export const item_wooden_dagger = defineItem({
   creative: daggers,
   weaponClass: { family: "melee" },

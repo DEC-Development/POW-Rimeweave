@@ -3,7 +3,6 @@ import { defineItem } from "@dec-development/rimeweave/item";
 import { consume } from "../use.mts";
 import { heart_eggs } from "../../creative.mts";
 
-// ex_items/ender_egg.json
 export const item_ender_egg = defineItem({
   creative: heart_eggs,
   stackedByData: false,
@@ -32,7 +31,6 @@ export const item_ender_egg = defineItem({
   },
 });
 
-// ex_items/heart_egg.json
 export const item_heart_egg = defineItem({
   creative: heart_eggs,
   stackedByData: false,
@@ -67,7 +65,6 @@ export const item_heart_egg = defineItem({
   },
 });
 
-// ex_items/spurt_egg.json
 export const item_spurt_egg = defineItem({
   creative: heart_eggs,
   stackedByData: false,

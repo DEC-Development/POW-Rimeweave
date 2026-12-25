@@ -1,8 +1,7 @@
-import { item_cob } from "../../content.mts";
+import { item_cob } from "../references.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { crop } from "../../creative.mts";
 
-// ex_items/autumn_leaves.json
 export const item_autumn_leaves = defineItem({
   creative: crop,
   id: "autumn_leaves",
@@ -12,7 +11,6 @@ export const item_autumn_leaves = defineItem({
   maxStackSize: 64,
 });
 
-// ex_items/bizarre_chilli.json
 export const item_bizarre_chilli = defineItem({
   creative: crop,
   id: "bizarre_chilli",
@@ -64,7 +62,6 @@ export const item_bizarre_chilli = defineItem({
   },
 });
 
-// ex_items/bracken.json
 export const item_bracken = defineItem({
   creative: crop,
   id: "bracken",
@@ -83,7 +80,6 @@ export const item_bracken = defineItem({
   },
 });
 
-// ex_items/corn.json
 export const item_corn = defineItem({
   creative: crop,
   id: "corn",
@@ -105,7 +101,6 @@ export const item_corn = defineItem({
   },
 });
 
-// ex_items/diamond_apple.json
 export const item_diamond_apple = defineItem({
   creative: crop,
   stackedByData: true,
@@ -133,7 +128,6 @@ export const item_diamond_apple = defineItem({
   },
 });
 
-// ex_items/diamond_apple_enchanted.json
 export const item_diamond_apple_enchanted = defineItem({
   creative: crop,
   stackedByData: true,
@@ -166,7 +160,6 @@ export const item_diamond_apple_enchanted = defineItem({
   },
 });
 
-// ex_items/emerald_apple.json
 export const item_emerald_apple = defineItem({
   creative: crop,
   id: "emerald_apple",
@@ -193,7 +186,6 @@ export const item_emerald_apple = defineItem({
   },
 });
 
-// ex_items/emerald_apple_enchanted.json
 export const item_emerald_apple_enchanted = defineItem({
   creative: crop,
   hoverTextColor: "light_purple",
@@ -224,7 +216,6 @@ export const item_emerald_apple_enchanted = defineItem({
   },
 });
 
-// ex_items/fritillary.json
 export const item_fritillary = defineItem({
   creative: crop,
   id: "fritillary",
@@ -247,7 +238,6 @@ export const item_fritillary = defineItem({
   },
 });
 
-// ex_items/houttuynia.json
 export const item_houttuynia = defineItem({
   creative: crop,
   id: "houttuynia",
@@ -270,7 +260,6 @@ export const item_houttuynia = defineItem({
   },
 });
 
-// ex_items/iron_apple.json
 export const item_iron_apple = defineItem({
   creative: crop,
   id: "iron_apple",
@@ -293,7 +282,6 @@ export const item_iron_apple = defineItem({
   },
 });
 
-// ex_items/iron_apple_enchanted.json
 export const item_iron_apple_enchanted = defineItem({
   creative: crop,
   hoverTextColor: "light_purple",
@@ -320,7 +308,6 @@ export const item_iron_apple_enchanted = defineItem({
   },
 });
 
-// ex_items/lapis_apple.json
 export const item_lapis_apple = defineItem({
   creative: crop,
   id: "lapis_apple",
@@ -346,7 +333,6 @@ export const item_lapis_apple = defineItem({
   },
 });
 
-// ex_items/leek.json
 export const item_leek = defineItem({
   creative: crop,
   id: "leek",
@@ -365,7 +351,6 @@ export const item_leek = defineItem({
   },
 });
 
-// ex_items/melon_piece.json
 export const item_melon_piece = defineItem({
   creative: crop,
   id: "melon_piece",
@@ -384,7 +369,6 @@ export const item_melon_piece = defineItem({
   },
 });
 
-// ex_items/mooli.json
 export const item_mooli = defineItem({
   creative: crop,
   id: "mooli",
@@ -403,7 +387,6 @@ export const item_mooli = defineItem({
   },
 });
 
-// ex_items/pine_cone.json
 export const item_pine_cone = defineItem({
   creative: crop,
   id: "pine_cone",
@@ -423,7 +406,6 @@ export const item_pine_cone = defineItem({
   },
 });
 
-// ex_items/redstone_apple.json
 export const item_redstone_apple = defineItem({
   creative: crop,
   id: "redstone_apple",
@@ -445,7 +427,6 @@ export const item_redstone_apple = defineItem({
   },
 });
 
-// ex_items/redstone_apple_enchanted.json
 export const item_redstone_apple_enchanted = defineItem({
   creative: crop,
   hoverTextColor: "light_purple",
@@ -471,7 +452,6 @@ export const item_redstone_apple_enchanted = defineItem({
   },
 });
 
-// ex_items/uranium_apple.json
 export const item_uranium_apple = defineItem({
   creative: crop,
   stackedByData: true,

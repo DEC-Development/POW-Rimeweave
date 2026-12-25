@@ -1,3 +1,7 @@
+import * as riders from "./riders.mts";
+import * as refs from "./references.mts";
+import * as projectiles from "./projectiles.mts";
+import * as entities from "../loot/entities.mts";
 import {
   evasiveCaster,
   golemPursuit,
@@ -5,17 +9,9 @@ import {
   meleeHunter,
   wanderingCaster,
 } from "./behaviors.mts";
-import {
-  projectile_ash_energy,
-  projectile_deep_cloud,
-  projectile_frozen_ball,
-  projectile_spots,
-  projectile_wave_energy,
-  projectile_wave_energy_inaccurated,
-} from "../content.mts";
 import * as skills from "./skills.mts";
+import * as summons from "./summons.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
-import * as loot from "../loot/index.mts";
 import * as lifecycle from "./lifecycle.mts";
 
 export const entity_abyssal_controller = defineEntity({
@@ -48,7 +44,7 @@ export const entity_abyssal_controller = defineEntity({
     ai.retaliate(1),
     ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: false }),
     ai.rangedAttack(4, {
-      projectile: projectile_wave_energy_inaccurated,
+      projectile: projectiles.projectile_wave_energy_inaccurated,
       burstShots: 10,
       burstInterval: 1,
       maxInterval: 20,
@@ -66,7 +62,7 @@ export const entity_abyssal_controller = defineEntity({
         ai.retaliate(1),
         ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: false }),
         ai.rangedAttack(4, {
-          projectile: projectile_wave_energy_inaccurated,
+          projectile: projectiles.projectile_wave_energy_inaccurated,
           burstShots: 10,
           burstInterval: 1,
           maxInterval: 20,
@@ -84,7 +80,7 @@ export const entity_abyssal_controller = defineEntity({
       behaviors: [
         ai.float(0),
         ai.rangedAttack(1, {
-          projectile: projectile_wave_energy,
+          projectile: projectiles.projectile_wave_energy,
           maxInterval: 20,
           interval: 20,
           distance: 64,
@@ -99,7 +95,7 @@ export const entity_abyssal_controller = defineEntity({
       next: "idle",
     },
   },
-  loot: loot.l_entities_abyssal_controller,
+  loot: entities.l_entities_abyssal_controller,
 });
 
 export const entity_ash_horse = defineEntity({
@@ -119,7 +115,7 @@ export const entity_ash_horse = defineEntity({
     fire: 1,
   },
   rideable: {
-    passengers: ["dec:ash_knight"],
+    passengers: riders.ash_knight,
     seat: [0, 1.1, -0.2],
     control: false,
   },
@@ -158,7 +154,7 @@ export const entity_ash_horse_head = defineEntity({
     ai.nearestTarget(2, { targets: ["player"], mustSee: true }),
     ai.wander(3),
     ai.rangedAttack(4, {
-      projectile: projectile_ash_energy,
+      projectile: projectiles.projectile_ash_energy,
       burstShots: 7,
       burstInterval: 10,
       maxInterval: 40,
@@ -166,7 +162,7 @@ export const entity_ash_horse_head = defineEntity({
       distance: 64,
     }),
   ],
-  loot: loot.l_entities_ash_horse_head,
+  loot: entities.l_entities_ash_horse_head,
 });
 
 export const entity_ash_horse_head_tp_anchor = defineEntity({
@@ -195,7 +191,7 @@ export const entity_ash_knight = defineEntity({
   appearance: { model: "geometry" },
   experience: [70, 70],
   equipment: {
-    table: loot.l_entities_ash_knight_gear,
+    table: entities.l_entities_ash_knight_gear,
     drops: {},
   },
   client: { geometry: "geometry.ash_knight", texture: "textures/entity/ash_knight" },
@@ -240,7 +236,7 @@ export const entity_ash_knight_head = defineEntity({
     ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: true }),
     ai.lookAtPlayer(8, { distance: 8 }),
   ],
-  loot: loot.l_entities_ash_knight_head,
+  loot: entities.l_entities_ash_knight_head,
 });
 
 export const entity_ash_knight_head_tp_anchor = defineEntity({
@@ -281,7 +277,7 @@ export const entity_ash_sword = defineEntity({
     darkenSky: false,
   },
   behaviors: [ai.nearestTarget(1, { targets: ["player"], mustSee: false })],
-  loot: loot.l_entities_ash_sword,
+  loot: entities.l_entities_ash_sword,
 });
 
 export const entity_baby_ender_dragon = defineEntity({
@@ -363,7 +359,7 @@ export const entity_dark_werewolf = defineEntity({
   },
   client: { geometry: "geometry.werewolf", texture: "textures/entity/dark_werewolf" },
   rideable: {
-    passengers: ["minecraft:werewolf", "dec:dark_werewolf", "dec:werewolf"],
+    passengers: riders.werewolf,
     seat: [0, 1.1, -0.35],
     control: false,
   },
@@ -393,7 +389,7 @@ export const entity_enchant_illager_2 = defineEntity({
   },
   experience: [300, 300],
   equipment: {
-    table: loot.l_entities_enchant_illager_gear,
+    table: entities.l_entities_enchant_illager_gear,
     drops: {
       mainhand: 0.1,
     },
@@ -410,7 +406,7 @@ export const entity_enchant_illager_2 = defineEntity({
     ai.wander(9, { speedMultiplier: 1 }),
     ai.lookAtPlayer(10, { distance: 8, probability: 0.02 }),
   ],
-  loot: loot.l_entities_enchant_illager,
+  loot: entities.l_entities_enchant_illager,
 });
 
 export const entity_enchant_illager_1 = defineEntity({
@@ -429,7 +425,7 @@ export const entity_enchant_illager_1 = defineEntity({
     texture: "dec:textures/entity/illager/enchant_illager.png",
   },
   transform: { on: "fatalDamage", into: entity_enchant_illager_2 },
-  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
+  on: { load: summons.load, tick: summons.enchantIllagerSecond, unload: summons.unload },
   bossBar: {
     name: "附魔师",
     range: 64,
@@ -454,7 +450,7 @@ export const entity_enchant_illager = defineEntity({
     texture: "dec:textures/entity/illager/enchant_illager.png",
   },
   transform: { on: "fatalDamage", into: entity_enchant_illager_1 },
-  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
+  on: { load: self => summons.loadWithProtection(self, 100), tick: summons.enchantIllager, unload: summons.unload },
   bossBar: {
     name: "附魔师",
     range: 64,
@@ -474,7 +470,7 @@ export const entity_entity_soul = defineEntity({
   spawnable: true,
   navigation: "walk",
   appearance: { model: "geometry" },
-  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
+  on: { load: summons.load, tick: summons.soul, unload: summons.unload },
   client: { geometry: "geometry.escaped_soul", texture: "textures/entity/entity_soul" },
   damageResistance: {
     fire: 1,
@@ -504,7 +500,7 @@ export const entity_entity_soul_1 = defineEntity({
   spawnable: false,
   navigation: "walk",
   appearance: { model: "geometry" },
-  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
+  on: { load: summons.load, tick: summons.soul, unload: summons.unload },
   client: { geometry: "geometry.escaped_soul", texture: "textures/entity/entity_soul" },
   damageResistance: {
     fire: 1,
@@ -539,7 +535,7 @@ export const entity_escaped_soul_3 = defineEntity({
   navigation: "walk",
   appearance: { model: "layer", layer: "invisible" },
   behaviors: [],
-  loot: loot.l_entities_escaped_soul,
+  loot: entities.l_entities_escaped_soul,
 });
 
 export const entity_escaped_soul_2 = defineEntity({
@@ -654,7 +650,7 @@ export const entity_escaped_soul_entity = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_escaped_soul,
+  loot: entities.l_entities_escaped_soul,
 });
 
 export const entity_everlasting_winter_ghast = defineEntity({
@@ -670,7 +666,7 @@ export const entity_everlasting_winter_ghast = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   equipment: {
-    table: loot.l_entities_everlasting_winter_ghast_staff_gear,
+    table: entities.l_entities_everlasting_winter_ghast_staff_gear,
     drops: {
       mainhand: 0,
     },
@@ -725,7 +721,7 @@ export const entity_everlasting_winter_ghast_1 = defineEntity({
     ai.nearestTarget(0, { targets: ["player", "villager"], mustSee: true }),
     ai.retaliate(1),
     ai.rangedAttack(4, {
-      projectile: projectile_frozen_ball,
+      projectile: projectiles.projectile_frozen_ball,
       burstShots: 10,
       burstInterval: 8,
       maxInterval: 40,
@@ -750,7 +746,7 @@ export const entity_everlasting_winter_ghast_anchor = defineEntity({
 });
 
 export const entity_frozen_heart = defineEntity({
-  id: "frozen_heart",
+  ...refs.entity_frozen_heart,
   health: 150,
   size: { width: 1, height: 1 },
   movement: 0.01,
@@ -776,7 +772,7 @@ export const entity_frozen_heart = defineEntity({
     ai.nearestTarget(2, { targets: ["player"], mustSee: true }),
     ai.wander(3),
   ],
-  loot: loot.l_entities_frozen_heart,
+  loot: entities.l_entities_frozen_heart,
 });
 
 export const entity_host_of_deep_2 = defineEntity({
@@ -791,12 +787,12 @@ export const entity_host_of_deep_2 = defineEntity({
   appearance: { model: "geometry" },
   experience: [500, 500],
   equipment: {
-    table: loot.l_entities_host_of_deep_gear,
+    table: entities.l_entities_host_of_deep_gear,
     drops: {
       mainhand: 0,
     },
   },
-  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
+  on: { load: summons.load, tick: summons.hostOfDeepThird, unload: summons.unload },
   client: { geometry: "geometry.host_of_deep", texture: "textures/entity/illager/host_of_deep" },
   bossBar: {
     name: "深渊之主",
@@ -814,7 +810,7 @@ export const entity_host_of_deep_2 = defineEntity({
       behaviors: [
         ai.float(0),
         ai.rangedAttack(1, {
-          projectile: projectile_deep_cloud,
+          projectile: projectiles.projectile_deep_cloud,
           burstShots: 20,
           burstInterval: 6,
           maxInterval: 20,
@@ -830,7 +826,7 @@ export const entity_host_of_deep_2 = defineEntity({
       next: "idle",
     },
   },
-  loot: loot.l_entities_host_of_deep,
+  loot: entities.l_entities_host_of_deep,
 });
 
 export const entity_host_of_deep_1 = defineEntity({
@@ -844,13 +840,13 @@ export const entity_host_of_deep_1 = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   equipment: {
-    table: loot.l_entities_host_of_deep_gear,
+    table: entities.l_entities_host_of_deep_gear,
     drops: {
       mainhand: 0,
     },
   },
   transform: { on: "fatalDamage", into: entity_host_of_deep_2 },
-  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
+  on: { load: summons.load, tick: summons.hostOfDeepSecond, unload: summons.unload },
   client: { geometry: "geometry.host_of_deep", texture: "textures/entity/illager/host_of_deep" },
   bossBar: {
     name: "深渊之主",
@@ -868,7 +864,7 @@ export const entity_host_of_deep_1 = defineEntity({
       behaviors: [
         ai.float(0),
         ai.rangedAttack(1, {
-          projectile: projectile_deep_cloud,
+          projectile: projectiles.projectile_deep_cloud,
           burstShots: 20,
           burstInterval: 6,
           maxInterval: 20,
@@ -897,7 +893,7 @@ export const entity_host_of_deep = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   transform: { on: "fatalDamage", into: entity_host_of_deep_1 },
-  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
+  on: { load: summons.load, tick: summons.hostOfDeep, unload: summons.unload },
   client: { geometry: "geometry.host_of_deep", texture: "textures/entity/illager/host_of_deep" },
   bossBar: {
     name: "深渊之主",
@@ -915,7 +911,7 @@ export const entity_host_of_deep = defineEntity({
       behaviors: [
         ai.float(0),
         ai.rangedAttack(1, {
-          projectile: projectile_deep_cloud,
+          projectile: projectiles.projectile_deep_cloud,
           burstShots: 20,
           burstInterval: 6,
           maxInterval: 20,
@@ -946,12 +942,12 @@ export const entity_king_of_pillager = defineEntity({
   appearance: { model: "geometry" },
   experience: [110, 110],
   equipment: {
-    table: loot.l_entities_king_of_pillager_gear,
+    table: entities.l_entities_king_of_pillager_gear,
     drops: {
       mainhand: 0,
     },
   },
-  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
+  on: { load: self => summons.loadWithProtection(self, 100, 100), tick: summons.kingOfPillager, unload: summons.unload },
   client: { geometry: "geometry.king_of_pillager", texture: "textures/entity/king_of_pillager" },
   damageResistance: {
     fire: 1,
@@ -982,7 +978,7 @@ export const entity_king_of_pillager = defineEntity({
       },
     },
   },
-  loot: loot.l_entities_king_of_pillager,
+  loot: entities.l_entities_king_of_pillager,
 });
 
 export const entity_leaves_golem = defineEntity({
@@ -999,7 +995,7 @@ export const entity_leaves_golem = defineEntity({
   appearance: { model: "geometry" },
   experience: [100, 100],
   spawnRanges: { attackDamage: [5, 9] },
-  on: { load: skills.attach, tick: skills.tick, unload: skills.detach },
+  on: { load: self => { skills.protectOnSpawn(self, 100, 100); } },
   client: { geometry: "geometry.leaves_golem", texture: "textures/entity/leaves_golem" },
   damageResistance: {
     fire: 1,
@@ -1044,7 +1040,7 @@ export const entity_leaves_golem = defineEntity({
       ],
     },
   },
-  loot: loot.l_entities_leaves_golem,
+  loot: entities.l_entities_leaves_golem,
 });
 
 export const entity_life_insect = defineEntity({
@@ -1108,7 +1104,7 @@ export const entity_life_insect = defineEntity({
     ai.nearestTarget(3, { targets: ["player"] }),
     ai.meleeAttack(4, { speedMultiplier: 1, trackTarget: true }),
   ],
-  loot: loot.l_entities_life_insect,
+  loot: entities.l_entities_life_insect,
 });
 
 export const entity_nether_golem = defineEntity({
@@ -1196,7 +1192,7 @@ export const entity_obsidian_golem = defineEntity({
     darkenSky: false,
   },
   behaviors: [...golemPursuit],
-  loot: loot.l_entities_obsidian_golem,
+  loot: entities.l_entities_obsidian_golem,
 });
 
 export const entity_predators = defineEntity({
@@ -1246,7 +1242,7 @@ export const entity_predators = defineEntity({
       },
     },
   },
-  loot: loot.l_entities_predators,
+  loot: entities.l_entities_predators,
 });
 
 export const entity_radiate_crystal = defineEntity({
@@ -1269,7 +1265,7 @@ export const entity_radiate_crystal = defineEntity({
 });
 
 export const entity_shadow_crystal = defineEntity({
-  id: "shadow_crystal",
+  ...refs.entity_shadow_crystal,
   health: 100000,
   size: { width: 0.01, height: 0.01 },
   gravity: false,
@@ -1369,7 +1365,7 @@ export const entity_skeleton_knight_commander = defineEntity({
   },
   experience: [10, 10],
   equipment: {
-    table: loot.l_entities_skeleton_knight_commander_gear,
+    table: entities.l_entities_skeleton_knight_commander_gear,
     drops: {
       mainhand: 0,
       head: 0.01,
@@ -1438,7 +1434,7 @@ export const entity_star = defineEntity({
     ai.fleeSun(1, { speedMultiplier: 1 }),
     ai.retaliate(2),
     ai.rangedAttack(3, {
-      projectile: projectile_spots,
+      projectile: projectiles.projectile_spots,
       burstShots: 30,
       burstInterval: 6,
       maxInterval: 60,
@@ -1450,7 +1446,7 @@ export const entity_star = defineEntity({
     ai.randomLook(6),
     ai.lookAtPlayer(7, { distance: 8 }),
   ],
-  loot: loot.l_entities_star,
+  loot: entities.l_entities_star,
 });
 
 export const entity_swamp_golem = defineEntity({
@@ -1498,7 +1494,7 @@ export const entity_swamp_golem = defineEntity({
     ai.randomLook(8),
     ai.lookAtPlayer(9, { distance: 8 }),
   ],
-  loot: loot.l_entities_swamp_golem,
+  loot: entities.l_entities_swamp_golem,
 });
 
 export const entity_vengeful_ghost = defineEntity({

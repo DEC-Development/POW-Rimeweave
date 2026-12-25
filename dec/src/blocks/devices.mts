@@ -1,6 +1,18 @@
-import { block_lurk_end_stone } from "./construction.mts";
+import * as refs from "./references.mts";
+import { block_lurk_end_stone, block_lurk_mushroom } from "./construction.mts";
+import { entity_nuke } from "../entities/devices.mts";
+import {
+  l_blocks_cave_crate,
+  l_blocks_crate,
+  l_blocks_eye_of_nature_log,
+  l_blocks_frozen_crate,
+  l_blocks_lurk_mushroom,
+  l_blocks_monitor,
+  l_blocks_radiate_dirt,
+  l_blocks_radiate_stone,
+} from "../loot/blocks.mts";
+import { l_empty } from "../loot/empty.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { block_lurk_mushroom, entity_nuke } from "../content.mts";
 import { wildflower } from "./plants.mts";
 import { defineBlock } from "@dec-development/rimeweave/block";
 import { world, vec } from "@dec-development/rimeweave/runtime";
@@ -10,9 +22,7 @@ import { destroy } from "./terrain.mts";
 import { spreadFlesh } from "./growth.mts";
 import { mining, cage } from "./area.mts";
 import { devices } from "../creative.mts";
-import * as loot from "../loot/index.mts";
 
-// ex_blocks/ash_cage.json
 export const block_ash_cage = defineBlock({
   creative: devices,
   mapColor: "#BBDBFF",
@@ -38,13 +48,12 @@ export const block_ash_cage = defineBlock({
   },
 });
 
-// ex_blocks/broken_dirt.json
 export const block_broken_dirt = defineBlock({
   creative: devices,
   mapColor: "#8E6045",
   lightDampening: 15,
   opacity: "cutout",
-  id: "broken_dirt",
+  ...refs.block_broken_dirt,
   redstoneConductor: true,
   displayName: "破碎土",
   texture: "textures/blocks/broken_dirt",
@@ -54,7 +63,6 @@ export const block_broken_dirt = defineBlock({
   dropsSelf: true,
 });
 
-// ex_blocks/cave_crate.json
 export const block_cave_crate = defineBlock({
   creative: devices,
   mapColor: "#6E6B66",
@@ -90,7 +98,7 @@ export const block_cave_crate = defineBlock({
   ],
   // 只有解锁状态掉落内容物。
   dropsSelf: false,
-  loot: loot.l_blocks_cave_crate,
+  loot: l_blocks_cave_crate,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
@@ -101,19 +109,18 @@ export const block_cave_crate = defineBlock({
       sound(dim, pos, vanillaSounds["block.anvil.land"]);
       particle(dim, pos, "minecraft:critical_hit_emitter");
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, is_unlocked: 1 });
+      dim.setBlock(pos, block, { ...states, is_unlocked: 1 });
       return;
     }
   },
 });
 
-// ex_blocks/crate.json
 export const block_crate = defineBlock({
   creative: devices,
   mapColor: "#C29D62",
   lightDampening: 15,
   tags: ["wood"],
-  id: "crate",
+  ...refs.block_crate,
   preferredTool: "axe",
   materials: "variants",
   redstoneConductor: true,
@@ -143,7 +150,7 @@ export const block_crate = defineBlock({
   ],
   // 只有解锁状态掉落内容物。
   dropsSelf: false,
-  loot: loot.l_blocks_crate,
+  loot: l_blocks_crate,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
@@ -154,13 +161,12 @@ export const block_crate = defineBlock({
       sound(dim, pos, vanillaSounds["block.anvil.land"]);
       particle(dim, pos, "minecraft:critical_hit_emitter");
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, is_unlocked: 1 });
+      dim.setBlock(pos, block, { ...states, is_unlocked: 1 });
       return;
     }
   },
 });
 
-// ex_blocks/dirt_ghost_block.json
 export const block_dirt_ghost_block = defineBlock({
   creative: devices,
   mapColor: "#704527",
@@ -176,7 +182,7 @@ export const block_dirt_ghost_block = defineBlock({
   dropsSelf: false,
   tickInterval: 80,
   tickRanges: [{ when: {}, range: [80, 140] }],
-  loot: loot.l_empty,
+  loot: l_empty,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
     sound(dim, pos, vanillaSounds["block.gravel.break"]);
@@ -184,7 +190,6 @@ export const block_dirt_ghost_block = defineBlock({
   },
 });
 
-// ex_blocks/eye_of_nature_log.json
 export const block_eye_of_nature_log = defineBlock({
   creative: devices,
   mapColor: "#4C3D26",
@@ -200,7 +205,7 @@ export const block_eye_of_nature_log = defineBlock({
   explosionResistance: 0,
   dropsSelf: false,
   tickInterval: 200,
-  loot: loot.l_blocks_eye_of_nature_log,
+  loot: l_blocks_eye_of_nature_log,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
     for (const viewer of world.getPlayers())
@@ -216,7 +221,6 @@ export const block_eye_of_nature_log = defineBlock({
   },
 });
 
-// ex_blocks/flesh_block.json
 export const block_flesh_block = defineBlock({
   creative: devices,
   mapColor: "#A2FFFF",
@@ -233,7 +237,7 @@ export const block_flesh_block = defineBlock({
     age: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
   },
   dropsSelf: false,
-  loot: loot.l_empty,
+  loot: l_empty,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
@@ -244,9 +248,9 @@ export const block_flesh_block = defineBlock({
       if (stack) consume(player, stack.typeId);
       particle(dim, pos, "minecraft:crop_growth_emitter");
       if (Math.random() < 1 / 5) {
-        spreadFlesh(dim, pos, Number(states.age));
+        spreadFlesh(dim, pos, Number(states.age), block_flesh_block);
       } else {
-        dim.setBlock(pos, block.typeId, {
+        dim.setBlock(pos, block, {
           ...states,
           age: Number(states.age) < 15 ? Number(states.age) + 1 : 15,
         });
@@ -259,9 +263,9 @@ export const block_flesh_block = defineBlock({
     const states = dim.getBlock(pos)?.states;
     if (!states) return;
     if (Math.random() < 1 / 5) {
-      spreadFlesh(dim, pos, Number(states.age));
+      spreadFlesh(dim, pos, Number(states.age), block_flesh_block);
     } else {
-      dim.setBlock(pos, block.typeId, {
+      dim.setBlock(pos, block, {
         ...states,
         age: Number(states.age) < 15 ? Number(states.age) + 1 : 15,
       });
@@ -269,13 +273,12 @@ export const block_flesh_block = defineBlock({
   },
 });
 
-// ex_blocks/flower_ghost_block.json
 export const block_flower_ghost_block = defineBlock({
   creative: devices,
   mapColor: "#1C92D6",
   lightDampening: 0,
   opacity: "translucent",
-  id: "flower_ghost_block",
+  ...refs.block_flower_ghost_block,
   pistonReaction: "destroy",
   redstoneConductor: false,
   displayName: "幽魂花团",
@@ -286,7 +289,7 @@ export const block_flower_ghost_block = defineBlock({
   dropsSelf: false,
   tickInterval: 20,
   tickRanges: [{ when: {}, range: [20, 40] }],
-  loot: loot.l_empty,
+  loot: l_empty,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
     particle(dim, pos, "dec:flower_ghost_block_particle");
@@ -294,7 +297,6 @@ export const block_flower_ghost_block = defineBlock({
   },
 });
 
-// ex_blocks/flowing_block.json
 export const block_flowing_block = defineBlock({
   creative: devices,
   mapColor: "#130672",
@@ -390,7 +392,7 @@ export const block_flowing_block = defineBlock({
     if ([0, 1, 2, 3].includes(Number(states.energy)) && held === "magic_article") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, {
+      dim.setBlock(pos, block, {
         ...states,
         energy: Number(states.energy) < 4 ? Number(states.energy) + 1 : 4,
       });
@@ -399,7 +401,6 @@ export const block_flowing_block = defineBlock({
   },
 });
 
-// ex_blocks/frozen_cage.json
 export const block_frozen_cage = defineBlock({
   creative: devices,
   mapColor: "#BBDBFF",
@@ -425,13 +426,12 @@ export const block_frozen_cage = defineBlock({
   },
 });
 
-// ex_blocks/frozen_crate.json
 export const block_frozen_crate = defineBlock({
   creative: devices,
   mapColor: "#FFFFFF",
   lightDampening: 15,
   tags: ["wood"],
-  id: "frozen_crate",
+  ...refs.block_frozen_crate,
   preferredTool: "axe",
   materials: "variants",
   redstoneConductor: true,
@@ -473,7 +473,7 @@ export const block_frozen_crate = defineBlock({
   ],
   // 只有解锁状态掉落内容物。
   dropsSelf: false,
-  loot: loot.l_blocks_frozen_crate,
+  loot: l_blocks_frozen_crate,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
@@ -484,19 +484,18 @@ export const block_frozen_crate = defineBlock({
       sound(dim, pos, vanillaSounds["block.anvil.land"]);
       particle(dim, pos, "minecraft:critical_hit_emitter");
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block.typeId, { ...states, is_unlocked: 1 });
+      dim.setBlock(pos, block, { ...states, is_unlocked: 1 });
       return;
     }
   },
 });
 
-// ex_blocks/ghost_ice.json
 export const block_ghost_ice = defineBlock({
   creative: devices,
   mapColor: "#99C1FF",
   lightDampening: 0,
   opacity: "translucent",
-  id: "ghost_ice",
+  ...refs.block_ghost_ice,
   preferredTool: "pickaxe",
   pistonReaction: "destroy",
   redstoneConductor: false,
@@ -508,14 +507,13 @@ export const block_ghost_ice = defineBlock({
   dropsSelf: false,
   tickInterval: 40,
   tickRanges: [{ when: {}, range: [40, 80] }],
-  loot: loot.l_empty,
+  loot: l_empty,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
     dim.setBlock(pos, "minecraft:air");
   },
 });
 
-// ex_blocks/ice_rope_block.json
 export const block_ice_rope_block = defineBlock({
   creative: devices,
   mapColor: "#500B28",
@@ -565,13 +563,13 @@ export const block_ice_rope_block = defineBlock({
     { when: { stage: 1 }, range: [200, 400] },
     { when: { stage: 2 }, range: [100, 200] },
   ],
-  loot: loot.l_empty,
+  loot: l_empty,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
     const states = dim.getBlock(pos)?.states;
     if (!states) return;
     if ([0, 1].includes(Number(states.stage))) {
-      dim.setBlock(pos, block.typeId, {
+      dim.setBlock(pos, block, {
         ...states,
         stage: Number(states.stage) < 2 ? Number(states.stage) + 1 : 2,
       });
@@ -584,7 +582,6 @@ export const block_ice_rope_block = defineBlock({
   },
 });
 
-// ex_blocks/item_picker.json
 export const block_item_picker = defineBlock({
   creative: devices,
   mapColor: "#858585",
@@ -620,7 +617,6 @@ export const block_item_picker = defineBlock({
   },
 });
 
-// ex_blocks/lurk_mushroom_lit.json
 export const block_lurk_mushroom_lit = defineBlock({
   creative: devices,
   mapColor: "#00847D",
@@ -643,14 +639,13 @@ export const block_lurk_mushroom_lit = defineBlock({
   dropsSelf: false,
   tickInterval: 60,
   tickRanges: [{ when: {}, range: [60, 100] }],
-  loot: loot.l_blocks_lurk_mushroom,
+  loot: l_blocks_lurk_mushroom,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
     dim.setBlock(pos, block_lurk_mushroom);
   },
 });
 
-// ex_blocks/mine.json
 export const block_mine = defineBlock({
   creative: devices,
   mapColor: "#8E6045",
@@ -670,10 +665,9 @@ export const block_mine = defineBlock({
   destroyTime: 1.2,
   explosionResistance: 7,
   dropsSelf: false,
-  loot: loot.l_blocks_radiate_dirt,
+  loot: l_blocks_radiate_dirt,
 });
 
-// ex_blocks/mining_machine.json
 export const block_mining_machine = defineBlock({
   creative: devices,
   mapColor: "#3C3B3B",
@@ -709,7 +703,6 @@ export const block_mining_machine = defineBlock({
   },
 });
 
-// ex_blocks/monitor_activated.json
 export const block_monitor_activated = defineBlock({
   creative: devices,
   mapColor: "#27C3C2",
@@ -732,7 +725,7 @@ export const block_monitor_activated = defineBlock({
   dropsSelf: false,
   tickInterval: 40,
   tickRanges: [{ when: {}, range: [40, 80] }],
-  loot: loot.l_blocks_monitor,
+  loot: l_blocks_monitor,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
     for (const viewer of world.getPlayers())
@@ -741,13 +734,12 @@ export const block_monitor_activated = defineBlock({
   },
 });
 
-// ex_blocks/nightmare_block.json
 export const block_nightmare_block = defineBlock({
   creative: devices,
   mapColor: "#000000",
   lightDampening: 0,
   opacity: "translucent",
-  id: "nightmare_block",
+  ...refs.block_nightmare_block,
   redstoneConductor: false,
   displayName: "夜魔块",
   texture: "textures/blocks/nightmare_block",
@@ -756,7 +748,7 @@ export const block_nightmare_block = defineBlock({
   explosionResistance: 50,
   dropsSelf: false,
   tickInterval: 100,
-  loot: loot.l_empty,
+  loot: l_empty,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
     particle(dim, pos, "dec:nightmare_block_particle");
@@ -764,7 +756,6 @@ export const block_nightmare_block = defineBlock({
   },
 });
 
-// ex_blocks/nuke_block.json
 export const block_nuke_block = defineBlock({
   creative: devices,
   mapColor: "#B11527",
@@ -800,13 +791,12 @@ export const block_nuke_block = defineBlock({
   },
 });
 
-// ex_blocks/radiate_dirt.json
 export const block_radiate_dirt = defineBlock({
   creative: devices,
   mapColor: "#8E6045",
   lightDampening: 15,
   opacity: "cutout",
-  id: "radiate_dirt",
+  ...refs.block_radiate_dirt,
   redstoneConductor: true,
   displayName: "辐射土",
   texture: "textures/blocks/radiate_dirt",
@@ -814,17 +804,16 @@ export const block_radiate_dirt = defineBlock({
   destroyTime: 1,
   explosionResistance: 5,
   dropsSelf: false,
-  loot: loot.l_blocks_radiate_dirt,
+  loot: l_blocks_radiate_dirt,
 });
 
-// ex_blocks/radiate_stone.json
 export const block_radiate_stone = defineBlock({
   creative: devices,
   mapColor: "#747474",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "radiate_stone",
+  ...refs.block_radiate_stone,
   preferredTool: "pickaxe",
   redstoneConductor: true,
   displayName: "辐射石头",
@@ -833,10 +822,9 @@ export const block_radiate_stone = defineBlock({
   destroyTime: 1.5,
   explosionResistance: 15,
   dropsSelf: false,
-  loot: loot.l_blocks_radiate_stone,
+  loot: l_blocks_radiate_stone,
 });
 
-// ex_blocks/radiate_stonebrick.json
 export const block_radiate_stonebrick = defineBlock({
   creative: devices,
   mapColor: "#747474",
@@ -852,5 +840,5 @@ export const block_radiate_stonebrick = defineBlock({
   destroyTime: 1.5,
   explosionResistance: 15,
   dropsSelf: false,
-  loot: loot.l_blocks_radiate_stone,
+  loot: l_blocks_radiate_stone,
 });
