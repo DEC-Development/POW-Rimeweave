@@ -51,7 +51,7 @@ export function orientBlock(block: BlockSnapshot, p?: Player) {
   if (!p) return;
   const pos = vec.of(block.x, block.y, block.z);
   const { pitch, yaw } = p.rotation;
-  const horizontal = [3, 4, 2, 5][Math.round(yaw / 90) % 4];
+  const horizontal = [3, 4, 2, 5][((Math.round(yaw / 90) % 4) + 4) % 4];
   const side = Math.abs(pitch) > 60 ? (pitch > 0 ? 0 : 1) : horizontal;
   let facing: string;
   switch (block.typeId) {
