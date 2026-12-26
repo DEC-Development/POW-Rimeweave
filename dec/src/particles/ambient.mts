@@ -5,7 +5,7 @@ export const ashCageHugeParticle = defineParticle("dec:ash_cage_huge_particle", 
   material: "cutout",
   emitter: {
     rate: { kind: "steady", perSecond: 70, maxParticles: 1000 },
-    duration: 10,
+    loop: { activeTicks: 200, cycles: 1 },
     shape: { kind: "sphere", offset: [0, 10, 0], radius: 40, direction: "outwards" },
   },
   particle: {
@@ -33,7 +33,7 @@ export const ashCageSmallParticle = defineParticle("dec:ash_cage_small_particle"
   material: "cutout",
   emitter: {
     rate: { kind: "steady", perSecond: 5, maxParticles: 50 },
-    duration: 10,
+    loop: { activeTicks: 200, cycles: 1 },
     shape: {
       kind: "box",
       offset: [0, 0.3, 0],
@@ -68,6 +68,7 @@ export const bloodSporeBallParticle = defineParticle("dec:blood_spore_ball_parti
   material: "cutout",
   emitter: {
     rate: { kind: "steady", perSecond: 10, maxParticles: 100 },
+    loop: { activeTicks: 20, cycles: 1 },
     shape: { kind: "sphere", offset: [0, 1, 0], radius: 4, surface: true, direction: "outwards" },
   },
   particle: {
@@ -91,6 +92,7 @@ export const bloodSporeSeepParticle = defineParticle("dec:blood_spore_seep_parti
   material: "cutout",
   emitter: {
     rate: { kind: "steady", perSecond: 2, maxParticles: 100 },
+    loop: { activeTicks: 20, cycles: 1 },
     shape: {
       kind: "point",
       offset: [0, 1, 0],
@@ -250,7 +252,7 @@ export const frozenCageHugeParticle = defineParticle("dec:frozen_cage_huge_parti
   material: "cutout",
   emitter: {
     rate: { kind: "steady", perSecond: 100, maxParticles: 1000 },
-    duration: 5,
+    loop: { activeTicks: 100, cycles: 1 },
     shape: {
       kind: "point",
       offset: [
@@ -280,7 +282,7 @@ export const frozenCageSmallParticle = defineParticle("dec:frozen_cage_small_par
   material: "cutout",
   emitter: {
     rate: { kind: "steady", perSecond: 5, maxParticles: 50 },
-    duration: 5,
+    loop: { activeTicks: 100, cycles: 1 },
     shape: {
       kind: "box",
       offset: [0, 0.3, 0],

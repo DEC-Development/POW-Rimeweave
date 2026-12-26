@@ -5,3 +5,4 @@ import "./blocks/index.mts";
 import "./items/index.mts";
 import "./recipes/index.mts";
 import "./worldgen/index.mts";
+import "./particles/manual.mts";

@@ -102,6 +102,7 @@ export const item_giant_bat_wings = defineItem({
     protection: 3,
     enchantability: 5,
     texture: "textures/models/armor/giant_bat_wings",
+    geometry: "models/dec/geometry.humanoid.armor.giant_bat_wings.geo.json",
   },
   repair: {
     rates: [

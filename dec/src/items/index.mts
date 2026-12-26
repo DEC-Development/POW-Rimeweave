@@ -29,6 +29,7 @@ export * from "./melee/rapiers.mts";
 export * from "./melee/sickles.mts";
 export * from "./melee/spears.mts";
 export * from "./melee/sword.mts";
+export * from "./ranged/bows.mts";
 export * from "./ranged/bullet-bags.mts";
 export * from "./ranged/bullets.mts";
 export * from "./ranged/darts.mts";

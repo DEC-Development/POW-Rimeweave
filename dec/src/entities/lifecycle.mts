@@ -1,3 +1,4 @@
+import { everlastingWinterBoxParticle, frozenShieldParticle } from "../particles/bursts.mts";
 import { entity_frozen_heart } from "./references.mts";
 import { block_ghost_ice } from "../blocks/devices.mts";
 import type { EntityType } from "@dec-development/rimeweave/runtime";
@@ -285,11 +286,21 @@ export function ashKnightMovement(self: Entity, scope: EntityResources, horseTyp
 }
 
 export function winterGhastArrival(self: Entity, scope: EntityResources, anchor: EntityType, spirit: EntityType, frozenGhast: EntityType) {
-  if (protectOnSpawn(self, 100)) {
+  if (protectOnSpawn(self)) {
+    self.data.set("dec_winter_arrival", 100);
     for (let i = 0; i < 3; i++) ownedSpawn(self, spirit);
     const marker = ownedSpawn(self, anchor);
     self.addTag("dec_winter_anchor=" + marker.id);
   }
+  phaseProtection(self, scope, () => (self.data.get<number>("dec_winter_arrival") ?? 0) > 0);
+  const countArrival = scope.interval(() => {
+    const remaining = self.data.get<number>("dec_winter_arrival") ?? 0;
+    if (remaining > 1) self.data.set("dec_winter_arrival", remaining - 1);
+    else {
+      self.data.delete("dec_winter_arrival");
+      countArrival();
+    }
+  }, 1);
   const absorb = () => {
     const ghast = self.dimension.getEntities({ typeId: frozenGhast, location: self.position, radius: 2,
       predicate: candidate => candidate.isAlive })[0];
@@ -300,27 +311,54 @@ export function winterGhastArrival(self: Entity, scope: EntityResources, anchor:
   const stop = scope.interval(() => { stop(); absorb(); scope.interval(absorb, 40); }, 10);
 }
 
-export function winterGhastSecond(self: Entity, scope: EntityResources, anchor: EntityType, wave: (self: Entity, marker: Entity, laser: boolean) => void) {
+const winterSecondOffsets = [[20, 13, 20], [-20, 13, 20], [18, 16, 0], [0, 16, 18]] as const;
+
+export function winterGhastSecond(
+  self: Entity,
+  scope: EntityResources,
+  anchor: EntityType,
+  summon: (self: Entity) => void,
+  formation: (self: Entity, marker: Entity, laser: boolean) => void,
+) {
   const marker = () => {
     const tag = self.tags.find(value => value.startsWith("dec_winter_anchor="));
-    return tag ? world.getEntity(tag.slice("dec_winter_anchor=".length)) : self.dimension.getEntities({ typeId: anchor, location: self.position, radius: 64 })[0];
+    if (tag) {
+      const linked = world.getEntity(tag.slice("dec_winter_anchor=".length));
+      if (linked?.isAlive && linked.dimension.id === self.dimension.id && world.matchesType(linked, anchor)) return linked;
+    }
+    return self.dimension.getEntities({ typeId: anchor, location: self.position, predicate: entity => entity.isAlive })
+      .sort((a, b) => distance(a.position, self.position) - distance(b.position, self.position))[0];
   };
-  const jump = (laser: boolean, attack: boolean) => {
-    const center = marker();
-    if (!center?.isAlive) return;
-    if (attack) wave(self, center, laser);
-    const offsets = [[20, 13, 20], [-20, 13, 20], [18, 16, 0], [0, 16, 18]];
-    const [dx, dy, dz] = offsets[Math.floor(Math.random() * offsets.length)];
+  const jump = (center: Entity, laser: boolean) => {
+    const [x, y, z] = winterSecondOffsets[Math.floor(Math.random() * winterSecondOffsets.length)];
     const sign = laser ? 1 : -1;
-    moveTo(self, vec.add(center.position, { x: sign * dx, y: dy, z: sign * dz }));
+    moveTo(self, vec.add(center.position, vec.of(sign * x, y, sign * z)));
   };
-  const init = scope.interval(() => { init(); if (protectOnSpawn(self)) jump(Math.random() < 0.5, false); }, 1);
-  const start = scope.interval(() => {
-    start();
-    jump(false, true);
-    let laser = true;
-    scope.interval(() => { jump(laser, true); laser = !laser; }, 100);
+  const init = scope.interval(() => {
+    init();
+    if (!protectOnSpawn(self)) return;
+    world.spawnParticle(frozenShieldParticle.id, { ...self.position, dimension: self.dimension.id });
+    const center = marker();
+    if (center) jump(center, Math.random() < 0.5);
+  }, 1);
+  const cue = (laser: boolean) => {
+    world.spawnParticle(everlastingWinterBoxParticle.id, { ...self.position, y: self.position.y + 3, dimension: self.dimension.id });
+    summon(self);
+    const center = marker();
+    if (!center) return;
+    jump(center, laser);
+    formation(self, center, laser);
+  };
+  const thorn = scope.interval(() => {
+    thorn();
+    cue(false);
+    scope.interval(() => cue(false), 200);
   }, 60);
+  const laser = scope.interval(() => {
+    laser();
+    cue(true);
+    scope.interval(() => cue(true), 200);
+  }, 160);
 }
 
 

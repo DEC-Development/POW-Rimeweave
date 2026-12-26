@@ -2,10 +2,13 @@ import { entity_bat_charger, entity_vampire_bat_by_boss } from "./creatures/summ
 import { vec, world, type Entity, type EntityType, type EntityResources } from "@dec-development/rimeweave/runtime";
 import * as winter from "./creatures/winter.mts";
 import { entity_dragon_head } from "./creatures/devices.mts";
+import { item_everlasting_winter_sword } from "../items/melee/sword.mts";
 import { entity_ash_sword_phantom } from "./creatures/nether-and-end.mts";
-import { entity_blackstone_thorn, entity_everlasting_winter_crystal, entity_ice_thorn } from "./devices.mts";
-import { projectile_blizzard_by_laser, projectile_blizzard_energy, projectile_poison_powder } from "./projectiles.mts";
+import { entity_blackstone_thorn, entity_everlasting_winter_crystal } from "./devices.mts";
+import { projectile_blizzard_energy, projectile_poison_powder } from "./projectiles.mts";
 import { distance, markerCleanup, moveTo, nearbyPlayers, ownedSpawn } from "./lifecycle.mts";
+import { winterFormation, winterSpreadFormation } from "./winter-ghast-formations.mts";
+import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import type { ActionActor } from "@dec-development/rimeweave/entity";
 
 type Actor = ActionActor & { waitTicks(ticks: number): Promise<void> };
@@ -148,22 +151,22 @@ export function winterDash(self: Entity) {
   }
 }
 
+const winterGhastSummonOffsets = [[20, 0], [-20, 0], [0, 20], [0, -20], [13, 13], [-13, 13], [-13, -13], [13, -13]] as const;
+
 export function winterBlizzard(self: Entity) {
   if (self.attackTarget?.isAlive) scatterProjectiles(self, projectile_blizzard_energy, 7, 0.05, 0.6);
 }
 
 export function winterAvoidSkill(self: Entity) {
-  const target = self.attackTarget;
-  if (!target?.isAlive) return;
+  self.dimension.playSound(vanillaSounds["block.conduit.activate"], self.position);
   const choice = Math.floor(Math.random() * 3);
   if (choice === 0) {
-    if (Math.random() < 0.8) self.dimension.spawnEntity(entity_ice_thorn, target.position, self);
-    else scatterProjectiles(self, projectile_blizzard_by_laser, 5, 0.1, 0.4);
+    const laser = Math.random() >= 4 / 5;
+    winterFormation(self, self.position, laser, 1 + Math.floor(Math.random() * 8));
   } else if (choice === 1) {
-    const angle = Math.floor(Math.random() * 8) * Math.PI / 4;
-    const { x, y, z } = self.position;
-    self.dimension.spawnEntity(winter.entity_frozen_ghast, { x: x + 20 * Math.cos(angle), y: y + 6, z: z + 20 * Math.sin(angle) }, self);
-  } else self.dimension.spawnEntity(entity_everlasting_winter_crystal, self.position, self);
+    const [x, z] = winterGhastSummonOffsets[Math.floor(Math.random() * winterGhastSummonOffsets.length)];
+    ownedSpawn(self, winter.entity_frozen_ghast, vec.add(self.position, vec.of(x, 6, z)));
+  } else ownedSpawn(self, entity_everlasting_winter_crystal);
 }
 
 export function winterShadowStep(self: Entity) {
@@ -171,6 +174,38 @@ export function winterShadowStep(self: Entity) {
     predicate: shadow => shadow.data.get("dec_boss_owner") === self.id && shadow.isAlive });
   const shadow = shadows[Math.floor(Math.random() * shadows.length)];
   if (shadow && distance(shadow.position, self.position) > 1) moveTo(self, shadow.position);
+}
+
+
+type WinterApproach = "melee" | "roar" | "sprint";
+
+type WinterAction = WinterApproach | "idle" | "avoid" | "blizzard";
+
+export async function winterApproach(
+  self: ActionActor<WinterAction> & Pick<Actor, "waitTicks">,
+  approach: WinterApproach,
+  pick: () => WinterAction,
+) {
+  self.equip("mainhand", { item: item_everlasting_winter_sword, count: 1 });
+  let next: WinterAction;
+  do {
+    winterShadowStep(self);
+    if (approach === "roar") {
+      self.dimension.playSound(vanillaSounds["entity.warden.roar"], self.position);
+      await self.waitTicks(10);
+      if (self.attackTarget?.isAlive) winterRoar(self);
+      await self.waitTicks(10);
+    } else if (approach === "sprint") {
+      await self.waitTicks(20);
+      winterDash(self);
+      await self.waitTicks(20);
+      winterDash(self);
+      await self.waitTicks(20);
+    } else await self.waitTicks(100);
+    if (!self.attackTarget?.isAlive) return;
+    next = pick();
+  } while (next === approach);
+  self.actions.start(next, { interrupt: true });
 }
 
 
@@ -186,26 +221,23 @@ export function thornLines(self: Entity, type: EntityType, origin: Entity["posit
   }
 }
 
-export function winterSecondWave(self: Entity, marker: Entity, laser: boolean) {
+export function winterSecondSummons(self: Entity) {
+  const forward = self.viewDirection;
+  const left = vec.normalize(vec.of(forward.z, 0, -forward.x));
+  const up = vec.of(-forward.y * left.z, forward.z * left.x - forward.x * left.z, forward.y * left.x);
+  const offsets = [vec.scale(left, 6), vec.scale(left, -6), vec.scale(up, 6), vec.scale(up, -6)];
   for (let i = 0; i < 3; i++) {
-    const type = Math.random() < 0.5 ? winter.entity_frozen_shadow : winter.entity_frozen_ghast;
-    const [side, up] = [[6, 0], [-6, 0], [0, 6], [0, -6]][Math.floor(Math.random() * 4)];
-    const right = vec.normalize({ x: self.viewDirection.z, y: 0, z: -self.viewDirection.x });
-    ownedSpawn(self, type, vec.add(self.position, { x: right.x * side, y: up, z: right.z * side }));
+    const roll = Math.floor(Math.random() * 8);
+    const type = roll < 4 ? winter.entity_frozen_shadow : winter.entity_frozen_ghast;
+    ownedSpawn(self, type, vec.add(self.position, offsets[roll % 4]));
   }
-  const player = nearbyPlayers(marker, 64).sort((a, b) => distance(a.position, marker.position) - distance(b.position, marker.position))[0];
-  if (!player) return;
-  if (!laser) thornLines(self, entity_ice_thorn, player.position);
-  else {
-    const angle = Math.floor(Math.random() * 8) * Math.PI / 4;
-    const direction = vec.of(Math.cos(angle), 0, Math.sin(angle));
-    const center = vec.add(player.position, vec.of(0, 1, 0));
-    for (let i = -4; i <= 4; i++) {
-      const origin = vec.add(center, vec.of(-direction.z * i * 2, 0, direction.x * i * 2));
-      const projectile = self.dimension.spawnEntity(projectile_blizzard_by_laser, vec.add(origin, vec.scale(direction, -8)), self);
-      projectile.velocity = vec.scale(direction, 0.1);
-    }
-  }
+}
+
+export function winterSecondFormation(self: Entity, marker: Entity, laser: boolean) {
+  const player = nearbyPlayers(marker, 64)
+    .filter(candidate => candidate.tags.includes("gaming"))
+    .sort((a, b) => distance(a.position, marker.position) - distance(b.position, marker.position))[0];
+  if (player) winterSpreadFormation(self, player.position, laser);
 }
 
 export function ashHeadSkills(self: Entity, scope: EntityResources, anchor: EntityType, firstTeleport: number, period: number, knight: boolean) {

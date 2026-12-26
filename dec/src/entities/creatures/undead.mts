@@ -6,9 +6,7 @@ import {
   projectile_iron_dart,
 } from "../projectiles.mts";
 import * as entities from "../../loot/entities.mts";
-import { meleeHunter, seekMount } from "../behaviors.mts";
-import { entity_brown_bear, entity_jungle_spider, entity_radiate_spider } from "./animals.mts";
-import { entity_frozen_spider, entity_polar_wolf } from "./winter.mts";
+import { illusionZombieMount, meleeHunter, skeletonKnightMount } from "../behaviors.mts";
 import * as summons from "../summons.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
 
@@ -42,15 +40,6 @@ export const entity_blood_zombie = defineEntity({
 
 export const entity_illusion_zombie = defineEntity({
   ...refs.entity_illusion_zombie,
-  on: {
-    load(self, scope) {
-      seekMount(self, scope, [
-        entity_brown_bear, entity_polar_wolf, entity_jungle_spider, entity_radiate_spider,
-        entity_frozen_spider, refs.entity_ice_zombie, refs.entity_mummy, refs.entity_mushroom_zombie,
-        refs.entity_watcher,
-      ]);
-    },
-  },
   health: 20,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -64,7 +53,7 @@ export const entity_illusion_zombie = defineEntity({
     layer: "HUSK",
     texture: "dec:textures/entity/zombie/illusion_zombie.png",
   },
-  behaviors: [...meleeHunter],
+  behaviors: [illusionZombieMount, ...meleeHunter],
 });
 
 export const entity_lurk_skeleton = defineEntity({
@@ -514,16 +503,6 @@ export const entity_skeleton_assassin = defineEntity({
 
 export const entity_skeleton_knight = defineEntity({
   ...refs.entity_skeleton_knight,
-  on: {
-    load(self, scope) {
-      seekMount(self, scope, [
-        entity_brown_bear, entity_polar_wolf, entity_jungle_spider, entity_radiate_spider,
-        entity_frozen_spider, refs.entity_ice_zombie, refs.entity_mummy, refs.entity_mushroom_zombie,
-        refs.entity_watcher, refs.entity_nether_skeleton, refs.entity_radiate_skeleton,
-        refs.entity_skeleton_assassin,
-      ]);
-    },
-  },
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 0.27,
@@ -550,6 +529,7 @@ export const entity_skeleton_knight = defineEntity({
   spawnRanges: { health: [22, 30] },
   behaviors: [
     ai.float(0),
+    skeletonKnightMount,
     ai.retaliate(2),
     ai.nearestTarget(3, { targets: ["player", "villager"], mustSee: true }),
     ai.wander(5, { speedMultiplier: 1 }),

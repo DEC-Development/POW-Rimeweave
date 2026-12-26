@@ -20,6 +20,7 @@ import { entity_ash_sword_phantom } from "./creatures/nether-and-end.mts";
 import * as winter from "./creatures/winter.mts";
 import { entity_soul_soldier } from "./creatures/spirits.mts";
 import * as lifecycle from "./lifecycle.mts";
+import { item_blizzard_staff, item_everlasting_winter_staff } from "../items/magic/staffs.mts";
 
 const dragonTargets = [ai.nearestTarget(0, { targets: ["player", "villager"], mustSee: true })];
 const frozenHeartPatrol = [ai.float(0), ai.retaliate(1), ai.nearestTarget(2, { targets: ["player"], mustSee: true }), ai.wander(3)];
@@ -776,38 +777,46 @@ export const entity_everlasting_winter_ghast = defineEntity({
       lifecycle.winterGhastArrival(self, scope, entity_everlasting_winter_ghast_anchor, winter.entity_ice_spirit, winter.entity_frozen_ghast);
     },
     tick(self) {
-      if (!self.attackTarget?.isAlive && self.state !== "idle") return "idle";
+      if (!self.attackTarget?.isAlive) {
+        if (self.state !== "idle") return "idle";
+      } else if (self.state === "idle") {
+        self.data.delete("dec_winter_arrival");
+        return "avoid";
+      }
     },
   },
   actions: {
-    idle: { async run(self) {
-      await self.waitTicks(self.data.get("dec_winter_ready") ? 1 : 100);
-      self.data.set("dec_winter_ready", true);
-      while (!self.attackTarget?.isAlive) await self.waitTicks(1);
-      self.actions.start("avoid", { interrupt: true });
-    } },
+    idle: { onEnter: self => { self.equip("mainhand", { item: item_everlasting_winter_staff, count: 1 }); } },
     avoid: {
-      behaviors: [...winterGhastPatrol, ai.avoid(4, { targets: ["player"], distance: 16 })],
-      onEnter: self => { lifecycle.ownedSpawn(self, winter.entity_everlasting_winter_shadow); },
+      behaviors: [...winterGhastPatrol, ai.avoid(5, { targets: ["player", "dec:everlasting_winter_shadow"], distance: 16 })],
+      onEnter(self) {
+        self.equip("mainhand", { item: item_everlasting_winter_staff, count: 1 });
+        lifecycle.ownedSpawn(self, winter.entity_everlasting_winter_shadow);
+      },
       async run(self) {
         await self.waitTicks(60);
+        if (!self.attackTarget?.isAlive) return;
         skills.winterAvoidSkill(self);
         self.actions.start(pickWinterMelee(), { interrupt: true });
       },
     },
-    melee: { behaviors: winterGhastMelee, onEnter: skills.winterShadowStep, run: self => skills.choose(self, "melee", 100, pickWinterPhase) },
-    roar: { behaviors: winterGhastMelee, onEnter: skills.winterShadowStep, timeline: [{ tick: 10, run: skills.winterRoar }],
-      run: self => skills.choose(self, "roar", 20, pickWinterPhase) },
-    sprint: { behaviors: winterGhastMelee, onEnter: skills.winterShadowStep,
-      timeline: [{ tick: 20, run: skills.winterDash }, { tick: 40, run: skills.winterDash }],
-      run: self => skills.choose(self, "sprint", 60, pickWinterPhase) },
-    blizzard: { behaviors: winterGhastTargeting, movement: 0, async run(self) {
-      for (let i = 0; i < 20; i++) {
-        await self.waitTicks(20);
-        skills.winterBlizzard(self);
-      }
-      self.actions.start(pickWinterApproach(), { interrupt: true });
-    } },
+    melee: { behaviors: winterGhastMelee, run: self => skills.winterApproach(self, "melee", pickWinterPhase) },
+    roar: { behaviors: winterGhastMelee, run: self => skills.winterApproach(self, "roar", pickWinterPhase) },
+    sprint: { behaviors: winterGhastMelee, run: self => skills.winterApproach(self, "sprint", pickWinterPhase) },
+    blizzard: {
+      behaviors: winterGhastTargeting,
+      movement: 0,
+      onEnter: self => { self.equip("mainhand", { item: item_blizzard_staff, count: 1 }); },
+      // Keep the existing timed volley until the archived script handler is available.
+      async run(self) {
+        for (let i = 0; i < 20; i++) {
+          await self.waitTicks(20);
+          if (!self.attackTarget?.isAlive) return;
+          skills.winterBlizzard(self);
+        }
+        self.actions.start(pickWinterApproach(), { interrupt: true });
+      },
+    },
   },
 });
 
@@ -848,7 +857,7 @@ export const entity_everlasting_winter_ghast_1 = defineEntity({
     }),
     ai.lookAtPlayer(6, { distance: 8 }),
   ],
-  on: { load(self, scope) { lifecycle.winterGhastSecond(self, scope, entity_everlasting_winter_ghast_anchor, skills.winterSecondWave); } },
+  on: { load(self, scope) { lifecycle.winterGhastSecond(self, scope, entity_everlasting_winter_ghast_anchor, skills.winterSecondSummons, skills.winterSecondFormation); } },
 });
 
 export const entity_everlasting_winter_ghast_anchor = defineEntity({
