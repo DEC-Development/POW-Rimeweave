@@ -38,6 +38,7 @@ export const entity_dragon_head = defineEntity({
       distance: 64,
     }),
     ai.lookAtPlayer(6, { distance: 8 }),
+    ai.randomLook(7),
   ],
 });
 
@@ -105,24 +106,6 @@ export const entity_saucer = defineEntity({
   appearance: { model: "geometry" },
   experience: [3, 3],
   equipmentExperience: [1, 3],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_saucer_0_saucer",
-        weight: 5,
-        min: 1,
-        max: 1,
-        light: [1, 10],
-        medium: "land",
-        density: {
-          surface: 2,
-          underground: 0,
-        },
-        exposure: "surface",
-      },
-    ],
-  },
   spawnRanges: { health: [5, 9] },
   client: { geometry: "geometry.saucer", texture: "textures/entity/saucer" },
   damageResistance: {

@@ -6,12 +6,14 @@ import {
   projectile_iron_dart,
 } from "../projectiles.mts";
 import * as entities from "../../loot/entities.mts";
-import { meleeHunter } from "../behaviors.mts";
+import { meleeHunter, seekMount } from "../behaviors.mts";
+import { entity_brown_bear, entity_jungle_spider, entity_radiate_spider } from "./animals.mts";
+import { entity_frozen_spider, entity_polar_wolf } from "./winter.mts";
 import * as summons from "../summons.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
 
 export const entity_blood_zombie = defineEntity({
-  id: "blood_zombie",
+  ...refs.entity_blood_zombie,
   health: 28,
   size: { width: 0.6, height: 1.6 },
   movement: 0.15,
@@ -40,6 +42,15 @@ export const entity_blood_zombie = defineEntity({
 
 export const entity_illusion_zombie = defineEntity({
   ...refs.entity_illusion_zombie,
+  on: {
+    load(self, scope) {
+      seekMount(self, scope, [
+        entity_brown_bear, entity_polar_wolf, entity_jungle_spider, entity_radiate_spider,
+        entity_frozen_spider, refs.entity_ice_zombie, refs.entity_mummy, refs.entity_mushroom_zombie,
+        refs.entity_watcher,
+      ]);
+    },
+  },
   health: 20,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -57,7 +68,7 @@ export const entity_illusion_zombie = defineEntity({
 });
 
 export const entity_lurk_skeleton = defineEntity({
-  id: "lurk_skeleton",
+  ...refs.entity_lurk_skeleton,
   health: 60,
   size: { width: 0.6, height: 1.8 },
   movement: 0.2,
@@ -81,7 +92,7 @@ export const entity_lurk_skeleton = defineEntity({
 });
 
 export const entity_lurk_zombie = defineEntity({
-  id: "lurk_zombie",
+  ...refs.entity_lurk_zombie,
   health: 70,
   size: { width: 0.6, height: 1.9 },
   movement: 0.3,
@@ -106,7 +117,7 @@ export const entity_lurk_zombie = defineEntity({
 });
 
 export const entity_mummy = defineEntity({
-  id: "mummy",
+  ...refs.entity_mummy,
   health: 28,
   size: { width: 0.6, height: 1.9 },
   movement: 0.1,
@@ -147,24 +158,6 @@ export const entity_mummy = defineEntity({
       feet: 0.0005,
     },
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_mummy_0_mummy",
-        weight: 180,
-        min: 1,
-        max: 2,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 5,
-          underground: 0,
-        },
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [28, 40] },
   rideable: {
     passengers: riders.zombie,
@@ -176,7 +169,7 @@ export const entity_mummy = defineEntity({
 });
 
 export const entity_mummy_skeleton = defineEntity({
-  id: "mummy_skeleton",
+  ...refs.entity_mummy_skeleton,
   health: 18,
   size: { width: 0.6, height: 1.9 },
   movement: 0.23,
@@ -201,24 +194,6 @@ export const entity_mummy_skeleton = defineEntity({
       feet: 0.0005,
     },
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_mummy_skeleton_0_mummy_skeleton",
-        weight: 80,
-        min: 1,
-        max: 1,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 5,
-          underground: 0,
-        },
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [18, 30] },
   behaviors: [
     ai.rangedAttack(0, {
@@ -239,7 +214,7 @@ export const entity_mummy_skeleton = defineEntity({
 });
 
 export const entity_mushroom_zombie = defineEntity({
-  id: "mushroom_zombie",
+  ...refs.entity_mushroom_zombie,
   health: 18,
   size: { width: 0.6, height: 1.9 },
   movement: 0.23,
@@ -279,24 +254,6 @@ export const entity_mushroom_zombie = defineEntity({
       feet: 0.0005,
     },
   },
-  spawn: {
-    category: "creature",
-    groups: [
-      {
-        tag: "dec:spawn_mushroom_zombie_0_mushroom_zombie",
-        weight: 1,
-        min: 4,
-        max: 8,
-        light: [9, 7],
-        medium: "land",
-        density: {
-          surface: 5,
-          underground: 0,
-        },
-        exposure: "surface",
-      },
-    ],
-  },
   spawnRanges: { health: [18, 30] },
   client: {
     geometry: "geometry.zombie.mushroom",
@@ -319,7 +276,7 @@ export const entity_mushroom_zombie = defineEntity({
 });
 
 export const entity_mystical_skeleton = defineEntity({
-  id: "mystical_skeleton",
+  ...refs.entity_mystical_skeleton,
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 0.23,
@@ -344,24 +301,6 @@ export const entity_mystical_skeleton = defineEntity({
       feet: 0.0005,
     },
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_mystical_skeleton_0_mystical_skeleton",
-        weight: 10,
-        min: 1,
-        max: 2,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 4,
-          underground: 2,
-        },
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [22, 30] },
   behaviors: [
     ai.rangedAttack(0, {
@@ -382,7 +321,7 @@ export const entity_mystical_skeleton = defineEntity({
 });
 
 export const entity_radiate_skeleton = defineEntity({
-  id: "radiate_skeleton",
+  ...refs.entity_radiate_skeleton,
   health: 28,
   size: { width: 0.6, height: 1.8 },
   movement: 0.2,
@@ -433,7 +372,7 @@ export const entity_radiate_skeleton = defineEntity({
 });
 
 export const entity_shadow_skeleton = defineEntity({
-  id: "shadow_skeleton",
+  ...refs.entity_shadow_skeleton,
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 1.8,
@@ -460,7 +399,7 @@ export const entity_shadow_skeleton = defineEntity({
 });
 
 export const entity_shadow_zombie = defineEntity({
-  id: "shadow_zombie",
+  ...refs.entity_shadow_zombie,
   health: 48,
   size: { width: 0.6, height: 1.9 },
   movement: 0.3,
@@ -487,7 +426,7 @@ export const entity_shadow_zombie = defineEntity({
 });
 
 export const entity_skeleton_assassin = defineEntity({
-  id: "skeleton_assassin",
+  ...refs.entity_skeleton_assassin,
   health: 38,
   size: { width: 0.6, height: 1.9 },
   movement: 0.35,
@@ -574,7 +513,17 @@ export const entity_skeleton_assassin = defineEntity({
 });
 
 export const entity_skeleton_knight = defineEntity({
-  id: "skeleton_knight",
+  ...refs.entity_skeleton_knight,
+  on: {
+    load(self, scope) {
+      seekMount(self, scope, [
+        entity_brown_bear, entity_polar_wolf, entity_jungle_spider, entity_radiate_spider,
+        entity_frozen_spider, refs.entity_ice_zombie, refs.entity_mummy, refs.entity_mushroom_zombie,
+        refs.entity_watcher, refs.entity_nether_skeleton, refs.entity_radiate_skeleton,
+        refs.entity_skeleton_assassin,
+      ]);
+    },
+  },
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 0.27,
@@ -598,25 +547,6 @@ export const entity_skeleton_knight = defineEntity({
       feet: 0.0005,
     },
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_skeleton_0_skeleton_knight",
-        weight: 16,
-        min: 1,
-        max: 2,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 10,
-          underground: 0,
-        },
-        peaceful: false,
-        excludedFloor: ["minecraft:nether_wart_block", "minecraft:shroomlight"],
-      },
-    ],
-  },
   spawnRanges: { health: [22, 30] },
   behaviors: [
     ai.float(0),
@@ -629,7 +559,7 @@ export const entity_skeleton_knight = defineEntity({
 });
 
 export const entity_skeleton_warrior = defineEntity({
-  id: "skeleton_warrior",
+  ...refs.entity_skeleton_warrior,
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -655,25 +585,6 @@ export const entity_skeleton_warrior = defineEntity({
       feet: 0.0005,
     },
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_skeleton_0_skeleton_warrior",
-        weight: 16,
-        min: 1,
-        max: 2,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 10,
-          underground: 0,
-        },
-        peaceful: false,
-        excludedFloor: ["minecraft:nether_wart_block", "minecraft:shroomlight"],
-      },
-    ],
-  },
   spawnRanges: { health: [22, 30] },
   behaviors: [
     ai.retaliate(1),
@@ -686,7 +597,7 @@ export const entity_skeleton_warrior = defineEntity({
 });
 
 export const entity_skeleton_wizard = defineEntity({
-  id: "skeleton_wizard",
+  ...refs.entity_skeleton_wizard,
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -711,25 +622,6 @@ export const entity_skeleton_wizard = defineEntity({
       feet: 0.0005,
     },
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_skeleton_0_skeleton_wizard",
-        weight: 8,
-        min: 1,
-        max: 2,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 10,
-          underground: 0,
-        },
-        peaceful: false,
-        excludedFloor: ["minecraft:nether_wart_block", "minecraft:shroomlight"],
-      },
-    ],
-  },
   spawnRanges: { health: [22, 30] },
   behaviors: [
     ai.rangedAttack(0, {
@@ -750,7 +642,7 @@ export const entity_skeleton_wizard = defineEntity({
 });
 
 export const entity_soul_skeleton = defineEntity({
-  id: "soul_skeleton",
+  ...refs.entity_soul_skeleton,
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -771,23 +663,6 @@ export const entity_soul_skeleton = defineEntity({
       mainhand: 0.03,
     },
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_soul_skeleton_0_soul_skeleton",
-        weight: 5,
-        min: 1,
-        max: 2,
-        medium: "land",
-        density: {
-          surface: 7,
-          underground: 0,
-        },
-        exposure: "underground",
-      },
-    ],
-  },
   spawnRanges: { health: [22, 30] },
   behaviors: [
     ai.rangedAttack(0, {
@@ -806,7 +681,7 @@ export const entity_soul_skeleton = defineEntity({
 });
 
 export const entity_soul_zombie = defineEntity({
-  id: "soul_zombie",
+  ...refs.entity_soul_zombie,
   health: 18,
   size: { width: 0.6, height: 1.8 },
   movement: 0.25,
@@ -821,23 +696,6 @@ export const entity_soul_zombie = defineEntity({
     layer: "HUSK",
     texture: "dec:textures/entity/zombie/soul_zombie.png",
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_soul_zombie_0_soul_zombie",
-        weight: 40,
-        min: 1,
-        max: 3,
-        medium: "land",
-        density: {
-          surface: 7,
-          underground: 0,
-        },
-        exposure: "underground",
-      },
-    ],
-  },
   spawnRanges: { health: [18, 30] },
   behaviors: [
     ai.float(0),
@@ -850,7 +708,7 @@ export const entity_soul_zombie = defineEntity({
 });
 
 export const entity_swamp_drowned = defineEntity({
-  id: "swamp_drowned",
+  ...refs.entity_swamp_drowned,
   health: 18,
   size: { width: 0.6, height: 1.9 },
   movement: 0.2,
@@ -873,24 +731,6 @@ export const entity_swamp_drowned = defineEntity({
       feet: 0.0005,
     },
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_swamp_drowned_0_swamp_drowned",
-        weight: 10,
-        min: 1,
-        max: 1,
-        light: [0, 7],
-        medium: "water",
-        density: {
-          surface: 7,
-          underground: 0,
-        },
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [18, 30] },
   behaviors: [
     ai.retaliate(1),
@@ -903,7 +743,7 @@ export const entity_swamp_drowned = defineEntity({
 });
 
 export const entity_zombie_fish = defineEntity({
-  id: "zombie_fish",
+  ...refs.entity_zombie_fish,
   health: 6,
   size: { width: 0.5, height: 0.5 },
   movement: 0.12,
@@ -936,23 +776,6 @@ export const entity_zombie_fish = defineEntity({
     ],
   ],
   experience: [1, 3],
-  spawn: {
-    category: "water_creature",
-    groups: [
-      {
-        tag: "dec:spawn_zombie_fish_0_zombie_fish",
-        weight: 3,
-        min: 1,
-        max: 2,
-        medium: "water",
-        distance: [12, 32],
-        density: {
-          surface: 3,
-          underground: 4,
-        },
-      },
-    ],
-  },
   behaviors: [
     ai.avoid(1, { targets: ["player"], distance: 3 }),
     ai.wander(3, { speedMultiplier: 1 }),
@@ -961,7 +784,7 @@ export const entity_zombie_fish = defineEntity({
 });
 
 export const entity_zombie_summoner = defineEntity({
-  id: "zombie_summoner",
+  ...refs.entity_zombie_summoner,
   health: 18,
   size: { width: 0.6, height: 1.9 },
   movement: 0.2,
@@ -985,24 +808,6 @@ export const entity_zombie_summoner = defineEntity({
       feet: 0.0005,
     },
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_zombie_0_zombie_summoner",
-        weight: 1,
-        min: 2,
-        max: 4,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 7,
-          underground: 5,
-        },
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [18, 30] },
   on: { load: summons.load, tick: summons.zombieSummoner, unload: summons.unload },
   behaviors: [
@@ -1017,7 +822,7 @@ export const entity_zombie_summoner = defineEntity({
 });
 
 export const entity_zombie_warrior = defineEntity({
-  id: "zombie_warrior",
+  ...refs.entity_zombie_warrior,
   health: 18,
   size: { width: 0.6, height: 1.8 },
   movement: 0.23,
@@ -1040,24 +845,6 @@ export const entity_zombie_warrior = defineEntity({
       legs: 0.0005,
       feet: 0.0005,
     },
-  },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_zombie_0_zombie_warrior",
-        weight: 20,
-        min: 2,
-        max: 4,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 7,
-          underground: 5,
-        },
-        peaceful: false,
-      },
-    ],
   },
   spawnRanges: { health: [18, 30] },
   behaviors: [

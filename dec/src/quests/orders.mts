@@ -9,6 +9,7 @@ import * as miscFood from "../items/food/misc-food.mts";
 import * as rawFood from "../items/food/raw-food.mts";
 import { item_soybean } from "../items/food/seed.mts";
 import { item_gingerbread_totem } from "../items/magic/totems.mts";
+import { item_blood_meat } from "../items/supplies/night-event-items.mts";
 import * as sword from "../items/melee/sword.mts";
 import {
   item_shell,
@@ -20,6 +21,7 @@ import {
   item_coral_ingot,
   item_ghost_ingot,
   item_ice_ingot,
+  item_lava_ingot,
   item_pure_ingot,
   item_steel_ingot,
 } from "../items/supplies/ingots.mts";
@@ -27,7 +29,7 @@ import { vanillaItems } from "@dec-development/rimeweave/vanilla";
 import * as rewards from "../loot/tasks.mts";
 
 import type { ItemType } from "@dec-development/rimeweave/runtime";
-import type { LootTableDefinition } from "@dec-development/rimeweave/loot";
+import { defineLootTable, type LootTableDefinition } from "@dec-development/rimeweave/loot";
 
 export interface Order {
   id: string;
@@ -40,6 +42,14 @@ export interface Order {
   xp: number;
   complete: string;
 }
+
+const knightReward = defineLootTable({
+  id: "l_tasks_008_knight",
+  drops: [
+    item_blood_meat,
+    { item: sword.item_bone_sword, enchantLevels: { levels: 30, treasure: false } },
+  ],
+});
 
 export const tasks: Order[] = [
   {
@@ -111,7 +121,7 @@ export const tasks: Order[] = [
     reward: rewards.l_tasks_004,
     lore: "Ao Ao Om",
     title: "大地的重量！",
-    text: "穿上一整套铜盔甲。奖励：53橡木原木，1自然之眼，381点经验。",
+    text: "穿上一整套铜盔甲。奖励：46橡木原木，1自然之眼，381点经验。",
     level: 0,
     needs: [
       { slot: "head", item: vanillaItems.copper_helmet, count: 1 },
@@ -127,7 +137,7 @@ export const tasks: Order[] = [
     reward: rewards.l_tasks_005,
     lore: "Ao Ao Bs",
     title: "浸入",
-    text: "穿上一整套哭泣盔甲。奖励：46魔法粉末，7末影珍珠，3生命石，2岩浆锭，1623点经验。",
+    text: "穿上一整套哭泣盔甲。奖励：46魔法粉末，77末影珍珠，3生命石，2岩浆锭，1623点经验。",
     level: 0,
     needs: [
       { slot: "head", item: helmet.item_crying_helmet, count: 1 },
@@ -172,10 +182,10 @@ export const tasks: Order[] = [
   },
   {
     id: "008",
-    reward: rewards.l_tasks_008,
+    reward: knightReward,
     lore: "Ao Ao Gx",
     title: "骑士之力",
-    text: "戴上骑士头盔，穿上铁胸甲，护腿，靴子。只有在骷髅之夜时骷髅骑士长才会出现。奖励：1血腥的肉，1骨剑，945点经验。",
+    text: "戴上骑士头盔，穿上铁胸甲，护腿，靴子。只有在骷髅之夜时骷髅骑士长才会出现。奖励：1血腥的肉，1把附魔骨刃，945点经验。",
     level: 0,
     needs: [
       { slot: "head", item: helmet.item_knight_helmet, count: 1 },
@@ -456,7 +466,8 @@ export const tasks: Order[] = [
     text: "提交2星体碎片，1岩浆锭。奖励：2-4下界合金锭。1433点经验。",
     level: 0,
     needs: [
-      { slot: "", item: item_star_debris, count: 2 }
+      { slot: "", item: item_star_debris, count: 2 },
+      { slot: "", item: item_lava_ingot, count: 1 }
     ],
     xp: 1433,
     complete: "任务完成！"
@@ -616,7 +627,7 @@ export const tasks: Order[] = [
     reward: rewards.l_tasks_041,
     lore: "Ao Om Jf",
     title: "黑市交易单",
-    text: "提交72溪流石。奖励：1血腥肉块，845点经验。",
+    text: "提交72溪流石。奖励：2血腥肉块，845点经验。",
     level: 0,
     needs: [
       { slot: "", item: item_stream_stone, count: 72 }

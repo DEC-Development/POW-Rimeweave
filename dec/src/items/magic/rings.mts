@@ -1,3 +1,4 @@
+import { bloodSporeSweepParticle } from "../../particles/bursts.mts";
 import {
   projectile_golden_energy_ball,
   projectile_pure_energy_ball,
@@ -5,7 +6,7 @@ import {
 } from "../../entities/projectiles.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { rings } from "../../creative.mts";
-import type { Player } from "@dec-development/rimeweave/runtime";
+import { world, type Player } from "@dec-development/rimeweave/runtime";
 import { shoot } from "../../combat/ranged.mts";
 import { particle } from "../../effects.mts";
 
@@ -24,28 +25,28 @@ export function triggerRing(player: Player) {
   if (cooldowns.has(player.id)) return;
   let duration: number;
   switch (player.equipment.get("offhand")?.typeId) {
-    case "dec:gold_ring":
+    case world.typeId(item_gold_ring):
       if (Math.random() >= 0.4) return;
       shoot(player, projectile_golden_energy_ball, 0.8, 0);
       duration = 20;
       break;
-    case "dec:diamond_ring":
+    case world.typeId(item_diamond_ring):
       if (Math.random() >= 0.3) return;
       shoot(player, projectile_stream_energy_ball, 0.8, 0);
       shoot(player, projectile_stream_energy_ball, 0.8, 0, 1, 4);
       duration = 24;
       break;
-    case "dec:emerald_ring":
+    case world.typeId(item_emerald_ring):
       if (Math.random() >= 0.2) return;
       shoot(player, projectile_pure_energy_ball, 0.8, 0);
       duration = 10;
       break;
-    case "dec:heart_ring":
+    case world.typeId(item_heart_ring):
       if (Math.random() >= 0.2) return;
       player.health = Math.min(player.maxHealth ?? 20, (player.health ?? 0) + 4);
       if (Math.random() < 0.5)
         player.addEffect("minecraft:strength", { duration: 100, amplifier: 0 });
-      particle(player.dimension, player.position, "dec:blood_spore_sweep_particle");
+      particle(player.dimension, player.position, bloodSporeSweepParticle);
       duration = 100;
       break;
     default:

@@ -1,5 +1,7 @@
-import { projectile_blizzard_energy } from "../../entities/projectiles.mts";
+import { absoluteZeroParticle, bambooKatanaParticle, bloodMareParticle, hardBambooKatanaParticle, illagerSwordParticle, theBladeParticle } from "../../particles/slashes.mts";
+import { absoluteZeroSmokeParticle, absoluteZeroSmokeSmallParticle, bloodSporeSweepParticle } from "../../particles/bursts.mts";
 import { item_health_stone } from "../references.mts";
+import { projectile_blizzard_energy } from "../../entities/projectiles.mts";
 import { item_ice_brick, item_ice_ingot } from "../supplies/ingots.mts";
 import { item_health_nugget, item_ice_nugget } from "../supplies/nuggets.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
@@ -54,8 +56,8 @@ export const item_absolute_zero = defineItem({
   onUse(self, player) {
     if (mana(player) > 19) {
       sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
-      particle(player.dimension, ahead(player, 1), "dec:absolute_zero_particle");
-      particle(player.dimension, ahead(player, 1), "dec:absolute_zero_smoke_particle");
+      particle(player.dimension, ahead(player, 1), absoluteZeroParticle);
+      particle(player.dimension, ahead(player, 1), absoluteZeroSmokeParticle);
       player.playAnimation(gestures.brandish);
       setScore(player, "skill_count", 0);
       for (const enemy of sweep(player, 2, 12))
@@ -68,8 +70,8 @@ export const item_absolute_zero = defineItem({
   onHitEntity(self, player) {
     if (Math.random() < 1 / 6) {
       sound(player.dimension, player.position, vanillaSounds["block.snow.break"]);
-      particle(player.dimension, ahead(player, 1), "dec:absolute_zero_particle");
-      particle(player.dimension, ahead(player, 1), "dec:absolute_zero_smoke_small_particle");
+      particle(player.dimension, ahead(player, 1), absoluteZeroParticle);
+      particle(player.dimension, ahead(player, 1), absoluteZeroSmokeSmallParticle);
       player.playAnimation(gestures.brandish);
       setScore(player, "skill_count", 0);
       for (const enemy of sweep(player, 1.1, 6))
@@ -114,14 +116,14 @@ export const item_bamboo_katana = defineItem({
     items: ["minecraft:bamboo"],
   },
   onUse(self, player) {
-    particle(player.dimension, ahead(player, 1), "dec:bamboo_katana_particle");
+    particle(player.dimension, ahead(player, 1), bambooKatanaParticle);
     player.playAnimation(gestures.brandish);
     setScore(player, "skill_count", 0);
     sweep(player, 1.2, 4);
   },
   onHitEntity(self, player) {
     if (combo(player) > 6) {
-      particle(player.dimension, ahead(player, 1), "dec:bamboo_katana_particle");
+      particle(player.dimension, ahead(player, 1), bambooKatanaParticle);
       player.playAnimation(gestures.brandish);
       setScore(player, "skill_count", 0);
       sweep(player, 1.2, 4);
@@ -171,8 +173,8 @@ export const item_blood_mare = defineItem({
     items: [item_health_stone, item_health_nugget],
   },
   onUse(self, player) {
-    particle(player.dimension, ahead(player, 1), "dec:blood_mare_particle");
-    particle(player.dimension, ahead(player, 1), "dec:blood_spore_sweep_particle");
+    particle(player.dimension, ahead(player, 1), bloodMareParticle);
+    particle(player.dimension, ahead(player, 1), bloodSporeSweepParticle);
     player.playAnimation(gestures.brandish);
     setScore(player, "skill_count", 0);
     if (sweep(player, 1.3, 8).length)
@@ -181,8 +183,8 @@ export const item_blood_mare = defineItem({
   onHitEntity(self, player) {
     if ((player.health ?? 0) <= 2) {
       if (Math.random() < 3 / 4) {
-        particle(player.dimension, ahead(player, 1), "dec:blood_mare_particle");
-        particle(player.dimension, ahead(player, 1), "dec:blood_spore_sweep_particle");
+        particle(player.dimension, ahead(player, 1), bloodMareParticle);
+        particle(player.dimension, ahead(player, 1), bloodSporeSweepParticle);
         player.playAnimation(gestures.brandish);
         setScore(player, "skill_count", 0);
         if (sweep(player, 1.3, 7).length)
@@ -191,8 +193,8 @@ export const item_blood_mare = defineItem({
       }
     }
     if (combo(player) > 3 && (player.health ?? 0) > 2) {
-      particle(player.dimension, ahead(player, 1), "dec:blood_mare_particle");
-      particle(player.dimension, ahead(player, 1), "dec:blood_spore_sweep_particle");
+      particle(player.dimension, ahead(player, 1), bloodMareParticle);
+      particle(player.dimension, ahead(player, 1), bloodSporeSweepParticle);
       player.playAnimation(gestures.brandish);
       setScore(player, "skill_count", 0);
       if (sweep(player, 1.3, 8).length)
@@ -242,14 +244,14 @@ export const item_hard_bamboo_katana = defineItem({
     items: ["minecraft:bamboo"],
   },
   onUse(self, player) {
-    particle(player.dimension, ahead(player, 1), "dec:hard_bamboo_katana_particle");
+    particle(player.dimension, ahead(player, 1), hardBambooKatanaParticle);
     player.playAnimation(gestures.brandish);
     setScore(player, "skill_count", 0);
     sweep(player, 1.2, 5);
   },
   onHitEntity(self, player) {
     if (combo(player) > 5) {
-      particle(player.dimension, ahead(player, 1), "dec:hard_bamboo_katana_particle");
+      particle(player.dimension, ahead(player, 1), hardBambooKatanaParticle);
       player.playAnimation(gestures.brandish);
       setScore(player, "skill_count", 0);
       sweep(player, 1.2, 5);
@@ -300,7 +302,7 @@ export const item_illager_sword = defineItem({
     items: ["minecraft:iron_ingot", "minecraft:iron_nugget"],
   },
   onUse(self, player) {
-    particle(player.dimension, ahead(player, 1), "dec:illager_sword_particle");
+    particle(player.dimension, ahead(player, 1), illagerSwordParticle);
     player.playAnimation(gestures.brandish);
     setScore(player, "skill_count", 0);
     sweep(player, 1.4, 6);
@@ -308,7 +310,7 @@ export const item_illager_sword = defineItem({
   },
   onHitEntity(self, player) {
     if (Math.random() < 1 / 8) {
-      particle(player.dimension, ahead(player, 1), "dec:illager_sword_particle");
+      particle(player.dimension, ahead(player, 1), illagerSwordParticle);
       player.playAnimation(gestures.brandish);
       setScore(player, "skill_count", 0);
       sweep(player, 1.4, 6);
@@ -353,14 +355,14 @@ export const item_the_blade = defineItem({
     items: ["minecraft:iron_ingot", "minecraft:iron_nugget"],
   },
   onUse(self, player) {
-    particle(player.dimension, ahead(player, 1), "dec:the_blade_particle");
+    particle(player.dimension, ahead(player, 1), theBladeParticle);
     player.playAnimation(gestures.brandish);
     setScore(player, "skill_count", 0);
     sweep(player, 1.3, 3);
   },
   onHitEntity(self, player) {
     if (combo(player) > 3) {
-      particle(player.dimension, ahead(player, 1), "dec:the_blade_particle");
+      particle(player.dimension, ahead(player, 1), theBladeParticle);
       player.playAnimation(gestures.brandish);
       setScore(player, "skill_count", 0);
       sweep(player, 1.3, 3);

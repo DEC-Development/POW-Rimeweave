@@ -1,4 +1,7 @@
 import { ai } from "@dec-development/rimeweave/entity";
+import type { Entity, EntityResources } from "@dec-development/rimeweave/runtime";
+import type { EntityRef } from "@dec-development/rimeweave/resource";
+import { distance } from "./lifecycle.mts";
 
 export const hostilePatrol = [
   ai.float(0),
@@ -43,3 +46,28 @@ export const golemPursuit = [
   ai.lookAtPlayer(7, { distance: 6, probability: 0.02 }),
   ai.randomLook(8),
 ];
+
+export function seekMount(self: Entity, scope: EntityResources, mounts: readonly EntityRef[]) {
+  let attempts = 0;
+  const cancel = scope.interval(() => {
+    if (!self.isAlive || self.vehicle) {
+      cancel();
+      return;
+    }
+    // Let native movement bring the rider within reach of a free seat.
+    const candidates = mounts.flatMap(typeId => self.dimension.getEntities({
+      typeId,
+      location: self.position,
+      radius: 1.5,
+      exclude: [self],
+    }));
+    candidates.sort((a, b) => distance(self.position, a.position) - distance(self.position, b.position));
+    for (const mount of candidates) {
+      if (mount.isAlive && !mount.vehicle && !mount.passengers.length && self.ride(mount)) {
+        cancel();
+        return;
+      }
+    }
+    if (++attempts >= 20) cancel();
+  }, 15);
+}

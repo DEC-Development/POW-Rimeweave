@@ -447,7 +447,7 @@ export const block_thin_rope_block = defineBlock({
   mapColor: "#662D11",
   lightDampening: 7,
   opacity: "cutout",
-  id: "thin_rope_block",
+  ...refs.block_thin_rope_block,
   redstoneConductor: true,
   flammability: { spread: 500, burn: 20 },
   displayName: "细绳块",

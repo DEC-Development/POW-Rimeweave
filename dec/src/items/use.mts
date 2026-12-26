@@ -1,4 +1,4 @@
-import { vec, type Player, type BlockRef, type EntityRef, type ItemSnapshot, type BlockSnapshot } from "@dec-development/rimeweave/runtime";
+import { world, vec, type Player, type BlockRef, type EntityRef, type ItemSnapshot, type BlockSnapshot } from "@dec-development/rimeweave/runtime";
 
 const qualified = (id: string) => (id.includes(":") ? id : "minecraft:" + id);
 
@@ -11,12 +11,16 @@ export function place(
   p: Player,
   block: BlockSnapshot,
   target: { block: BlockRef } | { entity: EntityRef },
-  substrates: string[],
+  substrates: readonly (string | BlockRef)[],
 ) {
   const ground = block.typeId === "minecraft:grass_block" ? "minecraft:grass" : block.typeId;
   if (
     substrates.length &&
-    !substrates.some((v) => qualified(v) === ground || qualified(v) === block.typeId)
+    !substrates.some((v) =>
+      typeof v === "string"
+        ? qualified(v) === ground || qualified(v) === block.typeId
+        : world.matchesType(block, v),
+    )
   )
     return;
   const pos = vec.of(block.x, block.y + 1, block.z);

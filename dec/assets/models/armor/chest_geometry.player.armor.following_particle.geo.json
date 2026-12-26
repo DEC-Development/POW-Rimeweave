@@ -10,7 +10,7 @@
           1.5,
           0
         ],
-        "identifier": "geometry.player.armor.following_particle",
+        "identifier": "geometry.rimeweave.wearable.chest.player.armor.following_particle",
         "texture_width": 64,
         "texture_height": 64
       },

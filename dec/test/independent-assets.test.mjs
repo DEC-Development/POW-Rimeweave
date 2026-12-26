@@ -4,7 +4,7 @@ import { addBedrockStructures } from "./structures.mjs";
 import { addBrewingRecipes } from "./brewing.mjs";
 import { mergeBedrockLocales } from "./localization.mjs";
 import { writeStormVariants } from "./storm-variants.mjs";
-import { addBedrockSurfaceFeatures, addBedrockOres, addBedrockStructureFeatures, addBedrockCavePlants, addBedrockProcessors, addBedrockStructureSets, addBedrockTemplatePools, addBedrockStructureStarts } from "./worldgen-bedrock.mjs";
+import { addBedrockSurfaceFeatures, addBedrockOres, addBedrockStructureFeatures, addBedrockUndergroundFeatures, addBedrockProcessors, addBedrockStructureSets, addBedrockTemplatePools, addBedrockStructureStarts } from "./worldgen-bedrock.mjs";
 
 test("project assets and declared special recipes do not use the source directory", () => {
   const previous = process.env.DEC_SOURCE;
@@ -16,7 +16,7 @@ test("project assets and declared special recipes do not use the source director
     addBedrockSurfaceFeatures(files, "BP/");
     addBedrockOres(files, "BP/");
     addBedrockStructureFeatures(files, "BP/");
-    addBedrockCavePlants(files, "BP/");
+    addBedrockUndergroundFeatures(files, "BP/");
     addBedrockProcessors(files, "BP/");
     addBedrockStructureSets(files, "BP/");
     addBedrockTemplatePools(files, "BP/");

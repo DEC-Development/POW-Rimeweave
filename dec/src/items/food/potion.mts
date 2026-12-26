@@ -1,11 +1,10 @@
-import * as refs from "../references.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { potion } from "../../creative.mts";
 
 export const item_haste_potion = defineItem({
   creative: potion,
   stackedByData: false,
-  ...refs.item_haste_potion,
+  id: "haste_potion",
   glint: true,
   displayName: "挖掘药水",
   texture: "textures/items/haste_potion",
@@ -30,7 +29,7 @@ export const item_haste_potion = defineItem({
 export const item_resistance_potion = defineItem({
   creative: potion,
   stackedByData: false,
-  ...refs.item_resistance_potion,
+  id: "resistance_potion",
   glint: true,
   displayName: "抗性药水",
   texture: "textures/items/resistance_potion",

@@ -27,7 +27,7 @@ if (events.player.join.supported)
 
 // 放置事件携带真正的玩家，朝向计算不会选到旁观者。
 events.block.place.after.subscribe(({ player, block }) => {
-  if (block.typeId.startsWith("dec:")) orientBlock(block, world.getPlayer(player.id));
+  if (world.isLocalType(block.typeId)) orientBlock(block, world.getPlayer(player.id));
 });
 events.player.leave.subscribe(({ player }) => forgetPlayer(player.id));
 events.entity.hurt.after.subscribe(({ entity }) => {

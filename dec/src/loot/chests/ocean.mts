@@ -12,8 +12,18 @@ import {
 import { item_coral_ingot } from "../../items/supplies/ingots.mts";
 import { item_diamond_nugget } from "../../items/supplies/nuggets.mts";
 import { vanillaItems } from "@dec-development/rimeweave/vanilla";
-import type { LootTableDefinition } from "@dec-development/rimeweave/loot";
+import type { LootEntry, LootTableDefinition } from "@dec-development/rimeweave/loot";
 import { defineLootTable } from "@dec-development/rimeweave/loot";
+
+const buriedTreasureMap = {
+  item: vanillaItems.map,
+  functions: [{
+    kind: "explorationMap",
+    bedrockDestination: "buriedtreasure",
+    javaDestination: "minecraft:on_treasure_maps",
+    javaDecoration: "minecraft:red_x",
+  }],
+} satisfies LootEntry;
 
 export const l_chests_buriedtreasure: LootTableDefinition = defineLootTable({
   id: "l_chests_buriedtreasure",
@@ -82,7 +92,7 @@ export const l_chests_pirate_fleet_dark_oak_ship_normal: LootTableDefinition = d
 export const l_chests_pirate_fleet_oak_ship_normal: LootTableDefinition = defineLootTable({
   id: "l_chests_pirate_fleet_oak_ship_normal",
   pools: [
-    { entries: [{ item: vanillaItems.filled_map }] },
+    { entries: [buriedTreasureMap] },
     {
       rolls: 5,
       entries: [
@@ -112,7 +122,7 @@ export const l_chests_pirate_fleet_spruce_ship_normal: LootTableDefinition = def
     {
       rolls: 5,
       entries: [
-        { item: vanillaItems.filled_map },
+        buriedTreasureMap,
         { weight: 4, item: item_blue_gem_debris, count: [2, 4] },
         { item: item_diamond_nugget, count: [8, 19] },
         { item: vanillaItems.compass },
@@ -136,7 +146,7 @@ export const l_chests_pirate_fleet_spruce_ship_normal: LootTableDefinition = def
 export const l_chests_shipwreck: LootTableDefinition = defineLootTable({
   id: "l_chests_shipwreck",
   pools: [
-    { entries: [{ item: vanillaItems.filled_map }] },
+    { entries: [buriedTreasureMap] },
     {
       rolls: 3,
       entries: [
@@ -182,7 +192,7 @@ export const l_chests_shipwrecksupply: LootTableDefinition = defineLootTable({
         { weight: 3, item: vanillaItems.leather_chestplate },
         { weight: 3, item: vanillaItems.leather_leggings },
         { weight: 3, item: vanillaItems.leather_boots },
-        { weight: 10, item: vanillaItems.suspicious_stew },
+        { weight: 10, item: vanillaItems.suspicious_stew, functions: [{ kind: "randomAuxValue", values: [0, 6] }] },
         { item: item_lapis_apple },
         { item: item_stones_bag },
       ],
@@ -248,7 +258,7 @@ export const l_chests_underwater_ruin_big: LootTableDefinition = defineLootTable
         { item: vanillaItems.leather_chestplate },
         { item: vanillaItems.golden_helmet },
         { weight: 5, item: vanillaItems.fishing_rod },
-        { weight: 10, item: vanillaItems.filled_map },
+        { ...buriedTreasureMap, weight: 10 },
         { item: item_lapis_apple },
       ],
     },
@@ -275,7 +285,7 @@ export const l_chests_underwater_ruin_small: LootTableDefinition = defineLootTab
         { item: vanillaItems.leather_chestplate },
         { item: vanillaItems.golden_helmet },
         { weight: 5, item: vanillaItems.fishing_rod },
-        { weight: 5, item: vanillaItems.filled_map },
+        { ...buriedTreasureMap, weight: 5 },
         { item: item_lapis_apple },
       ],
     },

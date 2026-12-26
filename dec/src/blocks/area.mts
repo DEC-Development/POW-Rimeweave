@@ -1,3 +1,4 @@
+import { block_scale_block } from "./construction.mts";
 import { item_dust_ring } from "../items/magic/rings.mts";
 import { vec, world, type Dimension, type Vector3 } from "@dec-development/rimeweave/runtime";
 import { destroy } from "./terrain.mts";
@@ -47,7 +48,7 @@ export function abyssOpen(dim: Dimension, pos: Vector3) {
   ])
     for (const x of [-r, r])
       for (const z of [-r, r])
-        if (dim.getBlock(vec.of(pos.x + x, y, pos.z + z))?.typeId === "dec:scale_block")
+        if (world.matchesType(dim.getBlock(vec.of(pos.x + x, y, pos.z + z)), block_scale_block))
           return false;
   return true;
 }
@@ -68,7 +69,7 @@ export function cage(dim: Dimension, pos: Vector3, kind: "ash" | "frozen") {
       ash
         ? p.inventory?.has(item_dust_ring)
         : (["head", "chest", "legs", "feet"] as const).some((slot) =>
-            p.equipment.get(slot)?.typeId.startsWith("dec:everlasting_winter_"),
+            world.matchesTypePrefix(p.equipment.get(slot), "everlasting_winter_"),
           )
     )
       continue;

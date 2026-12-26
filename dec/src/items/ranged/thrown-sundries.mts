@@ -1,3 +1,4 @@
+import { everlastingWinterSeepParticle } from "../../particles/trails.mts";
 import * as projectiles from "../../entities/projectiles.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import { triggerRing } from "../magic/rings.mts";
@@ -76,7 +77,7 @@ export const item_grapeshot_frozen_ball = defineItem({
   maxStackSize: 64,
   cooldown: 20,
   onUse(self, player) {
-    particle(player.dimension, player.position, "dec:everlasting_winter_seep_particle");
+    particle(player.dimension, player.position, everlastingWinterSeepParticle);
     sound(player.dimension, player.position, vanillaSounds["entity.snow_golem.shoot"]);
     consume(player, self.typeId);
     shoot(player, projectiles.projectile_frozen_ball, 1.9, 3);

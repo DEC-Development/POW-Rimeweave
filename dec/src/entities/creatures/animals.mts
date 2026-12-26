@@ -59,24 +59,6 @@ export const entity_brown_bear = defineEntity({
     ],
   ],
   experience: [1, 3],
-  spawn: {
-    category: "creature",
-    groups: [
-      {
-        tag: "dec:spawn_brown_bear_0_brown_bear",
-        weight: 5,
-        min: 1,
-        max: 2,
-        light: [7, 15],
-        medium: "land",
-        density: {
-          surface: 4,
-          underground: 0,
-        },
-        exposure: "surface",
-      },
-    ],
-  },
   spawnRanges: { health: [30, 40] },
   rideable: {
     passengers: riders.zombie,
@@ -134,22 +116,6 @@ export const entity_clam = defineEntity({
     ],
   ],
   experience: [5, 5],
-  spawn: {
-    category: "creature",
-    groups: [
-      {
-        tag: "dec:spawn_clam_0_clam",
-        weight: 100,
-        min: 1,
-        max: 3,
-        medium: "water",
-        density: {
-          surface: 3,
-          underground: 3,
-        },
-      },
-    ],
-  },
   client: { geometry: "geometry.clam", texture: "textures/entity/clam" },
   behaviors: [
     ai.meleeAttack(2, { speedMultiplier: 1, trackTarget: false }),
@@ -199,31 +165,6 @@ export const entity_crab = defineEntity({
     ],
   ],
   experience: [5, 5],
-  spawn: {
-    category: "creature",
-    groups: [
-      {
-        tag: "dec:spawn_crab_0_crab",
-        weight: 40,
-        min: 1,
-        max: 2,
-        medium: "water",
-        density: {
-          surface: 4,
-          underground: 4,
-        },
-        peaceful: false,
-      },
-      {
-        tag: "dec:spawn_crab_1_crab",
-        weight: 60,
-        min: 1,
-        max: 2,
-        medium: "water",
-        peaceful: false,
-      },
-    ],
-  },
   client: { geometry: "geometry.crab", texture: "textures/entity/crab" },
   behaviors: [
     ai.meleeAttack(2, { speedMultiplier: 1, trackTarget: false }),
@@ -237,29 +178,12 @@ export const entity_jungle_spider = defineEntity({
   health: 8,
   size: { width: 0.4, height: 0.2 },
   movement: 0.33,
+  attackDamage: 2,
   canClimb: true,
   spawnable: true,
   navigation: "walk",
   appearance: { model: "layer", layer: "SPIDER", texture: "dec:textures/entity/jungle_spider.png" },
   experience: [5, 5],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_jungle_spider_0_jungle_spider",
-        weight: 200,
-        min: 4,
-        max: 6,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 10,
-          underground: 12,
-        },
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [8, 15] },
   rideable: {
     passengers: riders.zombie,
@@ -269,6 +193,8 @@ export const entity_jungle_spider = defineEntity({
   behaviors: [
     ai.float(1),
     ai.retaliate(2),
+    ai.meleeAttack(3, { speedMultiplier: 1, trackTarget: true }),
+    ai.leapAtTarget(4, { height: 0.4 }),
     ai.wander(6, { speedMultiplier: 0.8 }),
     ai.randomLook(7),
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
@@ -307,22 +233,6 @@ export const entity_nautilus = defineEntity({
   navigation: "swim",
   appearance: { model: "geometry" },
   experience: [1, 3],
-  spawn: {
-    category: "creature",
-    groups: [
-      {
-        tag: "dec:spawn_nautilus_0_nautilus",
-        weight: 2,
-        min: 1,
-        max: 2,
-        medium: "water",
-        density: {
-          surface: 2,
-          underground: 2,
-        },
-      },
-    ],
-  },
   client: { geometry: "geometry.nautilus", texture: "textures/entity/nautilus" },
   behaviors: [
     ai.avoid(1, { targets: ["player"], distance: 6 }),
@@ -336,6 +246,7 @@ export const entity_radiate_spider = defineEntity({
   health: 32,
   size: { width: 1.68, height: 1.08 },
   movement: 0.3,
+  attackDamage: 2,
   canClimb: true,
   spawnable: true,
   navigation: "walk",
@@ -354,6 +265,8 @@ export const entity_radiate_spider = defineEntity({
   behaviors: [
     ai.float(1),
     ai.retaliate(2),
+    ai.meleeAttack(3, { speedMultiplier: 1, trackTarget: true }),
+    ai.leapAtTarget(4, { height: 0.4 }),
     ai.wander(6, { speedMultiplier: 0.8 }),
     ai.randomLook(7),
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
@@ -374,33 +287,6 @@ export const entity_sardine = defineEntity({
   navigation: "swim",
   appearance: { model: "geometry" },
   experience: [1, 3],
-  spawn: {
-    category: "water_creature",
-    groups: [
-      {
-        tag: "dec:spawn_sardine_0_sardine",
-        weight: 2,
-        min: 2,
-        max: 3,
-        medium: "water",
-        distance: [12, 32],
-        density: {
-          surface: 20,
-        },
-      },
-      {
-        tag: "dec:spawn_sardine_1_sardine",
-        weight: 2,
-        min: 2,
-        max: 3,
-        medium: "water",
-        distance: [12, 32],
-        density: {
-          surface: 20,
-        },
-      },
-    ],
-  },
   client: { geometry: "geometry.sardine", texture: "textures/entity/fish/sardine" },
   behaviors: [
     ai.retaliate(1),
@@ -424,22 +310,6 @@ export const entity_sea_urchin = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   experience: [5, 5],
-  spawn: {
-    category: "creature",
-    groups: [
-      {
-        tag: "dec:spawn_sea_urchin_0_sea_urchin",
-        weight: 50,
-        min: 1,
-        max: 2,
-        medium: "water",
-        density: {
-          surface: 5,
-          underground: 0,
-        },
-      },
-    ],
-  },
   client: { geometry: "geometry.sea_urchin", texture: "textures/entity/sea_urchin" },
   behaviors: [
     ai.meleeAttack(2, { speedMultiplier: 1, trackTarget: false }),
@@ -467,31 +337,12 @@ export const entity_vampire_bat = defineEntity({
   navigation: "fly",
   appearance: { model: "layer", layer: "BAT", texture: "dec:textures/entity/vampire_bat.png" },
   experience: [10, 10],
-  spawn: {
-    category: "ambient",
-    groups: [
-      {
-        tag: "dec:spawn_vampire_bat_0_vampire_bat",
-        weight: 1,
-        min: 1,
-        max: 1,
-        light: [0, 7],
-        height: [-64, 32],
-        medium: "land",
-        density: {
-          surface: 1,
-          underground: 5,
-        },
-        exposure: "underground",
-      },
-    ],
-  },
   behaviors: [ai.nearestTarget(1, { targets: ["player"], mustSee: false })],
   loot: entities.l_entities_vampire_bat,
 });
 
 export const entity_werewolf = defineEntity({
-  id: "werewolf",
+  ...refs.entity_werewolf,
   health: 50,
   size: { width: 0.6, height: 1.9 },
   movement: 0.23,
@@ -520,25 +371,6 @@ export const entity_werewolf = defineEntity({
       },
     ],
   ],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_werewolf_0_werewolf",
-        weight: 10,
-        min: 1,
-        max: 2,
-        chance: 0.9800000000000001,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 2,
-          underground: 1,
-        },
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [50, 60] },
   client: { geometry: "geometry.werewolf", texture: "textures/entity/werewolf" },
   rideable: {

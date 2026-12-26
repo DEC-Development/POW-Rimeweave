@@ -1,5 +1,4 @@
-import * as refs from "./references.mts";
-import { block_ash, block_lurk_block, block_lurk_end_stone } from "./references.mts";
+import { block_ash, block_lurk_block, block_lurk_end_stone } from "./construction.mts";
 import {
   l_blocks_baby_blue_eyes_flower_crop,
   l_blocks_balloon_flower_crop,
@@ -52,7 +51,7 @@ import {
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import { wildflower, fieldPlant, wildCrop, fieldCrop } from "./plants.mts";
 import { defineBlock } from "@dec-development/rimeweave/block";
-import { world, system, vec, type Player, type ScriptBlock, type WorldBlock } from "@dec-development/rimeweave/runtime";
+import { world, system, vec, type Dimension, type Player, type ScriptBlock, type Vector3, type WorldBlock } from "@dec-development/rimeweave/runtime";
 import { sound, particle } from "../effects.mts";
 import { consume } from "../items/use.mts";
 import { vines } from "./growth.mts";
@@ -136,7 +135,7 @@ export const block_baby_blue_eyes_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#20D6C7",
   ...wildflower,
-  ...refs.block_baby_blue_eyes_flower_crop,
+  id: "baby_blue_eyes_flower_crop",
   support: grassAndDirtSupport,
   displayName: "喜林草",
   texture: "textures/blocks/baby_blue_eyes_flower_crop",
@@ -151,7 +150,7 @@ export const block_balloon_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#65cddc",
   ...wildflower,
-  ...refs.block_balloon_flower_crop,
+  id: "balloon_flower_crop",
   support: rockySoilSupport,
   displayName: "桔梗花",
   texture: "textures/blocks/balloon_flower_crop",
@@ -286,7 +285,7 @@ export const block_bracken_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#9DDF7B",
   ...wildCrop,
-  ...refs.block_bracken_crop,
+  id: "bracken_crop",
   support: grassSupport,
   displayName: "蕨菜",
   texture: "textures/blocks/bracken_crop",
@@ -301,7 +300,7 @@ export const block_breeze_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#DAE0EA",
   ...wildflower,
-  ...refs.block_breeze_flower_crop,
+  id: "breeze_flower_crop",
   support: woodlandSupport,
   displayName: "微风之歌",
   texture: "textures/blocks/breeze_flower_crop",
@@ -316,7 +315,7 @@ export const block_butter_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#fcbc2d",
   ...wildflower,
-  ...refs.block_butter_flower_crop,
+  id: "butter_flower_crop",
   support: grassAndDirtSupport,
   displayName: "黄油郁金香",
   texture: "textures/blocks/butter_flower_crop",
@@ -331,7 +330,7 @@ export const block_butterfly_pea_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#a6fcdb",
   ...wildflower,
-  ...refs.block_butterfly_pea_crop,
+  id: "butterfly_pea_crop",
   support: grassAndDirtSupport,
   displayName: "蝴蝶豌豆花",
   texture: "textures/blocks/butterfly_pea_crop",
@@ -346,7 +345,7 @@ export const block_cloud_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#cccdcf",
   ...wildflower,
-  ...refs.block_cloud_flower_crop,
+  id: "cloud_flower_crop",
   support: rockySoilSupport,
   displayName: "坠云",
   texture: "textures/blocks/cloud_flower_crop",
@@ -365,7 +364,7 @@ export const block_corn_crop = defineBlock({
   // 玉米上半段依附于下半段，只有根部需要耕地。
   support: {
     ...farmlandSupport,
-    upper: { when: { crop_location: 1 }, block: "dec:corn_crop" },
+    upper: { when: { crop_location: 1 }, block: "self" },
   },
   displayName: "玉米",
   texture: "textures/blocks/corn_crop_0_0",
@@ -498,7 +497,7 @@ export const block_corn_crop = defineBlock({
       block.dimension.setBlock(block.position, block, { ...states, growth_stage: max - 1 });
       return;
     }
-    if (player.equipment.get("mainhand")?.typeId !== "minecraft:bone_meal") return;
+    if (Number(states.growth_stage) > max || player.equipment.get("mainhand")?.typeId !== "minecraft:bone_meal") return;
     fertilizeCrop(block, player, "minecraft:bone_meal");
     growCorn(block);
   },
@@ -511,7 +510,7 @@ export const block_crinum_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#dae0ea",
   ...wildflower,
-  ...refs.block_crinum_crop,
+  id: "crinum_crop",
   support: grassAndDirtSupport,
   displayName: "海百合",
   texture: "textures/blocks/crinum_crop",
@@ -526,7 +525,7 @@ export const block_dandelion_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#75c949",
   ...wildflower,
-  ...refs.block_dandelion_crop,
+  id: "dandelion_crop",
   support: grassAndDirtSupport,
   displayName: "蒲公英花苞",
   texture: "textures/blocks/dandelion_crop",
@@ -556,7 +555,7 @@ export const block_depart_grass_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#1F663C",
   ...wildflower,
-  ...refs.block_depart_grass_crop,
+  id: "depart_grass_crop",
   support: woodlandSupport,
   displayName: "相思草",
   texture: "textures/blocks/depart_grass_crop",
@@ -571,7 +570,7 @@ export const block_desert_fan_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#20D6C7",
   ...wildflower,
-  ...refs.block_desert_fan_flower_crop,
+  id: "desert_fan_flower_crop",
   support: sandySoilSupport,
   displayName: "沙扇花",
   texture: "textures/blocks/desert_fan_flower_crop",
@@ -667,7 +666,7 @@ export const block_fan_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#78b651",
   ...wildflower,
-  ...refs.block_fan_flower_crop,
+  id: "fan_flower_crop",
   support: {
     face: "up",
     blocks: ["minecraft:grass_block", "minecraft:dirt", "minecraft:clay", "minecraft:moss_block"],
@@ -781,7 +780,7 @@ export const block_frozen_mirror_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#4fbedd",
   ...wildflower,
-  ...refs.block_frozen_mirror_flower_crop,
+  id: "frozen_mirror_flower_crop",
   support: {
     face: "up",
     blocks: ["minecraft:grass_block", "minecraft:dirt", "minecraft:snow_block"],
@@ -799,7 +798,7 @@ export const block_gold_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#59c135",
   ...wildflower,
-  ...refs.block_gold_flower_crop,
+  id: "gold_flower_crop",
   support: netherSoilSupport,
   displayName: "金钱子",
   texture: "textures/blocks/gold_flower_crop",
@@ -814,7 +813,7 @@ export const block_hammer_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#178D36",
   ...wildflower,
-  ...refs.block_hammer_flower_crop,
+  id: "hammer_flower_crop",
   support: woodlandSupport,
   displayName: "碧十字",
   texture: "textures/blocks/hammer_flower_crop",
@@ -829,7 +828,7 @@ export const block_houttuynia_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#9DDF7B",
   opacity: "cutout",
-  ...refs.block_houttuynia_crop,
+  id: "houttuynia_crop",
   ...wildflower,
   support: grassSupport,
   displayName: "折耳根",
@@ -909,7 +908,7 @@ export const block_lamp_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#f4d29c",
   ...wildflower,
-  ...refs.block_lamp_flower_crop,
+  id: "lamp_flower_crop",
   support: grassAndDirtSupport,
   displayName: "灯笼花",
   texture: "textures/blocks/lamp_flower_crop",
@@ -1025,7 +1024,7 @@ export const block_leaves_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#59c135",
   ...wildflower,
-  ...refs.block_leaves_flower_crop,
+  id: "leaves_flower_crop",
   support: {
     face: "up",
     blocks: ["minecraft:grass_block", "minecraft:dirt", "minecraft:clay", "minecraft:moss_block"],
@@ -1162,7 +1161,7 @@ export const block_maple_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#df3e23",
   ...wildflower,
-  ...refs.block_maple_flower_crop,
+  id: "maple_flower_crop",
   support: {
     face: "up",
     blocks: ["minecraft:grass_block", "minecraft:dirt", "minecraft:snow_block"],
@@ -1180,7 +1179,7 @@ export const block_mock_strawberry_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#ce3540",
   ...wildflower,
-  ...refs.block_mock_strawberry_crop,
+  id: "mock_strawberry_crop",
   support: {
     face: "up",
     blocks: [
@@ -1283,7 +1282,7 @@ export const block_mouth_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#dd8f6d",
   ...wildflower,
-  ...refs.block_mouth_flower_crop,
+  id: "mouth_flower_crop",
   support: grassAndDirtSupport,
   displayName: "嘴唇花",
   texture: "textures/blocks/mouth_flower_crop",
@@ -1298,7 +1297,7 @@ export const block_nether_dandelion_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#59c135",
   ...wildflower,
-  ...refs.block_nether_dandelion_crop,
+  id: "nether_dandelion_crop",
   support: netherSoilSupport,
   displayName: "地狱蒲公英",
   texture: "textures/blocks/nether_dandelion_crop",
@@ -1313,7 +1312,7 @@ export const block_nether_stick_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#ffb341",
   ...wildflower,
-  ...refs.block_nether_stick_flower_crop,
+  id: "nether_stick_flower_crop",
   support: netherSoilSupport,
   displayName: "矮棍花",
   texture: "textures/blocks/nether_stick_flower_crop",
@@ -1328,7 +1327,7 @@ export const block_pink_dandelion_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#e86a73",
   ...wildflower,
-  ...refs.block_pink_dandelion_crop,
+  id: "pink_dandelion_crop",
   support: grassAndDirtSupport,
   displayName: "星云蒲公英",
   texture: "textures/blocks/pink_dandelion_crop",
@@ -1343,7 +1342,7 @@ export const block_pink_fan_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#f5a097",
   ...wildflower,
-  ...refs.block_pink_fan_flower_crop,
+  id: "pink_fan_flower_crop",
   support: grassAndDirtSupport,
   displayName: "粉扇花",
   texture: "textures/blocks/pink_fan_flower_crop",
@@ -1478,7 +1477,7 @@ export const block_rosemary_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#C055A1",
   ...wildflower,
-  ...refs.block_rosemary_crop,
+  id: "rosemary_crop",
   support: woodlandSupport,
   displayName: "迷迭香",
   texture: "textures/blocks/rosemary_crop",
@@ -1493,7 +1492,7 @@ export const block_russet_grass_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#e7bb7f",
   ...wildflower,
-  ...refs.block_russet_grass_crop,
+  id: "russet_grass_crop",
   support: sandySoilSupport,
   displayName: "赤褐草",
   texture: "textures/blocks/russet_grass_crop",
@@ -1508,7 +1507,7 @@ export const block_snow_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#ffffff",
   ...wildflower,
-  ...refs.block_snow_flower_crop,
+  id: "snow_flower_crop",
   support: {
     face: "up",
     blocks: ["minecraft:grass_block", "minecraft:dirt", "minecraft:snow_block"],
@@ -1526,7 +1525,7 @@ export const block_snow_lotus_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#00847D",
   ...wildflower,
-  ...refs.block_snow_lotus_crop,
+  id: "snow_lotus_crop",
   support: rockySoilSupport,
   displayName: "雪莲花",
   texture: "textures/blocks/snow_lotus_crop",
@@ -1637,7 +1636,7 @@ export const block_spark_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#1A7A3E",
   ...wildflower,
-  ...refs.block_spark_flower_crop,
+  id: "spark_flower_crop",
   support: woodlandSupport,
   displayName: "庭院丁香",
   texture: "textures/blocks/spark_flower_crop",
@@ -1652,7 +1651,7 @@ export const block_spell_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#b18847",
   ...wildflower,
-  ...refs.block_spell_flower_crop,
+  id: "spell_flower_crop",
   support: sandySoilSupport,
   displayName: "印法花",
   texture: "textures/blocks/spell_flower_crop",
@@ -1667,7 +1666,7 @@ export const block_star_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#fdde33",
   ...wildflower,
-  ...refs.block_star_flower_crop,
+  id: "star_flower_crop",
   support: rockySoilSupport,
   displayName: "星星花",
   texture: "textures/blocks/star_flower_crop",
@@ -1682,7 +1681,7 @@ export const block_stick_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#dae0ea",
   ...wildflower,
-  ...refs.block_stick_flower_crop,
+  id: "stick_flower_crop",
   support: grassAndDirtSupport,
   displayName: "点星花棒",
   texture: "textures/blocks/stick_flower_crop",
@@ -1697,7 +1696,7 @@ export const block_thyme_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#9CDB43",
   ...wildflower,
-  ...refs.block_thyme_crop,
+  id: "thyme_crop",
   support: woodlandSupport,
   displayName: "百里香",
   texture: "textures/blocks/thyme_crop",
@@ -1712,6 +1711,12 @@ export const block_trellis = defineBlock({
   ...trellisDefaults,
   mapColor: "#A36FD5",
   id: "trellis",
+  onPlace({ dimension, position }) {
+    updateTrellisEnds(dimension, position);
+  },
+  afterBreak({ block }) {
+    updateTrellisEnds(world.getDimension(block.dimensionId), vec.of(block.x, block.y, block.z));
+  },
   mesh: "trellis.bottom",
   collision: { from: [0, 0, 0], to: [16, 16, 16] },
   support: { face: "up", blocks: ["minecraft:farmland", "self"] },
@@ -1880,7 +1885,7 @@ export const block_trellis = defineBlock({
     const held = player.equipment.get("mainhand")?.typeId;
     if (!states || !held) return;
     if (states.crop_type === "empty") {
-      if (states.is_bottom && held === "minecraft:apple") {
+      if (dim.getBlock(vec.add(pos, vec.of(0, -1, 0)))?.typeId === "minecraft:farmland" && held === "minecraft:apple") {
         consume(player, held);
         dim.setBlock(pos, block, {
           ...states,
@@ -1893,7 +1898,7 @@ export const block_trellis = defineBlock({
     }
     if (held === "minecraft:shears") {
       sound(dim, pos, vanillaSounds["entity.sheep.shear"]);
-      vines(dim, pos, "wither");
+      vines(dim, pos, "wither", block_trellis, block_trellis_cover);
       consume(player, held);
       dim.setBlock(pos, block, { ...states, crop_type: "empty" });
     } else if (held === "minecraft:bone_meal") {
@@ -2021,7 +2026,7 @@ export const block_wither_cone_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#6a393d",
   ...wildflower,
-  ...refs.block_wither_cone_crop,
+  id: "wither_cone_crop",
   support: sandySoilSupport,
   displayName: "枯萎锥",
   texture: "textures/blocks/wither_cone_crop",
@@ -2036,7 +2041,7 @@ export const block_yellow_butterfly_flower_crop = defineBlock({
   ...cropDefaults,
   mapColor: "#ca8416",
   ...wildflower,
-  ...refs.block_yellow_butterfly_flower_crop,
+  id: "yellow_butterfly_flower_crop",
   support: sandySoilSupport,
   displayName: "黄蝴蝶花",
   texture: "textures/blocks/yellow_butterfly_flower_crop",
@@ -2046,6 +2051,19 @@ export const block_yellow_butterfly_flower_crop = defineBlock({
   },
   loot: l_blocks_yellow_butterfly_flower_crop,
 });
+
+function updateTrellisEnds(dim: Dimension, pos: Vector3) {
+  for (const dy of [-1, 0, 1]) {
+    const cell = dim.getBlock(vec.add(pos, vec.of(0, dy, 0)));
+    if (!cell || !world.matchesType(cell, block_trellis)) continue;
+    const below = dim.getBlock(vec.add(cell.position, vec.of(0, -1, 0)));
+    const above = dim.getBlock(vec.add(cell.position, vec.of(0, 1, 0)));
+    const is_bottom = below?.typeId === "minecraft:farmland";
+    const is_top = !world.matchesType(above, block_trellis);
+    if (cell.states.is_bottom !== is_bottom || cell.states.is_top !== is_top)
+      dim.setBlock(cell.position, cell, { ...cell.states, is_bottom, is_top });
+  }
+}
 
 function fertilizeCrop(block: ScriptBlock, player: Player, itemId: string | undefined) {
   if (itemId !== undefined) consume(player, itemId);
@@ -2072,10 +2090,10 @@ function growCorn(block: ScriptBlock) {
     stage = Number(states.growth_stage);
   if (lower && stage === 3 && !states.harvestable) {
     const above = vec.add(pos, vec.of(0, 1, 0));
-    const top = dim.getBlock(above);
-    if (top?.typeId === "minecraft:air")
+    if (dim.getBlock(above)?.typeId === "minecraft:air")
       dim.setBlock(above, block, { crop_location: 1, growth_stage: 0, harvestable: true });
-    else if (
+    const top = dim.getBlock(above);
+    if (
       top?.typeId !== typeId ||
       top.states.crop_location !== 1 ||
       top.states.growth_stage !== 0 ||
@@ -2092,10 +2110,10 @@ function growVine(block: ScriptBlock) {
   const { dimension: dim, position: pos, typeId } = block,
     states = dim.getBlock(pos)?.states;
   if (states?.crop_type !== "grape") return;
-  const post = typeId === "dec:trellis";
+  const post = world.matchesType(typeId, block_trellis);
   if (states.may_wither) {
     dim.setBlock(pos, block, { ...states, crop_type: "wither", growth_stage: 0 });
-    if (post) vines(dim, pos, "wither_spread");
+    if (post) vines(dim, pos, "wither_spread", block_trellis, block_trellis_cover);
   } else if (states.growth_stage === 0) dim.setBlock(pos, block, { ...states, growth_stage: 1 });
-  else if (post && states.growth_stage === 1) vines(dim, pos, "grow_spread");
+  else if (post && states.growth_stage === 1) vines(dim, pos, "grow_spread", block_trellis, block_trellis_cover);
 }

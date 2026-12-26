@@ -1,3 +1,4 @@
+import { ashEnergyHitParticle, goldenEnergyBallHitParticle, pureEnergyBallHitParticle, streamEnergyBallHitParticle } from "../particles/bursts.mts";
 import * as refs from "./references.mts";
 import { defineProjectile } from "@dec-development/rimeweave/item";
 import * as impacts from "../combat/impacts.mts";
@@ -20,6 +21,12 @@ export const projectile_amethyst_energy_ball = defineProjectile({
   inertia: 1,
   liquidInertia: 1,
   lifetimeTicks: 60,
+  onHitEntity(event) {
+    impacts.amethystEnergyHit(event);
+  },
+  onHitBlock(event) {
+    impacts.amethystEnergyHit(event);
+  },
 });
 
 export const projectile_amethyst_energy_ray = defineProjectile({
@@ -31,6 +38,12 @@ export const projectile_amethyst_energy_ray = defineProjectile({
   inertia: 1,
   liquidInertia: 1,
   lifetimeTicks: 60,
+  onHitEntity(event) {
+    impacts.amethystEnergyHit(event);
+  },
+  onHitBlock(event) {
+    impacts.amethystEnergyHit(event);
+  },
 });
 
 export const projectile_angel_purification_blade = defineProjectile({
@@ -42,6 +55,12 @@ export const projectile_angel_purification_blade = defineProjectile({
   inertia: 1,
   liquidInertia: 1,
   lifetimeTicks: 1,
+  onHitEntity(event) {
+    impacts.bulletHit(event);
+  },
+  onHitBlock(event) {
+    impacts.bulletHit(event);
+  },
 });
 
 export const projectile_ash_energy = defineProjectile({
@@ -59,6 +78,12 @@ export const projectile_ash_energy = defineProjectile({
     amplifier: 1,
   },
   damageMax: 8,
+  onHitEntity(event) {
+    impacts.hitVisuals(event, { particle: ashEnergyHitParticle, lava: 10 });
+  },
+  onHitBlock(event) {
+    impacts.hitVisuals(event, { particle: ashEnergyHitParticle, lava: 10 });
+  },
 });
 
 export const projectile_bamboo_yataghan = defineProjectile({
@@ -67,6 +92,16 @@ export const projectile_bamboo_yataghan = defineProjectile({
   damage: 7,
   speed: 3,
   gravity: 0.1,
+  onHitEntity(event) {
+    impacts.hitVisuals(event, { sound: "item.trident.hit" });
+  },
+  onHitBlock(event) {
+    impacts.hitVisuals(event, { sound: "item.trident.hit" });
+  },
+  lifetimeTicks: 40,
+  onLaunch(event) {
+    impacts.bambooFuse(event);
+  },
 });
 
 export const projectile_blizzard_by_laser = defineProjectile({
@@ -83,6 +118,12 @@ export const projectile_blizzard_by_laser = defineProjectile({
     duration: [200, 200, 200],
     amplifier: 0,
   },
+  onHitEntity(event) {
+    impacts.icyBulletHit(event);
+  },
+  onHitBlock(event) {
+    impacts.icyBulletHit(event);
+  },
 });
 
 export const projectile_blizzard_energy = defineProjectile({
@@ -98,6 +139,12 @@ export const projectile_blizzard_energy = defineProjectile({
     id: "minecraft:slowness",
     duration: [200, 200, 200],
     amplifier: 0,
+  },
+  onHitEntity(event) {
+    impacts.icyBulletHit(event);
+  },
+  onHitBlock(event) {
+    impacts.icyBulletHit(event);
   },
 });
 
@@ -419,6 +466,12 @@ export const projectile_energy_ball = defineProjectile({
   inertia: 1,
   liquidInertia: 1,
   lifetimeTicks: 60,
+  onHitEntity(event) {
+    impacts.energyHit(event);
+  },
+  onHitBlock(event) {
+    impacts.energyHit(event);
+  },
 });
 
 export const projectile_energy_ray = defineProjectile({
@@ -430,6 +483,12 @@ export const projectile_energy_ray = defineProjectile({
   inertia: 1,
   liquidInertia: 1,
   lifetimeTicks: 60,
+  onHitEntity(event) {
+    impacts.energyHit(event);
+  },
+  onHitBlock(event) {
+    impacts.energyHit(event);
+  },
 });
 
 export const projectile_everlasting_winter_dart = defineProjectile({
@@ -460,6 +519,7 @@ export const projectile_fake_fireball = defineProjectile({
   gravity: 0,
   inertia: 1,
   liquidInertia: 1,
+  igniteTicks: 100,
   impactExplosion: {
     power: 1,
     fire: true,
@@ -475,6 +535,12 @@ export const projectile_firefly_bottle = defineProjectile({
   speed: 0.5,
   gravity: 0.05,
   impactExperience: [6, 18],
+  onHitEntity(event) {
+    impacts.fireflyBottle(event);
+  },
+  onHitBlock(event) {
+    impacts.fireflyBottle(event);
+  },
 });
 
 export const projectile_flame_ball = defineProjectile({
@@ -486,6 +552,12 @@ export const projectile_flame_ball = defineProjectile({
   inertia: 1.01,
   liquidInertia: 1,
   igniteTicks: 100,
+  onHitEntity(event) {
+    impacts.hitVisuals(event, { lava: 6 });
+  },
+  onHitBlock(event) {
+    impacts.hitVisuals(event, { lava: 6 });
+  },
 });
 
 export const projectile_frozen_ball = defineProjectile({
@@ -497,6 +569,15 @@ export const projectile_frozen_ball = defineProjectile({
   inertia: 1,
   liquidInertia: 1,
   lifetimeTicks: 60,
+  onHitEntity(event) {
+    impacts.frozenBallHit(event);
+  },
+  onHitBlock(event) {
+    impacts.frozenBallHit(event);
+  },
+  onLaunch(event) {
+    impacts.winterTrail(event, 1);
+  },
 });
 
 export const projectile_frozen_ball_inaccurated = defineProjectile({
@@ -508,6 +589,15 @@ export const projectile_frozen_ball_inaccurated = defineProjectile({
   inertia: 1,
   liquidInertia: 1,
   lifetimeTicks: 60,
+  onHitEntity(event) {
+    impacts.frozenBallHit(event);
+  },
+  onHitBlock(event) {
+    impacts.frozenBallHit(event);
+  },
+  onLaunch(event) {
+    impacts.winterTrail(event, 6);
+  },
 });
 
 export const projectile_frozen_dart = defineProjectile({
@@ -537,6 +627,12 @@ export const projectile_frozen_energy_ball = defineProjectile({
     duration: [200, 200, 200],
     amplifier: 1,
   },
+  onHitEntity(event) {
+    impacts.icyBulletHit(event);
+  },
+  onHitBlock(event) {
+    impacts.icyBulletHit(event);
+  },
 });
 
 export const projectile_frozen_ray = defineProjectile({
@@ -552,6 +648,12 @@ export const projectile_frozen_ray = defineProjectile({
     id: "minecraft:slowness",
     duration: [200, 200, 200],
     amplifier: 0,
+  },
+  onHitEntity(event) {
+    impacts.icyBulletHit(event);
+  },
+  onHitBlock(event) {
+    impacts.icyBulletHit(event);
   },
 });
 
@@ -588,6 +690,12 @@ export const projectile_golden_energy_ball = defineProjectile({
   inertia: 1.01,
   liquidInertia: 1,
   lifetimeTicks: 60,
+  onHitEntity(event) {
+    impacts.hitVisuals(event, { particle: goldenEnergyBallHitParticle, sound: "bullet.hit" });
+  },
+  onHitBlock(event) {
+    impacts.hitVisuals(event, { particle: goldenEnergyBallHitParticle, sound: "bullet.hit" });
+  },
 });
 
 export const projectile_growing_energy_ray = defineProjectile({
@@ -625,6 +733,9 @@ export const projectile_hook_rope = defineProjectile({
   speed: 1.8,
   gravity: 0.035,
   inertia: 1,
+  onLaunch(event) {
+    impacts.hookRope(event);
+  },
 });
 
 export const projectile_ice_block = defineProjectile({
@@ -641,6 +752,12 @@ export const projectile_ice_block = defineProjectile({
     breaksBlocks: true,
     mobGriefing: true,
   },
+  onHitEntity(event) {
+    impacts.hitVisuals(event, { sound: "random.glass", poof: 12 });
+  },
+  onHitBlock(event) {
+    impacts.hitVisuals(event, { sound: "random.glass", poof: 12 });
+  },
 });
 
 export const projectile_ice_fallblock = defineProjectile({
@@ -651,6 +768,7 @@ export const projectile_ice_fallblock = defineProjectile({
   gravity: 0.05,
   inertia: 1,
   lifetimeTicks: 240,
+  igniteTicks: 100,
   impactExplosion: {
     power: 6,
     fire: true,
@@ -676,6 +794,9 @@ export const projectile_ice_hook_rope = defineProjectile({
     id: "minecraft:slowness",
     duration: [200, 200, 200],
     amplifier: 1,
+  },
+  onLaunch(event) {
+    impacts.iceHookRope(event);
   },
 });
 
@@ -739,6 +860,12 @@ export const projectile_leaves_knife = defineProjectile({
   speed: 1.9,
   gravity: 0.03,
   inertia: 1.1,
+  onHitEntity(event) {
+    impacts.hitVisuals(event, { sound: "dig.leaves" });
+  },
+  onHitBlock(event) {
+    impacts.hitVisuals(event, { sound: "dig.leaves" });
+  },
 });
 
 export const projectile_levitation_cloud = defineProjectile({
@@ -755,6 +882,12 @@ export const projectile_levitation_cloud = defineProjectile({
     duration: [100, 100, 100],
     amplifier: 1,
   },
+  onHitEntity(event) {
+    impacts.bulletHit(event);
+  },
+  onHitBlock(event) {
+    impacts.bulletHit(event);
+  },
 });
 
 export const projectile_levitation_dirt_wall = defineProjectile({
@@ -766,6 +899,12 @@ export const projectile_levitation_dirt_wall = defineProjectile({
   inertia: 1,
   liquidInertia: 1,
   lifetimeTicks: 200,
+  onHitEntity(event) {
+    impacts.bulletHit(event);
+  },
+  onHitBlock(event) {
+    impacts.bulletHit(event);
+  },
 });
 
 export const projectile_mind_controller = defineProjectile({
@@ -792,6 +931,12 @@ export const projectile_muddy_ball = defineProjectile({
     id: "minecraft:blindness",
     duration: [150, 150, 150],
     amplifier: 0,
+  },
+  onHitEntity(event) {
+    impacts.hitVisuals(event, { sound: "block.mud.break" });
+  },
+  onHitBlock(event) {
+    impacts.hitVisuals(event, { sound: "block.mud.break" });
   },
 });
 
@@ -892,6 +1037,12 @@ export const projectile_pure_energy_ball = defineProjectile({
   inertia: 1.02,
   liquidInertia: 1,
   lifetimeTicks: 40,
+  onHitEntity(event) {
+    impacts.hitVisuals(event, { particle: pureEnergyBallHitParticle, sound: "bullet.hit" });
+  },
+  onHitBlock(event) {
+    impacts.hitVisuals(event, { particle: pureEnergyBallHitParticle, sound: "bullet.hit" });
+  },
 });
 
 export const projectile_radiate_cloud = defineProjectile({
@@ -964,6 +1115,15 @@ export const projectile_snow_energy = defineProjectile({
     id: "minecraft:slowness",
     duration: [200, 200, 200],
     amplifier: 1,
+  },
+  onHitEntity(event) {
+    impacts.hitVisuals(event, { poof: 3 });
+  },
+  onHitBlock(event) {
+    impacts.hitVisuals(event, { poof: 3 });
+  },
+  onLaunch(event) {
+    impacts.winterTrail(event, 4);
   },
 });
 
@@ -1147,6 +1307,12 @@ export const projectile_stream_energy_ball = defineProjectile({
   inertia: 1,
   liquidInertia: 1,
   lifetimeTicks: 60,
+  onHitEntity(event) {
+    impacts.hitVisuals(event, { particle: streamEnergyBallHitParticle, sound: "bullet.hit" });
+  },
+  onHitBlock(event) {
+    impacts.hitVisuals(event, { particle: streamEnergyBallHitParticle, sound: "bullet.hit" });
+  },
 });
 
 export const projectile_sun_energy = defineProjectile({
@@ -1179,6 +1345,12 @@ export const projectile_throwing_stone = defineProjectile({
   damage: 4,
   speed: 1.5,
   gravity: 0.035,
+  onHitEntity(event) {
+    impacts.hitVisuals(event, { sound: "dig.stone" });
+  },
+  onHitBlock(event) {
+    impacts.hitVisuals(event, { sound: "dig.stone" });
+  },
 });
 
 export const projectile_thrown_ash_pufferfish = defineProjectile({

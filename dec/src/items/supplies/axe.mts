@@ -1,4 +1,6 @@
-import { item_sharp_coral, item_stream_stone } from "../references.mts";
+import { copperBattleaxeRingParticle, steelBattleaxeRingParticle, bubbleRingParticle } from "../../particles/ambient.mts";
+import { item_stream_stone } from "../references.mts";
+import { item_sharp_coral } from "../melee/sword.mts";
 import { item_coral_ingot, item_glass_ingot, item_steel_ingot } from "./ingots.mts";
 import { item_emerald_nugget, item_steel_nugget } from "./nuggets.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
@@ -87,17 +89,17 @@ export const item_copper_battleaxe = defineItem({
     particle(
       player.dimension,
       vec.add(player.position, vec.of(0, 0.5, 0)),
-      "dec:copper_battleaxe_ring_particle",
+      copperBattleaxeRingParticle,
     );
     particle(
       player.dimension,
       vec.add(player.position, vec.of(0, 0.5, 0)),
-      "dec:copper_battleaxe_ring_particle",
+      copperBattleaxeRingParticle,
     );
     particle(
       player.dimension,
       vec.add(player.position, vec.of(0, 0.5, 0)),
-      "dec:copper_battleaxe_ring_particle",
+      copperBattleaxeRingParticle,
     );
     player.playAnimation(gestures.rolling);
     setScore(player, "skill_count", 0);
@@ -108,12 +110,12 @@ export const item_copper_battleaxe = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 0.5, 0)),
-        "dec:copper_battleaxe_ring_particle",
+        copperBattleaxeRingParticle,
       );
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 0.5, 0)),
-        "dec:copper_battleaxe_ring_particle",
+        copperBattleaxeRingParticle,
       );
       player.playAnimation(gestures.rolling);
       setScore(player, "skill_count", 0);
@@ -306,17 +308,17 @@ export const item_steel_battleaxe = defineItem({
     particle(
       player.dimension,
       vec.add(player.position, vec.of(0, 0.5, 0)),
-      "dec:steel_battleaxe_ring_particle",
+      steelBattleaxeRingParticle,
     );
     particle(
       player.dimension,
       vec.add(player.position, vec.of(0, 0.5, 0)),
-      "dec:steel_battleaxe_ring_particle",
+      steelBattleaxeRingParticle,
     );
     particle(
       player.dimension,
       vec.add(player.position, vec.of(0, 0.5, 0)),
-      "dec:steel_battleaxe_ring_particle",
+      steelBattleaxeRingParticle,
     );
     player.playAnimation(gestures.rolling);
     setScore(player, "skill_count", 0);
@@ -327,12 +329,12 @@ export const item_steel_battleaxe = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 0.5, 0)),
-        "dec:steel_battleaxe_ring_particle",
+        steelBattleaxeRingParticle,
       );
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 0.5, 0)),
-        "dec:steel_battleaxe_ring_particle",
+        steelBattleaxeRingParticle,
       );
       player.playAnimation(gestures.rolling);
       setScore(player, "skill_count", 0);
@@ -383,32 +385,32 @@ export const item_storm_battleaxe = defineItem({
     particle(
       player.dimension,
       vec.add(player.position, vec.of(0, 0.5, 0)),
-      "dec:bubble_ring_particle",
+      bubbleRingParticle,
     );
     particle(
       player.dimension,
       vec.add(player.position, vec.of(0, 0.5, 0)),
-      "dec:bubble_ring_particle",
+      bubbleRingParticle,
     );
     particle(
       player.dimension,
       vec.add(player.position, vec.of(0, 0.5, 0)),
-      "dec:bubble_ring_particle",
+      bubbleRingParticle,
     );
     particle(
       player.dimension,
       vec.add(player.position, vec.of(0, 0.5, 0)),
-      "dec:bubble_ring_particle",
+      bubbleRingParticle,
     );
     particle(
       player.dimension,
       vec.add(player.position, vec.of(0, 0.5, 0)),
-      "dec:bubble_ring_particle",
+      bubbleRingParticle,
     );
     particle(
       player.dimension,
       vec.add(player.position, vec.of(0, 0.5, 0)),
-      "dec:bubble_ring_particle",
+      bubbleRingParticle,
     );
     player.playAnimation(gestures.rolling);
     setScore(player, "skill_count", 0);
@@ -419,12 +421,12 @@ export const item_storm_battleaxe = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 0.5, 0)),
-        "dec:bubble_ring_particle",
+        bubbleRingParticle,
       );
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 0.5, 0)),
-        "dec:bubble_ring_particle",
+        bubbleRingParticle,
       );
       player.playAnimation(gestures.rolling);
       setScore(player, "skill_count", 0);

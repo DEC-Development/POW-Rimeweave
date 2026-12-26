@@ -1,4 +1,4 @@
-import type { Player } from "@dec-development/rimeweave/runtime";
+import { world, type Player } from "@dec-development/rimeweave/runtime";
 import { combo, score, setScore, recoveryDelay } from "./stats.mts";
 import { reduceEquippedCooldowns } from "./accessories.mts";
 import { tickRing, forgetRing } from "../items/magic/rings.mts";
@@ -56,7 +56,7 @@ export function tickPlayer(p: Player, tick: number) {
   const pos = { ...feet, y: feet.y - 0.05 };
   const below = p.dimension.getBlock(pos);
 
-  if (below && below.typeId.startsWith("dec:")) {
+  if (below && world.isLocalType(below.typeId)) {
     const key = below.typeId + JSON.stringify(below.position);
     if (clock.step !== key) {
       clock.step = key;

@@ -1,4 +1,4 @@
-import { item_cob } from "../references.mts";
+import { item_cob } from "../supplies/decorations.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { crop } from "../../creative.mts";
 

@@ -1,3 +1,7 @@
+import { bloodSporeBallParticle } from "../../particles/ambient.mts";
+import { bloodSporeParasiticParticle, frozenAttackParticle, ghostSpurtParticle } from "../../particles/bursts.mts";
+import { bloodSickleParticle, copperSickleParticle, diamondSickleParticle, everlastingWinterSickleParticle, ghostSickleParticle, goldSickleParticle, ironSickleParticle, netheriteSickleParticle, steelSickleParticle } from "../../particles/slashes.mts";
+import { everlastingWinterSeepParticle } from "../../particles/trails.mts";
 import { item_ghost_essence, item_health_stone } from "../references.mts";
 import { item_ghost_ingot, item_ice_brick, item_ice_ingot, item_steel_ingot } from "../supplies/ingots.mts";
 import {
@@ -53,7 +57,7 @@ export const item_blood_sickle = defineItem({
   },
   onUse(self, player) {
     if (mana(player) > 1) {
-      particle(player.dimension, player.position, "dec:blood_spore_ball_particle");
+      particle(player.dimension, player.position, bloodSporeBallParticle);
       const victims = nearby(player, 4, 2);
       for (const enemy of victims) enemy.damage(2, { source: player, cause: "magic" });
       if (victims.length && mana(player) >= 1)
@@ -71,12 +75,12 @@ export const item_blood_sickle = defineItem({
           particle(
             player.dimension,
             vec.add(victim.position, vec.of(0, 3, 0)),
-            "dec:blood_spore_parasitic_particle",
+            bloodSporeParasiticParticle,
           );
         }
       }
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:blood_sickle_particle");
+      particle(player.dimension, ahead(player, 1), bloodSickleParticle);
       if (player.gameMode !== "creative") self.damage(1);
     }
     if (Math.random() < 1 / 8) {
@@ -87,12 +91,12 @@ export const item_blood_sickle = defineItem({
           particle(
             player.dimension,
             vec.add(victim.position, vec.of(0, 3, 0)),
-            "dec:blood_spore_parasitic_particle",
+            bloodSporeParasiticParticle,
           );
         }
       }
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:blood_sickle_particle");
+      particle(player.dimension, ahead(player, 1), bloodSickleParticle);
       if (player.gameMode !== "creative") self.damage(1);
     } else {
       if (player.gameMode !== "creative") self.damage(1);
@@ -138,7 +142,7 @@ export const item_copper_sickle = defineItem({
     if (Math.random() < 1 / 9) {
       world.getEntity(target.id)?.addEffect("minecraft:slowness", { duration: 100, amplifier: 0 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:copper_sickle_particle");
+      particle(player.dimension, ahead(player, 1), copperSickleParticle);
       if (player.gameMode !== "creative") self.damage(1);
     } else {
       if (player.gameMode !== "creative") self.damage(1);
@@ -146,7 +150,7 @@ export const item_copper_sickle = defineItem({
     if (Math.random() < 1 / 8) {
       world.getEntity(target.id)?.addEffect("minecraft:weakness", { duration: 100, amplifier: 0 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:copper_sickle_particle");
+      particle(player.dimension, ahead(player, 1), copperSickleParticle);
     }
   },
 });
@@ -189,7 +193,7 @@ export const item_diamond_sickle = defineItem({
     if (Math.random() < 1 / 7) {
       world.getEntity(target.id)?.addEffect("minecraft:slowness", { duration: 160, amplifier: 0 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:diamond_sickle_particle");
+      particle(player.dimension, ahead(player, 1), diamondSickleParticle);
       if (player.gameMode !== "creative") self.damage(1);
     } else {
       if (player.gameMode !== "creative") self.damage(1);
@@ -197,7 +201,7 @@ export const item_diamond_sickle = defineItem({
     if (Math.random() < 1 / 5) {
       world.getEntity(target.id)?.addEffect("minecraft:weakness", { duration: 160, amplifier: 1 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:diamond_sickle_particle");
+      particle(player.dimension, ahead(player, 1), diamondSickleParticle);
     }
   },
 });
@@ -242,7 +246,7 @@ export const item_everlasting_winter_sickle = defineItem({
   },
   onUse(self, player) {
     if (mana(player) > 1) {
-      particle(player.dimension, player.position, "dec:everlasting_winter_seep_particle");
+      particle(player.dimension, player.position, everlastingWinterSeepParticle);
       for (const enemy of nearby(player, 4, 2))
         enemy.addEffect("minecraft:slowness", { duration: 60, amplifier: 1 });
       setScore(player, "magicpoint", mana(player) - 1);
@@ -255,11 +259,11 @@ export const item_everlasting_winter_sickle = defineItem({
       {
         const victim = world.getEntity(target.id);
         if (victim) {
-          particle(player.dimension, victim.position, "dec:frozen_attack_particle");
+          particle(player.dimension, victim.position, frozenAttackParticle);
         }
       }
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:everlasting_winter_sickle_particle");
+      particle(player.dimension, ahead(player, 1), everlastingWinterSickleParticle);
       if (player.gameMode !== "creative") self.damage(1);
     } else {
       if (player.gameMode !== "creative") self.damage(1);
@@ -267,7 +271,7 @@ export const item_everlasting_winter_sickle = defineItem({
     if (Math.random() < 1 / 5) {
       world.getEntity(target.id)?.addEffect("minecraft:weakness", { duration: 100, amplifier: 2 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:everlasting_winter_sickle_particle");
+      particle(player.dimension, ahead(player, 1), everlastingWinterSickleParticle);
     }
   },
 });
@@ -310,7 +314,7 @@ export const item_ghost_sickle = defineItem({
     if (Math.random() < 1 / 9) {
       world.getEntity(target.id)?.addEffect("minecraft:slowness", { duration: 100, amplifier: 1 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:ghost_sickle_particle");
+      particle(player.dimension, ahead(player, 1), ghostSickleParticle);
       if (player.gameMode !== "creative") self.damage(1);
     } else {
       if (player.gameMode !== "creative") self.damage(1);
@@ -323,11 +327,11 @@ export const item_ghost_sickle = defineItem({
       {
         const victim = world.getEntity(target.id);
         if (victim) {
-          particle(player.dimension, victim.position, "dec:ghost_spurt_particle");
+          particle(player.dimension, victim.position, ghostSpurtParticle);
         }
       }
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:ghost_sickle_particle");
+      particle(player.dimension, ahead(player, 1), ghostSickleParticle);
     }
   },
 });
@@ -370,7 +374,7 @@ export const item_gold_sickle = defineItem({
     if (Math.random() < 1 / 5) {
       world.getEntity(target.id)?.addEffect("minecraft:slowness", { duration: 60, amplifier: 2 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:gold_sickle_particle");
+      particle(player.dimension, ahead(player, 1), goldSickleParticle);
       if (player.gameMode !== "creative") self.damage(1);
     } else {
       if (player.gameMode !== "creative") self.damage(1);
@@ -378,7 +382,7 @@ export const item_gold_sickle = defineItem({
     if (Math.random() < 1 / 4) {
       world.getEntity(target.id)?.addEffect("minecraft:weakness", { duration: 60, amplifier: 2 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:gold_sickle_particle");
+      particle(player.dimension, ahead(player, 1), goldSickleParticle);
     }
   },
 });
@@ -421,7 +425,7 @@ export const item_iron_sickle = defineItem({
     if (Math.random() < 1 / 8) {
       world.getEntity(target.id)?.addEffect("minecraft:slowness", { duration: 120, amplifier: 0 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:iron_sickle_particle");
+      particle(player.dimension, ahead(player, 1), ironSickleParticle);
       if (player.gameMode !== "creative") self.damage(1);
     } else {
       if (player.gameMode !== "creative") self.damage(1);
@@ -429,7 +433,7 @@ export const item_iron_sickle = defineItem({
     if (Math.random() < 1 / 7) {
       world.getEntity(target.id)?.addEffect("minecraft:weakness", { duration: 120, amplifier: 0 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:iron_sickle_particle");
+      particle(player.dimension, ahead(player, 1), ironSickleParticle);
     }
   },
 });
@@ -471,7 +475,7 @@ export const item_netherite_sickle = defineItem({
     if (Math.random() < 1 / 7) {
       world.getEntity(target.id)?.addEffect("minecraft:slowness", { duration: 180, amplifier: 0 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:netherite_sickle_particle");
+      particle(player.dimension, ahead(player, 1), netheriteSickleParticle);
       if (player.gameMode !== "creative") self.damage(1);
     } else {
       if (player.gameMode !== "creative") self.damage(1);
@@ -479,7 +483,7 @@ export const item_netherite_sickle = defineItem({
     if (Math.random() < 1 / 5) {
       world.getEntity(target.id)?.addEffect("minecraft:weakness", { duration: 180, amplifier: 1 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:netherite_sickle_particle");
+      particle(player.dimension, ahead(player, 1), netheriteSickleParticle);
     }
   },
 });
@@ -522,7 +526,7 @@ export const item_steel_sickle = defineItem({
     if (Math.random() < 1 / 8) {
       world.getEntity(target.id)?.addEffect("minecraft:slowness", { duration: 120, amplifier: 0 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:steel_sickle_particle");
+      particle(player.dimension, ahead(player, 1), steelSickleParticle);
       if (player.gameMode !== "creative") self.damage(1);
     } else {
       if (player.gameMode !== "creative") self.damage(1);
@@ -530,7 +534,7 @@ export const item_steel_sickle = defineItem({
     if (Math.random() < 1 / 7) {
       world.getEntity(target.id)?.addEffect("minecraft:weakness", { duration: 140, amplifier: 1 });
       player.playAnimation(gestures.vertical_direction_brandish);
-      particle(player.dimension, ahead(player, 1), "dec:steel_sickle_particle");
+      particle(player.dimension, ahead(player, 1), steelSickleParticle);
     }
   },
 });

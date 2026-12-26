@@ -1,5 +1,5 @@
-import { block_ash } from "../blocks/references.mts";
 import { item_old_book, item_pollution_algae, item_soul, item_waste } from "../items/references.mts";
+import { block_ash } from "../blocks/references.mts";
 import { item_steel_ingot } from "../items/supplies/ingots.mts";
 import {
   item_dark_pearl,

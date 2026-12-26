@@ -511,7 +511,7 @@ export const entity_pillager_by_boss = defineEntity({
 });
 
 export const entity_shadow_skeleton_puppet = defineEntity({
-  id: "shadow_skeleton_puppet",
+  ...refs.entity_shadow_skeleton_puppet,
   health: 10,
   size: { width: 0.6, height: 1.9 },
   followRange: 64,
@@ -537,11 +537,12 @@ export const entity_shadow_skeleton_puppet = defineEntity({
     ai.nearestTarget(1, { targets: ["player", "villager"], mustSee: true }),
     ai.retaliate(2),
     ai.lookAtPlayer(6, { distance: 8 }),
+    ai.randomLook(7),
   ],
 });
 
 export const entity_shadow_zombie_puppet = defineEntity({
-  id: "shadow_zombie_puppet",
+  ...refs.entity_shadow_zombie_puppet,
   health: 30,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,

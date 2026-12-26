@@ -1,8 +1,8 @@
-import * as refs from "../references.mts";
+import { summonStaffSpawn } from "../../particles/bursts.mts";
+import { item_ghost_essence, item_stream_stone } from "../references.mts";
 import { block_ash } from "../../blocks/references.mts";
 import * as projectiles from "../../entities/projectiles.mts";
 import * as entitiesRefs from "../../entities/references.mts";
-import { item_ghost_essence, item_stream_stone } from "../references.mts";
 import { item_ghost_ingot, item_ice_brick, item_ice_ingot, item_lava_ingot } from "../supplies/ingots.mts";
 import { item_emerald_nugget, item_ice_nugget } from "../supplies/nuggets.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
@@ -76,7 +76,7 @@ export const item_bat_staff = defineItem({
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
-        "dec:summon_staff_spawn",
+        summonStaffSpawn,
       );
       setScore(player, "magicpoint", mana(player) - 4);
       player.playAnimation(gestures.staff_use);
@@ -113,7 +113,7 @@ export const item_blaze_staff = defineItem({
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
-        "dec:summon_staff_spawn",
+        summonStaffSpawn,
       );
       setScore(player, "magicpoint", mana(player) - 6);
       player.playAnimation(gestures.staff_use);
@@ -184,7 +184,7 @@ export const item_chaos_staff = defineItem({
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
-        "dec:summon_staff_spawn",
+        summonStaffSpawn,
       );
       setScore(player, "magicpoint", mana(player) - 10);
       player.playAnimation(gestures.staff_use);
@@ -221,7 +221,7 @@ export const item_chicken_staff = defineItem({
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
-        "dec:summon_staff_spawn",
+        summonStaffSpawn,
       );
       setScore(player, "magicpoint", mana(player) - 3);
       player.playAnimation(gestures.staff_use);
@@ -264,7 +264,7 @@ export const item_diamond_staff = defineItem({
   stackedByData: false,
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  ...refs.item_diamond_staff,
+  id: "diamond_staff",
   displayName: "钻石法杖",
   texture: "textures/items/diamond_staff",
   maxStackSize: 1,
@@ -320,7 +320,7 @@ export const item_dust_staff = defineItem({
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
-        "dec:summon_staff_spawn",
+        summonStaffSpawn,
       );
       setScore(player, "magicpoint", mana(player) - 6);
       player.playAnimation(gestures.staff_use);
@@ -534,7 +534,7 @@ export const item_ghost_summoner = defineItem({
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
-        "dec:summon_staff_spawn",
+        summonStaffSpawn,
       );
       setScore(player, "magicpoint", mana(player) - 10);
       shoot(player, entitiesRefs.entity_friendly_little_soul, 1, 0);
@@ -752,7 +752,7 @@ export const item_natural_spear = defineItem({
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
-        "dec:summon_staff_spawn",
+        summonStaffSpawn,
       );
       setScore(player, "magicpoint", mana(player) - 9);
       player.playAnimation(gestures.staff_use);
@@ -867,7 +867,7 @@ export const item_spider_staff = defineItem({
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
-        "dec:summon_staff_spawn",
+        summonStaffSpawn,
       );
       setScore(player, "magicpoint", mana(player) - 1);
       player.playAnimation(gestures.staff_use);

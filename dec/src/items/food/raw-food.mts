@@ -1,4 +1,3 @@
-import * as refs from "../references.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { rawFood } from "../../creative.mts";
 
@@ -445,7 +444,7 @@ export const item_skeleton_fish = defineItem({
 
 export const item_snailfish = defineItem({
   creative: rawFood,
-  ...refs.item_snailfish,
+  id: "snailfish",
   displayName: "狮子鱼",
   texture: "textures/items/snailfish",
   maxStackSize: 64,

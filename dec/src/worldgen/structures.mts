@@ -39,8 +39,8 @@ export const structureFeatures: readonly StructureFeature[] = [
   ...cavePieces,
   ...ruins,
   netherLibrary,
-  { template: "ruined_house_1", radius: 8, grounded: true },
-  { template: "ruined_house_2", radius: 8, grounded: true },
+  { template: "ruined_house/ruined_house_1", radius: 8, grounded: true },
+  { template: "ruined_house/ruined_house_2", radius: 8, grounded: true },
   tropicalTree1,
   tropicalTree2,
   tropicalTree3,
@@ -64,8 +64,8 @@ const wastes: BiomeFilter = b => b.netherWastes;
 
 export const structureRules = [
   { id: "jungle_cave", target: caveChoice, kind: "underground", biomes: jungle, chance: 36, height: [37, 46], ceilingOffset: 15 },
-  { id: "jungle_ruins", target: ruinsChoice, kind: "underground", biomes: jungle, chance: 6, height: [30, -50], ceilingOffset: 9 },
-  { id: "zombie_cave", target: zombieCave, kind: "underground", biomes: inland, chance: 0.5, height: [50, 20], ceilingOffset: 10 },
+  { id: "jungle_ruins", target: ruinsChoice, kind: "underground", biomes: jungle, chance: 6, height: [-50, 30], ceilingOffset: 9 },
+  { id: "zombie_cave", target: zombieCave, kind: "underground", biomes: inland, chance: 0.5, height: [20, 50], ceilingOffset: 10 },
   { id: "nether_library", target: netherLibrary, kind: "fixed", biomes: wastes, chance: 0.2, height: [64, 100] },
   { id: "tropical_tree_1", target: tropicalTree1, kind: "surface", biomes: beach, chance: 5 },
   { id: "tropical_tree_2", target: tropicalTree2, kind: "surface", biomes: beach, chance: 2 },

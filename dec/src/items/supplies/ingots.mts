@@ -1,4 +1,3 @@
-import * as refs from "../references.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { ingots } from "../../creative.mts";
 
@@ -68,7 +67,7 @@ export const item_pure_ingot = defineItem({
 
 export const item_steel_ingot = defineItem({
   creative: ingots,
-  ...refs.item_steel_ingot,
+  id: "steel_ingot",
   displayName: "钢锭",
   texture: "textures/items/steel_ingot",
   maxStackSize: 64,

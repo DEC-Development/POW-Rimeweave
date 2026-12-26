@@ -1,3 +1,5 @@
+import { item_magic_scroll_blue } from "../items/references.mts";
+import { item_blood_meat } from "../items/supplies/night-event-items.mts";
 import { item_crystal_nucleus, item_diamond_crystal_nucleus } from "../items/magic/crystal-nucleus.mts";
 import { item_lapis_magic_book } from "../items/magic/magic-books.mts";
 import { item_blue_gem, item_red_gem } from "../items/magic/magic-gems.mts";
@@ -9,7 +11,6 @@ import {
   item_grapeshot_frozen_ball,
   item_soul_fireball,
 } from "../items/ranged/thrown-sundries.mts";
-import { item_blood_meat, item_magic_scroll_blue } from "../items/references.mts";
 import * as decorations from "../items/supplies/decorations.mts";
 import {
   item_everlasting_winter_ingot,
@@ -56,7 +57,7 @@ export const l_tasks_007: LootTableDefinition = defineLootTable({
     item_the_imperial_sword,
   ],
 });
-export const l_tasks_008: LootTableDefinition = defineLootTable({ id: "l_tasks_008", drops: [item_blood_meat, item_bone_sword] });
+export const l_tasks_008: LootTableDefinition = defineLootTable({ id: "l_tasks_008", drops: [item_blood_meat, { item: item_bone_sword, enchantLevels: { levels: 30, treasure: false } }] });
 export const l_tasks_009: LootTableDefinition = defineLootTable({
   id: "l_tasks_009",
   drops: [

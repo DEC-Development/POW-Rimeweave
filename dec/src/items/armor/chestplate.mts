@@ -1,5 +1,5 @@
-import { block_ancient_ice, block_broken_dirt } from "../../blocks/references.mts";
 import { item_small_stone, item_wither_substance } from "../references.mts";
+import { block_ancient_ice, block_broken_dirt } from "../../blocks/references.mts";
 import { item_ice_brick, item_ice_ingot, item_lava_ingot, item_steel_ingot } from "../supplies/ingots.mts";
 import {
   item_emerald_nugget,

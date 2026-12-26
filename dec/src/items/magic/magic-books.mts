@@ -1,11 +1,12 @@
+import { firePoweringParticle, whiteStarParticle, summonStaffSpawn } from "../../particles/bursts.mts";
+import { item_magic_powder, item_star_debris, item_stream_stone } from "../references.mts";
+import { entity_ghost_wooden_sword } from "../../entities/references.mts";
 import {
   projectile_frozen_energy_ball,
   projectile_spots_by_book,
   projectile_spots_overflow,
   projectile_wave_energy,
 } from "../../entities/projectiles.mts";
-import { entity_ghost_wooden_sword } from "../../entities/references.mts";
-import { item_magic_powder, item_star_debris, item_stream_stone } from "../references.mts";
 import { item_ice_brick, item_ice_ingot } from "../supplies/ingots.mts";
 import { item_ice_nugget, item_lapis_nugget } from "../supplies/nuggets.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
@@ -44,7 +45,7 @@ export const item_flare_magic_book = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 0.5, 0)),
-        "dec:fire_powering_particle",
+        firePoweringParticle,
       );
       sound(player.dimension, player.position, vanillaSounds["block.fire.ambient"]);
       sound(player.dimension, player.position, vanillaSounds["entity.blaze.shoot"]);
@@ -77,7 +78,7 @@ export const item_flare_magic_book = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 0.5, 0)),
-        "dec:fire_powering_particle",
+        firePoweringParticle,
       );
       player.playAnimation(gestures.sword_charge);
     }
@@ -111,7 +112,7 @@ export const item_lapis_magic_book = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 1, 0)),
-        "dec:white_star_particle",
+        whiteStarParticle,
       );
       setScore(player, "magicpoint", mana(player) + 1);
     }
@@ -214,7 +215,7 @@ export const item_wooden_enchant_book = defineItem({
       particle(
         player.dimension,
         vec.add(ahead(player, 1.3), vec.of(0, 1.6, 0)),
-        "dec:summon_staff_spawn",
+        summonStaffSpawn,
       );
       setScore(player, "magicpoint", mana(player) - 5);
       player.playAnimation(gestures.staff_use);

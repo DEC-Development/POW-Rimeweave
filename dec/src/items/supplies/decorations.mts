@@ -1,5 +1,5 @@
-import * as refs from "../references.mts";
 import { block_christmas_gift_block, block_small_stone_block_entity } from "../../blocks/references.mts";
+import * as refs from "../references.mts";
 import { l_items_christmas_sock, l_items_red_bag } from "../../loot/items.mts";
 import { l_template_mask } from "../../loot/template.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
@@ -56,7 +56,7 @@ export const item_christmas_sock = defineItem({
 
 export const item_cob = defineItem({
   creative: decorations,
-  ...refs.item_cob,
+  id: "cob",
   compostChance: 0.3,
   displayName: "玉米棒",
   texture: "textures/items/cob",
@@ -427,7 +427,7 @@ export const item_rough_steel = defineItem({
 
 export const item_shell = defineItem({
   creative: decorations,
-  ...refs.item_shell,
+  id: "shell",
   displayName: "贝壳",
   texture: "textures/items/shell",
   maxStackSize: 64,
@@ -465,7 +465,7 @@ export const item_soul = defineItem({
 
 export const item_spiral_shell = defineItem({
   creative: decorations,
-  ...refs.item_spiral_shell,
+  id: "spiral_shell",
   displayName: "螺蛳",
   texture: "textures/items/spiral_shell",
   maxStackSize: 64,

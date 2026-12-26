@@ -2,14 +2,12 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { addNativeContent } from "./native-content.mjs";
 import { addBrewingRecipes } from "./brewing.mjs";
-import { structureSets } from "../src/worldgen/structure-sets.mts";
-import { structureStarts } from "../src/worldgen/structure-starts.mts";
-import { templatePools } from "../src/worldgen/template-pools.mts";
-import { structureProcessors } from "../src/worldgen/processors.mts";
-import { readFileSync } from "node:fs";
+import { declarations } from "./declarations.mjs";
+import { statSync } from "node:fs";
 
 test("结构集、入口、模板池、后备池、处理器和模板必须能逐层解析", () => {
-  const manifest = JSON.parse(readFileSync(new URL("../worldgen/bedrock/structures.sha256.json", import.meta.url)));
+  const { structureSets, structureStarts, templatePools, structureProcessors } = declarations.worldgen;
+  const structures = new URL("../assets/structures/", import.meta.url);
   const ids = list => new Set(list.map(x => "dec:" + x.id));
   const pools = new Set(templatePools);
   const processors = new Set(structureProcessors);
@@ -18,7 +16,8 @@ test("结构集、入口、模板池、后备池、处理器和模板必须能�
   for (const pool of templatePools) {
     if (pool.fallback) assert.ok(pools.has(pool.fallback), pool.id);
     for (const part of pool.elements) {
-      assert.ok(manifest[part.template + ".mcstructure"], part.template);
+      const template = new URL(part.template + ".mcstructure", structures);
+      assert.ok(statSync(template, { throwIfNoEntry: false })?.isFile(), part.template);
       if (part.processor) assert.ok(processors.has(part.processor), part.processor.id);
       assert.ok((part.weight ?? 1) > 0);
     }

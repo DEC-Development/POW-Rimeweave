@@ -58,24 +58,6 @@ export const entity_carnager = defineEntity({
     table: entities.l_entities_carnager_gear,
     drops: {},
   },
-  spawn: {
-    category: "creature",
-    groups: [
-      {
-        tag: "dec:spawn_carnager_0_carnager",
-        weight: 1,
-        min: 1,
-        max: 1,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 1,
-          underground: 0,
-        },
-        exposure: "surface",
-      },
-    ],
-  },
   spawnRanges: { health: [25, 35] },
   behaviors: [
     ai.float(0),
@@ -123,26 +105,6 @@ export const entity_goblin = defineEntity({
     table: entities.l_entities_goblin_gear,
     drops: {},
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_goblin_0_goblin",
-        weight: 2,
-        min: 5,
-        max: 10,
-        chance: 0.625,
-        light: [0, 7],
-        height: [-64, 62],
-        medium: "land",
-        density: {
-          surface: 1,
-          underground: 9,
-        },
-        exposure: "underground",
-      },
-    ],
-  },
   spawnRanges: { health: [18, 30] },
   client: { geometry: "geometry.goblin", texture: "textures/entity/goblin" },
   behaviors: [
@@ -172,26 +134,6 @@ export const entity_goblin_sniper = defineEntity({
   equipment: {
     table: entities.l_entities_goblin_sniper_gear,
     drops: {},
-  },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_goblin_0_goblin_sniper",
-        weight: 1,
-        min: 5,
-        max: 10,
-        chance: 0.25,
-        light: [0, 7],
-        height: [-64, 62],
-        medium: "land",
-        density: {
-          surface: 1,
-          underground: 9,
-        },
-        exposure: "underground",
-      },
-    ],
   },
   spawnRanges: { health: [12, 20] },
   client: { geometry: "geometry.goblin_wizard", texture: "textures/entity/goblin_sniper" },
@@ -228,26 +170,6 @@ export const entity_goblin_wizard = defineEntity({
     table: entities.l_entities_goblin_wizard_gear,
     drops: {},
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_goblin_0_goblin_wizard",
-        weight: 1,
-        min: 5,
-        max: 10,
-        chance: 0.5,
-        light: [0, 7],
-        height: [-64, 62],
-        medium: "land",
-        density: {
-          surface: 1,
-          underground: 9,
-        },
-        exposure: "underground",
-      },
-    ],
-  },
   spawnRanges: { health: [12, 20] },
   client: { geometry: "geometry.goblin_wizard", texture: "textures/entity/goblin_wizard" },
   behaviors: [
@@ -282,24 +204,6 @@ export const entity_illusioner = defineEntity({
   equipment: {
     table: entities.l_entities_illusioner_gear,
     drops: {},
-  },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_illusioner_0_illusioner",
-        weight: 1,
-        min: 1,
-        max: 1,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 5,
-          underground: 3,
-        },
-        peaceful: false,
-      },
-    ],
   },
   on: { load: summons.load, tick: summons.illusioner, unload: summons.unload },
   client: { geometry: "geometry.illusioner", texture: "textures/entity/illager/illusioner" },
@@ -344,24 +248,6 @@ export const entity_murloc = defineEntity({
     ],
   ],
   experience: [10, 10],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_murloc_0_murloc",
-        weight: 1,
-        min: 1,
-        max: 2,
-        chance: 0.95,
-        medium: "water",
-        density: {
-          surface: 3,
-          underground: 0,
-        },
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [8, 11] },
   client: { geometry: "geometry.murloc", texture: "textures/entity/murloc" },
   behaviors: [
@@ -398,24 +284,6 @@ export const entity_murloc_wizard = defineEntity({
     ],
   ],
   experience: [10, 10],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_murloc_0_murloc_wizard",
-        weight: 1,
-        min: 1,
-        max: 2,
-        chance: 0.05,
-        medium: "water",
-        density: {
-          surface: 3,
-          underground: 0,
-        },
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [8, 11] },
   client: { geometry: "geometry.murloc", texture: "textures/entity/murloc_wizard" },
   behaviors: [
@@ -477,24 +345,6 @@ export const entity_rumorer = defineEntity({
   spawnable: true,
   navigation: "walk",
   appearance: { model: "layer", layer: "COW", texture: "dec:textures/entity/rumorer.png" },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_rumorer_0_rumorer",
-        weight: 2,
-        min: 1,
-        max: 1,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 2,
-          underground: 2,
-        },
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [28, 40] },
   behaviors: [
     ai.float(0),

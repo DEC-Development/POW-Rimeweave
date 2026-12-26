@@ -1,8 +1,10 @@
+import * as refs from "../references.mts";
 import * as riders from "../riders.mts";
 import {
   projectile_concentrated_ice,
   projectile_frozen_ball,
   projectile_frozen_ball_inaccurated,
+  projectile_ice_block,
 } from "../projectiles.mts";
 import * as entities from "../../loot/entities.mts";
 import { meleeHunter, wanderingCaster } from "../behaviors.mts";
@@ -24,35 +26,6 @@ export const entity_dark_snow_man = defineEntity({
     texture: "dec:textures/entity/dark_snow_man.png",
   },
   experience: [5, 5],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_dark_snow_man_0_dark_snow_man",
-        weight: 1,
-        min: 1,
-        max: 3,
-        chance: 0.4166666666666667,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 4,
-          underground: 3,
-        },
-        peaceful: false,
-      },
-      {
-        tag: "dec:spawn_dark_snow_man_1_dark_snow_man",
-        weight: 1,
-        min: 1,
-        max: 3,
-        chance: 0.9090909090909091,
-        light: [0, 7],
-        medium: "land",
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [8, 15] },
   behaviors: [
     ai.float(0),
@@ -98,35 +71,6 @@ export const entity_evil_snow_man = defineEntity({
     model: "layer",
     layer: "SNOW_GOLEM",
     texture: "dec:textures/entity/evil_snow_man.png",
-  },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_dark_snow_man_0_evil_snow_man",
-        weight: 1,
-        min: 1,
-        max: 3,
-        chance: 0.4166666666666667,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 4,
-          underground: 3,
-        },
-        peaceful: false,
-      },
-      {
-        tag: "dec:spawn_dark_snow_man_1_evil_snow_man",
-        weight: 1,
-        min: 1,
-        max: 3,
-        chance: 0.9090909090909091,
-        light: [0, 7],
-        medium: "land",
-        peaceful: false,
-      },
-    ],
   },
   behaviors: [
     ai.rangedAttack(1, {
@@ -283,25 +227,6 @@ export const entity_frozen_spider = defineEntity({
   navigation: "walk",
   appearance: { model: "layer", layer: "SPIDER", texture: "dec:textures/entity/frozen_spider.png" },
   experience: [5, 5],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_frozen_spider_0_frozen_spider",
-        weight: 1,
-        min: 1,
-        max: 1,
-        chance: 0.16666666666666666,
-        light: [0, 5],
-        medium: "land",
-        density: {
-          surface: 2,
-          underground: 4,
-        },
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [20, 30] },
   rideable: {
     passengers: riders.zombie,
@@ -311,6 +236,8 @@ export const entity_frozen_spider = defineEntity({
   behaviors: [
     ai.float(1),
     ai.retaliate(2),
+    ai.meleeAttack(3, { speedMultiplier: 1, trackTarget: true }),
+    ai.leapAtTarget(4, { height: 0.4 }),
     ai.wander(6, { speedMultiplier: 0.8 }),
     ai.randomLook(7),
     ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
@@ -409,6 +336,15 @@ export const entity_ice_creeper = defineEntity({
   ],
 });
 
+const iceMonsterGoals = [
+  ai.retaliate(1),
+  ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: true }),
+  ai.meleeAttack(3, { speedMultiplier: 1.2, trackTarget: true }),
+  ai.wander(6, { speedMultiplier: 1 }),
+  ai.randomLook(7),
+  ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
+];
+
 export const entity_ice_monster = defineEntity({
   id: "ice_monster",
   health: 100,
@@ -421,14 +357,24 @@ export const entity_ice_monster = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   client: { geometry: "geometry.ice_monster", texture: "textures/entity/ice_monster" },
-  behaviors: [
-    ai.retaliate(1),
-    ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: true }),
-    ai.meleeAttack(3, { speedMultiplier: 1.2, trackTarget: true }),
-    ai.wander(6, { speedMultiplier: 1 }),
-    ai.randomLook(7),
-    ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
-  ],
+  actions: {
+    idle: { behaviors: iceMonsterGoals },
+    shoot: {
+      behaviors: [
+        ai.rangedAttack(0, { projectile: projectile_ice_block, interval: 20, distance: 24 }),
+        ...iceMonsterGoals,
+      ],
+    },
+  },
+  on: {
+    tick(self, current) {
+      const target = self.attackTarget;
+      if (!target?.isAlive) return "idle";
+      const distance = lifecycle.distance(self.position, target.position);
+      if (current === "shoot" && distance <= 4) return "idle";
+      if (current === "idle" && distance >= 6) return "shoot";
+    },
+  },
   loot: entities.l_entities_ice_monster,
 });
 
@@ -472,7 +418,7 @@ export const entity_ice_wizard = defineEntity({
 });
 
 export const entity_ice_zombie = defineEntity({
-  id: "ice_zombie",
+  ...refs.entity_ice_zombie,
   health: 30,
   size: { width: 0.6, height: 1.8 },
   movement: 0.23,
@@ -517,25 +463,6 @@ export const entity_ice_zombie = defineEntity({
       feet: 0.0005,
     },
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_ice_zombie_0_ice_zombie",
-        weight: 150,
-        min: 2,
-        max: 4,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 5,
-          underground: 5,
-        },
-        exposure: "surface",
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [30, 38] },
   rideable: {
     passengers: riders.zombie,
@@ -569,24 +496,6 @@ export const entity_polar_wolf = defineEntity({
     ],
   ],
   experience: [1, 3],
-  spawn: {
-    category: "creature",
-    groups: [
-      {
-        tag: "dec:spawn_polar_wolf_0_polar_wolf",
-        weight: 2,
-        min: 1,
-        max: 3,
-        light: [7, 15],
-        medium: "land",
-        density: {
-          surface: 3,
-          underground: 0,
-        },
-        exposure: "surface",
-      },
-    ],
-  },
   rideable: {
     passengers: riders.zombie,
     seat: [0, 0.675, -0.1],
@@ -622,35 +531,6 @@ export const entity_tnt_snow_man = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   experience: [5, 5],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_dark_snow_man_0_tnt_snow_man",
-        weight: 1,
-        min: 1,
-        max: 3,
-        chance: 0.16666666666666666,
-        light: [0, 7],
-        medium: "land",
-        density: {
-          surface: 4,
-          underground: 3,
-        },
-        peaceful: false,
-      },
-      {
-        tag: "dec:spawn_dark_snow_man_1_tnt_snow_man",
-        weight: 1,
-        min: 1,
-        max: 3,
-        chance: 0.18181818181818182,
-        light: [0, 7],
-        medium: "land",
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [8, 15] },
   client: { geometry: "geometry.snowgolem_have_block", texture: "textures/entity/tnt_snow_man" },
   behaviors: [

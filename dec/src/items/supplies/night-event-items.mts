@@ -10,7 +10,7 @@ import { night_event_items } from "../../creative.mts";
 export const item_blood_meat = defineItem({
   creative: night_event_items,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  ...refs.item_blood_meat,
+  id: "blood_meat",
   cooldownCategory: "night_event",
   displayName: "血腥肉块",
   texture: "textures/items/blood_meat",

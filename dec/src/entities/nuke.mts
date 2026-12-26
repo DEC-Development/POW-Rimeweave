@@ -1,3 +1,4 @@
+import { nukeBlast } from "../particles/bursts.mts";
 import {
   system,
   world,
@@ -50,7 +51,7 @@ export function blast(dimension: Dimension, center: Vector3) {
     }
   }, 1);
   try {
-    world.spawnParticle("dec:nuke_blast", { ...center, dimension: dimension.id });
+    world.spawnParticle(nukeBlast, { ...center, dimension: dimension.id });
   } catch {
     /* 客户端缺少粒子时继续执行方块清除。 */
   }

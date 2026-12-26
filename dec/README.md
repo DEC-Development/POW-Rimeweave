@@ -1,12 +1,12 @@
 # DecIsland 1.10.1 迁移工程
 
-框架由仓库根目录的 `framework/` 子模块提供。请按[根目录说明](../README.md)安装和构建。下文原六端核查结果及安装包信息均为旧工具链的历史记录，当前已用框架原生 CLI 构建基岩版 1.26.70，其他平台和游戏内行为尚未复验。
+框架由仓库根目录的 `framework/` 子模块提供。请按[根目录说明](../README.md)安装和构建。下文原六端核查结果及安装包信息均为旧工具链的历史记录，当前基岩版、Fabric 和 LeviLamina 已出包，最新平台状态见[迁移进度](../README.md#迁移进度)。
 
 **历史交付记录。** 已做六端构建、静态数值核对、离线场景模拟、解包审计和 Fabric 数据加载验证。尚未在六个游戏环境中加载存档。计数反映注册覆盖范围，完整行为等价仍待验证。
 
 历史导入、原包对照和平台审计脚本见 [4187252 的工具目录](https://github.com/DEC-Development/POW-Rimeweave/tree/4187252/dec/tools)。复现旧检查时请使用该提交及其对应的依赖。
 
-物品和方块声明位于 [src/items](./src/items) 和 [src/blocks](./src/blocks)。[基岩原生数据](./legacy/bedrock) 保留在项目内，实际输出以框架构建结果为准。
+物品和方块声明位于 [src/items](./src/items) 和 [src/blocks](./src/blocks)。[基岩原生数据](../archive/dec-migration/legacy/bedrock) 归档于生产工程外，供旧版回归测试使用。实际输出以框架构建结果为准。
 
 ## 选择安装包
 
@@ -38,7 +38,7 @@ npm run build -- bedrock --minecraft 1.26.70
 
 ### 旧工具链核查记录
 
-旧版通过 63 组迁移测试和 34 组框架相关测试。[逐条目核查表](./verification.csv) 记录了 651 个物品和 164 个方块的历史结果。当前 `npm test` 不刷新此表。
+旧版通过 63 组迁移测试和 34 组框架相关测试。[逐条目核查表](../archive/dec-migration/verification.csv) 记录了 651 个物品和 164 个方块的历史结果。当前 `npm test` 不刷新此表。
 
 | 范围 | 离线核查内容 |
 | --- | --- |
@@ -62,14 +62,14 @@ npm run build -- bedrock --minecraft 1.26.70
 | 夜间事件 | [事件选择和调度](./src/events/night.mts)、[波次与装备](./src/events/night-waves.mts) |
 | 武器与战斗 | [近战](./src/combat/melee.mts)、[射击](./src/combat/ranged.mts)、[命中](./src/combat/impacts.mts) |
 | 任务与剧情 | [任务及奖励引用](./src/quests/orders.mts)、[卷轴提交](./src/quests/scroll.mts)、[故事](./src/quests/story.mts) |
-| 原生迁移资料 | [基岩资源测试输入](./legacy/bedrock)、[网易回调](./legacy/netease) |
+| 旧版资源与导入记录 | [迁移归档](../archive/dec-migration/) |
 
 - [掉落表](./src/loot/) 按用途拆分。独立掉落用 `drops`，互斥抽取用 `pools`。方块掉落自身用 `dropsSelf`，实体装备直接引用已注册的表。114 个任务保留原有奖励，未使用的空占位表已移除。
 - [配方](./src/recipes/) 按合成方式拆分。材料和产物直接引用已注册的物品或方块。
 - [植物](./src/blocks/plants.mts) 共享外观。`support` 描述基底和上下株关系。`preferredTool` 标明适用工具，特殊挖掘速度在工具的 `effectiveAgainst` 中配置。
 - 声音使用统一 ID，例如 `minecraft:block.anvil.land`。框架后端负责原生名称映射。
 
-[逐条目索引 catalog.csv](./catalog.csv) 可用 Excel 打开，包含全部 1,127 个源条目。按 ID 或中文名筛选即可找到基础值、原事件、当前声明的文件行号和需要复查的内容。空白备注表示导入器没有标出该行的特定问题，仍需在游戏内核对。
+[逐条目索引 catalog.csv](../archive/dec-migration/catalog.csv) 可用 Excel 打开，包含全部 1,127 个源条目。按 ID 或中文名筛选即可找到基础值、原事件、记录中的声明文件行号和需要复查的内容。空白备注表示导入器没有标出该行的特定问题，仍需在游戏内核对。
 
 ### 物品、方块与创造栏
 
@@ -92,17 +92,17 @@ npm run build -- bedrock --minecraft 1.26.70
 - [任务数据](./src/quests/orders.mts) 从原包脚本提取 114 条任务。蓝魔法卷轴首次使用显示当前任务，再次使用翻页，潜行使用提交。提交时会一次性检查并扣除材料和当前卷轴，使用原生掉落表发奖。猎人之书的坐标在世界内共享。网易版猎人之书使用独立 Python 回调，蓝魔法卷轴使用共享任务表，网易实现已在模拟宿主逐项检查。
 - 原包任务编号 074 重复且缺少 076，按原顺序和中文说明补齐编号。任务 030 的未注册物品使用原版回响碎片，任务 051 纠正奇异椒 ID，任务 078 缺失的人造肉暂用熟牛肉。任务 083 和 103 的消耗物品按实际检测条件修正。部分原包文字与脚本的数量或经验值不同，界面显示脚本的实际值。
 - [近战](./src/combat/melee.mts) 处理短剑判定盒、范围伤害和刺剑突进。[ranged.mts](./src/combat/ranged.mts) 处理弹道，枪械自身定义列出每组射速、散布和数量。[terrain.mts](./src/blocks/terrain.mts) 共用破坏与土墙的坐标计算。
-- [游戏声明与逻辑](./src)、[Java 语言与群系映射](./java.json) 和 [结构数据](./worldgen) 在项目内直接维护。[条目索引](./catalog.csv) 和 [复核清单](./migration.json) 记录导入时的状态。
+- [游戏声明与逻辑](./src)、[世界生成规则](./src/worldgen) 和[结构模板](./assets/structures) 在项目内维护。旧版 [Java 语言与群系映射](../archive/dec-migration/java.json) 已归档。[条目索引](../archive/dec-migration/catalog.csv) 和 [复核清单](../archive/dec-migration/migration.json) 记录导入时的状态。
 - [实体声明](./src/entities) 按 Boss、波次、生物、功能实体和射弹拆分。[射弹命中](./src/combat/impacts.mts) 直接编写 21 种命中效果，六种雪阵仅导入相对坐标。基岩实体继续使用原生命中逻辑，禁用重复的脚本命中通知。[故事数据](./src/quests/story.json) 保留原页码和奖励，由 [故事奖励](./src/quests/story.mts) 发放。
 - 掠夺者之王和掠食者的随机攻击阶段保留原包权重和计时。前者接入阶段召唤，后者在飞行俯冲阶段按动画时点召唤蝙蝠。树叶傀儡补入出生保护、近战和咆哮阶段，咆哮的范围、伤害、击退和怪物豁免按原包提取。Java 物理与动画的细节仍需实机核对。
 - [Boss 结界](./src/entities/boss-barrier.mts) 使用框架实体加载、死亡和玩家事件，管理参战者边界、旁观者模式、阶段接替和玩家死亡。离开边界两秒后返回，结界结束时恢复旁观者原游戏模式。实体丢失两秒后清理结界，玩家下次上线也会清理残留状态。该实现尚未包含原包的结界爆炸保护、音乐和雾效，且需要多人和区块卸载实机验证。网易版尚未接入该共享代码。
 - [核弹](./src/entities/nuke.mts) 由实体定义的加载回调启动，坐标来自原包的 [数据表](./src/entities/nuke.json)。加载 260 游戏刻后开始清除，作业在实体爆炸后继续。每刻最多处理 128 个坐标，因而完成耗时与原脚本不同。未加载区块和超出世界高度的位置沿用忽略错误的处理。网易版在 Python 回调中使用相同坐标和时序，尚需确认目标旧版客户端的实体事件和方块接口，网易版粒子表现未还原。
-- 旧版平台适配曾负责打包。国际基岩版及 LeviLamina 使用框架编译的脚本与创造栏，保留原生模型和基础组件。网易不能执行共享 TypeScript，修改技能后需要同步维护 [Python 回调](./legacy/netease/skills.py)。打包时不再附带原物品函数和故事函数。世界与实体仍需的命令由 legacy/bedrock/commands.mjs 输出。
+- 旧版平台适配曾负责打包。国际基岩版及 LeviLamina 使用框架编译的脚本与创造栏，保留原生模型和基础组件。旧网易后端使用 [Python 回调](../archive/dec-migration/legacy/netease/skills.py)。打包时不再附带原物品函数和故事函数。旧版世界与实体命令由[原生命令声明](../archive/dec-migration/legacy/bedrock/commands.mjs)输出。
 - 旧版方块掉落逻辑 为 Java 编写三种板条箱和十种作物的状态条件。鱼腥草第二阶段继承原包的经验花掉落表，第三阶段才掉鱼腥草。[掉落转换](https://github.com/DEC-Development/POW-Rimeweave/blob/4187252/dec/tools/java-loot.mjs) 补入药水、抢夺、预损耗、附魔与藏宝图等原生扩展，另转换 53 个嵌套掉落池及 14 个装备等级池。等级池的起始范围和加级概率换算为整数权重，包含越界的空结果。Java 暂用默认概率处理嵌套池中的难度条件，随机装备附魔等级按原版规则近似。五个引用原版实体掉落的生物在 Java 端使用对应原版表。普通、喷溅和滞留衰变药水使用凋零 II（基础时长 40 秒），实际持续时间由 Java 的投掷与药水云规则调整。
 
 ### 世界生成
 
-[生成报告](./worldgen-report.json) 列出每个模板的尺寸、已写入的格子、实体数、调色板和拼图连接。以下为旧版转换记录。
+当前模板统一存放于 [assets/structures](./assets/structures)。旧版[生成报告](../archive/dec-migration/worldgen-report.json)列出每个模板的尺寸、已写入的格子、实体数、调色板和拼图连接。以下为旧版转换记录。
 
 - [structures.py](https://github.com/DEC-Development/POW-Rimeweave/blob/4187252/dec/tools/structures.py) 按小端坐标顺序读入基岩模板，写出 Java 1.21.1 大端压缩 NBT。179 个模板含 9 个纯实体模板，共 1,647,184 个方块记录、383 个拼图连接、757 处掉落表引用和 199 个刷怪笼。其中 193 个刷怪笼具有明确实体 ID。永冬城塔底的 tower_buttom 在目标池没有同名端口，Java 转换时改接主塔实际的 tower。
 - [worldgen.mjs](https://github.com/DEC-Development/POW-Rimeweave/blob/4187252/dec/tools/worldgen.mjs) 转换 35 套拼图、54 个原始模板池和 8 个处理器列表。67 条地物规则中，59 条生成矿脉或单方块类地物，8 条建筑类规则各自使用零深度拼图。产物最终含 43 个结构、43 个结构集、62 个模板池、59 个配置地物和 59 个放置地物。
@@ -120,7 +120,7 @@ npm run build -- bedrock --minecraft 1.26.70
 - **经济与成长**。Java 已接入原包材料修理比例，并在 Fabric 实际注册表中核对 4,061 组物品与修理材料。铁砧结算和不同等级耐久附魔的磨损曲线仍需游戏内验证。随机装备附魔、难度条件和部分复杂经验公式尚未等价。原包仍有找不到的掉落表和子表。类别冷却会同步同类物品，仍需验证在切换维度和多人环境下的表现。共享脚本中的魔力使用玩家持久化数据，未导入旧存档计分板。原生包中的脚本和数据格式也需核对目标游戏版本。
 - **网易版**。旧版方块适配 保留原生交互、状态、随机刻和掉落，使用 properties 与 block_property。旧版客户端对这些组件的支持仍需确认。藤架跨格传播、肉块选择方向和部分材质变换与共享端有差异。Python 侧已接入切换主手清连击和戒指被动，73 件物品按共享饰品表由服务端计时，客户端原生冷却遮罩可能不显示，实际操作反馈仍待验证。食物饱和度按旧版支持的档位取最近值，工具使用原生磨损和修理规则。Python 回调保留部分原指令，命令版本、蓄力释放事件、雨天、多人弹道及部分新版原生资源仍需适配。
 
-[migration.json](./migration.json) 记录源路径和转换时识别的待复核项，同一文件可能有多条。这个清单没有覆盖所有运行时差异。
+[migration.json](../archive/dec-migration/migration.json) 记录源路径和转换时识别的待复核项，同一文件可能有多条。这个清单没有覆盖所有运行时差异。
 
 ## 游戏内验收建议
 

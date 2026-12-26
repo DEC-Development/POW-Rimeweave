@@ -1,3 +1,5 @@
+import { ashCageHugeParticle, ashCageSmallParticle, frozenCageHugeParticle, frozenCageSmallParticle } from "../particles/ambient.mts";
+import { eyeOfNatureWatchingParticle, flowerGhostBlockParticle, nightmareBlockParticle } from "../particles/bursts.mts";
 import * as refs from "./references.mts";
 import { block_lurk_end_stone, block_lurk_mushroom } from "./construction.mts";
 import { entity_nuke } from "../entities/devices.mts";
@@ -43,8 +45,8 @@ export const block_ash_cage = defineBlock({
   onTick(block) {
     const { dimension: dim, position: pos } = block;
     cage(dim, pos, "ash");
-    particle(dim, pos, "dec:ash_cage_huge_particle");
-    particle(dim, pos, "dec:ash_cage_small_particle");
+    particle(dim, pos, ashCageHugeParticle);
+    particle(dim, pos, ashCageSmallParticle);
   },
 });
 
@@ -120,7 +122,7 @@ export const block_crate = defineBlock({
   mapColor: "#C29D62",
   lightDampening: 15,
   tags: ["wood"],
-  ...refs.block_crate,
+  id: "crate",
   preferredTool: "axe",
   materials: "variants",
   redstoneConductor: true,
@@ -213,11 +215,11 @@ export const block_eye_of_nature_log = defineBlock({
         viewer.dimension.id === dim.id &&
         vec.distance(viewer.position, pos) <= 6 &&
         !(["head", "chest", "legs", "feet"] as const).some((slot) =>
-          viewer.equipment.get(slot)?.typeId.startsWith("dec:wood_"),
+          world.matchesTypePrefix(viewer.equipment.get(slot), "wood_"),
         )
       )
         viewer.addEffect("minecraft:mining_fatigue", { duration: 220, amplifier: 1 });
-    particle(dim, pos, "dec:eye_of_nature_watching_particle");
+    particle(dim, pos, eyeOfNatureWatchingParticle);
   },
 });
 
@@ -292,7 +294,7 @@ export const block_flower_ghost_block = defineBlock({
   loot: l_empty,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
-    particle(dim, pos, "dec:flower_ghost_block_particle");
+    particle(dim, pos, flowerGhostBlockParticle);
     dim.setBlock(pos, "minecraft:air");
   },
 });
@@ -421,8 +423,8 @@ export const block_frozen_cage = defineBlock({
   onTick(block) {
     const { dimension: dim, position: pos } = block;
     cage(dim, pos, "frozen");
-    particle(dim, vec.of(pos.x, -64, pos.z), "dec:frozen_cage_huge_particle");
-    particle(dim, pos, "dec:frozen_cage_small_particle");
+    particle(dim, vec.of(pos.x, -64, pos.z), frozenCageHugeParticle);
+    particle(dim, pos, frozenCageSmallParticle);
   },
 });
 
@@ -431,7 +433,7 @@ export const block_frozen_crate = defineBlock({
   mapColor: "#FFFFFF",
   lightDampening: 15,
   tags: ["wood"],
-  ...refs.block_frozen_crate,
+  id: "frozen_crate",
   preferredTool: "axe",
   materials: "variants",
   redstoneConductor: true,
@@ -519,7 +521,7 @@ export const block_ice_rope_block = defineBlock({
   mapColor: "#500B28",
   lightDampening: 7,
   opacity: "translucent",
-  id: "ice_rope_block",
+  ...refs.block_ice_rope_block,
   redstoneConductor: true,
   displayName: "冰绳块",
   texture: "textures/blocks/ice_rope_block_0",
@@ -729,7 +731,7 @@ export const block_monitor_activated = defineBlock({
   onTick(block) {
     const { dimension: dim, position: pos } = block;
     for (const viewer of world.getPlayers())
-      if (viewer.dimension.id === dim.id && vec.distance(viewer.position, pos) <= 10)
+      if (viewer.dimension.id === dim.id && viewer.tags.includes("gaming") && vec.distance(viewer.position, pos) <= 10)
         viewer.addEffect("minecraft:mining_fatigue", { duration: 100, amplifier: 0 });
   },
 });
@@ -751,7 +753,7 @@ export const block_nightmare_block = defineBlock({
   loot: l_empty,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
-    particle(dim, pos, "dec:nightmare_block_particle");
+    particle(dim, pos, nightmareBlockParticle);
     dim.setBlock(pos, "minecraft:air");
   },
 });

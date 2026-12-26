@@ -1,6 +1,7 @@
+import { flintlockSmokeParticle } from "../../particles/bursts.mts";
+import { item_small_stone } from "../references.mts";
 import * as projectiles from "../../entities/projectiles.mts";
 import { item_bomber_bullet, item_exploding_pellets, item_flintlock_bullet } from "./bullets.mts";
-import { item_small_stone } from "../references.mts";
 import { item_lava_ingot } from "../supplies/ingots.mts";
 import { world } from "@dec-development/rimeweave/runtime";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
@@ -97,7 +98,7 @@ export const item_echo_of_deep = defineItem({
       particle(
         player.dimension,
         vec.add(player.eyePosition, player.viewDirection),
-        "dec:flintlock_smoke_particle",
+        flintlockSmokeParticle,
       );
       shoot(player, projectiles.projectile_bullet_by_echo_of_deep, 0.8, 0.1);
       shoot(player, projectiles.projectile_bullet_by_echo_of_deep, 0.16, 0.1);

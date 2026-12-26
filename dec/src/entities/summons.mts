@@ -1,15 +1,25 @@
+import { vanillaEntities } from "@dec-development/rimeweave/vanilla";
+import { entity_radiate_creeper, entity_radiate_enderman } from "./creatures/monsters.mts";
+import { entity_radiate_spider, entity_werewolf } from "./creatures/animals.mts";
+import { purpurSummoner } from "../blocks/summoner-types.mts";
+import { l_entities_shadow_crystal_fail } from "../loot/entities.mts";
+import { entity_end_stone_golem, entity_radiate_skeleton, entity_shadow_zombie, entity_shadow_skeleton, entity_ash_bomb, entity_illusion_zombie } from "./references.mts";
 import {
+  entity_abyssal_shadow,
+  entity_elf_of_ash,
+  entity_elf_of_chaos,
   entity_elf_of_deep,
   entity_real_soul,
   entity_shadow_of_deep,
   entity_soul,
   entity_soul_soldier,
+  entity_shadow_archer,
+  entity_shadow_creeper,
 } from "./creatures/spirits.mts";
 import * as summons from "./creatures/summons.mts";
-import { entity_blackstone_thorn, entity_illusioner_blindness } from "./devices.mts";
-import { entity_illusion_zombie } from "./references.mts";
-import { world, type Entity, type EntityType } from "@dec-development/rimeweave/runtime";
-import { protectOnSpawn } from "./skills.mts";
+import { entity_blackstone_thorn, entity_illusioner_blindness, entity_shadow_fuse, entity_shadow_portal } from "./devices.mts";
+import { world, type Entity, type EntityType, type EntityResources } from "@dec-development/rimeweave/runtime";
+import { distance as spatialDistance, markerCleanup, moveTo, nearbyPlayers, ownedSpawn, protectOnSpawn, soulOffset } from "./lifecycle.mts";
 
 type Position = Entity["position"];
 type Frame = { self: Entity; target: Entity; age: number; expiry: Map<string, number> };
@@ -90,9 +100,8 @@ function hasRoom(self: Entity, type: EntityType, cap: Cap): boolean {
 
 function spawn(frame: Frame, type: EntityType, origin: Position, angle: number, radius: number, lifetime?: number): void {
   const { self, age, expiry } = frame;
-  const child = self.dimension.spawnEntity(type, {
-    x: origin.x + Math.cos(angle) * radius, y: origin.y, z: origin.z + Math.sin(angle) * radius,
-  }, self);
+  const position = { x: origin.x + Math.cos(angle) * radius, y: origin.y, z: origin.z + Math.sin(angle) * radius };
+  const child = type === entity_shadow_of_deep ? ownedSpawn(self, type, position) : self.dimension.spawnEntity(type, position, self);
   if (lifetime !== undefined) expiry.set(child.id, age + lifetime);
 }
 
@@ -155,7 +164,7 @@ export function enchantIllager(self: Entity): void {
     offerCircle(self, offer, 2, summons.entity_ghost_wooden_staff, { delay: 100, cooldown: 100, count: 4, radius: 2, lifetime: 400, cap: eightNearby });
     offerCircle(self, offer, 1, summons.entity_enchant_armor_by_boss, { delay: 100, cooldown: 100, count: 3, radius: 2, lifetime: 800, cap: eightNearby });
     offerCircle(self, offer, 1, summons.entity_ghost_iron_axe, { delay: 100, cooldown: 100, count: 20, radius: 6, lifetime: 400, cap: axeCap });
-  });
+  }, self.state === "summon");
 }
 
 export function enchantIllagerSecond(self: Entity): void {
@@ -177,7 +186,7 @@ export function soul(self: Entity): void {
   });
 }
 
-const fangs = "minecraft:evoker_fangs";
+const fangs = vanillaEntities.evoker_fangs;
 const fangLifetime = 22;
 
 function* deepFangs(): Cast {
@@ -264,4 +273,154 @@ export function zombieSummoner(self: Entity): void {
   tick(self, (_frame, distance, offer) => {
     if (distance >= 3 && distance <= 32) offer(1, summonLine(entity_illusion_zombie, 60, 60, 2, 4, 1, 200));
   });
+}
+
+
+export function ashHorse(self: Entity): void {
+  tick(self, ({ self }, distance, offer) => {
+    if (distance <= 64) offerCircle(self, offer, 1, entity_ash_bomb, { delay: 36, cooldown: 40, count: 2, radius: 10, lifetime: 1200, cap: eightNearby });
+  }, self.state === "summon");
+}
+
+export function ashKnight(self: Entity): void {
+  tick(self, ({ self }, distance, offer) => {
+    if (distance > 64) return;
+    offerCircle(self, offer, 1, entity_elf_of_chaos, { delay: 40, cooldown: 60, count: 1, radius: 2, lifetime: 1200, cap: eightNearby });
+    offerCircle(self, offer, 2, entity_elf_of_ash, { delay: 40, cooldown: 60, count: 2, radius: 10, lifetime: 1200, cap: eightNearby });
+  }, self.state === "summon");
+}
+
+export function abyssalController(self: Entity, scope: EntityResources) {
+  protectOnSpawn(self, 120);
+  const local = (ticks: number, fn: () => void) => {
+    const stop = scope.interval(() => { fn(); scope.interval(fn, ticks); stop(); }, 100);
+  };
+  local(200, () => {
+    for (let i = 0; i < 3; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const radius = 8 + Math.random() * 8;
+      const { x, y, z } = self.position;
+      ownedSpawn(self, entity_abyssal_shadow, { x: x + Math.cos(angle) * radius, y, z: z + Math.sin(angle) * radius });
+    }
+  });
+  local(600, () => {
+    const target = self.attackTarget;
+    if (!target?.isAlive) return;
+    const angle = Math.random() * Math.PI * 2;
+    const radius = 8 + Math.random() * 8;
+    const { x, z } = target.position;
+    moveTo(self, { x: x + Math.cos(angle) * radius, y: self.position.y, z: z + Math.sin(angle) * radius });
+  });
+}
+
+export function deepHostSkills(self: Entity, scope: EntityResources, third: boolean, bossTypes: EntityType[]) {
+  scope.interval(() => {
+    for (const target of self.dimension.getEntities({ location: self.position, radius: 4, exclude: [self] })) {
+      if (!target.isAlive || target.health === undefined || spatialDistance(target.position, self.position) < 1.5) continue;
+      if ([entity_elf_of_deep, entity_shadow_of_deep, ...bossTypes].some(type => world.matchesType(target, type))) continue;
+      target.addEffect("minecraft:wither", { duration: 120 });
+    }
+  }, 10);
+  scope.interval(() => {
+    const shadows = self.dimension.getEntities({ typeId: entity_shadow_of_deep, location: self.position, radius: 32,
+      predicate: shadow => shadow.isAlive && shadow.data.get("dec_boss_owner") === self.id });
+    const shadow = shadows[Math.floor(Math.random() * shadows.length)];
+    if (!shadow) return;
+    moveTo(self, shadow.position);
+    shadow.remove();
+  }, third ? 300 : 400);
+  if (third) scope.interval(() => {
+    const players = nearbyPlayers(self, 128).sort((a, b) => spatialDistance(a.position, self.position) - spatialDistance(b.position, self.position));
+    for (const player of players.slice(0, 3)) self.dimension.spawnEntity(fangs, player.position, self);
+  }, 100);
+}
+
+export function escapedSoulSoldiers(self: Entity, scope: EntityResources, final: boolean) {
+  const summon = () => {
+    if (!nearbyPlayers(self, 64).length) return;
+    const position = soulOffset(self.position);
+    for (let i = 0; i < (final ? 5 : 1); i++) ownedSpawn(self, entity_soul_soldier, position);
+  };
+  if (final && !self.data.get("dec_soldiers_arrived")) {
+    self.data.set("dec_soldiers_arrived", true);
+    summon();
+  }
+  scope.interval(summon, final ? 300 : 100);
+}
+
+
+export function radiateCrystal(self: Entity, scope: EntityResources, darkWerewolf: EntityType) {
+  const types: EntityType[] = [entity_radiate_spider, entity_radiate_skeleton, vanillaEntities.zombie, entity_radiate_enderman,
+    entity_radiate_creeper, entity_werewolf, darkWerewolf];
+  const counts = [[3, 3, 5], [3, 4, 4, 1, 2], [3, 5, 4, 3, 2], [3, 5, 2, 2, 2], [3, 6, 3, 4, 1, 3, 1]];
+  const cancel = scope.interval(() => {
+    const age = (self.data.get<number>("dec_radiate_age") ?? 0) + 1;
+    self.data.set("dec_radiate_age", age);
+    if (age < 100 || (age - 100) % 400) return;
+    const wave = counts[(age - 100) / 400];
+    if (!wave) {
+      cancel();
+      self.remove();
+      return;
+    }
+    for (const [index, count] of wave.entries()) {
+      for (let i = 0; i < count; i++) self.dimension.spawnEntity(types[index], self.position, self);
+    }
+  }, 1);
+}
+
+
+export function shadowCrystal(self: Entity, scope: EntityResources, dragon: EntityType) {
+  const { dimension, position } = self;
+  const x = Math.floor(position.x), y = Math.floor(position.y), z = Math.floor(position.z);
+  const block = (dx: number, dy: number, dz: number) => dimension.getBlock({ x: x + dx, y: y + dy, z: z + dz });
+  const stairs = [[-1, 0, "east"], [1, 0, "west"], [0, -1, "south"], [0, 1, "north"]] as const;
+  const valid = world.matchesType(block(0, -1, 0), purpurSummoner) && block(0, -2, 0)?.typeId === "minecraft:reinforced_deepslate" &&
+    stairs.every(([dx, dz, facing]) => {
+      const stair = block(dx, -1, dz);
+      return stair?.typeId === "minecraft:purpur_stairs" && stair.states.facing === facing;
+    }) && [[1, 1], [1, -1], [-1, 1], [-1, -1]].every(([dx, dz]) => block(dx, -1, dz)?.typeId.endsWith("_slab"));
+  if (!valid && !self.data.get("dec_shadow_crystal_valid")) {
+    const stop = scope.interval(() => {
+      stop();
+      const player = nearbyPlayers(self, 7).sort((a, b) => spatialDistance(a.position, position) - spatialDistance(b.position, position))[0];
+      player?.giveLoot(l_entities_shadow_crystal_fail);
+      player?.sendMessage("§c暗影水晶的召唤结构不完整");
+      self.remove();
+    }, 20);
+    return;
+  }
+  self.data.set("dec_shadow_crystal_valid", true);
+  const types = [entity_shadow_archer, entity_shadow_creeper, entity_shadow_zombie, entity_shadow_skeleton, entity_end_stone_golem, entity_shadow_portal];
+  const makeFuse = (origin: Position, child: EntityType) => {
+    const angle = Math.random() * Math.PI * 2, radius = 1 + Math.random() * 15;
+    const marker = self.dimension.spawnEntity(entity_shadow_fuse, {
+      x: origin.x + Math.cos(angle) * radius, y: origin.y, z: origin.z + Math.sin(angle) * radius,
+    }, self);
+    const stop = scope.interval(() => {
+      stop();
+      if (!marker.isAlive) return;
+      self.dimension.spawnEntity(child, marker.position, self);
+      release();
+    }, 80);
+    const release = markerCleanup(scope, marker);
+  };
+  const stop = scope.interval(() => {
+    const seconds = (self.data.get<number>("dec_shadow_crystal_time") ?? 0) + 1;
+    self.data.set("dec_shadow_crystal_time", seconds);
+    const waves: Readonly<Record<number, number>> = { 10: 3, 30: 3, 60: 4, 80: 6, 120: 8, 150: 8, 190: 10 };
+    for (let i = 0; i < (waves[seconds] ?? 0); i++) makeFuse(self.position, types[Math.floor(Math.random() * types.length)]);
+    if ([20, 40, 70, 160].includes(seconds)) {
+      for (const player of nearbyPlayers(self, 64)) {
+        makeFuse(player.position, types[Math.floor(Math.random() * types.length)]);
+        makeFuse(player.position, types[Math.floor(Math.random() * types.length)]);
+      }
+    }
+    if ([90, 150, 190].includes(seconds)) makeFuse(self.position, dragon);
+    if ([40, 80, 120, 160].includes(seconds) && self.health !== undefined) self.health -= 20000;
+    if (seconds === 194) {
+      stop();
+      self.remove();
+    }
+  }, 20);
 }

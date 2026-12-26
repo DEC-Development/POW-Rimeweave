@@ -1715,6 +1715,7 @@ defineRecipe({
     B: vanillaItems.magma_block,
   },
   result: flintlocks.item_lava_flintlock,
+  byproducts: [{ item: "minecraft:bucket", count: 2 }],
 });
 defineRecipe({
   id: "r_lava_helmet",
@@ -1770,6 +1771,7 @@ defineRecipe({
     "#": item_iron_stick,
   },
   result: sword.item_lava_sword,
+  byproducts: [{ item: "minecraft:bucket", count: 2 }],
 });
 defineRecipe({
   id: "r_leaves_dagger",

@@ -1,3 +1,11 @@
+import { item_bomber_bullet, item_exploding_pellets, item_flintlock_bullet } from "../items/ranged/bullets.mts";
+import {
+  item_small_stone,
+  item_angel_purification,
+  item_ghost_dirt_wall,
+  item_hook_rope,
+  item_ice_hook_rope,
+} from "../items/references.mts";
 import * as boots from "../items/armor/boots.mts";
 import * as chestplate from "../items/armor/chestplate.mts";
 import * as helmet from "../items/armor/helmet.mts";
@@ -20,12 +28,6 @@ import * as sword from "../items/melee/sword.mts";
 import * as darts from "../items/ranged/darts.mts";
 import * as flintlocks from "../items/ranged/flintlocks.mts";
 import * as thrownSundries from "../items/ranged/thrown-sundries.mts";
-import {
-  item_angel_purification,
-  item_ghost_dirt_wall,
-  item_hook_rope,
-  item_ice_hook_rope,
-} from "../items/references.mts";
 import * as axe from "../items/supplies/axe.mts";
 import { vanillaItems } from "@dec-development/rimeweave/vanilla";
 import type { LootTableDefinition } from "@dec-development/rimeweave/loot";
@@ -702,8 +704,8 @@ export const l_template_weapon_magic_weapon: LootTableDefinition = defineLootTab
   pools: [
     {
       entries: [
-        { table: l_template_weapon_magic_weapon_book },
-        { table: l_template_weapon_magic_weapon_staff },
+        { quality: 1, table: l_template_weapon_magic_weapon_book },
+        { quality: 1, table: l_template_weapon_magic_weapon_staff },
       ],
     },
   ],
@@ -845,31 +847,74 @@ export const l_template_weapon_melee_weapon: LootTableDefinition = defineLootTab
   pools: [
     {
       entries: [
-        { table: l_template_weapon_melee_weapon_axe },
-        { table: l_template_weapon_melee_weapon_dagger },
-        { table: l_template_weapon_melee_weapon_katana },
-        { table: l_template_weapon_melee_weapon_sickle },
-        { table: l_template_weapon_melee_weapon_spear },
-        { table: l_template_weapon_melee_weapon_sword },
+        { quality: 1, table: l_template_weapon_melee_weapon_axe },
+        { quality: 1, table: l_template_weapon_melee_weapon_dagger },
+        { quality: 1, table: l_template_weapon_melee_weapon_katana },
+        { quality: 1, table: l_template_weapon_melee_weapon_sickle },
+        { quality: 1, table: l_template_weapon_melee_weapon_spear },
+        { quality: 1, table: l_template_weapon_melee_weapon_sword },
       ],
     },
   ],
+});
+export const l_template_ranged_bomber = defineLootTable({
+  id: "l_template_ranged_bomber",
+  drops: [flintlocks.item_bomber, { item: item_bomber_bullet, count: [16, 32] }],
+});
+export const l_template_ranged_catapult = defineLootTable({
+  id: "l_template_ranged_catapult",
+  pools: [
+    { entries: [{ item: flintlocks.item_catapult }] },
+    { entries: [{ item: item_small_stone, count: [16, 32] }, { item: item_exploding_pellets, count: [16, 32] }] },
+  ],
+});
+export const l_template_ranged_storm_flintlock = defineLootTable({
+  id: "l_template_ranged_storm_flintlock",
+  drops: [flintlocks.item_storm_flintlock, { item: item_flintlock_bullet, count: [16, 32] }],
+});
+export const l_template_ranged_ghost_flintlock = defineLootTable({
+  id: "l_template_ranged_ghost_flintlock",
+  drops: [flintlocks.item_ghost_flintlock, { item: item_flintlock_bullet, count: [16, 32] }],
+});
+export const l_template_ranged_star_flintlock = defineLootTable({
+  id: "l_template_ranged_star_flintlock",
+  drops: [flintlocks.item_star_flintlock, { item: item_flintlock_bullet, count: [16, 32] }],
+});
+export const l_template_ranged_lava_flintlock = defineLootTable({
+  id: "l_template_ranged_lava_flintlock",
+  drops: [flintlocks.item_lava_flintlock, { item: item_flintlock_bullet, count: [16, 32] }],
+});
+export const l_template_ranged_everlasting_winter_flintlock = defineLootTable({
+  id: "l_template_ranged_everlasting_winter_flintlock",
+  drops: [flintlocks.item_everlasting_winter_flintlock, { item: item_flintlock_bullet, count: [16, 32] }],
+});
+export const l_template_ranged_flintlock_pro = defineLootTable({
+  id: "l_template_ranged_flintlock_pro",
+  drops: [flintlocks.item_flintlock_pro, { item: item_flintlock_bullet, count: [16, 32] }],
+});
+export const l_template_ranged_flintlock = defineLootTable({
+  id: "l_template_ranged_flintlock",
+  drops: [flintlocks.item_flintlock, { item: item_flintlock_bullet, count: [16, 32] }],
+});
+export const l_template_ranged_short_flintlock = defineLootTable({
+  id: "l_template_ranged_short_flintlock",
+  drops: [flintlocks.item_short_flintlock, { item: item_flintlock_bullet, count: [16, 32] }],
 });
 export const l_template_weapon_range_weapon_range_weapon: LootTableDefinition = defineLootTable({
   id: "l_template_weapon_range_weapon_range_weapon",
   pools: [
     {
       entries: [
-        { item: flintlocks.item_bomber },
-        { item: flintlocks.item_catapult },
-        { item: flintlocks.item_storm_flintlock },
-        { item: flintlocks.item_ghost_flintlock },
-        { item: flintlocks.item_star_flintlock },
-        { item: flintlocks.item_lava_flintlock },
-        { item: flintlocks.item_everlasting_winter_flintlock },
-        { item: flintlocks.item_flintlock_pro },
-        { item: flintlocks.item_flintlock },
-        { item: flintlocks.item_short_flintlock },
+        { table: l_template_ranged_bomber },
+        { table: l_template_ranged_catapult },
+        { table: l_template_ranged_storm_flintlock },
+        { table: l_template_ranged_ghost_flintlock },
+        { table: l_template_ranged_star_flintlock },
+        { table: l_template_ranged_lava_flintlock },
+        { table: l_template_ranged_everlasting_winter_flintlock },
+        { table: l_template_ranged_flintlock_pro },
+        { table: l_template_ranged_flintlock },
+        { table: l_template_ranged_short_flintlock },
       ],
     },
   ],
@@ -950,8 +995,8 @@ export const l_template_weapon_thrown_weapon: LootTableDefinition = defineLootTa
   pools: [
     {
       entries: [
-        { table: l_template_weapon_thrown_weapon_dart },
-        { table: l_template_weapon_thrown_weapon_sundries },
+        { quality: 1, table: l_template_weapon_thrown_weapon_dart },
+        { quality: 1, table: l_template_weapon_thrown_weapon_sundries },
       ],
     },
   ],
@@ -990,8 +1035,8 @@ export const l_template_weapon_assist_item: LootTableDefinition = defineLootTabl
   pools: [
     {
       entries: [
-        { table: l_template_weapon_assist_item_blocking_item },
-        { table: l_template_weapon_assist_item_cover_item },
+        { quality: 1, table: l_template_weapon_assist_item_blocking_item },
+        { quality: 1, table: l_template_weapon_assist_item_cover_item },
       ],
     },
   ],

@@ -1,5 +1,6 @@
 import { recipeResources } from "../../framework/lib/platforms/recipes.mts";
-import { brewingRecipes } from "../src/recipes/brewing.mts";
+import { declarations } from "./declarations.mjs";
+const brewingRecipes = declarations.recipes.filter(recipe => recipe.kind === "brewing");
 
 export function addBrewingRecipes(output, prefix) {
   const files = {};

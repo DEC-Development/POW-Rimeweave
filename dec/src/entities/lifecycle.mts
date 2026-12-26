@@ -1,7 +1,10 @@
-import { block_ghost_ice } from "../blocks/references.mts";
 import { entity_frozen_heart } from "./references.mts";
+import { block_ghost_ice } from "../blocks/devices.mts";
 import type { EntityType } from "@dec-development/rimeweave/runtime";
 import {
+  events,
+  vec,
+  world,
   type Entity,
   type EntityResources,
   type Vector3,
@@ -96,4 +99,244 @@ export function freeze(self: Entity) {
         if (dimension.getBlock({ x, y, z })?.typeId === "minecraft:air")
           dimension.setBlock({ x, y, z }, block_ghost_ice);
       }
+}
+
+export function protectOnSpawn(self: Entity, resistance = 0, slowness = 0): boolean {
+  if (self.data.get("dec_spawned")) return false;
+  if (resistance) self.addEffect("minecraft:resistance", { duration: resistance, amplifier: 5, showParticles: false });
+  if (slowness) self.addEffect("minecraft:slowness", { duration: slowness, amplifier: 50, showParticles: false });
+  self.data.set("dec_spawned", true);
+  return true;
+}
+
+
+export function moveTo(self: Entity, position: Vector3) {
+  self.teleport({ ...position, dimension: self.dimension.id });
+}
+
+export function nearbyPlayers(self: Entity, radius: number) {
+  return world.getPlayers().filter(player => player.isAlive && player.dimension.id === self.dimension.id &&
+    distance(player.position, self.position) <= radius);
+}
+
+export function ownedSpawn(self: Entity, type: EntityType, position = self.position): Entity {
+  const child = self.dimension.spawnEntity(type, position, self);
+  child.data.set("dec_boss_owner", self.id);
+  child.addTag("dec_boss_owner=" + self.id);
+  return child;
+}
+
+export function phaseProtection(self: Entity, scope: EntityResources, protectedNow: () => boolean, allowed?: EntityType) {
+  const before = events.entity.hurt.before;
+  if (before.supported) {
+    scope.own(before.subscribe(event => {
+      if (event.entity.id !== self.id || !protectedNow()) return;
+      if (allowed && (self.data.get("dec_soul_feedback") || event.source && world.matchesType(event.source, allowed))) return;
+      event.cancel();
+    }));
+  } else {
+    scope.interval(() => {
+      if (protectedNow()) self.addEffect("minecraft:resistance", { duration: 2, amplifier: 4, showParticles: false });
+    }, 1);
+  }
+}
+
+export function escapedSoulShell(self: Entity, scope: EntityResources, guardian: EntityType, window: number, ...shadows: EntityType[]) {
+  if (!self.data.get("dec_arrived")) {
+    self.data.set("dec_arrived", true);
+    ownedSpawn(self, guardian);
+    for (const type of shadows) ownedSpawn(self, type);
+  }
+  phaseProtection(self, scope, () => self.data.get("dec_soul_vulnerable") !== true);
+  scope.interval(() => {
+    const remaining = self.data.get<number>("dec_soul_window");
+    if (remaining === undefined) return;
+    if (remaining > 1) {
+      self.data.set("dec_soul_window", remaining - 1);
+      return;
+    }
+    self.data.delete("dec_soul_window");
+    const origin = self.data.get<readonly number[]>("dec_soul_origin");
+    if (origin) moveTo(self, { x: origin[0], y: origin[1], z: origin[2] });
+    if (self.data.get("dec_soul_vulnerable")) {
+      self.data.set("dec_soul_vulnerable", false);
+      ownedSpawn(self, guardian);
+    }
+  }, 1);
+  self.data.set("dec_soul_window_length", window);
+}
+
+export function exposeSoul(shell: Entity) {
+  if (shell.data.get("dec_soul_vulnerable")) return;
+  const { x, y, z } = shell.position;
+  shell.data.set("dec_soul_origin", [x, y, z]);
+  shell.data.set("dec_soul_vulnerable", true);
+  shell.data.set("dec_soul_window", shell.data.get<number>("dec_soul_window_length") ?? 160);
+  moveTo(shell, soulOffset(shell.position));
+}
+
+export function soulOffset(origin: Vector3): Vector3 {
+  const offsets = [[24, 0], [-24, 0], [0, 24], [0, -24], [17, 17], [-17, -17], [17, -17], [-17, 17]];
+  const [dx, dz] = offsets[Math.floor(Math.random() * offsets.length)];
+  return { x: origin.x + dx, y: origin.y + 3, z: origin.z + dz };
+}
+
+
+export function escapedSoulForm(self: Entity, scope: EntityResources, soldierType: EntityType) {
+  phaseProtection(self, scope, () => (self.data.get<number>("dec_soul_form_age") ?? 0) < 200);
+  scope.interval(() => {
+    const age = ((self.data.get<number>("dec_soul_form_age") ?? 0) + 1) % 600;
+    self.data.set("dec_soul_form_age", age);
+    if (age % 100 !== 0) return;
+    const owner = self.data.get<string>("dec_boss_owner");
+    if (!owner) return;
+    const soldiers = self.dimension.getEntities({ typeId: soldierType, location: self.position, radius: 64,
+      predicate: soldier => soldier.isAlive && soldier.data.get("dec_boss_owner") === owner });
+    const soldier = soldiers[Math.floor(Math.random() * soldiers.length)];
+    if (!soldier) return;
+    moveTo(self, soldier.position);
+    soldier.remove();
+  }, 1);
+}
+
+export function shadowSoul(self: Entity, scope: EntityResources, partnerType: EntityType, guardianType: EntityType, first: boolean) {
+  scope.interval(() => {
+    const owner = self.data.get<string>("dec_boss_owner");
+    const partner = owner && self.dimension.getEntities({ typeId: partnerType, location: self.position, radius: 64,
+      predicate: candidate => candidate.isAlive && candidate.data.get("dec_boss_owner") === owner })[0];
+    if (!partner) {
+      if (self.state !== "solo") self.actions?.start("solo", { interrupt: true });
+      return;
+    }
+    const guardian = self.dimension.getEntities({ typeId: guardianType, location: self.position, radius: 64,
+      predicate: candidate => candidate.isAlive && candidate.data.get("dec_boss_owner") === owner })[0];
+    guardian?.addEffect(first ? "minecraft:strength" : "minecraft:speed", { duration: 40, amplifier: 2 });
+    guardian?.addEffect("minecraft:resistance", { duration: 100, amplifier: 2 });
+  }, 20);
+  if (first) {
+    const start = scope.interval(() => {
+      start();
+      if (self.state === "idle") self.actions?.start("attack", { interrupt: true });
+    }, 1);
+  }
+  let remaining = 200;
+  scope.interval(() => {
+    if (self.state !== "attack") { remaining = 200; return; }
+    if (--remaining) return;
+    const owner = self.data.get<string>("dec_boss_owner");
+    const partner = owner && self.dimension.getEntities({ typeId: partnerType, location: self.position, radius: 64,
+      predicate: candidate => candidate.isAlive && candidate.data.get("dec_boss_owner") === owner })[0];
+    if (!partner) return;
+    self.actions?.start("idle", { interrupt: true });
+    partner.actions?.start("attack", { interrupt: true });
+  }, 1);
+}
+
+export function advanceHeart(self: Entity) {
+  const target = self.attackTarget;
+  if (!target?.isAlive) {
+    self.actions?.start("cure", { interrupt: true });
+    return;
+  }
+  const direction = vec.normalize(vec.subtract(target.position, self.position));
+  if (!self.dimension.raycastBlock(self.position, direction, 1)) moveTo(self, vec.add(self.position, direction));
+}
+
+export function commanderRange(self: Entity): "melee" | "ranged" | undefined {
+  const target = self.attackTarget;
+  if (!target?.isAlive) return;
+  const delta = vec.subtract(target.eyePosition, self.eyePosition);
+  const length = vec.length(delta);
+  if (length <= 4 && !self.dimension.raycastBlock(self.eyePosition, delta, length)) return self.state === "melee" ? undefined : "melee";
+  if (length >= 8 || self.state === "idle" || self.dimension.raycastBlock(self.eyePosition, delta, length)) return self.state === "ranged" ? undefined : "ranged";
+}
+
+export function ashKnightMovement(self: Entity, scope: EntityResources, horseType: EntityType, phantom: EntityType, thorns: (self: Entity) => void) {
+  const horseNearby = (radius: number) => self.dimension.getEntities({ typeId: horseType, location: self.position, radius,
+    predicate: horse => horse.isAlive }).sort((a, b) => distance(a.position, self.position) - distance(b.position, self.position));
+  let close = false;
+  scope.interval(() => {
+    if (!self.vehicle) {
+      const horse = horseNearby(2).find(candidate => !candidate.passengers.length);
+      if (horse) self.ride(horse);
+    }
+    const target = self.attackTarget;
+    const inside = target?.isAlive && distance(self.position, target.position) <= 4 &&
+      !self.dimension.raycastBlock(self.eyePosition, vec.subtract(target.eyePosition, self.eyePosition), distance(self.eyePosition, target.eyePosition));
+    if (inside && !close && !horseNearby(5).length && target) {
+      if (Math.random() < 0.75) self.dimension.spawnEntity(phantom, vec.add(self.position, { x: 1, y: 5, z: 1 }), self);
+      else thorns(self);
+    }
+    close = !!inside;
+  }, 5);
+  let still = 0;
+  scope.interval(() => {
+    const target = self.attackTarget;
+    if (!target?.isAlive || distance(self.position, target.position) > 64 || Math.hypot(self.velocity.x, self.velocity.z) > 0.01) {
+      still = 0;
+      return;
+    }
+    still += 5;
+    if (still < 100) return;
+    still = 0;
+    if (horseNearby(5).length) self.dimension.spawnEntity(phantom, vec.add(self.position, { x: 0, y: 3, z: 0 }), self);
+    else moveTo(self, target.position);
+  }, 5);
+}
+
+export function winterGhastArrival(self: Entity, scope: EntityResources, anchor: EntityType, spirit: EntityType, frozenGhast: EntityType) {
+  if (protectOnSpawn(self, 100)) {
+    for (let i = 0; i < 3; i++) ownedSpawn(self, spirit);
+    const marker = ownedSpawn(self, anchor);
+    self.addTag("dec_winter_anchor=" + marker.id);
+  }
+  const absorb = () => {
+    const ghast = self.dimension.getEntities({ typeId: frozenGhast, location: self.position, radius: 2,
+      predicate: candidate => candidate.isAlive })[0];
+    if (!ghast || self.health === undefined || self.maxHealth === undefined) return;
+    self.health = Math.min(self.maxHealth, self.health + 20);
+    ghast.remove();
+  };
+  const stop = scope.interval(() => { stop(); absorb(); scope.interval(absorb, 40); }, 10);
+}
+
+export function winterGhastSecond(self: Entity, scope: EntityResources, anchor: EntityType, wave: (self: Entity, marker: Entity, laser: boolean) => void) {
+  const marker = () => {
+    const tag = self.tags.find(value => value.startsWith("dec_winter_anchor="));
+    return tag ? world.getEntity(tag.slice("dec_winter_anchor=".length)) : self.dimension.getEntities({ typeId: anchor, location: self.position, radius: 64 })[0];
+  };
+  const jump = (laser: boolean, attack: boolean) => {
+    const center = marker();
+    if (!center?.isAlive) return;
+    if (attack) wave(self, center, laser);
+    const offsets = [[20, 13, 20], [-20, 13, 20], [18, 16, 0], [0, 16, 18]];
+    const [dx, dy, dz] = offsets[Math.floor(Math.random() * offsets.length)];
+    const sign = laser ? 1 : -1;
+    moveTo(self, vec.add(center.position, { x: sign * dx, y: dy, z: sign * dz }));
+  };
+  const init = scope.interval(() => { init(); if (protectOnSpawn(self)) jump(Math.random() < 0.5, false); }, 1);
+  const start = scope.interval(() => {
+    start();
+    jump(false, true);
+    let laser = true;
+    scope.interval(() => { jump(laser, true); laser = !laser; }, 100);
+  }, 60);
+}
+
+
+export function markerCleanup(scope: EntityResources, marker: Entity) {
+  return scope.own(() => { if (marker.isAlive) marker.remove(); });
+}
+
+export function dragonOrbit(self: Entity, scope: EntityResources) {
+  let angle = 0;
+  scope.interval(() => {
+    const target = self.attackTarget;
+    if (self.state !== "idle" || !target?.isAlive) return;
+    angle += 0.04;
+    const center = target.position;
+    const next = vec.add(center, { x: 13 * Math.cos(angle), y: 3, z: 13 * Math.sin(angle) });
+    self.velocity = vec.scale(vec.normalize(vec.subtract(next, self.position)), 0.8);
+    self.lookAt(target.eyePosition);
+  }, 1);
 }

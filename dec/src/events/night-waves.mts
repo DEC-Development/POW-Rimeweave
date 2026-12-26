@@ -21,11 +21,11 @@ import * as undead from "../entities/creatures/undead.mts";
 import * as winter from "../entities/creatures/winter.mts";
 import { item_pumpkin_candy } from "../items/food/misc-food.mts";
 import { item_sword_of_halloween } from "../items/melee/sword.mts";
-import type { EntityType } from "@dec-development/rimeweave/runtime";
-import type { Entity, EntityResources, Vector3 } from "@dec-development/rimeweave/runtime";
+type Wave = "cold" | "halloween" | "shadow" | "silent" | "skeleton" | "zombie";
+import type { Entity, EntityResources, EntityType, Vector3 } from "@dec-development/rimeweave/runtime";
 
 // Event markers own their timer. Unloading one cancels its pending spawn.
-export function scheduleWave(marker: Entity, scope: EntityResources) {
+export function scheduleWave(marker: Entity, scope: EntityResources, wave: Wave) {
   const { dimension, position } = marker;
   let landing: Vector3 | undefined;
   for (let i = 0; i < 12; i++) {
@@ -43,14 +43,14 @@ export function scheduleWave(marker: Entity, scope: EntityResources) {
   const cancel = scope.interval(() => {
     cancel();
     try {
-      if (landing && (dimension.getTimeOfDay?.() ?? 0) > 12000) spawnWave(marker, landing);
+      if (landing && (dimension.getTimeOfDay?.() ?? 0) > 12000) spawnWave(marker, landing, wave);
     } finally {
       marker.remove();
     }
   }, 40);
 }
 
-function spawnWave(marker: Entity, position: Vector3) {
+function spawnWave(marker: Entity, position: Vector3, wave: Wave) {
   const dimension = marker.dimension;
   function spawn(id: EntityType, untilDay = false) {
     const mob = dimension.spawnEntity(id, position);
@@ -75,8 +75,8 @@ function spawnWave(marker: Entity, position: Vector3) {
       if (roll < 0) return summon();
     }
   }
-  switch (marker.typeId) {
-    case "dec:event_cold_wave":
+  switch (wave) {
+    case "cold":
       return choose(
         [4, () => spawn("minecraft:stray")],
         [4, () => spawn(winter.entity_ice_zombie, true)],
@@ -87,7 +87,7 @@ function spawnWave(marker: Entity, position: Vector3) {
         [60, () => spawn(winter.entity_evil_snow_man, true)],
         [60, () => spawn(winter.entity_dark_snow_man, true)],
       );
-    case "dec:event_halloween":
+    case "halloween":
       return choose(
         [3, () => halloween(undead.entity_zombie_summoner, true)],
         [10, () => halloween(undead.entity_zombie_warrior, true)],
@@ -103,26 +103,29 @@ function spawnWave(marker: Entity, position: Vector3) {
         [3, () => spawn(entity_werewolf, true)],
         [1, () => spawn(entity_dark_werewolf, true)],
       );
-    case "dec:event_shadow_night":
+    case "shadow":
       return choose(
         [1, () => spawn(entity_shadow_archer, true)],
         [1, () => spawn(entity_shadow_creeper, true)],
         [1, () => spawn(undead.entity_shadow_skeleton, true)],
         [1, () => spawn(undead.entity_shadow_zombie, true)],
       );
-    case "dec:event_silent_night":
+    case "silent":
       return choose(
         [1, () => spawn(undead.entity_lurk_skeleton, true)],
         [1, () => spawn(undead.entity_lurk_zombie, true)],
       );
-    case "dec:event_skeleton_wave":
+    case "skeleton":
       return choose(
         [40, () => spawn("minecraft:skeleton")],
         [40, () => spawn(undead.entity_skeleton_warrior)],
         [10, () => spawn(undead.entity_mystical_skeleton)],
         [20, () => spawn(undead.entity_skeleton_wizard)],
         [30, () => spawn(undead.entity_skeleton_knight)],
-        [2, () => { spawn(undead.entity_skeleton_knight); spawn("minecraft:skeleton_horse"); }],
+        [2, () => {
+          const knight = spawn(undead.entity_skeleton_knight);
+          knight.ride(spawn("minecraft:skeleton_horse"));
+        }],
         [1, () => spawn(undead.entity_soul_skeleton, true)],
         [1, () => spawn(undead.entity_mummy_skeleton, true)],
         [1, () => spawn("minecraft:wither_skeleton", true)],
@@ -131,9 +134,14 @@ function spawnWave(marker: Entity, position: Vector3) {
         [1, () => spawn(entity_nether_skeleton, true)],
         [1, () => spawn(entity_warped_skeleton, true)],
         [1, () => spawn(undead.entity_radiate_skeleton, true)],
-        [1, () => { spawn((nearby(entity_skeleton_knight_commander, 32)) ? undead.entity_skeleton_knight : entity_skeleton_knight_commander, true); spawn("minecraft:skeleton_horse"); }],
+        [1, () => {
+          const knight = nearby(entity_skeleton_knight_commander, 32)
+            ? spawn(undead.entity_skeleton_knight)
+            : spawn(entity_skeleton_knight_commander, true);
+          knight.ride(spawn("minecraft:skeleton_horse"));
+        }],
       );
-    case "dec:event_zombie_wave":
+    case "zombie":
       return choose(
         [60, () => spawn(undead.entity_blood_zombie)],
         [30, () => spawn("minecraft:zombie")],

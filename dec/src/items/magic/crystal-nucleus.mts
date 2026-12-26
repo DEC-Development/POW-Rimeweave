@@ -1,3 +1,4 @@
+import { whiteStarParticle } from "../../particles/bursts.mts";
 import { item_magic_powder } from "../references.mts";
 import { item_lapis_nugget } from "../supplies/nuggets.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
@@ -21,7 +22,7 @@ export const item_crystal_nucleus = defineItem({
   onUse(self, player) {
     if (mana(player) <= 60) {
       const center = vec.add(player.position, vec.of(0, 1, 0));
-      for (let i = 0; i < 5; i++) particle(player.dimension, center, "dec:white_star_particle");
+      for (let i = 0; i < 5; i++) particle(player.dimension, center, whiteStarParticle);
       setScore(player, "magicpoint", mana(player) + 20);
       consume(player, self.typeId);
     }
@@ -42,7 +43,7 @@ export const item_diamond_crystal_nucleus = defineItem({
   onUse(self, player) {
     if (mana(player) <= 60) {
       const center = vec.add(player.position, vec.of(0, 1, 0));
-      for (let i = 0; i < 5; i++) particle(player.dimension, center, "dec:white_star_particle");
+      for (let i = 0; i < 5; i++) particle(player.dimension, center, whiteStarParticle);
       setScore(player, "magicpoint", mana(player) + 30);
       consume(player, self.typeId);
     }
@@ -63,7 +64,7 @@ export const item_ender_crystal_nucleus = defineItem({
   onUse(self, player) {
     if (mana(player) <= 60) {
       const center = vec.add(player.position, vec.of(0, 1, 0));
-      for (let i = 0; i < 5; i++) particle(player.dimension, center, "dec:white_star_particle");
+      for (let i = 0; i < 5; i++) particle(player.dimension, center, whiteStarParticle);
       setScore(player, "magicpoint", mana(player) + 40);
       consume(player, self.typeId);
     }
@@ -96,7 +97,7 @@ export const item_final_crystal_nucleus = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 1, 0)),
-        "dec:white_star_particle",
+        whiteStarParticle,
       );
       setScore(player, "magicpoint", mana(player) + 1);
     }
@@ -130,7 +131,7 @@ export const item_infinite_crystal_nucleus_1 = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 1, 0)),
-        "dec:white_star_particle",
+        whiteStarParticle,
       );
       setScore(player, "magicpoint", mana(player) + 1);
     }
@@ -164,7 +165,7 @@ export const item_infinite_crystal_nucleus_2 = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 1, 0)),
-        "dec:white_star_particle",
+        whiteStarParticle,
       );
       setScore(player, "magicpoint", mana(player) + 1);
     }
@@ -198,7 +199,7 @@ export const item_infinite_crystal_nucleus_3 = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, 1, 0)),
-        "dec:white_star_particle",
+        whiteStarParticle,
       );
       setScore(player, "magicpoint", mana(player) + 1);
     }

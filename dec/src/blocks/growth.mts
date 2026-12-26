@@ -1,4 +1,4 @@
-import type { BlockRef } from "@dec-development/rimeweave/runtime";
+import { world, type BlockRef } from "@dec-development/rimeweave/runtime";
 import { vec, type Dimension, type Vector3 } from "@dec-development/rimeweave/runtime";
 const sides = [
   [1, 0, 0],
@@ -35,20 +35,22 @@ export function vines(
   dim: Dimension,
   pos: Vector3,
   phase: "wither" | "wither_spread" | "grow_spread",
+  trellis: BlockRef,
+  cover: BlockRef,
 ) {
   const above = vec.add(pos, vec.of(0, 1, 0));
   if (phase === "wither") {
     // 剪去根部时，向上标记所有失去支撑的藤蔓。
     for (let y = above.y; y <= 320; y++) {
       const cell = dim.getBlock({ ...pos, y });
-      if (cell?.typeId !== "dec:trellis") break;
+      if (!cell || !world.matchesType(cell, trellis)) break;
       dim.setBlock(cell.position, cell, { ...cell.states, may_wither: true });
     }
     return;
   }
   const covers = sides
     .map(([x, y, z]) => dim.getBlock(vec.add(pos, vec.of(x, y, z))))
-    .filter((b) => b?.typeId === "dec:trellis_cover");
+    .filter((b) => world.matchesType(b, cover));
   if (phase === "wither_spread") {
     for (const cell of covers)
       if (cell && cell.states.crop_type !== "empty")
@@ -56,7 +58,7 @@ export function vines(
     return;
   }
   const top = dim.getBlock(above);
-  if (top?.typeId === "dec:trellis") covers.push(top);
+  if (world.matchesType(top, trellis)) covers.push(top);
   const available = covers.filter((b) => b?.states.crop_type === "empty");
   const cell = available[Math.floor(Math.random() * available.length)];
   if (cell)

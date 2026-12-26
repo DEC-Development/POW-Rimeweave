@@ -1,3 +1,4 @@
+import * as refs from "../references.mts";
 import * as riders from "../riders.mts";
 import * as entities from "../../loot/entities.mts";
 import { golemPursuit } from "../behaviors.mts";
@@ -25,24 +26,6 @@ export const entity_bomber = defineEntity({
       legs: 0.0005,
       feet: 0.0005,
     },
-  },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_bomber_0_bomber",
-        weight: 1,
-        min: 1,
-        max: 2,
-        medium: "land",
-        density: {
-          surface: 4,
-          underground: 3,
-        },
-        exposure: "underground",
-        peaceful: false,
-      },
-    ],
   },
   spawnRanges: { health: [18, 30] },
   damageResistance: {
@@ -74,25 +57,6 @@ export const entity_chest_monster = defineEntity({
   spawnable: true,
   navigation: "walk",
   appearance: { model: "geometry" },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_chest_monster_0_chest_monster",
-        weight: 1,
-        min: 1,
-        max: 1,
-        light: [0, 7],
-        height: [-64, 16],
-        medium: "land",
-        density: {
-          surface: 1,
-          underground: 4,
-        },
-        exposure: "underground",
-      },
-    ],
-  },
   spawnRanges: { health: [30, 50] },
   client: { geometry: "geometry.chester", texture: "textures/entity/chest_monster" },
   behaviors: [ai.float(0), ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: true })],
@@ -175,24 +139,6 @@ export const entity_mushroom_monster = defineEntity({
     ],
   ],
   experience: [5, 5],
-  spawn: {
-    category: "creature",
-    groups: [
-      {
-        tag: "dec:spawn_mushroom_zombie_0_mushroom_monster",
-        weight: 2,
-        min: 4,
-        max: 8,
-        light: [9, 7],
-        medium: "land",
-        density: {
-          surface: 5,
-          underground: 0,
-        },
-        exposure: "surface",
-      },
-    ],
-  },
   client: { geometry: "geometry.mushroom_monster", texture: "textures/entity/mushroom_monster" },
   behaviors: [
     ai.meleeAttack(2, { speedMultiplier: 1, trackTarget: false }),
@@ -211,23 +157,6 @@ export const entity_pumpkin_slime = defineEntity({
   spawnable: true,
   navigation: "walk",
   appearance: { model: "geometry" },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_pumpkin_slime_0_pumpkin_slime",
-        weight: 2,
-        min: 1,
-        max: 1,
-        medium: "land",
-        density: {
-          surface: 2,
-          underground: 2,
-        },
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [20, 30] },
   client: { geometry: "geometry.block", texture: "textures/entity/pumpkin_slime" },
   behaviors: [
@@ -316,25 +245,6 @@ export const entity_stone_golem = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   experience: [20, 20],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_stone_golem_0_stone_golem",
-        weight: 15,
-        min: 1,
-        max: 1,
-        light: [0, 7],
-        height: [-64, 62],
-        medium: "land",
-        density: {
-          surface: 2,
-          underground: 0,
-        },
-        exposure: "underground",
-      },
-    ],
-  },
   spawnRanges: { health: [60, 70], attackDamage: [3, 6] },
   client: { geometry: "geometry.irongolem", texture: "textures/entity/stone_golem" },
   behaviors: [...golemPursuit],
@@ -356,25 +266,6 @@ export const entity_tnt_creeper = defineEntity({
     texture: "dec:textures/entity/creeper/tnt_creeper.png",
   },
   experience: [10, 10],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_nether_creeper_0_tnt_creeper",
-        weight: 4,
-        min: 1,
-        max: 3,
-        chance: 0.8333333333333334,
-        medium: "land",
-        density: {
-          surface: 3,
-          underground: 3,
-        },
-        exposure: "underground",
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [28, 35] },
   damageResistance: {
     fire: 1,
@@ -397,7 +288,7 @@ export const entity_tnt_creeper = defineEntity({
 });
 
 export const entity_watcher = defineEntity({
-  id: "watcher",
+  ...refs.entity_watcher,
   health: 40,
   size: { width: 0.6, height: 1.9 },
   movement: 0.23,

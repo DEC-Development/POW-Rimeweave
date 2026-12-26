@@ -12,7 +12,7 @@
     "prebuild": "git submodule update --init --remote --checkout -- framework",
     "build": "node framework/lib/cli.mts build --project dec",
     "check": "tsc -p dec",
-    "test": "npm run check && node --test --test-concurrency=1 dec/test/independent-assets.test.mjs dec/test/native-content.test.mjs"
+    "test": "npm run check && node --test --test-concurrency=1 dec/test/independent-assets.test.mjs dec/test/native-content.test.mjs dec/test/structure-nbt.test.mts"
   },
   "dependencies": {
     "@dec-development/rimeweave": "file:framework",

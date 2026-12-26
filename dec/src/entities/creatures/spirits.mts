@@ -28,6 +28,7 @@ export const entity_abyssal_shadow = defineEntity({
     ai.nearestTarget(1, { targets: ["player", "villager"], mustSee: true }),
     ai.retaliate(2),
     ai.lookAtPlayer(6, { distance: 8 }),
+    ai.randomLook(7),
   ],
 });
 
@@ -327,22 +328,6 @@ export const entity_shadow_of_sea = defineEntity({
     texture: "dec:textures/entity/shadow_of_sea.png",
   },
   experience: [5, 10],
-  spawn: {
-    category: "water_creature",
-    groups: [
-      {
-        tag: "dec:spawn_shadow_of_sea_0_shadow_of_sea",
-        weight: 1,
-        min: 1,
-        max: 2,
-        medium: "water",
-        density: {
-          surface: 2,
-          underground: 2,
-        },
-      },
-    ],
-  },
   spawnRanges: { health: [8, 15] },
   behaviors: [
     ai.retaliate(1),
@@ -442,23 +427,6 @@ export const entity_soul_blaze = defineEntity({
   spawnable: true,
   navigation: "walk",
   appearance: { model: "layer", layer: "BLAZE", texture: "dec:textures/entity/soul_blaze.png" },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_soul_blaze_0_soul_blaze",
-        weight: 2,
-        min: 1,
-        max: 2,
-        medium: "land",
-        density: {
-          surface: 3,
-          underground: 2,
-        },
-        exposure: "underground",
-      },
-    ],
-  },
   spawnRanges: { health: [18, 30] },
   damageResistance: {
     fire: 1,
@@ -497,23 +465,6 @@ export const entity_soul_insect = defineEntity({
     texture: "dec:textures/entity/soul_insect.png",
   },
   experience: [7, 7],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_soul_insect_0_soul_insect",
-        weight: 10,
-        min: 1,
-        max: 1,
-        medium: "land",
-        density: {
-          surface: 3,
-          underground: 2,
-        },
-        exposure: "underground",
-      },
-    ],
-  },
   spawnRanges: { health: [38, 45] },
   damageResistance: {
     fire: 1,

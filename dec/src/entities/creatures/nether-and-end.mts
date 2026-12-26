@@ -1,3 +1,5 @@
+import { item_crab_leg } from "../../items/food/raw-food.mts";
+import * as refs from "../references.mts";
 import * as riders from "../riders.mts";
 import {
   projectile_ender_snake_ball,
@@ -23,25 +25,6 @@ export const entity_ash_blaze = defineEntity({
   navigation: "fly",
   appearance: { model: "layer", layer: "BLAZE", texture: "dec:textures/entity/ash_blaze.png" },
   experience: [10, 10],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_ash_blaze_0_ash_blaze",
-        weight: 10,
-        min: 1,
-        max: 1,
-        light: [0, 15],
-        medium: "land",
-        density: {
-          surface: 5,
-          underground: 0,
-        },
-        exposure: "underground",
-        peaceful: false,
-      },
-    ],
-  },
   damageResistance: {
     fire: 1,
   },
@@ -64,7 +47,7 @@ export const entity_ash_blaze = defineEntity({
 });
 
 export const entity_ash_bomb = defineEntity({
-  id: "ash_bomb",
+  ...refs.entity_ash_bomb,
   health: 10,
   size: { width: 1, height: 0.5 },
   followRange: 64,
@@ -96,25 +79,9 @@ export const entity_ash_pufferfish = defineEntity({
     texture: "dec:textures/entity/fish/ash_pufferfish.png",
   },
   experience: [1, 3],
-  spawn: {
-    category: "water_creature",
-    groups: [
-      {
-        tag: "dec:spawn_ash_pufferfish_0_ash_pufferfish",
-        weight: 2,
-        min: 2,
-        max: 4,
-        medium: "water",
-        density: {
-          surface: 1,
-          underground: 7,
-        },
-      },
-    ],
-  },
   behaviors: [
     ai.wander(3, { speedMultiplier: 1 }),
-    ai.tempt(5, { items: ["dec:crab_leg"], speedMultiplier: 1.2 }),
+    ai.tempt(5, { items: [item_crab_leg], speedMultiplier: 1.2 }),
   ],
 });
 
@@ -155,24 +122,6 @@ export const entity_crimson_slime = defineEntity({
   spawnable: true,
   navigation: "walk",
   appearance: { model: "layer", layer: "SLIME", texture: "dec:textures/entity/crimson_slime.png" },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_crimson_slime_0_crimson_slime",
-        weight: 6,
-        min: 1,
-        max: 4,
-        medium: "land",
-        density: {
-          surface: 3,
-          underground: 0,
-        },
-        exposure: "underground",
-        peaceful: false,
-      },
-    ],
-  },
   behaviors: [
     ai.float(1),
     ai.nearestTarget(2, { targets: ["player"], mustSee: true }),
@@ -181,7 +130,7 @@ export const entity_crimson_slime = defineEntity({
 });
 
 export const entity_end_stone_golem = defineEntity({
-  id: "end_stone_golem",
+  ...refs.entity_end_stone_golem,
   health: 60,
   size: { width: 1.4, height: 2.9 },
   movement: 0.21,
@@ -212,24 +161,6 @@ export const entity_ender_snail = defineEntity({
   spawnable: true,
   navigation: "walk",
   appearance: { model: "geometry" },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_ender_snail_0_ender_snail",
-        weight: 1,
-        min: 1,
-        max: 1,
-        chance: 0.2,
-        medium: "land",
-        density: {
-          surface: 6,
-          underground: 0,
-        },
-        exposure: "surface",
-      },
-    ],
-  },
   client: { geometry: "geometry.snail", texture: "textures/entity/snail/ender_snail" },
   behaviors: [
     ai.float(0),
@@ -251,24 +182,6 @@ export const entity_ender_snake = defineEntity({
   navigation: "fly",
   appearance: { model: "geometry" },
   experience: [5, 5],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_ender_snake_0_ender_snake",
-        weight: 1,
-        min: 1,
-        max: 1,
-        chance: 0.2,
-        medium: "land",
-        density: {
-          surface: 6,
-          underground: 0,
-        },
-        exposure: "surface",
-      },
-    ],
-  },
   client: { geometry: "geometry.ender_snake", texture: "textures/entity/ender_snake" },
   damageResistance: {
     fire: 1,
@@ -317,48 +230,51 @@ export const entity_ender_witch = defineEntity({
   ],
 });
 
+const lavaLizardPatrol = [
+  ai.retaliate(3),
+  ai.wander(8, { speedMultiplier: 0.8 }),
+  ai.lookAtPlayer(9, { distance: 6, probability: 0.02 }),
+  ai.randomLook(10),
+];
+
 export const entity_lava_lizard = defineEntity({
   id: "lava_lizard",
   health: 8,
   size: { width: 1.2, height: 0.6 },
   movement: 0.16,
+  attackDamage: 5,
   followRange: 12,
   canClimb: true,
   spawnable: true,
   navigation: "walk",
   appearance: { model: "geometry" },
-  spawn: {
-    category: "creature",
-    groups: [
-      {
-        tag: "dec:spawn_lava_lizard_0_lava_lizard",
-        weight: 2,
-        min: 1,
-        max: 3,
-        medium: "lava",
-        density: {
-          surface: 3,
-        },
-      },
-    ],
-  },
   spawnRanges: { health: [8, 15] },
   client: { geometry: "geometry.lava_lizard", texture: "textures/entity/lava_lizard" },
   damageResistance: {
     fire: 1,
   },
-  behaviors: [
-    ai.rangedAttack(0, {
-      projectile: projectile_flame_ball,
-      maxInterval: 340,
-      interval: 240,
-      distance: 10,
-    }),
-    ai.retaliate(3),
-    ai.wander(8, { speedMultiplier: 0.8 }),
-    ai.lookAtPlayer(9, { distance: 6, probability: 0.02 }),
-    ai.randomLook(10),
-  ],
+  actions: {
+    idle: {
+      behaviors: [
+        ai.rangedAttack(0, {
+          projectile: projectile_flame_ball,
+          maxInterval: 340,
+          interval: 240,
+          distance: 10,
+        }),
+        ...lavaLizardPatrol,
+      ],
+    },
+    angry: {
+      duration: 500,
+      behaviors: [
+        ai.leapAtTarget(4),
+        ai.meleeAttack(5, { trackTarget: true }),
+        ...lavaLizardPatrol,
+      ],
+    },
+  },
+  on: { hurt: "angry" },
   loot: entities.l_entities_lava_lizard,
 });
 
@@ -385,25 +301,6 @@ export const entity_nether_creeper = defineEntity({
     texture: "dec:textures/entity/creeper/nether_creeper.png",
   },
   experience: [7, 7],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_nether_creeper_0_nether_creeper",
-        weight: 17,
-        min: 1,
-        max: 3,
-        chance: 0.9803921568627452,
-        medium: "land",
-        density: {
-          surface: 3,
-          underground: 3,
-        },
-        exposure: "underground",
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [30, 40] },
   damageResistance: {
     fire: 1,
@@ -442,31 +339,13 @@ export const entity_nether_phantom = defineEntity({
     texture: "dec:textures/entity/nether_phantom.png",
   },
   experience: [10, 10],
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_nether_phantom_0_nether_phantom",
-        weight: 1,
-        min: 1,
-        max: 1,
-        medium: "land",
-        density: {
-          surface: 3,
-          underground: 0,
-        },
-        exposure: "underground",
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [18, 25] },
   behaviors: [ai.nearestTarget(1, { targets: ["player"], mustSee: false })],
   loot: entities.l_entities_nether_phantom,
 });
 
 export const entity_nether_skeleton = defineEntity({
-  id: "nether_skeleton",
+  ...refs.entity_nether_skeleton,
   health: 38,
   size: { width: 0.6, height: 1.8 },
   movement: 0.3,
@@ -510,25 +389,6 @@ export const entity_nether_skeleton = defineEntity({
       feet: 0.0005,
     },
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_nether_skeleton_0_nether_skeleton",
-        weight: 9,
-        min: 1,
-        max: 2,
-        chance: 0.925925925925926,
-        medium: "land",
-        density: {
-          surface: 6,
-          underground: 3,
-        },
-        exposure: "underground",
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [38, 50] },
   damageResistance: {
     fire: 1,
@@ -543,7 +403,7 @@ export const entity_nether_skeleton = defineEntity({
 });
 
 export const entity_nether_skeleton_wizard = defineEntity({
-  id: "nether_skeleton_wizard",
+  ...refs.entity_nether_skeleton_wizard,
   health: 28,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -568,25 +428,6 @@ export const entity_nether_skeleton_wizard = defineEntity({
       feet: 0.0005,
     },
   },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_nether_skeleton_0_nether_skeleton_wizard",
-        weight: 2,
-        min: 1,
-        max: 2,
-        chance: 0.8333333333333334,
-        medium: "land",
-        density: {
-          surface: 6,
-          underground: 3,
-        },
-        exposure: "underground",
-        peaceful: false,
-      },
-    ],
-  },
   spawnRanges: { health: [28, 40] },
   behaviors: [
     ai.rangedAttack(0, {
@@ -606,7 +447,7 @@ export const entity_nether_skeleton_wizard = defineEntity({
 });
 
 export const entity_warped_skeleton = defineEntity({
-  id: "warped_skeleton",
+  ...refs.entity_warped_skeleton,
   health: 18,
   size: { width: 0.63, height: 1.98 },
   movement: 0.28,
@@ -625,24 +466,6 @@ export const entity_warped_skeleton = defineEntity({
   equipment: {
     table: entities.l_entities_warped_skeleton_gear,
     drops: {},
-  },
-  spawn: {
-    category: "monster",
-    groups: [
-      {
-        tag: "dec:spawn_warped_skeleton_0_warped_skeleton",
-        weight: 1,
-        min: 1,
-        max: 1,
-        light: [0, 15],
-        medium: "land",
-        density: {
-          surface: 3,
-          underground: 4,
-        },
-        exposure: "underground",
-      },
-    ],
   },
   spawnRanges: { health: [18, 30] },
   damageResistance: {

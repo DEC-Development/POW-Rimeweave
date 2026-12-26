@@ -1,8 +1,11 @@
-import * as refs from "../references.mts";
+import { everlastingWinterSeepParticle, villagePortalSeepParticle } from "../../particles/trails.mts";
+import { ghostSickleParticle } from "../../particles/slashes.mts";
+import { bubbleVortexParticle } from "../../particles/ambient.mts";
+import { bubbleSpurtMiddleParticle, firePoweringParticle, deepRangeParticle, batSpurtParticle, frozenShieldParticle, enderBombParticle, enderSpurtParticle } from "../../particles/bursts.mts";
+import { entity_pumpkin_bomb } from "../../entities/references.mts";
 import { block_ash, block_scale_block } from "../../blocks/references.mts";
 import { entity_village_portal } from "../../entities/devices.mts";
 import * as projectiles from "../../entities/projectiles.mts";
-import { entity_pumpkin_bomb } from "../../entities/references.mts";
 import { item_candy, item_gingerbread_man } from "../food/misc-food.mts";
 import * as itemsRefs from "../references.mts";
 import * as ingots from "../supplies/ingots.mts";
@@ -18,7 +21,7 @@ import { defineItem } from "@dec-development/rimeweave/item";
 import { world, vec, items, type Player, type Vector3 } from "@dec-development/rimeweave/runtime";
 import { mana, combo, setScore, wet } from "../../player/stats.mts";
 import { sound, particle } from "../../effects.mts";
-import { nearby, ahead, bosses } from "../../combat/melee.mts";
+import { nearby, ahead, isBoss } from "../../combat/melee.mts";
 import { shoot } from "../../combat/ranged.mts";
 import { sword } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
@@ -154,7 +157,7 @@ export const item_blue_of_the_sea = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  ...refs.item_blue_of_the_sea,
+  id: "blue_of_the_sea",
   cooldownCategory: "sword",
   displayName: "海之忧伤",
   texture: "textures/items/blue_of_the_sea",
@@ -274,7 +277,7 @@ export const item_candy_cane = defineItem({
   enchantable: { slot: "sword", value: 25 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  ...refs.item_candy_cane,
+  id: "candy_cane",
   displayName: "拐棍糖",
   texture: "textures/items/candy_cane",
   maxStackSize: 1,
@@ -321,7 +324,7 @@ export const item_sharp_coral = defineItem({
   enchantable: { slot: "sword", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  ...refs.item_sharp_coral,
+  id: "sharp_coral",
   displayName: "尖锐珊瑚",
   texture: "textures/items/sharp_coral",
   maxStackSize: 1,
@@ -449,7 +452,7 @@ export const item_decrepit_atlantis = defineItem({
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 15 },
-  ...refs.item_decrepit_atlantis,
+  id: "decrepit_atlantis",
   displayName: "破旧的亚特兰蒂斯",
   texture: "textures/items/decrepit_atlantis",
   maxStackSize: 1,
@@ -592,7 +595,7 @@ export const item_everlasting_winter_sword = defineItem({
   },
   onUse(self, player) {
     if (mana(player) > 1) {
-      particle(player.dimension, player.position, "dec:everlasting_winter_seep_particle");
+      particle(player.dimension, player.position, everlastingWinterSeepParticle);
       for (const enemy of nearby(player, 4, 2))
         enemy.addEffect("minecraft:slowness", { duration: 60, amplifier: 1 });
       setScore(player, "magicpoint", mana(player) - 1);
@@ -668,7 +671,7 @@ export const item_ghost_sword = defineItem({
       {
         const victim = world.getEntity(target.id);
         if (victim) {
-          particle(player.dimension, victim.position, "dec:ghost_sickle_particle");
+          particle(player.dimension, victim.position, ghostSickleParticle);
         }
       }
       world
@@ -688,7 +691,7 @@ export const item_gingerbread_sword = defineItem({
   enchantable: { slot: "sword", value: 30 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  ...refs.item_gingerbread_sword,
+  id: "gingerbread_sword",
   displayName: "姜饼剑",
   texture: "textures/items/gingerbread_sword",
   maxStackSize: 1,
@@ -1166,27 +1169,27 @@ export const item_scale_sword = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       player.playAnimation(gestures.sword_charge);
       player.addEffect("minecraft:conduit_power", { duration: 200, amplifier: 0 });
@@ -1202,17 +1205,17 @@ export const item_scale_sword = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       player.playAnimation(gestures.sword_charge);
       for (const enemy of nearby(player, 3)) {
@@ -1232,7 +1235,7 @@ export const item_scale_sword = defineItem({
           if (victim) {
             for (const enemy of nearby(player, 3, 0, victim.position))
               enemy.damage(10, { source: player, damageType: "minecraft:drown" });
-            particle(player.dimension, victim.position, "dec:bubble_spurt_middle_particle");
+            particle(player.dimension, victim.position, bubbleSpurtMiddleParticle);
           }
         }
         player.addEffect("minecraft:conduit_power", { duration: 200, amplifier: 0 });
@@ -1324,7 +1327,7 @@ export const item_star_sword = defineItem({
         particle(
           player.dimension,
           vec.add(player.position, vec.of(0, 0.5, 0)),
-          "dec:fire_powering_particle",
+          firePoweringParticle,
         );
         player.playAnimation(gestures.sword_charge);
         sound(player.dimension, player.position, vanillaSounds["block.fire.ambient"], 0.3);
@@ -1333,7 +1336,7 @@ export const item_star_sword = defineItem({
         particle(
           player.dimension,
           vec.add(player.position, vec.of(0, 0.5, 0)),
-          "dec:fire_powering_particle",
+          firePoweringParticle,
         );
         player.playAnimation(gestures.sword_use);
         sound(player.dimension, player.position, vanillaSounds["block.fire.ambient"], 1.4);
@@ -1514,7 +1517,7 @@ export const item_sword_of_deep = defineItem({
   },
   onUse(self, player) {
     if (mana(player) > 4) {
-      particle(player.dimension, player.position, "dec:deep_range_particle");
+      particle(player.dimension, player.position, deepRangeParticle);
       for (const enemy of nearby(player, 4, 0, player.position))
         enemy.addEffect("minecraft:wither", { duration: 200, amplifier: 1 });
       setScore(player, "magicpoint", mana(player) - 4);
@@ -1610,7 +1613,7 @@ export const item_sword_of_halloween = defineItem({
           particle(
             player.dimension,
             vec.add(victim.position, vec.of(0, 0.5, 0)),
-            "dec:bat_spurt_particle",
+            batSpurtParticle,
           );
         }
       }
@@ -1668,7 +1671,7 @@ export const item_the_imperial_sword = defineItem({
         player.addEffect("minecraft:resistance", { duration: 40, amplifier: 2 });
         for (const enemy of nearby(player, 5, 2, player.position))
           enemy.addEffect("minecraft:slowness", { duration: 20, amplifier: 255 });
-        particle(player.dimension, player.position, "dec:frozen_shield_particle");
+        particle(player.dimension, player.position, frozenShieldParticle);
         setScore(player, "magicpoint", mana(player) - 15);
         player.playAnimation(gestures.sword_use);
         if (player.gameMode !== "creative") self.damage(1);
@@ -1678,8 +1681,8 @@ export const item_the_imperial_sword = defineItem({
         player.addEffect("minecraft:resistance", { duration: 40, amplifier: 3 });
         for (const enemy of nearby(player, 5, 2, player.position))
           enemy.addEffect("minecraft:slowness", { duration: 40, amplifier: 255 });
-        particle(player.dimension, player.position, "dec:frozen_shield_particle");
-        particle(player.dimension, player.position, "dec:frozen_shield_particle");
+        particle(player.dimension, player.position, frozenShieldParticle);
+        particle(player.dimension, player.position, frozenShieldParticle);
         setScore(player, "magicpoint", mana(player) - 15);
         player.playAnimation(gestures.sword_use);
         if (player.gameMode !== "creative") self.damage(1);
@@ -1735,7 +1738,7 @@ export const item_village_guardian = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  ...refs.item_village_guardian,
+  id: "village_guardian",
   cooldownCategory: "village_portal",
   displayName: "村庄守卫",
   texture: "textures/items/village_guardian",
@@ -1770,7 +1773,7 @@ export const item_village_guardian = defineItem({
       if (
         player.dimension
           .getEntities({ location: player.position, radius: 64 })
-          .some((e) => bosses.has(e.typeId))
+          .some(isBoss)
       ) {
         player.sendMessage("§a力量被压制了");
         return;
@@ -1803,7 +1806,7 @@ export const item_vortex = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  ...refs.item_vortex,
+  id: "vortex",
   cooldownCategory: "sword",
   displayName: "旋涡",
   texture: "textures/items/vortex",
@@ -1836,22 +1839,22 @@ export const item_vortex = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       player.playAnimation(gestures.sword_charge);
       player.addEffect("minecraft:conduit_power", { duration: 100, amplifier: 0 });
@@ -1867,12 +1870,12 @@ export const item_vortex = defineItem({
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       particle(
         player.dimension,
         vec.add(player.position, vec.of(0, -0.1, 0)),
-        "dec:bubble_vortex_particle",
+        bubbleVortexParticle,
       );
       player.playAnimation(gestures.sword_charge);
       for (const enemy of nearby(player, 3)) {
@@ -1952,7 +1955,7 @@ export const item_wind_of_shadow = defineItem({
   use: {
     movementModifier: 1, durationTicks: 60, animation: "block" },
   onUseComplete(self, player) {
-    particle(player.dimension, player.position, "dec:ender_bomb_particle");
+    particle(player.dimension, player.position, enderBombParticle);
     for (const enemy of nearby(player, 4)) enemy.damage(11, { source: player, cause: "magic" });
     player.playAnimation(gestures.sword_use);
     sound(player.dimension, player.position, vanillaSounds["entity.generic.explode"]);
@@ -1995,7 +1998,7 @@ export const item_wind_of_shadow = defineItem({
         showParticles: false,
       });
       player.addEffect("minecraft:speed", { duration: 60, amplifier: 2, showParticles: false });
-      particle(player.dimension, player.position, "dec:ender_spurt_particle");
+      particle(player.dimension, player.position, enderSpurtParticle);
       setScore(player, "magicpoint", mana(player) - 10);
       if (player.gameMode !== "creative") self.damage(1);
     }
@@ -2007,5 +2010,5 @@ function protectVillage(player: Player, center: Vector3) {
     if (entity.typeId.includes("villager"))
       entity.addEffect("minecraft:regeneration", { duration: 200, amplifier: 0 });
   }
-  particle(player.dimension, center, "dec:village_portal_seep_particle");
+  particle(player.dimension, center, villagePortalSeepParticle);
 }

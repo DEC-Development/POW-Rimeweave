@@ -1,3 +1,12 @@
+import { item_diamond_staff } from "../items/magic/staffs.mts";
+import {
+  item_blue_of_the_sea,
+  item_candy_cane,
+  item_decrepit_atlantis,
+  item_gingerbread_sword,
+  item_village_guardian,
+  item_vortex,
+} from "../items/melee/sword.mts";
 import { block_red_lantern } from "../blocks/references.mts";
 import { item_christmas_cap } from "../items/fashion/clothes-helmets.mts";
 import { item_gingerbread_man } from "../items/food/misc-food.mts";
@@ -18,8 +27,8 @@ export const l_items_christmas_sock: LootTableDefinition = defineLootTable({
       entries: [
         { weight: 3, item: item_christmas_cap },
         { item: item_gingerbread_totem },
-        { weight: 2, item: itemsRefs.item_gingerbread_sword },
-        { weight: 3, item: itemsRefs.item_candy_cane },
+        { weight: 2, item: item_gingerbread_sword },
+        { weight: 3, item: item_candy_cane },
         { weight: 5, item: item_gingerbread_man, count: [3, 7] },
       ],
     },
@@ -33,14 +42,14 @@ export const l_items_hunter_book: LootTableDefinition = defineLootTable({
     {
       rolls: 5,
       entries: [
-        { item: itemsRefs.item_blue_of_the_sea },
+        { item: item_blue_of_the_sea },
         { item: vanillaItems.sponge, count: [7, 13] },
-        { item: itemsRefs.item_village_guardian },
-        { item: itemsRefs.item_vortex },
+        { item: item_village_guardian },
+        { item: item_vortex },
         { item: item_hunter_bullet_bag },
         { item: item_herb_bag },
-        { item: itemsRefs.item_decrepit_atlantis },
-        { item: itemsRefs.item_diamond_staff },
+        { item: item_decrepit_atlantis },
+        { item: item_diamond_staff },
         { item: itemsRefs.item_everlasting_winter_heart },
         { item: itemsRefs.item_simple_car },
         { item: itemsRefs.item_simple_glider },

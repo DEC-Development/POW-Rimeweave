@@ -1,3 +1,4 @@
+import { block_ash, block_lurk_block, block_lurk_end_stone } from "../../blocks/construction.mts";
 import * as refs from "../references.mts";
 import * as crops from "../../blocks/crops.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
@@ -128,7 +129,7 @@ export const item_deep_dandelion = defineItem({
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
     place(self, player, block, { block: crops.block_deep_dandelion_crop }, [
-      "dec:ash",
+      block_ash,
       "minecraft:soul_sand",
       "minecraft:soul_soil",
     ]);
@@ -271,8 +272,8 @@ export const item_lurk_bud = defineItem({
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
     place(self, player, block, { block: crops.block_lurk_bud_crop }, [
-      "dec:lurk_block",
-      "dec:lurk_end_stone",
+      block_lurk_block,
+      block_lurk_end_stone,
       "minecraft:end_stone",
     ]);
   },
@@ -287,8 +288,8 @@ export const item_lurk_fruit = defineItem({
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
     place(self, player, block, { block: crops.block_lurk_fruit_crop }, [
-      "dec:lurk_block",
-      "dec:lurk_end_stone",
+      block_lurk_block,
+      block_lurk_end_stone,
       "minecraft:end_stone",
     ]);
   },
@@ -303,8 +304,8 @@ export const item_lurk_orchid = defineItem({
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
     place(self, player, block, { block: crops.block_lurk_orchid_crop }, [
-      "dec:lurk_block",
-      "dec:lurk_end_stone",
+      block_lurk_block,
+      block_lurk_end_stone,
       "minecraft:end_stone",
     ]);
   },
@@ -423,7 +424,7 @@ export const item_red_spider_lily = defineItem({
     place(self, player, block, { block: crops.block_red_spider_lily_crop }, [
       "minecraft:netherrack",
       "minecraft:crimson_nylium",
-      "dec:ash",
+      block_ash,
     ]);
   },
 });

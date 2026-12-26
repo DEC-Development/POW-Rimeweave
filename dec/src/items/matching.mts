@@ -13,6 +13,5 @@ const aliases = new Map<string, string>([
 
 export function matchesItem(actual: string | undefined, expected: ItemType) {
   if (!actual) return false;
-  const id = world.typeId(expected);
-  return actual === id || aliases.get(actual) === id;
+  return world.matchesType(actual, expected) || world.matchesType(aliases.get(actual), expected);
 }

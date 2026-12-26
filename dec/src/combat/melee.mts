@@ -1,3 +1,5 @@
+import { vanillaEntities } from "@dec-development/rimeweave/vanilla";
+import type { EntityRef } from "@dec-development/rimeweave/resource";
 import {
   world,
   vec,
@@ -6,41 +8,17 @@ import {
   type Player,
   type Vector3,
 } from "@dec-development/rimeweave/runtime";
-export const bosses = new Set([
-  "dec:abyssal_controller",
-  "dec:ash_horse",
-  "dec:ash_horse_head",
-  "dec:ash_horse_head_tp_anchor",
-  "dec:ash_knight",
-  "dec:ash_knight_head",
-  "dec:ash_knight_head_tp_anchor",
-  "dec:ash_sword",
-  "dec:enchant_illager",
-  "dec:enchant_illager_1",
-  "dec:enchant_illager_2",
-  "dec:entity_soul",
-  "dec:entity_soul_1",
-  "dec:escaped_soul",
-  "dec:escaped_soul_1",
-  "dec:escaped_soul_2",
-  "dec:escaped_soul_3",
-  "dec:escaped_soul_entity",
-  "dec:everlasting_winter_ghast",
-  "dec:everlasting_winter_ghast_1",
-  "dec:everlasting_winter_ghast_anchor",
-  "dec:host_of_deep",
-  "dec:host_of_deep_1",
-  "dec:host_of_deep_2",
-  "dec:king_of_pillager",
-  "dec:leaves_golem",
-  "dec:predators",
-  "dec:radiate_crystal",
-  "dec:shadow_crystal",
-  "dec:shadow_soul_1",
-  "dec:shadow_soul_2",
-  "minecraft:wither",
-  "minecraft:ender_dragon",
-]);
+
+const bossIds = new Set<string>([vanillaEntities.wither, vanillaEntities.ender_dragon]);
+
+export function registerBosses(...types: EntityRef[]) {
+  for (const type of types) bossIds.add(world.typeId(type));
+}
+
+export function isBoss(entity: Entity) {
+  return bossIds.has(entity.typeId);
+}
+
 export function ahead(p: Player, distance: number) {
   return vec.add(p.position, vec.scale(p.viewDirection, distance));
 }

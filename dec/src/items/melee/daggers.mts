@@ -1,10 +1,12 @@
-import { projectile_poison_powder, projectile_void_whispering_dagger } from "../../entities/projectiles.mts";
+import { everlastingWinterSeepParticle } from "../../particles/trails.mts";
 import {
   item_ghost_essence,
   item_small_stone,
   item_stream_stone,
   item_wither_substance,
 } from "../references.mts";
+import { block_christmas_gift_block } from "../../blocks/references.mts";
+import { projectile_poison_powder, projectile_void_whispering_dagger } from "../../entities/projectiles.mts";
 import { item_ghost_ingot, item_ice_brick, item_ice_ingot, item_steel_ingot } from "../supplies/ingots.mts";
 import {
   item_diamond_nugget,
@@ -39,7 +41,7 @@ export const item_amethyst_dagger = defineItem({
   handEquipped: true,
   cooldown: 60,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "gold",
     miningSpeed: 15,
@@ -90,7 +92,7 @@ export const item_copper_dagger = defineItem({
   handEquipped: true,
   cooldown: 80,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "iron",
     miningSpeed: 15,
@@ -136,7 +138,7 @@ export const item_dead_wood_dagger = defineItem({
   handEquipped: true,
   cooldown: 60,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "iron",
     miningSpeed: 15,
@@ -176,7 +178,7 @@ export const item_diamond_dagger = defineItem({
   handEquipped: true,
   cooldown: 60,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "diamond",
     miningSpeed: 15,
@@ -220,7 +222,7 @@ export const item_emerald_dagger = defineItem({
   handEquipped: true,
   cooldown: 40,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "gold",
     miningSpeed: 15,
@@ -264,7 +266,7 @@ export const item_everlasting_winter_dagger = defineItem({
   handEquipped: true,
   cooldown: 80,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "diamond",
     miningSpeed: 15,
@@ -287,7 +289,7 @@ export const item_everlasting_winter_dagger = defineItem({
   },
   onUse(self, player) {
     player.playAnimation(gestures.sprint);
-    particle(player.dimension, player.position, "dec:everlasting_winter_seep_particle");
+    particle(player.dimension, player.position, everlastingWinterSeepParticle);
     for (const enemy of nearby(player, 4))
       enemy.addEffect("minecraft:slowness", { duration: 60, amplifier: 1 });
     for (const enemy of stab(player, 21)) {
@@ -314,7 +316,7 @@ export const item_ghost_dagger = defineItem({
   handEquipped: true,
   cooldown: 60,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "diamond",
     miningSpeed: 15,
@@ -360,7 +362,7 @@ export const item_golden_dagger = defineItem({
   handEquipped: true,
   cooldown: 60,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "gold",
     miningSpeed: 15,
@@ -404,7 +406,7 @@ export const item_iron_dagger = defineItem({
   handEquipped: true,
   cooldown: 60,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "iron",
     miningSpeed: 15,
@@ -448,7 +450,7 @@ export const item_lapis_dagger = defineItem({
   handEquipped: true,
   cooldown: 60,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "gold",
     miningSpeed: 15,
@@ -492,7 +494,7 @@ export const item_leaves_dagger = defineItem({
   handEquipped: true,
   cooldown: 10,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "iron",
     miningSpeed: 15,
@@ -552,7 +554,7 @@ export const item_netherite_dagger = defineItem({
   handEquipped: true,
   cooldown: 60,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "diamond",
     miningSpeed: 15,
@@ -595,7 +597,7 @@ export const item_steel_dagger = defineItem({
   handEquipped: true,
   cooldown: 60,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "iron",
     miningSpeed: 15,
@@ -639,7 +641,7 @@ export const item_stone_dagger = defineItem({
   handEquipped: true,
   cooldown: 60,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "iron",
     miningSpeed: 15,
@@ -691,7 +693,7 @@ export const item_void_whispering_dagger = defineItem({
   handEquipped: true,
   cooldown: 40,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "iron",
     miningSpeed: 15,
@@ -740,7 +742,7 @@ export const item_wind_dagger = defineItem({
   handEquipped: true,
   cooldown: 20,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "gold",
     miningSpeed: 15,
@@ -784,7 +786,7 @@ export const item_wooden_dagger = defineItem({
   handEquipped: true,
   cooldown: 60,
   tool: {
-    effectiveAgainst: { "minecraft:bamboo": 15, "dec:christmas_gift_block": 15 },
+    effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
     kind: "sword",
     tier: "iron",
     miningSpeed: 15,

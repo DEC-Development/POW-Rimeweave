@@ -1,3 +1,5 @@
+import { ashSpawnParticle, batDustRisingParticle, batDustSpurtBigParticle, hostOfDeepSpawnParticle, ghostSpurtBigParticle } from "../particles/bursts.mts";
+import { purpurSummoner } from "./summoner-types.mts";
 import * as bosses from "../entities/bosses.mts";
 import { entity_chester } from "../entities/creatures/monsters.mts";
 import { l_empty } from "../loot/empty.mts";
@@ -180,7 +182,7 @@ export const block_ash_summoner = defineBlock({
       const spawn = vec.add(pos, vec.of(0, 1, 0));
       const knight = dim.spawnEntity(bosses.entity_ash_knight, spawn);
       knight.ride(dim.spawnEntity(bosses.entity_ash_horse, spawn));
-      particle(dim, vec.add(pos, vec.of(0, 1, 0)), "dec:ash_spawn_particle");
+      particle(dim, vec.add(pos, vec.of(0, 1, 0)), ashSpawnParticle);
       if (stack) consume(player, stack.typeId);
       dim.setBlock(pos, block, { ...states, state: "empty" });
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
@@ -255,8 +257,8 @@ export const block_bat_summoner = defineBlock({
     }
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e扑食者已被召唤");
-      particle(dim, pos, "dec:bat_dust_rising_particle");
-      particle(dim, vec.add(pos, vec.of(0, 15, 0)), "dec:bat_dust_spurt_big_particle");
+      particle(dim, pos, batDustRisingParticle);
+      particle(dim, vec.add(pos, vec.of(0, 15, 0)), batDustSpurtBigParticle);
       dim.spawnEntity(bosses.entity_predators, vec.add(pos, vec.of(0, 15, 0)));
       if (stack) consume(player, stack.typeId);
       dim.setBlock(pos, block, { ...states, state: "empty" });
@@ -334,7 +336,7 @@ export const block_deep_summoner = defineBlock({
     if (states.state === "activated" && held === "iron_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e深渊之主已被召唤");
       dim.spawnEntity(bosses.entity_host_of_deep, vec.add(pos, vec.of(0, 1, 0)));
-      particle(dim, vec.add(pos, vec.of(0, 1, 0)), "dec:host_of_deep_spawn_particle");
+      particle(dim, vec.add(pos, vec.of(0, 1, 0)), hostOfDeepSpawnParticle);
       clearArea(dim, pos, [-4, -1, -4], [-3, 5, 4]);
       clearArea(dim, pos, [0, -1, 3], [4, 5, 4]);
       clearArea(dim, pos, [3, -1, 0], [4, 5, -4]);
@@ -778,7 +780,7 @@ export const block_purpur_summoner = defineBlock({
   creative: summoners,
   mapColor: "#270E3C",
   lightDampening: 15,
-  id: "purpur_summoner",
+  ...purpurSummoner,
   preferredTool: "axe",
   materials: {
     north: "sides", south: "sides", east: "sides", west: "sides",
@@ -890,7 +892,7 @@ export const block_soul_summoner = defineBlock({
     if (states.state === "activated" && held === "soul_key") {
       for (const viewer of world.getPlayers()) viewer.sendMessage("§e逃逸之魂已被召唤");
       dim.spawnEntity(bosses.entity_escaped_soul, vec.add(pos, vec.of(0, 1, 0)));
-      particle(dim, vec.add(pos, vec.of(0, 1, 0)), "dec:ghost_spurt_big_particle");
+      particle(dim, vec.add(pos, vec.of(0, 1, 0)), ghostSpurtBigParticle);
       clearArea(dim, vec.add(pos, vec.of(24, 3, 0)), [-1, 0, -1], [1, 6, 1]);
       clearArea(dim, vec.add(pos, vec.of(-24, 3, 0)), [-1, 0, -1], [1, 6, 1]);
       clearArea(dim, vec.add(pos, vec.of(0, 3, 24)), [-1, 0, -1], [1, 6, 1]);
