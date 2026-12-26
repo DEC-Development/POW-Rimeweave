@@ -16,7 +16,12 @@
       },
       "bones": [
         {
+          "name": "global",
+          "pivot": [0, 0, 0]
+        },
+        {
           "name": "body",
+          "parent": "global",
           "pivot": [
             0,
             29,

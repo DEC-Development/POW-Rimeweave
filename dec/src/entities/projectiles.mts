@@ -1388,6 +1388,8 @@ export const projectile_thrown_bomb = defineProjectile({
 export const projectile_thunder_ball = defineProjectile({
   id: "thunder_ball",
   texture: "textures/entity/thunder_ball",
+  javaModel: { geometry: "models/dec/geometry.energy_ball_v2.geo.json", scale: 0.9 },
+  javaTrailParticle: "dec:thunder_wake_particle",
   damage: 12,
   speed: 1.2,
   gravity: 0,

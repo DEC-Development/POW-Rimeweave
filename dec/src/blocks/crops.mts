@@ -1717,7 +1717,7 @@ export const block_trellis = defineBlock({
   afterBreak({ block }) {
     updateTrellisEnds(world.getDimension(block.dimensionId), vec.of(block.x, block.y, block.z));
   },
-  mesh: "trellis.bottom",
+  model: { geometry: "models/dec/geometry.trellis.bottom.geo.json" },
   collision: { from: [0, 0, 0], to: [16, 16, 16] },
   support: { face: "up", blocks: ["minecraft:farmland", "self"] },
   displayName: "种植架",
@@ -1735,7 +1735,7 @@ export const block_trellis = defineBlock({
         is_bottom: true,
       },
       texture: "textures/blocks/empty",
-      mesh: "trellis.bottom",
+      model: { geometry: "models/dec/geometry.trellis.bottom.geo.json" },
       materials: {
         trellis_bottom: { texture: "textures/blocks/trellis", opacity: "cutout" },
         "*": { texture: "textures/blocks/empty", opacity: "cutout" },
@@ -1754,7 +1754,7 @@ export const block_trellis = defineBlock({
         is_bottom: false,
       },
       texture: "textures/blocks/empty",
-      mesh: "trellis",
+      model: { geometry: "models/dec/geometry.trellis.geo.json" },
       materials: {
         trellis_bottom: { texture: "textures/blocks/empty", opacity: "cutout" },
         "*": { texture: "textures/blocks/empty", opacity: "cutout" },
