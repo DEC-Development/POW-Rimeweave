@@ -143,7 +143,20 @@ export const entity_ash_horse = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   experience: [50, 50],
-  client: { geometry: "geometry.ash_horse", texture: "textures/entity/ash_horse" },
+  client: {
+    geometry: "geometry.ash_horse",
+    texture: "textures/entity/ash_horse",
+    controllers: {
+      locomotion: {
+        initial: "walk",
+        states: {
+          walk: {
+            play: ["animation.ash_horse.stay", { clip: "animation.ash_horse.walk", when: state => state.behavior !== "summon", weight: state => state.speed }],
+          },
+        },
+      },
+    },
+  },
   damageResistance: {
     fire: 1,
   },
@@ -172,7 +185,11 @@ export const entity_ash_horse = defineEntity({
   },
   actions: {
     idle: { run: self => skills.choose(self, "idle", 100, () => Math.random() < 5 / 8 ? "summon" : "attack") },
-    summon: { behaviors: hostilePatrol, run: self => skills.choose(self, "summon", 40, () => Math.random() < 5 / 8 ? "summon" : "attack") },
+    summon: {
+      behaviors: hostilePatrol,
+      run: self => skills.choose(self, "summon", 40, () => Math.random() < 5 / 8 ? "summon" : "attack"),
+      play: "animation.ash_horse.summon",
+    },
     attack: { behaviors: [...hostilePatrol, ai.meleeAttack(4, { trackTarget: true })], run: skills.ashHorseAttack },
   },
 });
@@ -246,7 +263,28 @@ export const entity_ash_knight = defineEntity({
     table: entities.l_entities_ash_knight_gear,
     drops: {},
   },
-  client: { geometry: "geometry.ash_knight", texture: "textures/entity/ash_knight" },
+  client: {
+    geometry: "geometry.ash_knight",
+    texture: "textures/entity/ash_knight",
+    controllers: {
+      melee: {
+        initial: "locomotion",
+        states: {
+          locomotion: {
+            play: [{ clip: "animation.ash_knight.walk", when: state => state.behavior !== "summon", weight: state => state.speed }],
+            transitions: [{ to: "strike", when: state => state.behavior === "attack" && state.attackProgress > 0 }],
+          },
+          strike: {
+            play: ["animation.ash_knight.attack"],
+            transitions: [
+              { to: "locomotion", when: state => state.behavior !== "attack" },
+              { to: "locomotion", when: state => state.finished && state.attackProgress === 0 },
+            ],
+          },
+        },
+      },
+    },
+  },
   damageResistance: {
     fire: 1,
   },
@@ -273,7 +311,11 @@ export const entity_ash_knight = defineEntity({
   },
   actions: {
     idle: { run: self => skills.choose(self, "idle", 100, pickKnightPhase) },
-    summon: { behaviors: hostilePatrol, run: self => skills.choose(self, "summon", 80, pickKnightPhase) },
+    summon: {
+      behaviors: hostilePatrol,
+      run: self => skills.choose(self, "summon", 80, pickKnightPhase),
+      play: "animation.ash_knight.summon",
+    },
     attack: { behaviors: [...hostilePatrol, ai.meleeAttack(4, { trackTarget: true })], run: self => skills.choose(self, "attack", 440, pickKnightPhase) },
     swords: { onEnter: skills.ashSwordVolley, run: self => skills.choose(self, "swords", 60, () => Math.random() < 1 / 3 ? "summon" : "attack") },
     thorns: { onEnter: skills.ashThorn, run: self => skills.choose(self, "thorns", 60, () => Math.random() < 1 / 3 ? "summon" : "attack") },
@@ -362,7 +404,16 @@ export const entity_baby_ender_dragon = defineEntity({
   navigation: "fly",
   appearance: { model: "geometry" },
   experience: [200, 200],
-  client: { geometry: "geometry.dragon_small", texture: "textures/entity/baby_ender_dragon" },
+  client: {
+    geometry: "geometry.dragon_small",
+    texture: "textures/entity/baby_ender_dragon",
+    controllers: {
+      flight: {
+        initial: "flying",
+        states: { flying: { play: ["animation.dragon_small.fly"] } },
+      },
+    },
+  },
   damageResistance: {
     fire: 1,
   },
@@ -801,8 +852,16 @@ export const entity_everlasting_winter_ghast = defineEntity({
       },
     },
     melee: { behaviors: winterGhastMelee, run: self => skills.winterApproach(self, "melee", pickWinterPhase) },
-    roar: { behaviors: winterGhastMelee, run: self => skills.winterApproach(self, "roar", pickWinterPhase) },
-    sprint: { behaviors: winterGhastMelee, run: self => skills.winterApproach(self, "sprint", pickWinterPhase) },
+    roar: {
+      behaviors: winterGhastMelee,
+      run: self => skills.winterApproach(self, "roar", pickWinterPhase),
+      play: "animation.everlasting_winter_ghast.roar",
+    },
+    sprint: {
+      behaviors: winterGhastMelee,
+      run: self => skills.winterApproach(self, "sprint", pickWinterPhase),
+      play: "animation.everlasting_winter_ghast.sprint",
+    },
     blizzard: {
       behaviors: winterGhastTargeting,
       movement: 0,
@@ -1092,7 +1151,28 @@ export const entity_king_of_pillager = defineEntity({
     },
   },
   on: { load: self => summons.loadWithProtection(self, 100, 100), tick: summons.kingOfPillager, unload: summons.unload },
-  client: { geometry: "geometry.king_of_pillager", texture: "textures/entity/king_of_pillager" },
+  client: {
+    geometry: "geometry.king_of_pillager",
+    texture: "textures/entity/king_of_pillager",
+    controllers: {
+      melee: {
+        initial: "locomotion",
+        states: {
+          locomotion: {
+            play: [{ clip: "animation.king_of_pillager.move", when: state => state.behavior === "attack", weight: state => state.speed }],
+            transitions: [{ to: "strike", when: state => state.behavior === "attack" && state.attackProgress > 0 }],
+          },
+          strike: {
+            play: ["animation.king_of_pillager.attack"],
+            transitions: [
+              { to: "locomotion", when: state => state.behavior !== "attack" },
+              { to: "locomotion", when: state => state.finished && state.attackProgress === 0 },
+            ],
+          },
+        },
+      },
+    },
+  },
   damageResistance: {
     fire: 1,
   },
@@ -1105,12 +1185,14 @@ export const entity_king_of_pillager = defineEntity({
   actions: {
     idle: {
       behaviors: [...hostilePatrol],
+      play: "animation.king_of_pillager.spawn",
       async run(self) {
         await skills.pillager(self, "idle", 100);
       },
     },
     summon: {
       behaviors: [...hostilePatrol],
+      play: "animation.king_of_pillager.summon",
       async run(self) {
         await skills.pillager(self, "summon", 100);
       },
@@ -1140,7 +1222,28 @@ export const entity_leaves_golem = defineEntity({
   experience: [100, 100],
   spawnRanges: { attackDamage: [5, 9] },
   on: { load: self => { lifecycle.protectOnSpawn(self, 100, 100); } },
-  client: { geometry: "geometry.leaves_golem", texture: "textures/entity/leaves_golem" },
+  client: {
+    geometry: "geometry.leaves_golem",
+    texture: "textures/entity/leaves_golem",
+    controllers: {
+      melee: {
+        initial: "locomotion",
+        states: {
+          locomotion: {
+            play: [{ clip: "animation.leaves_golem.move", when: state => state.behavior === "normal", weight: state => state.speed }],
+            transitions: [{ to: "strike", when: state => state.behavior === "normal" && state.attackProgress > 0 }],
+          },
+          strike: {
+            play: ["animation.leaves_golem.attack"],
+            transitions: [
+              { to: "locomotion", when: state => state.behavior !== "normal" },
+              { to: "locomotion", when: state => state.finished && state.attackProgress === 0 },
+            ],
+          },
+        },
+      },
+    },
+  },
   damageResistance: {
     fire: 1,
   },
@@ -1167,6 +1270,7 @@ export const entity_leaves_golem = defineEntity({
       ],
       duration: 100,
       next: "normal",
+      play: "animation.leaves_golem.spawn",
     },
     normal: {
       behaviors: [...golemPursuit],
@@ -1175,6 +1279,7 @@ export const entity_leaves_golem = defineEntity({
     },
     roar: {
       run: (self) => skills.roar(self, roarImmunity()),
+      play: "animation.leaves_golem.roar",
       behaviors: [
         ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: true }),
         ai.moveTowardsTarget(3, { speedMultiplier: 0.9 }),

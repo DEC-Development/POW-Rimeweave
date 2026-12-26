@@ -1,3 +1,4 @@
+import { thunderWakeParticle } from "../particles/trails.mts";
 import { ashEnergyHitParticle, goldenEnergyBallHitParticle, pureEnergyBallHitParticle, streamEnergyBallHitParticle } from "../particles/bursts.mts";
 import * as refs from "./references.mts";
 import { defineProjectile } from "@dec-development/rimeweave/item";
@@ -1388,8 +1389,8 @@ export const projectile_thrown_bomb = defineProjectile({
 export const projectile_thunder_ball = defineProjectile({
   id: "thunder_ball",
   texture: "textures/entity/thunder_ball",
-  javaModel: { geometry: "models/dec/geometry.energy_ball_v2.geo.json", scale: 0.9 },
-  javaTrailParticle: "dec:thunder_wake_particle",
+  model: { geometry: "models/dec/geometry.energy_ball_v2.geo.json", scale: 0.9 },
+  trailParticle: thunderWakeParticle.id,
   damage: 12,
   speed: 1.2,
   gravity: 0,
