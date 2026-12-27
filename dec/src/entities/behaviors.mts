@@ -1,4 +1,24 @@
 import { ai } from "@dec-development/rimeweave/entity";
+import { vec, type Entity } from "@dec-development/rimeweave/runtime";
+
+// 炸弹人和熔岩蜥蜴的排除式选敌只取 SDK 能明确区分的族，避免 monster 命中同类。
+export const otherMobFamilies = [
+  "player", "villager", "zombie", "skeleton", "creeper", "wolf", "pig", "cow", "rabbit", "spider", "witch", "slime",
+] as const;
+
+export function visibleTargetWithin(self: Entity, range: number) {
+  const target = self.attackTarget;
+  if (!target?.isAlive || vec.distance(self.position, target.position) > range) return false;
+  const origin = self.eyePosition;
+  const sight = vec.subtract(target.eyePosition, origin);
+  const length = vec.length(sight);
+  return length === 0 || !self.dimension.raycastBlock(origin, vec.normalize(sight), length);
+}
+
+export function explodeWithoutFire(self: Entity) {
+  self.explode({ power: 3, fire: false, mobGriefing: true });
+  if (self.isAlive) self.remove();
+}
 
 export const hostilePatrol = [
   ai.float(0),

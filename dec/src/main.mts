@@ -1,14 +1,16 @@
 // 所有注册均通过 SDK 静态声明，资源 ID 保持 dec 命名空间。
 import "./content.mts";
-import { events, system, world } from "@dec-development/rimeweave/runtime";
+import { events, hud, system, world } from "@dec-development/rimeweave/runtime";
 import { heldTotems } from "./items/magic/totems.mts";
 import { tickNight } from "./events/night.mts";
 import { hurtArmor } from "./player/equipment.mts";
+import { magicHud } from "./player/hud.mts";
 import { tickPlayer, forgetPlayer } from "./player/tick.mts";
 import { orientBlock } from "./blocks/contact.mts";
 import { bossBarriers } from "./entities/boss-barrier.mts";
 import { onDeath, onMeleeHit } from "./entities/combat.mts";
 
+hud.mount(magicHud);
 const barriers = bossBarriers(world);
 if (events.entity.load.supported) events.entity.load.subscribe(barriers.watch);
 else if (events.entity.spawn.supported) events.entity.spawn.subscribe(barriers.watch);

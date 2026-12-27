@@ -19,51 +19,32 @@ import {
 } from "./bosses.mts";
 import {
   world,
-  type DimensionId,
   type Entity,
+  type EntityLocation,
   type GameMode,
   type Player,
-  type Vector3,
 } from "@dec-development/rimeweave/runtime";
 
-// 原包中由 DecBossController 管理的实体。阶段转换仍复用同一处战场。
-const bosses = new Set(
-  [
-    entity_leaves_golem,
-    entity_king_of_pillager,
-    entity_abyssal_controller,
-    entity_predators,
-    entity_enchant_illager,
-    entity_enchant_illager_1,
-    entity_enchant_illager_2,
-    entity_escaped_soul,
-    entity_escaped_soul_1,
-    entity_escaped_soul_2,
-    entity_escaped_soul_entity,
-    entity_host_of_deep,
-    entity_host_of_deep_1,
-    entity_host_of_deep_2,
-    entity_ash_knight,
-    entity_everlasting_winter_ghast,
-    entity_everlasting_winter_ghast_1,
-  ].map((type) => world.typeId(type)),
-);
-const finalStages = new Set(
-  [
-    entity_leaves_golem,
-    entity_king_of_pillager,
-    entity_abyssal_controller,
-    entity_predators,
-    entity_enchant_illager_2,
-    entity_escaped_soul_entity,
-    entity_host_of_deep_2,
-    entity_ash_knight,
-    entity_everlasting_winter_ghast_1,
-  ].map((type) => world.typeId(type)),
-);
+// 只允许同一条链的下一阶段接管。逃逸之魂的 _3 是召唤最终实体的隐形载体。
+const nextStage = new Map<string, string | undefined>();
+for (const chain of [
+  [entity_leaves_golem],
+  [entity_king_of_pillager],
+  [entity_abyssal_controller],
+  [entity_predators],
+  [entity_enchant_illager, entity_enchant_illager_1, entity_enchant_illager_2],
+  [entity_escaped_soul, entity_escaped_soul_1, entity_escaped_soul_2, entity_escaped_soul_entity],
+  [entity_host_of_deep, entity_host_of_deep_1, entity_host_of_deep_2],
+  [entity_ash_knight],
+  [entity_everlasting_winter_ghast, entity_everlasting_winter_ghast_1],
+]) {
+  const ids = chain.map((type) => world.typeId(type));
+  ids.forEach((id, i) => nextStage.set(id, ids[i + 1]));
+}
+const delayedStages = new Set([world.typeId(entity_escaped_soul_1), world.typeId(entity_escaped_soul_2)]);
+const grace = 40;
 const previousMode = "dec.barrier.previousMode";
 const ownerKey = "dec.barrier.id";
-const isBarrierBoss = (typeId: string) => bosses.has(typeId);
 type World = {
   getPlayers(): Player[];
   getEntity(id: string): Entity | undefined;
@@ -71,143 +52,218 @@ type World = {
 };
 type Battle = {
   id: string;
-  boss: string;
-  dimension: DimensionId;
-  center: Vector3;
+  boss?: string;
+  typeId: string;
+  center: EntityLocation;
   participants: Set<string>;
   returnAt: Map<string, number>;
   missingSince?: number;
+  emptySince?: number;
 };
 
-function inside(battle: Battle, player: Pick<Entity, "position" | "dimension">) {
-  const p = player.position,
-    c = battle.center;
+// 清场或离线后，即使刚取到的句柄也可能在读取 isAlive、位置或写回模式时失效。
+function withHandle<T>(use: () => T): T | undefined {
+  try {
+    return use();
+  } catch {
+    return undefined;
+  }
+}
+
+function location(entity: Entity): EntityLocation {
+  const { x, y, z } = entity.position;
+  return { x, y, z, dimension: entity.dimension.id };
+}
+
+function inside({ center }: Battle, p: EntityLocation) {
   return (
-    player.dimension.id === battle.dimension &&
-    Math.abs(p.x - c.x) <= 32 &&
-    Math.abs(p.y - c.y) <= 32 &&
-    Math.abs(p.z - c.z) <= 32
+    p.dimension === center.dimension &&
+    Math.abs(p.x - center.x) <= 32 &&
+    Math.abs(p.y - center.y) <= 32 &&
+    Math.abs(p.z - center.z) <= 32
   );
 }
 
-/** 管理原包的战场边界，事件订阅仍由框架提供。 */
+/** 管理战场边界，事件订阅仍由框架提供。 */
 export function bossBarriers(world: World) {
-  const pendingBosses = new Map<string, number>();
-  const watch = ({ entity }: { entity: { id: string; typeId: string } }) => {
-    // 某些加载器先通知加载，再把实体放进世界注册表。
-    if (isBarrierBoss(entity.typeId)) pendingBosses.set(entity.id, 20);
-  };
-
+  const pendingBosses = new Map<string, { typeId: string; left: number }>();
   const battles = new Map<string, Battle>();
-  function restore(player: Player, id?: string) {
-    const owner = player.data.get<string>(ownerKey);
-    if (!owner || (id && owner !== id)) return;
-    const mode = player.data.get<GameMode>(previousMode);
-    if (mode && ["survival", "creative", "adventure", "spectator"].includes(mode))
-      player.gameMode = mode;
-    player.data.delete(previousMode);
-    player.data.delete(ownerKey);
+  function watch({ entity }: { entity: { id: string; typeId: string } }) {
+    // 加载通知可能早于实体注册。
+    if (nextStage.has(entity.typeId)) pendingBosses.set(entity.id, { typeId: entity.typeId, left: 20 });
   }
-  function finish(battle: Battle, failed = false) {
-    battles.delete(battle.id);
-    for (const player of world.getPlayers()) restore(player, battle.id);
-    if (failed) {
-      world.sendMessage("§c玩家被 Boss 击败");
-      world.getEntity(battle.boss)?.remove();
+
+  function participantBattle(id: string) {
+    for (const battle of battles.values()) if (battle.participants.has(id)) return battle;
+  }
+
+  function updateMode(player: Player, watching?: Battle) {
+    const owner = player.data.get<string>(ownerKey);
+    if (watching) {
+      const mode = player.gameMode;
+      if (!owner) {
+        if (mode === "spectator") return;
+        player.data.set(previousMode, mode);
+      }
+      if (owner !== watching.id) player.data.set(ownerKey, watching.id);
+      if (mode !== "spectator") player.gameMode = "spectator";
+    } else if (owner) {
+      const mode = player.data.get<GameMode>(previousMode);
+      if (mode && ["survival", "creative", "adventure", "spectator"].includes(mode))
+        player.gameMode = mode;
+      // 写回成功后再清标记，失效的玩家句柄留到下次上线或轮询恢复。
+      player.data.delete(previousMode);
+      player.data.delete(ownerKey);
     }
   }
+
+  function finish(battle: Battle, reason: "end" | "defeat" | "offline" = "end") {
+    if (!battles.delete(battle.id)) return;
+    if (battle.boss) pendingBosses.delete(battle.boss);
+    if (reason === "defeat") world.sendMessage("§c玩家被 Boss 击败");
+    if (reason !== "end" && battle.boss) {
+      const id = battle.boss;
+      withHandle(() => {
+        const boss = world.getEntity(id);
+        if (boss?.typeId === battle.typeId && boss.isAlive) boss.remove();
+      });
+    }
+    for (const player of world.getPlayers()) {
+      withHandle(() => {
+        if (player.isAlive && player.data.get(ownerKey) === battle.id) updateMode(player);
+      });
+    }
+  }
+
   function load(entity: Entity) {
-    if (!isBarrierBoss(entity.typeId)) return;
+    const snapshot = withHandle(() => {
+      if (!nextStage.has(entity.typeId) || !entity.isAlive) return;
+      return { id: entity.id, typeId: entity.typeId, center: location(entity) };
+    });
+    if (!snapshot) return;
+    const { id, typeId, center } = snapshot;
+    pendingBosses.delete(id);
     for (const battle of battles.values()) {
-      if (inside(battle, entity)) {
-        battle.boss = entity.id;
+      if (nextStage.get(battle.typeId) === typeId && inside(battle, center)) {
+        if (battle.boss) pendingBosses.delete(battle.boss);
+        battle.boss = id;
+        battle.typeId = typeId;
+        battle.missingSince = undefined;
         return;
       }
+      if (battle.boss === id || battle.id === id) return;
     }
-    const position = entity.position;
     const battle: Battle = {
-      id: entity.id,
-      boss: entity.id,
-      dimension: entity.dimension.id,
-      center: { x: position.x, y: position.y, z: position.z },
+      id,
+      boss: id,
+      typeId,
+      center,
       participants: new Set(),
       returnAt: new Map(),
     };
-    for (const player of world.getPlayers())
-      if (inside(battle, player)) battle.participants.add(player.id);
+    for (const player of world.getPlayers()) {
+      withHandle(() => {
+        if (!player.isAlive || !inside(battle, location(player)) || participantBattle(player.id)) return;
+        const owner = player.data.get<string>(ownerKey);
+        if (owner && !battles.has(owner)) updateMode(player);
+        if (player.gameMode !== "spectator") battle.participants.add(player.id);
+      });
+    }
     if (!battle.participants.size) {
-      entity.remove();
+      withHandle(() => entity.remove());
       return;
     }
-    battles.set(battle.id, battle);
+    battles.set(id, battle);
   }
-  function tick(now: number) {
-    for (const [id, left] of pendingBosses) {
-      const loaded = world.getEntity(id);
-      if (loaded) {
-        load(loaded);
-        pendingBosses.delete(id);
-      } else if (left <= 1) pendingBosses.delete(id);
-      else pendingBosses.set(id, left - 1);
+
+  function updatePlayer(player: Player, now?: number) {
+    const battle = participantBattle(player.id);
+    if (!battle) {
+      const here = battles.size ? location(player) : undefined;
+      if (here) {
+        for (const other of battles.values()) {
+          if (inside(other, here)) return updateMode(player, other);
+        }
+      }
+      return updateMode(player);
     }
-    const players = world.getPlayers();
-    // 玩家加入事件可能早于实体注册。下一次周期再修复遗留状态。
-    for (const player of players) {
-      const owner = player.data.get<string>(ownerKey);
-      if (owner && !battles.has(owner)) restore(player);
+    updateMode(player);
+    if (now === undefined) return;
+    const here = location(player);
+    const due = battle.returnAt.get(player.id);
+    if (inside(battle, here)) battle.returnAt.delete(player.id);
+    else if (due === undefined) battle.returnAt.set(player.id, now + grace);
+    else if (now >= due) {
+      if (here.dimension !== battle.center.dimension) {
+        for (const effect of ["minecraft:resistance", "minecraft:weakness"]) {
+          player.addEffect(effect, { duration: 280, amplifier: 10, showParticles: false });
+        }
+      }
+      player.teleport(battle.center);
+      battle.returnAt.delete(player.id);
+    }
+  }
+
+  function tick(now: number) {
+    for (const [id, pending] of pendingBosses) {
+      const entity = withHandle(() => world.getEntity(id));
+      if (entity && withHandle(() => entity.typeId === pending.typeId)) load(entity);
+      if (--pending.left <= 0) pendingBosses.delete(id);
+    }
+    const online = new Map<string, Player>();
+    for (const player of world.getPlayers()) {
+      const alive = withHandle(() => player.isAlive);
+      if (alive) online.set(player.id, player);
+      else if (alive === false) death(player.id);
     }
     for (const battle of battles.values()) {
-      const boss = world.getEntity(battle.boss);
-      // 实体卸载后允许阶段后继接管。若两秒后仍没有实体，释放旁观者。
-      if (boss) battle.missingSince = undefined;
-      else if (battle.missingSince === undefined) battle.missingSince = now;
-      else if (now - battle.missingSince >= 40) {
-        finish(battle);
-        continue;
+      // 掉线保留席位，清掉旧的回场倒计时。全员离线两秒后才撤场。
+      let active = false;
+      for (const id of battle.participants) {
+        if (online.has(id)) active = true;
+        else battle.returnAt.delete(id);
       }
-      if (boss && boss.isAlive && !inside(battle, boss))
-        boss.teleport({ ...battle.center, dimension: battle.dimension });
-      for (const player of players) {
-        const present = inside(battle, player);
-        if (battle.participants.has(player.id)) {
-          if (present) battle.returnAt.delete(player.id);
-          else if (!battle.returnAt.has(player.id)) battle.returnAt.set(player.id, now + 40);
-          else if (now >= battle.returnAt.get(player.id)!) {
-            if (player.dimension.id !== battle.dimension) {
-              player.addEffect("minecraft:resistance", {
-                duration: 280,
-                amplifier: 10,
-                showParticles: false,
-              });
-              player.addEffect("minecraft:weakness", {
-                duration: 280,
-                amplifier: 10,
-                showParticles: false,
-              });
-            }
-            player.teleport({ ...battle.center, dimension: battle.dimension });
-            battle.returnAt.delete(player.id);
-          }
-        } else if (present) {
-          if (!player.data.get<string>(ownerKey)) {
-            player.data.set(previousMode, player.gameMode);
-            player.data.set(ownerKey, battle.id);
-            player.gameMode = "spectator";
-          }
-        } else restore(player, battle.id);
+      if (active) battle.emptySince = undefined;
+      else {
+        battle.emptySince ??= now;
+        if (now - battle.emptySince >= grace) {
+          finish(battle, "offline");
+          continue;
+        }
+      }
+      const present = withHandle(() => {
+        const boss = battle.boss && world.getEntity(battle.boss);
+        if (!boss || boss.typeId !== battle.typeId || !boss.isAlive) return false;
+        if (!inside(battle, location(boss))) boss.teleport(battle.center);
+        return true;
+      });
+      if (present) battle.missingSince = undefined;
+      else {
+        battle.missingSince ??= now;
+        // bosses.mts 中逃逸之魂两次延迟变身各需 60 刻。
+        const delay = delayedStages.has(battle.typeId) ? 60 : 0;
+        if (now - battle.missingSince >= delay + grace) finish(battle);
       }
     }
+    for (const player of online.values()) withHandle(() => updatePlayer(player, now));
   }
+
   function death(id: string, type?: string, cause?: string) {
-    for (const battle of [...battles.values()]) {
-      if (battle.participants.has(id)) finish(battle, true);
-      else if (battle.boss === id && (finalStages.has(type ?? "") || cause === "selfDestruct"))
-        finish(battle);
+    if (!type || pendingBosses.get(id)?.typeId === type) pendingBosses.delete(id);
+    for (const battle of battles.values()) {
+      if (battle.participants.delete(id)) {
+        battle.returnAt.delete(id);
+        if (!battle.participants.size) finish(battle, "defeat");
+      } else if (battle.boss === id && (!type || type === battle.typeId)) {
+        if (!nextStage.get(battle.typeId) || cause === "selfDestruct") finish(battle);
+        else battle.boss = undefined;
+      }
     }
   }
   function join(player: Player) {
-    const owner = player.data.get<string>(ownerKey);
-    if (owner && !battles.has(owner)) restore(player);
+    withHandle(() => {
+      if (player.isAlive) updatePlayer(player);
+    });
   }
   return { watch, load, tick, death, join };
 }

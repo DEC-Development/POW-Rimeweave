@@ -1,8 +1,12 @@
-import { everlastingWinterBoxParticle, frozenShieldParticle } from "../particles/bursts.mts";
+import { surface } from "@dec-development/rimeweave/entity";
+import { entityRef } from "@dec-development/rimeweave/resource";
+import { ashKnightHeadTeleportParticle, everlastingWinterBoxParticle, everlastingWinterExplodeParticle, frozenShieldParticle,
+  ghostSpurtBigParticle, ghostSpurtParticle, ghostSpurtSlowParticle } from "../particles/bursts.mts";
 import { entity_frozen_heart } from "./references.mts";
 import { block_ghost_ice } from "../blocks/devices.mts";
 import type { EntityType } from "@dec-development/rimeweave/runtime";
 import {
+  attributes,
   events,
   vec,
   world,
@@ -120,20 +124,75 @@ export function nearbyPlayers(self: Entity, radius: number) {
     distance(player.position, self.position) <= radius);
 }
 
+// 两张逃逸之魂贴图的 RGB 相同，灵魂态把 255/20 两档透明度降为 128/10。
+export const soulOpacity = surface.property("soul_opacity", 0.5);
+function showSoulPhase(self: Entity, shielded: boolean) {
+  self.visuals.apply(new Map([[soulOpacity, shielded ? soulOpacity.initial : 1]]));
+  if (!events.entity.hurt.before.supported) {
+    if (shielded) self.addEffect("minecraft:resistance", { duration: 2, amplifier: 4, showParticles: false });
+    else self.removeEffect("minecraft:resistance");
+  }
+}
+
+const soulStart = entityRef("escaped_soul");
+const soulCarrier = entityRef("escaped_soul_3");
+const soulForm = entityRef("escaped_soul_entity");
+const soulSoldier = entityRef("soul_soldier");
+
 export function ownedSpawn(self: Entity, type: EntityType, position = self.position): Entity {
   const child = self.dimension.spawnEntity(type, position, self);
   child.data.set("dec_boss_owner", self.id);
   child.addTag("dec_boss_owner=" + self.id);
+  if (world.matchesType(child, soulForm)) self.data.set("dec_soul_form", child.id);
+  if (world.matchesType(child, soulSoldier) && (world.matchesType(self, soulStart) || world.matchesType(self, soulCarrier))) {
+    const final = world.matchesType(self, soulCarrier);
+    const health = final ? 120 + Math.floor(Math.random() * 31) : 80 + Math.floor(Math.random() * 21);
+    if (child.setBaseMaxHealth?.(health)) child.health = health;
+    world.spawnParticle(ghostSpurtParticle.id, { ...position, y: position.y + 1, dimension: self.dimension.id });
+  }
   return child;
 }
 
-export function phaseProtection(self: Entity, scope: EntityResources, protectedNow: () => boolean, allowed?: EntityType) {
+function watchSoldiers(self: Entity, scope: EntityResources, owner: string, type: EntityType, seconds: number) {
+  const dimension = self.dimension;
+  const soldiers = () => dimension.getEntities({ typeId: type,
+    predicate: child => child.isAlive && child.data.get("dec_boss_owner") === owner });
+  scope.own(() => { for (const child of soldiers()) child.remove(); });
+  scope.interval(() => {
+    for (const child of soldiers()) {
+      const left = (child.data.get<number>("dec_soldier_life") ?? seconds) - 1;
+      if (left <= 0) child.remove();
+      else child.data.set("dec_soldier_life", left);
+    }
+  }, 20);
+}
+
+// 100000 / 5000 = 20 soldiers, even when the host caps native health. Only the last hit triggers the transform.
+const feedback = new Set<string>();
+export function soulFeedback(owner: Entity) {
+  const health = owner.health, max = owner.maxHealth ?? 100000;
+  if (!health || feedback.has(owner.id)) return;
+  const left = Math.round(health * 20 / max) - 1;
+  if (left > 0) {
+    owner.health = Math.ceil(max * left / 20);
+    return;
+  }
+  const id = owner.id;
+  feedback.add(id);
+  try {
+    if (!events.entity.hurt.before.supported) owner.removeEffect("minecraft:resistance");
+    owner.damage(5000, { cause: "magic" });
+  } finally {
+    feedback.delete(id);
+  }
+}
+
+export function phaseProtection(self: Entity, scope: EntityResources, protectedNow: () => boolean, soldierType?: EntityType) {
+  if (soldierType) watchSoldiers(self, scope, self.id, soldierType, 60);
   const before = events.entity.hurt.before;
   if (before.supported) {
     scope.own(before.subscribe(event => {
-      if (event.entity.id !== self.id || !protectedNow()) return;
-      if (allowed && (self.data.get("dec_soul_feedback") || event.source && world.matchesType(event.source, allowed))) return;
-      event.cancel();
+      if (event.entity.id === self.id && !feedback.has(self.id) && protectedNow()) event.cancel();
     }));
   } else {
     scope.interval(() => {
@@ -143,12 +202,36 @@ export function phaseProtection(self: Entity, scope: EntityResources, protectedN
 }
 
 export function escapedSoulShell(self: Entity, scope: EntityResources, guardian: EntityType, window: number, ...shadows: EntityType[]) {
+  const { id, dimension } = self;
+  const children = (type: EntityType) => dimension.getEntities({ typeId: type,
+    predicate: child => child.isAlive && child.data.get("dec_boss_owner") === id });
+  const summon = () => self.data.set("dec_soul_guardian", ownedSpawn(self, guardian).id);
+  const returnHome = () => {
+    const origin = self.data.get<readonly number[]>("dec_soul_origin");
+    if (origin) moveTo(self, { x: origin[0], y: origin[1], z: origin[2] });
+    self.data.delete("dec_soul_origin");
+    self.data.delete("dec_soul_vulnerable");
+    showSoulPhase(self, true);
+  };
+  self.data.set("dec_soul_window_length", window);
   if (!self.data.get("dec_arrived")) {
     self.data.set("dec_arrived", true);
-    ownedSpawn(self, guardian);
+    summon();
     for (const type of shadows) ownedSpawn(self, type);
   }
-  phaseProtection(self, scope, () => self.data.get("dec_soul_vulnerable") !== true);
+  scope.own(() => {
+    for (const type of [guardian, ...shadows]) for (const child of children(type)) child.remove();
+  });
+  const shielded = () => self.data.get("dec_soul_vulnerable") !== true;
+  showSoulPhase(self, shielded());
+  phaseProtection(self, scope, shielded);
+  const before = events.entity.hurt.before;
+  if (before.supported) scope.own(before.subscribe(event => {
+    if (event.entity.id !== id || event.canceled || !self.data.get("dec_soul_vulnerable") || event.amount < (self.health ?? Infinity)) return;
+    // The next shell must start at the summoner, not another 24 blocks from the exposed position.
+    returnHome();
+    self.data.set("dec_soul_window", 61);
+  }));
   scope.interval(() => {
     const remaining = self.data.get<number>("dec_soul_window");
     if (remaining === undefined) return;
@@ -157,22 +240,29 @@ export function escapedSoulShell(self: Entity, scope: EntityResources, guardian:
       return;
     }
     self.data.delete("dec_soul_window");
-    const origin = self.data.get<readonly number[]>("dec_soul_origin");
-    if (origin) moveTo(self, { x: origin[0], y: origin[1], z: origin[2] });
+    // The guardian appears at the exposed position before the shell returns home.
     if (self.data.get("dec_soul_vulnerable")) {
-      self.data.set("dec_soul_vulnerable", false);
-      ownedSpawn(self, guardian);
+      summon();
+      returnHome();
     }
   }, 1);
-  self.data.set("dec_soul_window_length", window);
+  // A despawn or lost death notification must not leave a permanently shielded shell.
+  scope.interval(() => {
+    if (self.data.get("dec_soul_window")) return;
+    const current = children(guardian)[0];
+    if (!current) summon();
+    else if (self.data.get("dec_soul_guardian") !== current.id) self.data.set("dec_soul_guardian", current.id);
+  }, 20);
 }
 
-export function exposeSoul(shell: Entity) {
-  if (shell.data.get("dec_soul_vulnerable")) return;
+export function exposeSoul(shell: Entity, guardianId: string) {
+  const current = shell.data.get<string>("dec_soul_guardian");
+  if ((current && current !== guardianId) || shell.data.get("dec_soul_window")) return;
   const { x, y, z } = shell.position;
   shell.data.set("dec_soul_origin", [x, y, z]);
   shell.data.set("dec_soul_vulnerable", true);
   shell.data.set("dec_soul_window", shell.data.get<number>("dec_soul_window_length") ?? 160);
+  showSoulPhase(shell, false);
   moveTo(shell, soulOffset(shell.position));
 }
 
@@ -183,53 +273,86 @@ export function soulOffset(origin: Vector3): Vector3 {
 }
 
 
+export function finishSoulForm(carrier: Entity, formId: string) {
+  if (!world.matchesType(carrier, soulCarrier)) return;
+  const linked = carrier.data.get<string>("dec_soul_form");
+  if (linked && linked !== formId) return;
+  const id = carrier.id;
+  for (const soldier of carrier.dimension.getEntities({ typeId: soulSoldier,
+    predicate: child => child.isAlive && child.data.get("dec_boss_owner") === id })) soldier.remove();
+  carrier.remove();
+}
+
 export function escapedSoulForm(self: Entity, scope: EntityResources, soldierType: EntityType) {
-  phaseProtection(self, scope, () => (self.data.get<number>("dec_soul_form_age") ?? 0) < 200);
+  const owner = self.data.get<string>("dec_boss_owner"), id = self.id;
+  if (owner) {
+    watchSoldiers(self, scope, owner, soldierType, 40);
+    // Barrier defeat removes the form without a death notification.
+    scope.own(() => {
+      if (world.getEntity(id)?.isAlive) return;
+      const carrier = world.getEntity(owner);
+      if (carrier?.isAlive) finishSoulForm(carrier, id);
+    });
+    scope.interval(() => {
+      const carrier = world.getEntity(owner);
+      if (carrier?.isAlive && world.matchesType(carrier, soulCarrier))
+        world.spawnParticle(ghostSpurtSlowParticle.id, { ...carrier.position, y: carrier.position.y + 1, dimension: carrier.dimension.id });
+    }, 10);
+  }
+  let age = self.data.get<number>("dec_soul_form_age") ?? 0;
+  const shielded = () => age < 200;
+  showSoulPhase(self, shielded());
+  phaseProtection(self, scope, shielded);
   scope.interval(() => {
-    const age = ((self.data.get<number>("dec_soul_form_age") ?? 0) + 1) % 600;
+    const wasShielded = shielded();
+    age = (age + 1) % 600;
+    if (shielded() !== wasShielded) showSoulPhase(self, shielded());
     self.data.set("dec_soul_form_age", age);
-    if (age % 100 !== 0) return;
-    const owner = self.data.get<string>("dec_boss_owner");
-    if (!owner) return;
+    if (!owner || age % 100 !== 0) return;
     const soldiers = self.dimension.getEntities({ typeId: soldierType, location: self.position, radius: 64,
       predicate: soldier => soldier.isAlive && soldier.data.get("dec_boss_owner") === owner });
     const soldier = soldiers[Math.floor(Math.random() * soldiers.length)];
     if (!soldier) return;
     moveTo(self, soldier.position);
+    world.spawnParticle(ghostSpurtBigParticle.id, { ...soldier.position, y: soldier.position.y + 1, dimension: self.dimension.id });
     soldier.remove();
   }, 1);
 }
 
 export function shadowSoul(self: Entity, scope: EntityResources, partnerType: EntityType, guardianType: EntityType, first: boolean) {
-  scope.interval(() => {
+  const sibling = (type: EntityType) => {
     const owner = self.data.get<string>("dec_boss_owner");
-    const partner = owner && self.dimension.getEntities({ typeId: partnerType, location: self.position, radius: 64,
+    if (owner) return self.dimension.getEntities({ typeId: type, location: self.position, radius: 64,
       predicate: candidate => candidate.isAlive && candidate.data.get("dec_boss_owner") === owner })[0];
-    if (!partner) {
-      if (self.state !== "solo") self.actions?.start("solo", { interrupt: true });
-      return;
-    }
-    const guardian = self.dimension.getEntities({ typeId: guardianType, location: self.position, radius: 64,
-      predicate: candidate => candidate.isAlive && candidate.data.get("dec_boss_owner") === owner })[0];
+  };
+  const solo = () => {
+    if (self.state === "solo") return;
+    self.actions?.start("solo", { interrupt: true });
+    if (attributes.get(self, "attackDamage")?.writable) attributes.setBase(self, "attackDamage", 20);
+    world.spawnParticle(ghostSpurtBigParticle.id, { ...self.position, y: self.position.y + 1, dimension: self.dimension.id });
+  };
+  scope.interval(() => {
+    // The support animation keeps running after the other shadow dies.
+    const guardian = sibling(guardianType);
     guardian?.addEffect(first ? "minecraft:strength" : "minecraft:speed", { duration: 40, amplifier: 2 });
     guardian?.addEffect("minecraft:resistance", { duration: 100, amplifier: 2 });
+    if (self.state !== "solo" && !sibling(partnerType)) solo();
   }, 20);
   if (first) {
     const start = scope.interval(() => {
       start();
-      if (self.state === "idle") self.actions?.start("attack", { interrupt: true });
+      if (self.state === "idle" && sibling(partnerType)?.state !== "attack") self.actions?.start("attack", { interrupt: true });
     }, 1);
   }
   let remaining = 200;
   scope.interval(() => {
     if (self.state !== "attack") { remaining = 200; return; }
     if (--remaining) return;
-    const owner = self.data.get<string>("dec_boss_owner");
-    const partner = owner && self.dimension.getEntities({ typeId: partnerType, location: self.position, radius: 64,
-      predicate: candidate => candidate.isAlive && candidate.data.get("dec_boss_owner") === owner })[0];
-    if (!partner) return;
-    self.actions?.start("idle", { interrupt: true });
-    partner.actions?.start("attack", { interrupt: true });
+    remaining = 200;
+    const partner = sibling(partnerType);
+    if (!partner) return solo();
+    if (partner.actions?.start("attack", { interrupt: true }) || partner.state === "attack")
+      self.actions?.start("idle", { interrupt: true });
   }, 1);
 }
 
@@ -237,10 +360,14 @@ export function advanceHeart(self: Entity) {
   const target = self.attackTarget;
   if (!target?.isAlive) {
     self.actions?.start("cure", { interrupt: true });
-    return;
+    return false;
   }
-  const direction = vec.normalize(vec.subtract(target.position, self.position));
+  const delta = vec.subtract(target.position, self.position);
+  if (vec.length(delta) < 1) return true;
+  self.lookAt(target.position);
+  const direction = vec.normalize(delta);
   if (!self.dimension.raycastBlock(self.position, direction, 1)) moveTo(self, vec.add(self.position, direction));
+  return true;
 }
 
 export function commanderRange(self: Entity): "melee" | "ranged" | undefined {
@@ -252,36 +379,46 @@ export function commanderRange(self: Entity): "melee" | "ranged" | undefined {
   if (length >= 8 || self.state === "idle" || self.dimension.raycastBlock(self.eyePosition, delta, length)) return self.state === "ranged" ? undefined : "ranged";
 }
 
-export function ashKnightMovement(self: Entity, scope: EntityResources, horseType: EntityType, phantom: EntityType, thorns: (self: Entity) => void) {
-  const horseNearby = (radius: number) => self.dimension.getEntities({ typeId: horseType, location: self.position, radius,
-    predicate: horse => horse.isAlive }).sort((a, b) => distance(a.position, self.position) - distance(b.position, self.position));
-  let close = false;
-  scope.interval(() => {
-    if (!self.vehicle) {
-      const horse = horseNearby(2).find(candidate => !candidate.passengers.length);
-      if (horse) self.ride(horse);
-    }
-    const target = self.attackTarget;
-    const inside = target?.isAlive && distance(self.position, target.position) <= 4 &&
-      !self.dimension.raycastBlock(self.eyePosition, vec.subtract(target.eyePosition, self.eyePosition), distance(self.eyePosition, target.eyePosition));
-    if (inside && !close && !horseNearby(5).length && target) {
-      if (Math.random() < 0.75) self.dimension.spawnEntity(phantom, vec.add(self.position, { x: 1, y: 5, z: 1 }), self);
-      else thorns(self);
-    }
-    close = !!inside;
-  }, 5);
-  let still = 0;
+export function ashKnightMovement(self: Entity, scope: EntityResources, horseType: EntityType,
+  phantom: (self: Entity, position: Vector3) => void, thorns: (self: Entity) => void) {
+  const horseNearby = () => self.dimension.getEntities({ typeId: horseType, location: self.position, radius: 5,
+    predicate: horse => horse.isAlive }).length > 0;
+  const warnings = [0, 20, 40, 50, 60, 70, 80, 85, 90, 95];
+  let close = false, still = 0;
   scope.interval(() => {
     const target = self.attackTarget;
-    if (!target?.isAlive || distance(self.position, target.position) > 64 || Math.hypot(self.velocity.x, self.velocity.z) > 0.01) {
+    if (!target?.isAlive || distance(self.position, target.position) > 64) {
+      close = false;
       still = 0;
       return;
+    }
+    const range = distance(self.position, target.position);
+    if (range >= 10 || self.dimension.raycastBlock(self.eyePosition, vec.subtract(target.eyePosition, self.eyePosition), distance(self.eyePosition, target.eyePosition))) {
+      close = false;
+    } else if (!close && range <= 4) {
+      close = true;
+      if (!horseNearby()) {
+        if (Math.random() < 0.75) phantom(self, vec.add(self.position, vec.of(1, 5, 1)));
+        else thorns(self);
+      }
+    }
+    const velocity = self.vehicle?.velocity ?? self.velocity;
+    if (Math.hypot(velocity.x, velocity.z) > 0.01) { still = 0; return; }
+    if (warnings.includes(still) && !horseNearby()) {
+      for (const player of nearbyPlayers(self, 64)) {
+        if (player.tags.includes("gaming")) world.spawnParticle(ashKnightHeadTeleportParticle.id,
+          { ...player.position, y: player.position.y + 1, dimension: self.dimension.id });
+      }
     }
     still += 5;
     if (still < 100) return;
     still = 0;
-    if (horseNearby(5).length) self.dimension.spawnEntity(phantom, vec.add(self.position, { x: 0, y: 3, z: 0 }), self);
-    else moveTo(self, target.position);
+    if (horseNearby()) phantom(self, vec.add(self.position, vec.of(0, 3, 0)));
+    else {
+      const player = nearbyPlayers(self, 64).filter(candidate => candidate.tags.includes("gaming"))
+        .sort((a, b) => distance(self.position, a.position) - distance(self.position, b.position))[0];
+      if (player) moveTo(self, player.position);
+    }
   }, 5);
 }
 
@@ -303,9 +440,10 @@ export function winterGhastArrival(self: Entity, scope: EntityResources, anchor:
   }, 1);
   const absorb = () => {
     const ghast = self.dimension.getEntities({ typeId: frozenGhast, location: self.position, radius: 2,
-      predicate: candidate => candidate.isAlive })[0];
-    if (!ghast || self.health === undefined || self.maxHealth === undefined) return;
-    self.health = Math.min(self.maxHealth, self.health + 20);
+      predicate: candidate => candidate.isAlive && candidate.data.get("dec_boss_owner") === self.id })[0];
+    if (!ghast) return;
+    self.addEffect("minecraft:regeneration", { duration: 40, amplifier: 10 });
+    world.spawnParticle(everlastingWinterExplodeParticle.id, { ...ghast.position, y: ghast.position.y + 1, dimension: self.dimension.id });
     ghast.remove();
   };
   const stop = scope.interval(() => { stop(); absorb(); scope.interval(absorb, 40); }, 10);

@@ -4,9 +4,11 @@ import {
   projectile_concentrated_soul_bullet,
   projectile_energy_ball,
   projectile_iron_dart,
+  projectile_poison_spit,
 } from "../projectiles.mts";
 import * as entities from "../../loot/entities.mts";
-import { illusionZombieMount, meleeHunter, skeletonKnightMount } from "../behaviors.mts";
+import { illusionZombieMount, meleeHunter, skeletonKnightMount, visibleTargetWithin } from "../behaviors.mts";
+import { vec, type Entity, type EntityResources, type EntityType } from "@dec-development/rimeweave/runtime";
 import * as summons from "../summons.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
 
@@ -360,8 +362,33 @@ export const entity_radiate_skeleton = defineEntity({
   loot: entities.l_entities_radiate_skeleton,
 });
 
+function summonShadowPuppets(self: Entity, scope: EntityResources, type: EntityType) {
+  let ticks = 0;
+  scope.interval(() => {
+    if (!self.attackTarget?.isAlive) {
+      ticks = 0;
+      return;
+    }
+    if (++ticks < 140) return;
+    ticks = 0;
+    const puppet = self.dimension.spawnEntity(type, self.position, self);
+    // 僵尸傀儡自带引信，骷髅傀儡的十秒寿命由召唤事件赋予。
+    if (type === refs.entity_shadow_skeleton_puppet) {
+      puppet.run(async actor => {
+        await actor.waitTicks(200);
+        if (actor.isAlive) actor.remove();
+      });
+    }
+  }, 1);
+}
+
 export const entity_shadow_skeleton = defineEntity({
   ...refs.entity_shadow_skeleton,
+  on: {
+    load(self, scope) {
+      summonShadowPuppets(self, scope, refs.entity_shadow_skeleton_puppet);
+    },
+  },
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 1.8,
@@ -389,6 +416,11 @@ export const entity_shadow_skeleton = defineEntity({
 
 export const entity_shadow_zombie = defineEntity({
   ...refs.entity_shadow_zombie,
+  on: {
+    load(self, scope) {
+      summonShadowPuppets(self, scope, refs.entity_shadow_zombie_puppet);
+    },
+  },
   health: 48,
   size: { width: 0.6, height: 1.9 },
   movement: 0.3,
@@ -501,11 +533,22 @@ export const entity_skeleton_assassin = defineEntity({
   loot: entities.l_entities_skeleton_assassin_iron_dart_,
 });
 
+const skeletonKnightGoals = [
+  ai.float(0),
+  skeletonKnightMount,
+  ai.retaliate(2),
+  ai.nearestTarget(3, { targets: ["player", "villager"], mustSee: true }),
+  ai.wander(5, { speedMultiplier: 1 }),
+  ai.randomLook(6),
+  ai.lookAtPlayer(7, { distance: 8 }),
+];
+
 export const entity_skeleton_knight = defineEntity({
   ...refs.entity_skeleton_knight,
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 0.27,
+  attackDamage: 5,
   followRange: 32,
   canClimb: true,
   spawnable: true,
@@ -527,15 +570,26 @@ export const entity_skeleton_knight = defineEntity({
     },
   },
   spawnRanges: { health: [22, 30] },
-  behaviors: [
-    ai.float(0),
-    skeletonKnightMount,
-    ai.retaliate(2),
-    ai.nearestTarget(3, { targets: ["player", "villager"], mustSee: true }),
-    ai.wander(5, { speedMultiplier: 1 }),
-    ai.randomLook(6),
-    ai.lookAtPlayer(7, { distance: 8 }),
-  ],
+  actions: {
+    idle: {
+      behaviors: [
+        ...skeletonKnightGoals,
+        ai.rangedAttack(4, { projectile: "minecraft:arrow", interval: 20, maxInterval: 60, distance: 32 }),
+      ],
+    },
+    melee: {
+      behaviors: [
+        ...skeletonKnightGoals,
+        ai.meleeAttack(4, { speedMultiplier: 1.25, trackTarget: true }),
+      ],
+    },
+  },
+  on: {
+    tick(self, current) {
+      if (current === "idle" && visibleTargetWithin(self, 4)) return "melee";
+      if (current === "melee" && !visibleTargetWithin(self, 5)) return "idle";
+    },
+  },
 });
 
 export const entity_skeleton_warrior = defineEntity({
@@ -687,11 +741,21 @@ export const entity_soul_zombie = defineEntity({
   ],
 });
 
+const swampDrownedGoals = [
+  ai.retaliate(1),
+  ai.fleeSun(2, { speedMultiplier: 1 }),
+  ai.nearestTarget(3, { targets: ["player", "villager"], mustSee: true }),
+  ai.wander(7, { speedMultiplier: 1 }),
+  ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
+  ai.randomLook(9),
+];
+
 export const entity_swamp_drowned = defineEntity({
   ...refs.entity_swamp_drowned,
   health: 18,
   size: { width: 0.6, height: 1.9 },
   movement: 0.2,
+  attackDamage: 4,
   followRange: 12,
   canClimb: true,
   spawnable: true,
@@ -712,14 +776,40 @@ export const entity_swamp_drowned = defineEntity({
     },
   },
   spawnRanges: { health: [18, 30] },
-  behaviors: [
-    ai.retaliate(1),
-    ai.fleeSun(2, { speedMultiplier: 1 }),
-    ai.nearestTarget(3, { targets: ["player", "villager"], mustSee: true }),
-    ai.wander(7, { speedMultiplier: 1 }),
-    ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
-    ai.randomLook(9),
-  ],
+  actions: {
+    idle: {
+      behaviors: [
+        ...swampDrownedGoals,
+        ai.meleeAttack(3, { speedMultiplier: 1, trackTarget: false }),
+      ],
+    },
+    ranged: {
+      behaviors: [
+        ...swampDrownedGoals,
+        ai.rangedAttack(3, { projectile: projectile_poison_spit, interval: 40, maxInterval: 40, distance: 8 }),
+      ],
+    },
+  },
+  on: {
+    load(self) {
+      // 出生时等权选择纯近战或可切换远近战，重新加载时保持原分支。
+      if (self.data.get("dec_can_spit") !== undefined) return;
+      const canSpit = Math.random() < 0.5;
+      self.data.set("dec_can_spit", canSpit);
+      if (canSpit) self.actions.start("ranged", { interrupt: true });
+    },
+    tick(self, current) {
+      const target = self.attackTarget;
+      if (!target?.isAlive || !self.data.get("dec_can_spit")) return;
+      const distance = vec.distance(self.position, target.position);
+      if (current === "ranged" && distance <= 3) return "idle";
+      if (current === "idle" && distance >= 5) return "ranged";
+    },
+    hit(self) {
+      const target = self.attackTarget;
+      if (target?.isAlive) target.addEffect("minecraft:poison", { duration: 200 });
+    },
+  },
 });
 
 export const entity_zombie_fish = defineEntity({

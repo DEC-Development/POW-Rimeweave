@@ -123,7 +123,13 @@ export const entity_elf_of_dust = defineEntity({
   knockbackResistance: 1,
   spawnable: false,
   navigation: "fly",
-  appearance: { model: "layer", layer: "VEX", texture: "dec:textures/entity/elf_of_dust.png" },
+  appearance: {
+    model: "layer",
+    layer: "VEX",
+    animation: "native",
+    scale: 0.4,
+    texture: "dec:textures/entity/elf_of_dust.png",
+  },
   damageResistance: {
     fire: 1,
   },
@@ -350,7 +356,7 @@ export const entity_son_of_chaos = defineEntity({
   knockbackResistance: 1,
   spawnable: false,
   navigation: "walk",
-  appearance: { model: "geometry" },
+  appearance: { model: "layer", layer: "IRON_GOLEM", animation: "native", scale: 0.5 },
   spawnRanges: { attackDamage: [4, 8] },
   client: { geometry: "geometry.irongolem", texture: "textures/entity/elf_of_chaos" },
   behaviors: [
@@ -374,7 +380,7 @@ export const entity_son_of_nature = defineEntity({
   knockbackResistance: 1,
   spawnable: false,
   navigation: "walk",
-  appearance: { model: "geometry" },
+  appearance: { model: "layer", layer: "IRON_GOLEM", animation: "native", scale: 0.5 },
   spawnRanges: { attackDamage: [1, 5] },
   client: { geometry: "geometry.irongolem", texture: "textures/entity/son_of_nature" },
   behaviors: [

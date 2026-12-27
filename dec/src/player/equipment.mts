@@ -1,4 +1,4 @@
-import { amethystArmorMagicIncreaseParticle } from "../particles/bursts.mts";
+import { amethystArmorMagicIncreaseParticle, woodArmorMagicIncreaseParticle } from "../particles/bursts.mts";
 import { particle } from "../effects.mts";
 import { vanillaItems } from "@dec-development/rimeweave/vanilla";
 import { item_turtle_sword } from "../items/melee/sword.mts";
@@ -110,11 +110,15 @@ export function periodicArmor(p: Player, tick: number, mana: number) {
     particle(p.dimension, p.position, amethystArmorMagicIncreaseParticle);
     return mana + 1;
   }
-  if (tick % 100 === 0 && mana <= 15 && complete(p, "wood")) return mana + 5;
+  if (tick % 100 === 0 && mana <= 15 && complete(p, "wood")) {
+    particle(p.dimension, p.position, woodArmorMagicIncreaseParticle);
+    return mana + 5;
+  }
   return mana;
 }
 
 export function hurtArmor(p: Player) {
+  if (p.isAlive === false) return;
   // 一次受伤共享同一次 1～100 的随机结果，哭泣套四档效果互斥。
   const roll = 1 + Math.floor(Math.random() * 100);
   if (roll <= 20 && complete(p, "rupert")) {

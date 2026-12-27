@@ -1,4 +1,4 @@
-import { amethystEnergyBallHitParticle, energyBallHitParticle, ghostSpurtParticle, lavaSpurtParticle, starSpurtParticle, lapisBulletBoomParticle, bubbleSpurtSmallParticle, bubbleSpurtParticle, smokeBombParticle, gasBombParticle, flowerGhostBlockParticle, nightmareBlockSpawnParticle, stickyAshParticle, winterEnergyHitParticle, deepEnergyHitParticle } from "../particles/bursts.mts";
+import { amethystEnergyBallHitParticle, energyBallHitParticle, ghostSpurtParticle, lavaSpurtParticle, starSpurtParticle, lapisBulletBoomParticle, bubbleSpurtSmallParticle, bubbleSpurtParticle, smokeBombParticle, gasBombParticle, flowerGhostBlockParticle, nightmareBlockSpawnParticle, nightmareSporeParticle, stickyAshParticle, winterEnergyHitParticle, deepEnergyHitParticle } from "../particles/bursts.mts";
 import { everlastingWinterWakeParticle } from "../particles/trails.mts";
 import type { Effect } from "../effects.mts";
 import { entity_friendly_little_soul, projectile_snow_energy } from "../entities/references.mts";
@@ -11,7 +11,7 @@ import {
   block_nightmare_block,
 } from "../blocks/references.mts";
 import type { BlockRef, BlockType, Entity, WorldBlock } from "@dec-development/rimeweave/runtime";
-import { vanillaBlocks, vanillaSounds } from "@dec-development/rimeweave/vanilla";
+import { vanillaBlocks, vanillaParticles, vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import {
   world,
   system,
@@ -262,6 +262,13 @@ export function nightmareRay(e: ProjectileEvent) {
   localParticle(e, nightmareBlockSpawnParticle);
   hitVisuals(e, { sound: "bullet.hit" });
 }
+export function nightmareSporeTrail(e: ProjectileEvent) {
+  // 旧动画每 0.6 秒循环，在第 0.5 秒发射一粒。
+  let age = 0;
+  inFlight(e, 1, (projectile) => {
+    if (++age % 12 === 10) particle(projectile.dimension, projectile.position, nightmareSporeParticle);
+  });
+}
 export function nightmareSpore(e: ProjectileEvent) {
   fill(e, 0.3, block_nightmare_block);
   localParticle(e, nightmareBlockSpawnParticle);
@@ -309,11 +316,17 @@ export function winterEnergy(e: ProjectileEvent) {
 function cloud(e: ProjectileEvent, ticks: number, delay: number, harmful: boolean) {
   const pos = e.location,
     dim = world.getDimension(pos.dimensionId);
+  const radius = 4;
   const next = new Map<string, number>();
   let age = 0;
   const task = system.runInterval(() => {
     if (++age >= ticks) system.clearRun(task);
-    for (const entity of around(dim, pos, 4)) {
+    if (harmful) {
+      const angle = Math.random() * 2 * Math.PI;
+      const r = radius * Math.sqrt(Math.random());
+      particle(dim, vec.add(pos, vec.of(r * Math.cos(angle), 0, r * Math.sin(angle))), vanillaParticles.dragon_breath);
+    }
+    for (const entity of around(dim, pos, radius)) {
       if (entity.id === e.source?.id || (next.get(entity.id) ?? 0) > age) continue;
       next.set(entity.id, age + delay);
       if (harmful) entity.addEffect("minecraft:instant_damage", { duration: 1 });

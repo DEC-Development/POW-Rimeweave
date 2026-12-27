@@ -15,8 +15,8 @@ import {
 } from "./behaviors.mts";
 import * as skills from "./skills.mts";
 import * as summons from "./summons.mts";
-import { ai, defineEntity } from "@dec-development/rimeweave/entity";
-import { entity_ash_sword_phantom } from "./creatures/nether-and-end.mts";
+import { ai, defineEntity, motion } from "@dec-development/rimeweave/entity";
+import { swordPhantom } from "./summon-skills.mts";
 import * as winter from "./creatures/winter.mts";
 import { entity_soul_soldier } from "./creatures/spirits.mts";
 import * as lifecycle from "./lifecycle.mts";
@@ -34,6 +34,7 @@ const pickHeartPhase = () => {
   const roll = Math.random() * 6;
   return roll < 2 ? "repeat" : roll < 4 ? "single" : roll < 5 ? "cure" : "advance";
 };
+const pickHorsePhase = () => Math.random() < 5 / 8 ? "summon" : "attack";
 const pickKnightPhase = () => {
   const roll = Math.random() * 6;
   return roll < 1 ? "summon" : roll < 4 ? "attack" : roll < 5 ? "swords" : "thorns";
@@ -45,9 +46,23 @@ const pickWinterMelee = () => {
 const pickWinterApproach = () => Math.random() < 2 / 3 ? "avoid" : pickWinterMelee();
 const pickWinterPhase = () => Math.random() < 10 / 13 ? "blizzard" : pickWinterApproach();
 
+const lookAtTarget = motion.loop(motion.clip(20,
+  motion.rotate("head", state => state.lookPitch, state => state.lookYaw, 0),
+));
+
+const abyssalPatrol = [
+  ai.float(0),
+  ai.retaliate(1),
+  ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: false }),
+  ai.lookAtTarget(4),
+  ai.wander(5, { speedMultiplier: 1 }),
+  ai.randomLook(6),
+  ai.lookAtPlayer(7, { distance: 8 }),
+];
+
 export const entity_abyssal_controller = defineEntity({
   id: "abyssal_controller",
-  on: { load: summons.abyssalController },
+  on: { load: skills.abyssalController },
   health: 150,
   size: { width: 0.6, height: 1.8 },
   movement: 0.005,
@@ -62,6 +77,34 @@ export const entity_abyssal_controller = defineEntity({
   client: {
     geometry: "geometry.abyssal_controller",
     texture: "textures/entity/abyssal_controller",
+    clips: {
+      spawn: motion.clip(42.4,
+        motion.move("root", motion.smooth(3.2, 0, -24, 0), motion.smooth(13.6, 0, 0, 0), motion.smooth(42.4, 0, 0, 0)),
+        motion.scale("root", motion.smooth(3.2, 0, 0, 0), motion.smooth(13.6, 1, 1, 1), motion.smooth(42.4, 1, 1, 1)),
+        motion.rotate("head", motion.smooth(22.4, 0, 0, 0), motion.smooth(29.6, -45, 0, 0), motion.smooth(38.4, 0, 0, 0), motion.smooth(42.4, 0, 0, 0)),
+        motion.rotate("hat", motion.smooth(22.4, 0, 0, 0), motion.smooth(29.6, -45, 0, 0), motion.smooth(38.4, 0, 0, 0), motion.smooth(42.4, 0, 0, 0)),
+        motion.rotate("rightArm", motion.smooth(16, 0, 0, 0), motion.smooth(22.4, -175, 0, -27.5), motion.smooth(38.4, 0, 0, 0), motion.smooth(42.4, 0, 0, 0)),
+        motion.rotate("leftArm", motion.smooth(16, 0, 0, 0), motion.smooth(22.4, -175, 0, 27.5), motion.smooth(38.4, 0, 0, 0), motion.smooth(42.4, 0, 0, 0)),
+      ),
+      float: motion.loop(motion.clip(124.8,
+        motion.rotate("rightArm", motion.smooth(0, 0, 0, 0), motion.smooth(62.4, 0, 0, 7.5), motion.smooth(124.8, 0, 0, 0)),
+        motion.rotate("leftArm", motion.smooth(0, 0, 0, 0), motion.smooth(62.4, 0, 0, -7.5), motion.smooth(124.8, 0, 0, 0)),
+        motion.rotate("rightLeg", motion.smooth(0, 0, 0, 0), motion.smooth(62.4, 0, 0, 5), motion.smooth(124.8, 0, 0, 0)),
+        motion.rotate("leftLeg", motion.smooth(0, 0, 0, 0), motion.smooth(62.4, 0, 0, -5), motion.smooth(124.8, 0, 0, 0)),
+        motion.rotate("head", state => state.lookPitch, state => state.lookYaw, 0),
+        motion.rotate("hat", state => state.lookPitch, state => state.lookYaw, 0),
+      )),
+      shoot: motion.loop(motion.clip(20,
+        motion.rotate("rightArm", motion.at(0, 0, 0, 0), motion.at(4.8, -87.5, 110, 0), motion.at(11.2, -87.5, 110, 0),
+          motion.at(13.6, -87.5, 2.5, 0), motion.at(19.2, -87.5, 2.5, 0)),
+      )),
+    },
+    controllers: {
+      arrival: motion.controller("spawn", {
+        spawn: { play: ["spawn"], transitions: [{ to: "floating", when: state => state.finished }] },
+        floating: { play: ["float"] },
+      }),
+    },
   },
   damageResistance: {
     fire: 1,
@@ -71,44 +114,11 @@ export const entity_abyssal_controller = defineEntity({
     range: 64,
     darkenSky: false,
   },
-  behaviors: [
-    ai.float(0),
-    ai.retaliate(1),
-    ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: false }),
-    ai.rangedAttack(4, {
-      projectile: projectiles.projectile_wave_energy_inaccurated,
-      burstShots: 10,
-      burstInterval: 1,
-      maxInterval: 20,
-      interval: 20,
-      distance: 64,
-    }),
-    ai.wander(5, { speedMultiplier: 1 }),
-    ai.randomLook(6),
-    ai.lookAtPlayer(7, { distance: 8 }),
-  ],
+  behaviors: abyssalPatrol,
   actions: {
-    idle: {
-      behaviors: [
-        ai.float(0),
-        ai.retaliate(1),
-        ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: false }),
-        ai.rangedAttack(4, {
-          projectile: projectiles.projectile_wave_energy_inaccurated,
-          burstShots: 10,
-          burstInterval: 1,
-          maxInterval: 20,
-          interval: 20,
-          distance: 64,
-        }),
-        ai.wander(5, { speedMultiplier: 1 }),
-        ai.randomLook(6),
-        ai.lookAtPlayer(7, { distance: 8 }),
-      ],
-      duration: 140,
-      next: "accurate_shoot",
-    },
+    idle: { behaviors: abyssalPatrol, run: skills.abyssalScatter },
     accurate_shoot: {
+      play: "shoot",
       behaviors: [
         ai.float(0),
         ai.rangedAttack(1, {
@@ -146,12 +156,20 @@ export const entity_ash_horse = defineEntity({
   client: {
     geometry: "geometry.ash_horse",
     texture: "textures/entity/ash_horse",
+    clips: {
+      size: motion.loop(motion.clip(20, motion.scale("waist", 1.3, 1.3, 1.3))),
+      look: motion.loop(motion.clip(20, motion.rotate("Head", state => state.lookPitch, state => state.lookYaw, 0))),
+    },
     controllers: {
       locomotion: {
         initial: "walk",
         states: {
           walk: {
-            play: ["animation.ash_horse.stay", { clip: "animation.ash_horse.walk", when: state => state.behavior !== "summon", weight: state => state.speed }],
+            play: [
+              "size", "animation.ash_horse.stay",
+              { clip: "look", when: state => state.behavior !== "summon" },
+              { clip: "animation.ash_horse.walk", when: state => state.behavior !== "summon", weight: state => Math.min(1, state.speed * 2) },
+            ],
           },
         },
       },
@@ -171,28 +189,24 @@ export const entity_ash_horse = defineEntity({
     darkenSky: false,
   },
   behaviors: [...hostilePatrol],
-  on: {
-    load(self, scope) {
-      summons.loadWithProtection(self, 100);
-      scope.interval(() => {
-        for (const knight of self.passengers) {
-          if (world.matchesType(knight, refs.entity_ash_knight)) knight.addEffect("minecraft:resistance", { duration: 40, amplifier: 7 });
-        }
-      }, 20);
-    },
-    tick: summons.ashHorse,
-    unload: summons.unload,
-  },
+  on: { load: skills.ashHorse },
   actions: {
-    idle: { run: self => skills.choose(self, "idle", 100, () => Math.random() < 5 / 8 ? "summon" : "attack") },
+    idle: { run: self => skills.choose(self, "idle", 100, pickHorsePhase) },
     summon: {
       behaviors: hostilePatrol,
-      run: self => skills.choose(self, "summon", 40, () => Math.random() < 5 / 8 ? "summon" : "attack"),
+      movement: 0.01,
+      run: self => skills.ashSummon(self, false, pickHorsePhase),
       play: "animation.ash_horse.summon",
     },
-    attack: { behaviors: [...hostilePatrol, ai.meleeAttack(4, { trackTarget: true })], run: skills.ashHorseAttack },
+    attack: {
+      behaviors: [...hostilePatrol, ai.meleeAttack(4, { trackTarget: true })],
+      movement: 0.25,
+      run: self => skills.choose(self, "attack", 240, pickHorsePhase),
+    },
   },
 });
+
+const ashSwing = { idle: motion.controller("swing", { swing: { play: ["swing"] } }) };
 
 export const entity_ash_horse_head = defineEntity({
   id: "ash_horse_head",
@@ -206,7 +220,18 @@ export const entity_ash_horse_head = defineEntity({
   navigation: "fly",
   appearance: { model: "geometry" },
   experience: [300, 300],
-  client: { geometry: "geometry.ash_horse_head", texture: "textures/entity/ash_horse" },
+  client: {
+    geometry: "geometry.ash_horse_head",
+    texture: "textures/entity/ash_horse",
+    clips: {
+      swing: motion.loop(motion.clip(20,
+        motion.rotate("UMouth", motion.smooth(0, 0, 0, 0), motion.smooth(10, -17.5, 0, 0), motion.smooth(20, 0, 0, 0)),
+        motion.rotate("main", motion.smooth(0, 0, 0, 0), motion.smooth(10, 12.5, 0, 0), motion.smooth(20, 0, 0, 0)),
+        motion.rotate("LMouthWithSaddle", motion.smooth(0, 0, 0, 0), motion.smooth(10, 55, 0, 0), motion.smooth(20, 0, 0, 0)),
+      )),
+    },
+    controllers: ashSwing,
+  },
   damageResistance: {
     fire: 1,
   },
@@ -246,6 +271,17 @@ export const entity_ash_horse_head_tp_anchor = defineEntity({
   behaviors: [],
 });
 
+const pickKnightFollowUp = () => Math.random() < 1 / 3 ? "summon" : "attack";
+const knightPatrol = [
+  ai.float(0),
+  ai.findMount(1, { distance: 16, startDelay: 0, maxFailedAttempts: 5 }),
+  ai.retaliate(1),
+  ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: false }),
+  ai.wander(7, { speedMultiplier: 1 }),
+  ai.randomLook(8),
+  ai.lookAtPlayer(9, { distance: 8 }),
+];
+
 export const entity_ash_knight = defineEntity({
   ...refs.entity_ash_knight,
   health: 400,
@@ -266,12 +302,16 @@ export const entity_ash_knight = defineEntity({
   client: {
     geometry: "geometry.ash_knight",
     texture: "textures/entity/ash_knight",
+    clips: { look: lookAtTarget },
     controllers: {
       melee: {
         initial: "locomotion",
         states: {
           locomotion: {
-            play: [{ clip: "animation.ash_knight.walk", when: state => state.behavior !== "summon", weight: state => state.speed }],
+            play: [
+              { clip: "look", when: state => state.behavior === "idle" || state.behavior === "attack" },
+              { clip: "animation.ash_knight.walk", when: state => state.behavior === "idle" || state.behavior === "attack", weight: state => Math.min(1, state.speed * 2) },
+            ],
             transitions: [{ to: "strike", when: state => state.behavior === "attack" && state.attackProgress > 0 }],
           },
           strike: {
@@ -293,32 +333,23 @@ export const entity_ash_knight = defineEntity({
     range: 32,
     darkenSky: false,
   },
-  behaviors: [
-    ai.float(0),
-    ai.retaliate(1),
-    ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: false }),
-    ai.wander(7, { speedMultiplier: 1 }),
-    ai.randomLook(8),
-    ai.lookAtPlayer(9, { distance: 8 }),
-  ],
+  behaviors: knightPatrol,
   on: {
     load(self, scope) {
-      summons.loadWithProtection(self, 100);
-      lifecycle.ashKnightMovement(self, scope, entity_ash_horse, entity_ash_sword_phantom, skills.ashThorn);
+      lifecycle.protectOnSpawn(self, 100, 100);
+      lifecycle.ashKnightMovement(self, scope, entity_ash_horse, swordPhantom, skills.ashGroundStrike);
     },
-    tick: summons.ashKnight,
-    unload: summons.unload,
   },
   actions: {
     idle: { run: self => skills.choose(self, "idle", 100, pickKnightPhase) },
     summon: {
-      behaviors: hostilePatrol,
-      run: self => skills.choose(self, "summon", 80, pickKnightPhase),
+      behaviors: knightPatrol,
+      run: self => skills.ashSummon(self, true, pickKnightPhase),
       play: "animation.ash_knight.summon",
     },
-    attack: { behaviors: [...hostilePatrol, ai.meleeAttack(4, { trackTarget: true })], run: self => skills.choose(self, "attack", 440, pickKnightPhase) },
-    swords: { onEnter: skills.ashSwordVolley, run: self => skills.choose(self, "swords", 60, () => Math.random() < 1 / 3 ? "summon" : "attack") },
-    thorns: { onEnter: skills.ashThorn, run: self => skills.choose(self, "thorns", 60, () => Math.random() < 1 / 3 ? "summon" : "attack") },
+    attack: { behaviors: [...knightPatrol, ai.meleeAttack(4, { trackTarget: true })], run: self => skills.choose(self, "attack", 440, pickKnightPhase) },
+    swords: { movement: 0.1, play: "animation.ash_knight.summon", onEnter: skills.ashSwordVolley, run: self => skills.choose(self, "swords", 60, pickKnightFollowUp) },
+    thorns: { movement: 0.1, play: "animation.ash_knight.summon", onEnter: skills.ashThorn, run: self => skills.choose(self, "thorns", 60, pickKnightFollowUp) },
   },
 });
 
@@ -335,7 +366,16 @@ export const entity_ash_knight_head = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   experience: [300, 300],
-  client: { geometry: "geometry.ash_knight_head", texture: "textures/entity/ash_knight" },
+  client: {
+    geometry: "geometry.ash_knight_head",
+    texture: "textures/entity/ash_knight",
+    clips: {
+      swing: motion.loop(motion.clip(20,
+        motion.move("main", motion.smooth(0, 0, 0, 0), motion.smooth(10, 0, 4, 0), motion.smooth(20, 0, 0, 0)),
+      )),
+    },
+    controllers: ashSwing,
+  },
   bossBar: {
     name: "灰烬之首",
     range: 32,
@@ -380,7 +420,17 @@ export const entity_ash_sword = defineEntity({
   navigation: "fly",
   appearance: { model: "geometry" },
   experience: [200, 200],
-  client: { geometry: "geometry.ash_sword", texture: "textures/items/dust_destroyer" },
+  client: {
+    geometry: "geometry.ash_sword",
+    texture: "textures/items/dust_destroyer",
+    clips: {
+      swing: motion.loop(motion.clip(40,
+        motion.rotate("main", motion.at(0, -30, 30, 0), motion.at(10, 30, 30, 0), motion.at(20, 30, -30, 0),
+          motion.at(30, -30, -30, 0), motion.at(40, -30, 30, 0)),
+      )),
+    },
+    controllers: ashSwing,
+  },
   bossBar: {
     name: "灰烬之刃",
     range: 32,
@@ -407,10 +457,12 @@ export const entity_baby_ender_dragon = defineEntity({
   client: {
     geometry: "geometry.dragon_small",
     texture: "textures/entity/baby_ender_dragon",
+    // Scale about the model origin, accounting for the dragon pivot at (4, 0, -8).
+    clips: { size: motion.loop(motion.clip(20, motion.scale("dragon", 2, 2, 2), motion.move("dragon", 4, 0, -8))) },
     controllers: {
       flight: {
         initial: "flying",
-        states: { flying: { play: ["animation.dragon_small.fly"] } },
+        states: { flying: { play: ["size", "animation.dragon_small.fly"] } },
       },
     },
   },
@@ -469,7 +521,32 @@ export const entity_dark_werewolf = defineEntity({
     ],
   ],
   experience: [50, 50],
-  client: { geometry: "geometry.werewolf", texture: "textures/entity/dark_werewolf" },
+  client: {
+    geometry: "geometry.werewolf",
+    texture: "textures/entity/dark_werewolf",
+    clips: {
+      look: lookAtTarget,
+      base_pose: motion.loop(motion.clip(20,
+        motion.rotate("waist", 40, 0, 0),
+        motion.rotate("rightLeg", 10, 0, 0), motion.scale("rightLeg", 1.2, 1.2, 1.2),
+        motion.rotate("leftLeg", 10, 0, 0), motion.scale("leftLeg", 1.2, 1.2, 1.2),
+        motion.rotate("rightArm", -30, 0, 0), motion.scale("rightArm", 1.3, 1.3, 1.3),
+        motion.rotate("leftArm", -30, 0, 0), motion.scale("leftArm", 1.3, 1.3, 1.3),
+      )),
+      move: motion.loop(motion.clip(20,
+        motion.rotate("leftArm", state => Math.cos(state.distanceMoved * 38.17 * Math.PI / 180) * 57.3 * 0.8, 0, 0),
+        motion.rotate("rightArm", state => Math.cos(state.distanceMoved * 38.17 * Math.PI / 180) * 57.3 * 0.8, 0, 0),
+        motion.rotate("leftLeg", state => Math.cos(state.distanceMoved * 38.17 * Math.PI / 180) * 57.3 * -1.5, 0, 0),
+        motion.rotate("rightLeg", state => Math.cos(state.distanceMoved * 38.17 * Math.PI / 180) * 57.3 * 1.5, 0, 0),
+      )),
+      attack: motion.loop(motion.clip(20, motion.rotate("rightArm", 50, 0, 0), motion.rotate("leftArm", 50, 0, 0))),
+    },
+    controllers: {
+      melee: motion.controller("active", {
+        active: { play: ["base_pose", "look", { clip: "move", weight: state => state.speed }, { clip: "attack", weight: state => state.attackProgress }] },
+      }),
+    },
+  },
   rideable: {
     passengers: riders.werewolf,
     seat: [0, 1.1, -0.35],
@@ -494,11 +571,8 @@ export const entity_enchant_illager_2 = defineEntity({
   knockbackResistance: 1,
   spawnable: false,
   navigation: "walk",
-  appearance: {
-    model: "layer",
-    layer: "VINDICATOR",
-    texture: "dec:textures/entity/illager/enchant_illager_2.png",
-  },
+  appearance: { model: "layer", layer: "VINDICATOR", scale: 0.9375 },
+  client: { geometry: "geometry.vindicator.v1.8", texture: "textures/entity/illager/enchant_illager_2" },
   experience: [300, 300],
   equipment: {
     table: entities.l_entities_enchant_illager_gear,
@@ -506,6 +580,7 @@ export const entity_enchant_illager_2 = defineEntity({
       mainhand: 0.1,
     },
   },
+  on: { load(self, scope) { skills.enchantIllager(self, scope, 3, roarImmunity); } },
   bossBar: {
     name: "附魔师",
     range: 64,
@@ -532,13 +607,10 @@ export const entity_enchant_illager_1 = defineEntity({
   knockbackResistance: 0.5,
   spawnable: false,
   navigation: "walk",
-  appearance: {
-    model: "layer",
-    layer: "EVOKER",
-    texture: "dec:textures/entity/illager/enchant_illager.png",
-  },
+  appearance: { model: "layer", layer: "EVOKER", scale: 0.9375 },
+  client: { geometry: "geometry.evoker", texture: "textures/entity/illager/enchant_illager" },
   transform: { on: "fatalDamage", into: entity_enchant_illager_2 },
-  on: { load: summons.load, tick: summons.enchantIllagerSecond, unload: summons.unload },
+  on: { load(self, scope) { skills.enchantIllager(self, scope, 2, roarImmunity); } },
   bossBar: {
     name: "附魔师",
     range: 64,
@@ -557,13 +629,10 @@ export const entity_enchant_illager = defineEntity({
   knockbackResistance: 0.5,
   spawnable: true,
   navigation: "walk",
-  appearance: {
-    model: "layer",
-    layer: "EVOKER",
-    texture: "dec:textures/entity/illager/enchant_illager.png",
-  },
+  appearance: { model: "layer", layer: "EVOKER", scale: 0.9375 },
+  client: { geometry: "geometry.evoker", texture: "textures/entity/illager/enchant_illager" },
   transform: { on: "fatalDamage", into: entity_enchant_illager_1 },
-  on: { load: self => summons.loadWithProtection(self, 100, 100), tick: summons.enchantIllager, unload: summons.unload },
+  on: { load(self, scope) { skills.enchantIllager(self, scope, 1, roarImmunity); } },
   bossBar: {
     name: "附魔师",
     range: 64,
@@ -580,14 +649,26 @@ export const entity_enchant_illager = defineEntity({
     roar: {
       behaviors: evasiveCaster,
       async run(self) {
-        while (!self.attackTarget?.isAlive) await self.waitTicks(1);
         await self.waitTicks(40);
-        skills.knockbackRoar(self, 4, 3, 6, 0.4, target => target.isHostile);
+        skills.knockbackRoar(self, 4, 3, 6, 0.4, target => target.isHostile || roarImmunity().has(target.typeId));
         self.actions.start("choose", { interrupt: true });
       },
     },
   },
 });
+
+const soulModel = {
+  geometry: "geometry.escaped_soul",
+  clips: { look: lookAtTarget },
+  controllers: { hovering: motion.controller("float", { float: { play: ["look", "animation.soul.float"] } }) },
+};
+
+const phasedSoulModel = {
+  ...soulModel,
+  texture: "textures/entity/escaped_soul/escaped_soul_entity",
+  properties: [lifecycle.soulOpacity],
+  render: { material: { blend: "translucent", tint: [1, 1, 1, lifecycle.soulOpacity] } },
+} as const;
 
 export const entity_entity_soul = defineEntity({
   id: "entity_soul",
@@ -600,8 +681,8 @@ export const entity_entity_soul = defineEntity({
   spawnable: true,
   navigation: "walk",
   appearance: { model: "geometry" },
-  on: { load: summons.load, tick: summons.soul, unload: summons.unload },
-  client: { geometry: "geometry.escaped_soul", texture: "textures/entity/entity_soul" },
+  on: { load: skills.entitySoul },
+  client: { ...soulModel, texture: "textures/entity/entity_soul" },
   damageResistance: {
     fire: 1,
   },
@@ -630,8 +711,8 @@ export const entity_entity_soul_1 = defineEntity({
   spawnable: false,
   navigation: "walk",
   appearance: { model: "geometry" },
-  on: { load: summons.load, tick: summons.soul, unload: summons.unload },
-  client: { geometry: "geometry.escaped_soul", texture: "textures/entity/entity_soul" },
+  on: { load: skills.entitySoul },
+  client: { ...soulModel, texture: "textures/entity/entity_soul" },
   damageResistance: {
     fire: 1,
   },
@@ -688,10 +769,7 @@ export const entity_escaped_soul_2 = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   transform: { on: "fatalDamage", into: entity_escaped_soul_3, delayTicks: 60 },
-  client: {
-    geometry: "geometry.escaped_soul",
-    texture: "textures/entity/escaped_soul/escaped_soul_entity",
-  },
+  client: phasedSoulModel,
   bossBar: {
     name: "逃逸之魂",
     range: 2,
@@ -716,10 +794,7 @@ export const entity_escaped_soul_1 = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   transform: { on: "fatalDamage", into: entity_escaped_soul_2, delayTicks: 60 },
-  client: {
-    geometry: "geometry.escaped_soul",
-    texture: "textures/entity/escaped_soul/escaped_soul_entity",
-  },
+  client: phasedSoulModel,
   bossBar: {
     name: "逃逸之魂",
     range: 2,
@@ -740,8 +815,9 @@ export const entity_escaped_soul = defineEntity({
   appearance: { model: "geometry" },
   transform: { on: "fatalDamage", into: entity_escaped_soul_1 },
   client: {
-    geometry: "geometry.escaped_soul",
+    ...soulModel,
     texture: "textures/entity/escaped_soul/escaped_soul_soul",
+    render: { material: { blend: "translucent" } },
   },
   bossBar: {
     name: "逃逸之魂",
@@ -768,10 +844,7 @@ export const entity_escaped_soul_entity = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   experience: [400, 400],
-  client: {
-    geometry: "geometry.escaped_soul",
-    texture: "textures/entity/escaped_soul/escaped_soul_entity",
-  },
+  client: phasedSoulModel,
   damageResistance: {
     fire: 1,
   },
@@ -813,6 +886,12 @@ export const entity_everlasting_winter_ghast = defineEntity({
   client: {
     geometry: "geometry.everlasting_winter_ghast",
     texture: "textures/entity/everlasting_winter_ghast",
+    clips: { look: lookAtTarget },
+    controllers: {
+      facing: motion.controller("active", {
+        active: { play: [{ clip: "look", when: state => state.behavior !== "roar" && state.behavior !== "sprint" }] },
+      }),
+    },
   },
   damageResistance: {
     fire: 1,
@@ -842,7 +921,7 @@ export const entity_everlasting_winter_ghast = defineEntity({
       behaviors: [...winterGhastPatrol, ai.avoid(5, { targets: ["player", "dec:everlasting_winter_shadow"], distance: 16 })],
       onEnter(self) {
         self.equip("mainhand", { item: item_everlasting_winter_staff, count: 1 });
-        lifecycle.ownedSpawn(self, winter.entity_everlasting_winter_shadow);
+        skills.winterShadow(self);
       },
       async run(self) {
         await self.waitTicks(60);
@@ -889,11 +968,8 @@ export const entity_everlasting_winter_ghast_1 = defineEntity({
   knockbackResistance: 1,
   spawnable: false,
   navigation: "walk",
-  appearance: {
-    model: "layer",
-    layer: "GHAST",
-    texture: "dec:textures/entity/ghast/everlasting_winter_ghast_1.png",
-  },
+  appearance: { model: "layer", layer: "GHAST", scale: 0.25 },
+  client: { geometry: "geometry.ghast", texture: "textures/entity/ghast/everlasting_winter_ghast_1" },
   experience: [500, 500],
   damageResistance: {
     fire: 1,
@@ -944,7 +1020,34 @@ export const entity_frozen_heart = defineEntity({
   navigation: "fly",
   appearance: { model: "geometry" },
   experience: [100, 100],
-  client: { geometry: "geometry.frozen_heart", texture: "textures/entity/frozen_heart" },
+  client: {
+    geometry: "geometry.frozen_heart",
+    texture: "textures/entity/frozen_heart",
+    clips: {
+      look: lookAtTarget,
+      move: motion.loop(motion.clip(20,
+        motion.rotate("down", motion.smooth(0, 0, 0, 0), motion.smooth(10, 50, 0, 0), motion.smooth(20, 0, 0, 0)),
+        motion.move("down", motion.smooth(0, 0, 0, 0), motion.smooth(10, 0, -2, 0), motion.smooth(20, 0, 0, 0)),
+        motion.rotate("up", motion.smooth(0, 0, 0, 0), motion.smooth(10, -50, 0, 0), motion.smooth(20, 0, 0, 0)),
+        motion.move("up", motion.smooth(0, 0, 0, 0), motion.smooth(10, 0, 2, 0), motion.smooth(20, 0, 0, 0)),
+        motion.rotate("left", motion.smooth(0, 0, 0, 0), motion.smooth(10, 0, -50, 0), motion.smooth(20, 0, 0, 0)),
+        motion.move("left", motion.smooth(0, 0, 0, 0), motion.smooth(10, 2, 0, 0), motion.smooth(20, 0, 0, 0)),
+        motion.rotate("right", motion.smooth(0, 0, 0, 0), motion.smooth(10, 0, 50, 0), motion.smooth(20, 0, 0, 0)),
+        motion.move("right", motion.smooth(0, 0, 0, 0), motion.smooth(10, -2, 0, 0), motion.smooth(20, 0, 0, 0)),
+        motion.rotate("behind", motion.smooth(0, 0, 0, 0), motion.smooth(10, -70, 0, 0), motion.smooth(20, 0, 0, 0)),
+      )),
+      cure: motion.clip(46.6666,
+        motion.move("head",
+          motion.smooth(0, 0, 0, 0), motion.smooth(3.334, 0, 32, 0), motion.smooth(6.666, -32, 0, 0),
+          motion.smooth(10, 0, -32, 0), motion.smooth(13.334, 32, 0, 0), motion.smooth(16.666, 0, 32, 0),
+          motion.smooth(20, -32, 0, 0), motion.smooth(23.334, 0, -32, 0), motion.smooth(26.666, 32, 0, 0),
+          motion.smooth(30, 0, 32, 0), motion.smooth(33.334, -32, 0, 0), motion.smooth(36.666, 0, -32, 0),
+          motion.smooth(40, 32, 0, 0), motion.smooth(43.334, 0, 32, 0), motion.smooth(46.666, 0, 0, 0)),
+      ),
+      go_forward: motion.clip(60, motion.rotate("head", motion.smooth(0, 0, 0, 0), motion.smooth(60, 0, 0, -720))),
+    },
+    controllers: { hovering: motion.controller("active", { active: { play: ["move", "look"] } }) },
+  },
   damageResistance: {
     fire: 1,
   },
@@ -964,12 +1067,32 @@ export const entity_frozen_heart = defineEntity({
     single: { behaviors: [...frozenHeartPatrol, ai.rangedAttack(4, {
       projectile: projectiles.projectile_frozen_ball, burstShots: 20, burstInterval: 4, interval: 40, distance: 64,
     })], run: self => skills.choose(self, "single", 300, pickHeartPhase) },
-    cure: { behaviors: frozenHeartPatrol, onEnter: self => self.addEffect("minecraft:regeneration", { duration: 40, amplifier: 6 }),
+    cure: { play: "cure", behaviors: frozenHeartPatrol, onEnter: self => self.addEffect("minecraft:regeneration", { duration: 40, amplifier: 6 }),
       run: self => skills.choose(self, "cure", 48, pickHeartAttack) },
-    advance: { behaviors: frozenHeartPatrol, onTick: lifecycle.advanceHeart,
-      run: self => skills.choose(self, "advance", 60, pickHeartAttack) },
+    advance: {
+      play: "go_forward",
+      behaviors: frozenHeartPatrol,
+      async run(self) {
+        for (let tick = 1; tick <= 60; tick++) {
+          await self.waitTicks(1);
+          if (tick % 2 === 1 && !lifecycle.advanceHeart(self)) return;
+        }
+        self.actions.start(pickHeartAttack(), { interrupt: true });
+      },
+    },
   },
 });
+
+const deepHostModel = {
+  geometry: "geometry.host_of_deep",
+  texture: "textures/entity/illager/host_of_deep",
+  clips: {
+    look: lookAtTarget,
+    // Lower the 24 px body pivot along with the model to keep the feet on the ground.
+    size: motion.loop(motion.clip(20, motion.scale("body", 0.9375, 0.9375, 0.9375), motion.move("body", 0, -1.5, 0))),
+  },
+  controllers: { pose: motion.controller("active", { active: { play: ["size", "look"] } }) },
+};
 
 export const entity_host_of_deep_2 = defineEntity({
   id: "host_of_deep_2",
@@ -988,11 +1111,8 @@ export const entity_host_of_deep_2 = defineEntity({
       mainhand: 0,
     },
   },
-  on: { load(self, scope) {
-    summons.load(self);
-    summons.deepHostSkills(self, scope, true, [entity_host_of_deep, entity_host_of_deep_1, entity_host_of_deep_2]);
-  }, tick: summons.hostOfDeepThird, unload: summons.unload },
-  client: { geometry: "geometry.host_of_deep", texture: "textures/entity/illager/host_of_deep" },
+  on: { load(self, scope) { skills.hostOfDeep(self, scope, 3); } },
+  client: deepHostModel,
   bossBar: {
     name: "深渊之主",
     range: 64,
@@ -1045,11 +1165,8 @@ export const entity_host_of_deep_1 = defineEntity({
     },
   },
   transform: { on: "fatalDamage", into: entity_host_of_deep_2 },
-  on: { load(self, scope) {
-    summons.load(self);
-    summons.deepHostSkills(self, scope, false, [entity_host_of_deep, entity_host_of_deep_1, entity_host_of_deep_2]);
-  }, tick: summons.hostOfDeepSecond, unload: summons.unload },
-  client: { geometry: "geometry.host_of_deep", texture: "textures/entity/illager/host_of_deep" },
+  on: { load(self, scope) { skills.hostOfDeep(self, scope, 2); } },
+  client: deepHostModel,
   bossBar: {
     name: "深渊之主",
     range: 64,
@@ -1095,8 +1212,8 @@ export const entity_host_of_deep = defineEntity({
   navigation: "walk",
   appearance: { model: "geometry" },
   transform: { on: "fatalDamage", into: entity_host_of_deep_1 },
-  on: { load: summons.load, tick: summons.hostOfDeep, unload: summons.unload },
-  client: { geometry: "geometry.host_of_deep", texture: "textures/entity/illager/host_of_deep" },
+  on: { load(self, scope) { skills.hostOfDeep(self, scope, 1); } },
+  client: deepHostModel,
   bossBar: {
     name: "深渊之主",
     range: 64,
@@ -1154,12 +1271,16 @@ export const entity_king_of_pillager = defineEntity({
   client: {
     geometry: "geometry.king_of_pillager",
     texture: "textures/entity/king_of_pillager",
+    clips: { look: lookAtTarget },
     controllers: {
       melee: {
         initial: "locomotion",
         states: {
           locomotion: {
-            play: [{ clip: "animation.king_of_pillager.move", when: state => state.behavior === "attack", weight: state => state.speed }],
+            play: [
+              { clip: "look", when: state => state.behavior === "attack" },
+              { clip: "animation.king_of_pillager.move", when: state => state.behavior === "attack", weight: state => state.speed },
+            ],
             transitions: [{ to: "strike", when: state => state.behavior === "attack" && state.attackProgress > 0 }],
           },
           strike: {
@@ -1225,12 +1346,16 @@ export const entity_leaves_golem = defineEntity({
   client: {
     geometry: "geometry.leaves_golem",
     texture: "textures/entity/leaves_golem",
+    clips: { look: lookAtTarget },
     controllers: {
       melee: {
         initial: "locomotion",
         states: {
           locomotion: {
-            play: [{ clip: "animation.leaves_golem.move", when: state => state.behavior === "normal", weight: state => state.speed }],
+            play: [
+              { clip: "look", when: state => state.behavior === "normal" },
+              { clip: "animation.leaves_golem.move", when: state => state.behavior === "normal", weight: state => Math.min(1, state.speed * 1.2) },
+            ],
             transitions: [{ to: "strike", when: state => state.behavior === "normal" && state.attackProgress > 0 }],
           },
           strike: {
@@ -1337,7 +1462,7 @@ export const entity_nether_golem = defineEntity({
   knockbackResistance: 1,
   spawnable: true,
   navigation: "walk",
-  appearance: { model: "geometry" },
+  appearance: { model: "layer", layer: "IRON_GOLEM", animation: "native" },
   experience: [50, 50],
   client: { geometry: "geometry.irongolem", texture: "textures/entity/nether_golem" },
   damageResistance: {
@@ -1369,7 +1494,7 @@ export const entity_obsidian_golem = defineEntity({
   knockbackResistance: 1,
   spawnable: true,
   navigation: "walk",
-  appearance: { model: "geometry" },
+  appearance: { model: "layer", layer: "IRON_GOLEM", animation: "native" },
   experience: [60, 60],
   spawnRanges: { attackDamage: [6, 15] },
   client: { geometry: "geometry.irongolem", texture: "textures/entity/obsidian_golem" },
@@ -1401,7 +1526,7 @@ export const entity_predators = defineEntity({
   canClimb: false,
   spawnable: true,
   navigation: "fly",
-  appearance: { model: "layer", layer: "BAT", texture: "dec:textures/entity/predators.png" },
+  appearance: { model: "layer", layer: "BAT", animation: "native", scale: 1.75, texture: "dec:textures/entity/predators.png" },
   experience: [200, 200],
   damageResistance: {
     fire: 1,
@@ -1435,6 +1560,20 @@ export const entity_predators = defineEntity({
   loot: entities.l_entities_predators,
 });
 
+const crystalModel = {
+  geometry: "geometry.radiate_crystal",
+  clips: {
+    span: motion.loop(motion.clip(41.6,
+      motion.rotate("outside", motion.at(0, 0, 0, 0), motion.at(20.8, 180, 180, 0), motion.at(41.6, 360, 360, 0)),
+      motion.rotate("inside", motion.at(0, 45, 0, 45), motion.at(20.8, 45, 180, 45), motion.at(41.6, 45, 360, 45)),
+    )),
+    float: motion.loop(motion.clip(124.8,
+      motion.move("radiate_crystal", motion.at(0, 0, 0, 0), motion.at(62.4, 0, 7, 0), motion.smooth(124.8, 0, 0, 0)),
+    )),
+  },
+  controllers: { hovering: motion.controller("active", { active: { play: ["span", "float"] } }) },
+};
+
 export const entity_radiate_crystal = defineEntity({
   id: "radiate_crystal",
   health: 100000,
@@ -1445,7 +1584,7 @@ export const entity_radiate_crystal = defineEntity({
   spawnable: false,
   navigation: "walk",
   appearance: { model: "geometry" },
-  client: { geometry: "geometry.radiate_crystal", texture: "textures/entity/radiate_crystal" },
+  client: { ...crystalModel, texture: "textures/entity/radiate_crystal" },
   bossBar: {
     name: "污染",
     range: 64,
@@ -1466,7 +1605,7 @@ export const entity_shadow_crystal = defineEntity({
   spawnable: false,
   navigation: "walk",
   appearance: { model: "geometry" },
-  client: { geometry: "geometry.radiate_crystal", texture: "textures/entity/shadow_crystal" },
+  client: { ...crystalModel, texture: "textures/entity/shadow_crystal" },
   bossBar: {
     name: "暗影侵袭",
     range: 64,
@@ -1489,8 +1628,9 @@ export const entity_shadow_soul_1 = defineEntity({
   appearance: { model: "geometry" },
   experience: [100, 100],
   client: {
-    geometry: "geometry.escaped_soul",
+    ...soulModel,
     texture: "textures/entity/shadow_soul/shadow_soul_1_entity",
+    render: { material: { blend: "translucent", tint: [1, 1, 1, state => state.behavior === "idle" ? 160 / 255 : 1] } },
   },
   damageResistance: {
     fire: 1,
@@ -1529,8 +1669,9 @@ export const entity_shadow_soul_2 = defineEntity({
   appearance: { model: "geometry" },
   experience: [100, 100],
   client: {
-    geometry: "geometry.escaped_soul",
+    ...soulModel,
     texture: "textures/entity/shadow_soul/shadow_soul_2_entity",
+    render: { material: { blend: "translucent", tint: [1, 1, 1, state => state.behavior === "idle" ? 160 / 255 : 1] } },
   },
   damageResistance: {
     fire: 1,
@@ -1617,7 +1758,20 @@ export const entity_star = defineEntity({
   appearance: { model: "geometry" },
   experience: [15, 15],
   spawnRanges: { health: [45, 55] },
-  client: { geometry: "geometry.star", texture: "textures/entity/star" },
+  client: {
+    geometry: "geometry.star",
+    texture: "textures/entity/star",
+    clips: {
+      span: motion.loop(motion.clip(31.4,
+        // The light and planet are separate roots. Scale the light pivot by the same factor.
+        motion.scale("planet", 1.5, 1.5, 1.5),
+        motion.scale("light", 1.5, 1.5, 1.5),
+        motion.move("light", -0.23077, 3.46154, -0.23077),
+        motion.rotate("light", motion.at(0, 0, 0, 0), motion.at(11.334, 0, -90, 0), motion.at(20.666, 0, -180, 0), motion.at(31.334, 0, -270, 0)),
+      )),
+    },
+    controllers: { spin: motion.controller("active", { active: { play: ["span"] } }) },
+  },
   bossBar: {
     name: "星星",
     range: 16,
@@ -1655,7 +1809,7 @@ export const entity_swamp_golem = defineEntity({
   knockbackResistance: 1,
   spawnable: true,
   navigation: "amphibious",
-  appearance: { model: "geometry" },
+  appearance: { model: "layer", layer: "IRON_GOLEM", animation: "native" },
   experience: [40, 40],
   client: { geometry: "geometry.irongolem", texture: "textures/entity/swamp_golem" },
   damageResistance: {

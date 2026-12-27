@@ -1,7 +1,7 @@
 import * as refs from "../references.mts";
 import * as riders from "../riders.mts";
 import * as entities from "../../loot/entities.mts";
-import { golemPursuit } from "../behaviors.mts";
+import { golemPursuit, otherMobFamilies, visibleTargetWithin } from "../behaviors.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
 import * as lifecycle from "../lifecycle.mts";
 
@@ -39,6 +39,7 @@ export const entity_bomber = defineEntity({
       distance: 64,
     }),
     ai.retaliate(1),
+    ai.nearestTarget(2, { targets: otherMobFamilies, mustSee: false }),
     ai.wander(6, { speedMultiplier: 1 }),
     ai.lookAtPlayer(7, { distance: 8 }),
     ai.randomLook(8),
@@ -46,11 +47,17 @@ export const entity_bomber = defineEntity({
   loot: entities.l_entities_bomber,
 });
 
+const chestMonsterGoals = [
+  ai.float(0),
+  ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: true }),
+];
+
 export const entity_chest_monster = defineEntity({
   id: "chest_monster",
   health: 30,
   size: { width: 1, height: 1 },
   movement: 0.4,
+  attackDamage: 7,
   followRange: 64,
   canClimb: true,
   knockbackResistance: 1,
@@ -59,7 +66,22 @@ export const entity_chest_monster = defineEntity({
   appearance: { model: "geometry" },
   spawnRanges: { health: [30, 50] },
   client: { geometry: "geometry.chester", texture: "textures/entity/chest_monster" },
-  behaviors: [ai.float(0), ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: true })],
+  actions: {
+    idle: { behaviors: chestMonsterGoals },
+    angry: {
+      behaviors: [
+        ...chestMonsterGoals,
+        ai.meleeAttack(4, { speedMultiplier: 1, trackTarget: true }),
+      ],
+    },
+  },
+  on: {
+    hurt: "angry",
+    tick(self, current) {
+      if (current === "idle" && visibleTargetWithin(self, 0.4)) return "angry";
+      if (current === "angry" && !visibleTargetWithin(self, 13)) return "idle";
+    },
+  },
 });
 
 export const entity_chester = defineEntity({
@@ -168,11 +190,21 @@ export const entity_pumpkin_slime = defineEntity({
 
 export const entity_radiate_creeper = defineEntity({
   id: "radiate_creeper",
+  actions: {
+    idle: {},
+    armed: { duration: 20, movement: 0, behaviors: [ai.float(0)], next: "explode" },
+    explode: {
+      onEnter(self) {
+        self.explode({ power: 3, fire: true, mobGriefing: true });
+        if (self.isAlive) self.remove();
+      },
+    },
+  },
   on: {
-    load(self, scope) {
-      lifecycle.arm(self, scope, 2.5, 6, 20, () =>
-        self.explode({ power: 3, fire: true, mobGriefing: true }),
-      );
+    tick(self, current) {
+      const target = self.attackTarget;
+      if (current === "idle" && target?.isAlive && lifecycle.distance(self.position, target.position) <= 1)
+        return "armed";
     },
   },
   health: 20,
@@ -205,6 +237,14 @@ export const entity_radiate_creeper = defineEntity({
   loot: entities.l_entities_radiate_creeper,
 });
 
+const radiateEndermanGoals = [
+  ai.float(0),
+  ai.retaliate(3),
+  ai.wander(7, { speedMultiplier: 1 }),
+  ai.randomLook(8),
+  ai.lookAtPlayer(9, { distance: 8, probability: 1 }),
+];
+
 export const entity_radiate_enderman = defineEntity({
   id: "radiate_enderman",
   health: 40,
@@ -222,13 +262,27 @@ export const entity_radiate_enderman = defineEntity({
   },
   experience: [7, 7],
   spawnRanges: { health: [40, 50] },
-  behaviors: [
-    ai.float(0),
-    ai.retaliate(3),
-    ai.wander(7, { speedMultiplier: 1 }),
-    ai.randomLook(8),
-    ai.lookAtPlayer(9, { distance: 8, probability: 1 }),
-  ],
+  actions: {
+    idle: { behaviors: radiateEndermanGoals },
+    angry: {
+      movement: 0.47,
+      duration: 900,
+      behaviors: [
+        ...radiateEndermanGoals,
+        ai.meleeAttack(2, { speedMultiplier: 1, trackTarget: true }),
+      ],
+    },
+  },
+  on: {
+    load(self, scope) {
+      let hadTarget = false;
+      scope.interval(() => {
+        const hasTarget = !!self.attackTarget?.isAlive;
+        if (hasTarget && !hadTarget && self.state === "idle") self.actions.start("angry");
+        hadTarget = hasTarget;
+      }, 1);
+    },
+  },
   loot: entities.l_entities_radiate_enderman,
 });
 
@@ -280,7 +334,7 @@ export const entity_tnt_creeper = defineEntity({
     }),
     ai.retaliate(2),
     ai.nearestTarget(3, { targets: ["player", "villager"], mustSee: true }),
-    ai.avoid(5, { targets: ["player"], distance: 8 }),
+    ai.avoid(5, { targets: ["player"], distance: 8, walkSpeed: 0.6, sprintSpeed: 1 }),
     ai.wander(8, { speedMultiplier: 0.6 }),
     ai.lookAtPlayer(9, { distance: 3, probability: 1 }),
   ],

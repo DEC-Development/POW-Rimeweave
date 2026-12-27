@@ -229,7 +229,8 @@ export const enderBreathParticle = defineParticle("dec:ender_breath_particle", {
 export const enderBreathFireballParticle = defineParticle("dec:ender_breath_fireball_particle", {}, {
   texture: "textures/particle/ender_breath_particle",
   material: "translucent",
-  emitter: { rate: { kind: "steady", perSecond: 20, maxParticles: 256 } },
+  // trailParticle 每刻触发一次，单次一粒对应原挂载发射器的每秒 20 粒。
+  emitter: { rate: { kind: "instant", count: 1 } },
   particle: {
     lifetime: 0.5,
     spin: { speed: 320 },

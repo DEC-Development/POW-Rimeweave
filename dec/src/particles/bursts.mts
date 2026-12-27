@@ -1072,7 +1072,7 @@ export const fireSpurtSmallParticle = defineParticle("dec:fire_spurt_small_parti
         ({ particle }) => particle.random[0] * 0.3 + 0.7,
         ({ particle }) => particle.random[0] * 0.3 + 0.7,
         ({ particle }) => particle.random[0] * 0.3 + 0.7,
-        0,
+        1,
       ],
       uv: { textureSize: [8, 8], origin: [0, 0], size: [8, 8] },
     },

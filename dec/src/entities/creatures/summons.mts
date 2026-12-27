@@ -183,7 +183,12 @@ export const entity_friendly_little_soul = defineEntity({
   spawnable: false,
   navigation: "walk",
   appearance: { model: "geometry" },
-  client: { geometry: "geometry.little_soul", texture: "textures/entity/little_soul" },
+  client: {
+    geometry: "geometry.little_soul",
+    texture: "textures/entity/little_soul",
+    animations: { float: "animation.soul.float" },
+  },
+  actions: { idle: { play: "float" } },
   behaviors: [
     ai.nearestTarget(2, { targets: ["monster"], mustSee: true }),
     ai.meleeAttack(3, { speedMultiplier: 1.1, trackTarget: true }),
@@ -207,6 +212,8 @@ export const entity_friendly_spider = defineEntity({
   appearance: {
     model: "layer",
     layer: "SPIDER",
+    animation: "native",
+    scale: 0.5,
     texture: "dec:textures/entity/friendly_spider.png",
   },
   behaviors: [

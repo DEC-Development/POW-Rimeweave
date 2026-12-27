@@ -7,7 +7,7 @@ import {
   projectile_ice_block,
 } from "../projectiles.mts";
 import * as entities from "../../loot/entities.mts";
-import { meleeHunter, wanderingCaster } from "../behaviors.mts";
+import { explodeWithoutFire, meleeHunter, visibleTargetWithin, wanderingCaster } from "../behaviors.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
 import * as lifecycle from "../lifecycle.mts";
 
@@ -302,9 +302,30 @@ export const entity_ice_blaze = defineEntity({
 
 export const entity_ice_creeper = defineEntity({
   id: "ice_creeper",
+  actions: {
+    idle: {},
+    // 冰冻事件在 3 秒触发，早于 3.3 秒的零威力爆炸。
+    armed: {
+      duration: 60,
+      next: "freeze",
+      movement: 0,
+      behaviors: [
+        ai.float(0),
+        ai.nearestTarget(1, { targets: ["player"], mustSee: true }),
+        ai.retaliate(2),
+      ],
+    },
+    freeze: {
+      onEnter(self) {
+        lifecycle.freeze(self);
+        if (self.isAlive) self.remove();
+      },
+    },
+  },
   on: {
-    load(self, scope) {
-      lifecycle.arm(self, scope, 2.5, 6, 66, lifecycle.freeze);
+    tick(self, current) {
+      if (current === "idle" && visibleTargetWithin(self, 1.5)) return "armed";
+      if (current === "armed" && !visibleTargetWithin(self, 4)) return "idle";
     },
   },
   health: 30,
@@ -514,11 +535,14 @@ export const entity_polar_wolf = defineEntity({
 
 export const entity_tnt_snow_man = defineEntity({
   id: "tnt_snow_man",
+  actions: {
+    idle: {},
+    armed: { duration: 30, movement: 0, behaviors: [ai.float(0)], next: "explode" },
+    explode: { onEnter: explodeWithoutFire },
+  },
   on: {
-    load(self, scope) {
-      lifecycle.arm(self, scope, 1.5, 6, 30, () =>
-        self.explode({ power: 3, fire: true, mobGriefing: true }),
-      );
+    tick(self, current) {
+      if (current === "idle" && visibleTargetWithin(self, 2.5)) return "armed";
     },
   },
   health: 8,

@@ -8,7 +8,11 @@ import {
   entity_ender_witch_puppet,
   entity_friendly_spider,
   entity_ghost_diamond_axe,
+  entity_ghost_diamond_staff,
+  entity_ghost_diamond_sword,
   entity_ghost_iron_axe,
+  entity_ghost_iron_sword,
+  entity_ghost_wooden_staff,
   entity_shadow_zombie_puppet,
 } from "./creatures/summons.mts";
 import {
@@ -23,6 +27,13 @@ import {
   entity_ash_horse_head,
   entity_ash_knight_head,
   entity_ash_sword,
+  entity_enchant_illager,
+  entity_enchant_illager_1,
+  entity_host_of_deep,
+  entity_host_of_deep_1,
+  entity_host_of_deep_2,
+  entity_shadow_soul_1,
+  entity_shadow_soul_2,
   entity_escaped_soul_3,
   entity_escaped_soul_2,
   entity_escaped_soul_1,
@@ -44,6 +55,10 @@ import {
   entity_mushroom_monster,
 } from "./creatures/monsters.mts";
 import {
+  entity_elf_of_deep,
+  entity_shadow_of_deep,
+  entity_little_soul,
+  entity_soul_insect,
   entity_soul_blaze,
   entity_player_ghost,
   entity_real_soul,
@@ -60,24 +75,58 @@ import {
 } from "./creatures/winter.mts";
 import { l_entities_soul_blaze } from "../loot/entities.mts";
 import {
+  events,
   world,
   type EntityType,
   type EntityDamageEvent,
   type EntityDeathEvent,
 } from "@dec-development/rimeweave/runtime";
-import { distance, exposeSoul } from "./lifecycle.mts";
+import { exposeSoul, finishSoulForm, soulFeedback } from "./lifecycle.mts";
+
+const ghosts = [entity_ghost_diamond_axe, entity_ghost_diamond_staff, entity_ghost_diamond_sword,
+  entity_ghost_iron_axe, entity_ghost_iron_sword, entity_ghost_wooden_staff];
+const deep = [entity_host_of_deep, entity_host_of_deep_1, entity_host_of_deep_2, entity_elf_of_deep, entity_shadow_of_deep];
+const souls = [entity_soul, entity_little_soul, entity_real_soul, entity_soul_blaze, entity_soul_insect, entity_soul_skeleton,
+  entity_soul_soldier, entity_soul_zombie, entity_entity_soul, entity_entity_soul_1, entity_shadow_soul_1, entity_shadow_soul_2,
+  entity_escaped_soul, entity_escaped_soul_1, entity_escaped_soul_2, entity_escaped_soul_3, entity_escaped_soul_entity];
+
+if (events.entity.hurt.before.supported) events.entity.hurt.before.subscribe(event => {
+  const { entity, source, cause } = event;
+  if (!world.isLocalType(entity.typeId)) return;
+  if (world.matchesType(entity, entity_escaped_soul_3)) return event.cancel();
+  if (cause === "fall" && [entity_entity_soul, entity_entity_soul_1, entity_shadow_soul_1, entity_shadow_soul_2,
+    entity_escaped_soul_entity, entity_elf_of_deep, entity_shadow_of_deep].some(type => world.matchesType(entity, type))) return event.cancel();
+  if (!source || !world.isLocalType(source.typeId)) return;
+  if (deep.some(type => world.matchesType(entity, type)) && deep.some(type => world.matchesType(source, type))) return event.cancel();
+  if ((world.matchesType(entity, entity_enchant_illager) || world.matchesType(entity, entity_enchant_illager_1)) &&
+    ghosts.some(type => world.matchesType(source, type))) return event.cancel();
+  if ((world.matchesType(entity, entity_entity_soul) || world.matchesType(entity, entity_entity_soul_1) ||
+    world.matchesType(entity, entity_soul_soldier) && world.getEntity(entity.id)?.data.get("dec_boss_owner")) &&
+    souls.some(type => world.matchesType(source, type))) event.cancel();
+});
 
 export function onDeath({ entity, source, position, dimensionId, tags }: EntityDeathEvent) {
   if (!world.isLocalType(entity.typeId)) return;
   const mob = world.getEntity(entity.id);
+  const deathTags = tags ?? mob?.tags ?? [];
+  const linkedId = (prefix: string) => deathTags.find(tag => tag.startsWith(prefix))?.slice(prefix.length);
+  // Owner-linked deaths also work when the host has already discarded the victim's location.
+  const ownerId = linkedId("dec_boss_owner=") ?? mob?.data.get<string>("dec_boss_owner");
+  if (ownerId) {
+    const owner = world.getEntity(ownerId);
+    if (owner?.isAlive && (!dimensionId || owner.dimension.id === dimensionId)) {
+      if (world.matchesType(entity, entity_soul_soldier) && world.matchesType(owner, entity_escaped_soul)) {
+        soulFeedback(owner);
+      } else if ((world.matchesType(entity, entity_entity_soul) && world.matchesType(owner, entity_escaped_soul_1)) ||
+        (world.matchesType(entity, entity_entity_soul_1) && world.matchesType(owner, entity_escaped_soul_2))) {
+        exposeSoul(owner, entity.id);
+      } else if (world.matchesType(entity, entity_escaped_soul_entity)) finishSoulForm(owner, entity.id);
+    }
+  }
   const where = position ?? mob?.position;
   const dimension = dimensionId ? world.getDimension(dimensionId) : mob?.dimension;
   if (!where || !dimension) return;
   const spawn = (type: EntityType) => dimension.spawnEntity(type, where, mob);
-  const deathTags = tags ?? mob?.tags ?? [];
-  const linkedId = (prefix: string) => deathTags.find(tag => tag.startsWith(prefix))?.slice(prefix.length);
-  const ownerId = linkedId("dec_boss_owner=");
-  const owner = ownerId ? world.getEntity(ownerId) : undefined;
   switch (entity.typeId) {
     case world.typeId(entity_ash_horse): spawn(entity_ash_horse_head); break;
     case world.typeId(entity_ash_knight): spawn(entity_ash_knight_head); spawn(entity_ash_sword); break;
@@ -95,30 +144,6 @@ export function onDeath({ entity, source, position, dimensionId, tags }: EntityD
       const anchorId = linkedId("dec_winter_anchor=");
       const anchor = anchorId ? world.getEntity(anchorId) : undefined;
       if (anchor && world.matchesType(anchor, entity_everlasting_winter_ghast_anchor)) anchor.remove();
-      break;
-    }
-    case world.typeId(entity_soul_soldier): {
-      if (!owner?.isAlive || !world.matchesType(owner, entity_escaped_soul)) break;
-      owner.data.set("dec_soul_feedback", true);
-      try {
-        owner.damage(5000, { cause: "magic", source: mob });
-      } finally {
-        if (owner.isAlive) owner.data.delete("dec_soul_feedback");
-      }
-      break;
-    }
-    case world.typeId(entity_entity_soul):
-    case world.typeId(entity_entity_soul_1):
-      if (owner?.isAlive && (world.matchesType(owner, entity_escaped_soul_1) || world.matchesType(owner, entity_escaped_soul_2))) exposeSoul(owner);
-      break;
-    case world.typeId(entity_escaped_soul_entity): {
-      if (owner && world.matchesType(owner, entity_escaped_soul_3)) {
-        owner.remove();
-        break;
-      }
-      const candidates = dimension.getEntities({ typeId: entity_escaped_soul_3, location: where, radius: 64 });
-      candidates.sort((a, b) => distance(a.position, where) - distance(b.position, where));
-      candidates[0]?.remove();
       break;
     }
     case world.typeId(entity_soul_blaze):
@@ -140,7 +165,7 @@ export function onDeath({ entity, source, position, dimensionId, tags }: EntityD
 }
 
 export function onMeleeHit({ entity, source, amount, cause }: EntityDamageEvent) {
-  if (!source || amount <= 0 || !["melee", "mob", "mobAttack", "entityAttack", "entity_attack"].includes(cause)) return;
+  if (!source || amount <= 0 || !["melee", "mob", "mobAttack", "mob_attack", "entityAttack", "entity_attack"].includes(cause)) return;
   const target = world.getEntity(entity.id);
   if (!target?.isAlive) return;
   switch (source.typeId) {
@@ -192,6 +217,9 @@ export function onMeleeHit({ entity, source, amount, cause }: EntityDamageEvent)
     case world.typeId(entity_real_soul):
     case world.typeId(entity_rumorer):
     case world.typeId(entity_soul):
+    case world.typeId(entity_shadow_of_deep):
+    case world.typeId(entity_shadow_soul_1):
+    case world.typeId(entity_shadow_soul_2):
     case world.typeId(entity_escaped_soul_entity):
       target.addEffect("minecraft:blindness", { duration: 20 });
       break;

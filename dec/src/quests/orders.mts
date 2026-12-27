@@ -355,7 +355,7 @@ export const tasks: Order[] = [
     reward: rewards.l_tasks_021,
     lore: "Ao Sk Jf",
     title: "矿物交易！",
-    text: "提交1冰锭，35金锭，62铁锭。奖励：1-2下界合金碎片，742点经验。",
+    text: "提交1冰锭，35铁锭，62金锭。奖励：1-2下界合金碎片，742点经验。",
     level: 0,
     needs: [
       { slot: "", item: item_ice_ingot, count: 1 },
@@ -477,7 +477,7 @@ export const tasks: Order[] = [
     reward: rewards.l_tasks_030,
     lore: "Ao Ch Ao",
     title: "矿物交易！",
-    text: "提交2影击碎片。奖励：21-48铁锭，978点经验。",
+    text: "提交2回响碎片。奖励：21-48铁锭，978点经验。",
     level: 0,
     needs: [
       { slot: "", item: vanillaItems.echo_shard, count: 2 }

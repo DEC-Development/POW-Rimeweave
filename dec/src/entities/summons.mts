@@ -1,9 +1,15 @@
-import { vanillaEntities } from "@dec-development/rimeweave/vanilla";
+import { vanillaEffects, vanillaEntities } from "@dec-development/rimeweave/vanilla";
 import { entity_radiate_creeper, entity_radiate_enderman } from "./creatures/monsters.mts";
 import { entity_radiate_spider, entity_werewolf } from "./creatures/animals.mts";
-import { purpurSummoner } from "../blocks/summoner-types.mts";
+import { crystalAt, shadowAltar } from "../blocks/summoner-types.mts";
+import { particle } from "../effects.mts";
+import { enderFuseParticle, enderSpotParticle } from "../particles/bursts.mts";
+import { entity_dragon_head } from "./creatures/devices.mts";
 import { l_entities_shadow_crystal_fail } from "../loot/entities.mts";
-import { entity_end_stone_golem, entity_radiate_skeleton, entity_shadow_zombie, entity_shadow_skeleton, entity_ash_bomb, entity_illusion_zombie } from "./references.mts";
+import {
+  entity_end_stone_golem, entity_radiate_skeleton, entity_shadow_zombie, entity_shadow_skeleton,
+  entity_ash_bomb, entity_illusion_zombie, entity_shadow_crystal,
+} from "./references.mts";
 import {
   entity_abyssal_shadow,
   entity_elf_of_ash,
@@ -18,8 +24,8 @@ import {
 } from "./creatures/spirits.mts";
 import * as summons from "./creatures/summons.mts";
 import { entity_blackstone_thorn, entity_illusioner_blindness, entity_shadow_fuse, entity_shadow_portal } from "./devices.mts";
-import { world, type Entity, type EntityType, type EntityResources } from "@dec-development/rimeweave/runtime";
-import { distance as spatialDistance, markerCleanup, moveTo, nearbyPlayers, ownedSpawn, protectOnSpawn, soulOffset } from "./lifecycle.mts";
+import { vec, world, type Entity, type EntityType, type EntityResources } from "@dec-development/rimeweave/runtime";
+import { distance as spatialDistance, moveTo, nearbyPlayers, ownedSpawn, protectOnSpawn, soulOffset } from "./lifecycle.mts";
 
 type Position = Entity["position"];
 type Frame = { self: Entity; target: Entity; age: number; expiry: Map<string, number> };
@@ -318,7 +324,7 @@ export function deepHostSkills(self: Entity, scope: EntityResources, third: bool
     for (const target of self.dimension.getEntities({ location: self.position, radius: 4, exclude: [self] })) {
       if (!target.isAlive || target.health === undefined || spatialDistance(target.position, self.position) < 1.5) continue;
       if ([entity_elf_of_deep, entity_shadow_of_deep, ...bossTypes].some(type => world.matchesType(target, type))) continue;
-      target.addEffect("minecraft:wither", { duration: 120 });
+      target.addEffect(vanillaEffects.wither, { duration: 120 });
     }
   }, 10);
   scope.interval(() => {
@@ -348,6 +354,10 @@ export function escapedSoulSoldiers(self: Entity, scope: EntityResources, final:
   scope.interval(summon, final ? 300 : 100);
 }
 
+// 两颗水晶的四次阶段伤害各占原始生命的 20000 / 100000。按宿主实际生命上限折算。
+function advanceCrystal(self: Entity) {
+  self.damage((self.maxHealth ?? 100000) / 5, { cause: "magic" });
+}
 
 export function radiateCrystal(self: Entity, scope: EntityResources, darkWerewolf: EntityType) {
   const types: EntityType[] = [entity_radiate_spider, entity_radiate_skeleton, vanillaEntities.zombie, entity_radiate_enderman,
@@ -360,67 +370,116 @@ export function radiateCrystal(self: Entity, scope: EntityResources, darkWerewol
     const wave = counts[(age - 100) / 400];
     if (!wave) {
       cancel();
+      world.sendMessage("§e世界已被净化");
       self.remove();
       return;
     }
     for (const [index, count] of wave.entries()) {
-      for (let i = 0; i < count; i++) self.dimension.spawnEntity(types[index], self.position, self);
+      const type = types[index];
+      for (let i = 0; i < count; i++) {
+        const mob = self.dimension.spawnEntity(type, self.position, self);
+        if (type === entity_radiate_enderman) mob.run(async actor => {
+          await actor.waitTicks(1);
+          actor.actions?.start("angry", { interrupt: true });
+        });
+      }
     }
+    if (age > 100) advanceCrystal(self);
   }, 1);
 }
 
+const shadowMobs = [
+  entity_shadow_archer, entity_shadow_creeper, entity_shadow_zombie, entity_shadow_skeleton,
+  entity_end_stone_golem, entity_shadow_portal,
+];
+const shadowWaves: Readonly<Record<number, number>> = { 10: 3, 30: 3, 60: 4, 80: 4, 120: 8, 150: 8, 190: 12 };
+
+function shadowPortal(portal: Entity) {
+  portal.run(async gate => {
+    for (let second = 2; second <= 36; second += 2) {
+      await gate.waitTicks(40);
+      const { dimension: dim, position: pos } = gate;
+      if (second <= 16 || second === 20 || second === 24) particle(dim, pos, enderFuseParticle);
+      if (second === 36) particle(dim, pos, enderSpotParticle);
+      if (![6, 12, 18, 22, 26, 28, 30].includes(second)) continue;
+      const roll = Math.floor(Math.random() * (second === 6 ? 6 : 7));
+      if (roll === 6) {
+        // 原时间轴的 12 秒分支只有 7 才撤场，该轮只能取到 0 至 6。
+        if (second === 12) continue;
+        gate.remove();
+        return;
+      }
+      const head = roll === 5;
+      particle(dim, head ? vec.add(pos, vec.of(0, 3.5, 0)) : pos, enderSpotParticle);
+      dim.spawnEntity(head ? entity_dragon_head : shadowMobs[roll], head ? vec.add(pos, vec.of(0, 4, 0)) : pos, gate);
+    }
+    await gate.waitTicks(4);
+    gate.remove();
+  });
+}
+
+function shadowFuse(self: Entity, origin: Position, dragon?: EntityType) {
+  const angle = Math.random() * Math.PI * 2, radius = 1 + Math.random() * 15;
+  const marker = self.dimension.spawnEntity(entity_shadow_fuse, {
+    x: origin.x + Math.cos(angle) * radius, y: origin.y, z: origin.z + Math.sin(angle) * radius,
+  }, self);
+  const child = dragon ?? shadowMobs[Math.floor(Math.random() * shadowMobs.length)];
+  // 末波在 190 秒点火，水晶 193 秒退场。引信独立计时，到 194 秒仍需生成子实体。
+  marker.run(async fuse => {
+    let last = 0;
+    for (const tick of [10, 30, 50, 60, 66, 72, 76, 78]) {
+      await fuse.waitTicks(tick - last);
+      particle(fuse.dimension, fuse.position, enderFuseParticle);
+      last = tick;
+    }
+    await fuse.waitTicks(2);
+    particle(fuse.dimension, fuse.position, enderSpotParticle);
+    const mob = fuse.dimension.spawnEntity(child, fuse.position, fuse);
+    if (child === entity_shadow_portal) shadowPortal(mob);
+    await fuse.waitTicks(6);
+    fuse.remove();
+  });
+}
 
 export function shadowCrystal(self: Entity, scope: EntityResources, dragon: EntityType) {
   const { dimension, position } = self;
-  const x = Math.floor(position.x), y = Math.floor(position.y), z = Math.floor(position.z);
-  const block = (dx: number, dy: number, dz: number) => dimension.getBlock({ x: x + dx, y: y + dy, z: z + dz });
-  const stairs = [[-1, 0, "east"], [1, 0, "west"], [0, -1, "south"], [0, 1, "north"]] as const;
-  const valid = world.matchesType(block(0, -1, 0), purpurSummoner) && block(0, -2, 0)?.typeId === "minecraft:reinforced_deepslate" &&
-    stairs.every(([dx, dz, facing]) => {
-      const stair = block(dx, -1, dz);
-      return stair?.typeId === "minecraft:purpur_stairs" && stair.states.facing === facing;
-    }) && [[1, 1], [1, -1], [-1, 1], [-1, -1]].every(([dx, dz]) => block(dx, -1, dz)?.typeId.endsWith("_slab"));
-  if (!valid && !self.data.get("dec_shadow_crystal_valid")) {
+  // 原生放置和发射器也能进入此处。相同格内先通过校验的水晶继续原来的波次。
+  const duplicate = crystalAt(dimension, position, entity_shadow_crystal)
+    .some(other => other.id !== self.id && other.data.get("dec_shadow_crystal_valid") === true);
+  const valid = self.data.get<boolean>("dec_shadow_crystal_valid") ?? shadowAltar(dimension, position);
+  self.data.set("dec_shadow_crystal_valid", valid && !duplicate);
+  if (!valid || duplicate) {
     const stop = scope.interval(() => {
       stop();
-      const player = nearbyPlayers(self, 7).sort((a, b) => spatialDistance(a.position, position) - spatialDistance(b.position, position))[0];
-      player?.giveLoot(l_entities_shadow_crystal_fail);
-      player?.sendMessage("§c暗影水晶的召唤结构不完整");
+      const players = nearbyPlayers(self, 7).sort((a, b) => spatialDistance(a.position, position) - spatialDistance(b.position, position));
+      players[0]?.giveLoot(l_entities_shadow_crystal_fail);
+      if (!valid) for (const player of players) player.sendMessage("§e结构不完整");
       self.remove();
     }, 20);
     return;
   }
-  self.data.set("dec_shadow_crystal_valid", true);
-  const types = [entity_shadow_archer, entity_shadow_creeper, entity_shadow_zombie, entity_shadow_skeleton, entity_end_stone_golem, entity_shadow_portal];
-  const makeFuse = (origin: Position, child: EntityType) => {
-    const angle = Math.random() * Math.PI * 2, radius = 1 + Math.random() * 15;
-    const marker = self.dimension.spawnEntity(entity_shadow_fuse, {
-      x: origin.x + Math.cos(angle) * radius, y: origin.y, z: origin.z + Math.sin(angle) * radius,
-    }, self);
-    const stop = scope.interval(() => {
-      stop();
-      if (!marker.isAlive) return;
-      self.dimension.spawnEntity(child, marker.position, self);
-      release();
-    }, 80);
-    const release = markerCleanup(scope, marker);
-  };
   const stop = scope.interval(() => {
     const seconds = (self.data.get<number>("dec_shadow_crystal_time") ?? 0) + 1;
     self.data.set("dec_shadow_crystal_time", seconds);
-    const waves: Readonly<Record<number, number>> = { 10: 3, 30: 3, 60: 4, 80: 6, 120: 8, 150: 8, 190: 10 };
-    for (let i = 0; i < (waves[seconds] ?? 0); i++) makeFuse(self.position, types[Math.floor(Math.random() * types.length)]);
-    if ([20, 40, 70, 160].includes(seconds)) {
-      for (const player of nearbyPlayers(self, 64)) {
-        makeFuse(player.position, types[Math.floor(Math.random() * types.length)]);
-        makeFuse(player.position, types[Math.floor(Math.random() * types.length)]);
-      }
-    }
-    if ([90, 150, 190].includes(seconds)) makeFuse(self.position, dragon);
-    if ([40, 80, 120, 160].includes(seconds) && self.health !== undefined) self.health -= 20000;
-    if (seconds === 194) {
+    if (seconds >= 193) {
       stop();
       self.remove();
+      return;
     }
+    const count = shadowWaves[seconds] ?? 0;
+    const atPlayers = [20, 40, 70, 160].includes(seconds);
+    const spawnDragon = [90, 150, 190].includes(seconds);
+    if (count || atPlayers || spawnDragon) particle(self.dimension, self.position, enderFuseParticle);
+    for (let i = 0; i < count; i++) shadowFuse(self, self.position);
+    if (atPlayers) {
+      for (const player of nearbyPlayers(self, 64)) {
+        if (player.gameMode !== "survival" && player.gameMode !== "adventure") continue;
+        shadowFuse(self, player.position);
+        shadowFuse(self, player.position);
+      }
+    }
+    if (spawnDragon) shadowFuse(self, self.position, dragon);
+    if ([40, 80, 120, 160].includes(seconds)) advanceCrystal(self);
+    if (seconds === 190) world.sendMessage("§e来自远古的暗影已经减退");
   }, 20);
 }

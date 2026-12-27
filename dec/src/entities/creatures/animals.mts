@@ -19,6 +19,7 @@ export const entity_angry_chicken = defineEntity({
   appearance: {
     model: "layer",
     layer: "CHICKEN",
+    animation: "native",
     texture: "dec:textures/entity/angry_chicken.png",
   },
   behaviors: [
@@ -218,7 +219,13 @@ export const entity_little_bat = defineEntity({
   canClimb: false,
   spawnable: false,
   navigation: "fly",
-  appearance: { model: "layer", layer: "BAT", texture: "dec:textures/entity/little_bat.png" },
+  appearance: {
+    model: "layer",
+    layer: "BAT",
+    animation: "native",
+    scale: 0.28,
+    texture: "dec:textures/entity/little_bat.png",
+  },
   behaviors: [ai.nearestTarget(1, { targets: ["monster"], mustSee: false })],
 });
 

@@ -1,9 +1,9 @@
-import { vec, world, type Entity, type Vector3 } from "@dec-development/rimeweave/runtime";
+import { system, vec, world, type Entity, type Vector3 } from "@dec-development/rimeweave/runtime";
 import { frozenLaserSmallParticle } from "../particles/bursts.mts";
-import { entity_ice_thorn } from "./devices.mts";
+import { spawnThorns } from "./summon-skills.mts";
 import { projectile_blizzard_by_laser } from "./projectiles.mts";
 
-// The thorn and laser functions use the same ordered offsets (patterns 1–8).
+// Blackstone, ice and laser attacks use the same eight sets of ordered offsets.
 const formations = [
   [
     [2, 0], [-2, 0], [0, -2], [0, 2], [2, 2], [-2, 2], [2, -2], [-2, -2],
@@ -65,16 +65,17 @@ function spawnLaser(self: Entity, origin: Vector3) {
   const roll = Math.random() * 9;
   const drops = laserDrops[roll < 2 ? 0 : roll < 4 ? 1 : roll < 7 ? 2 : 3];
   for (const [x, y, z] of drops) {
-    self.dimension.spawnEntity(projectile_blizzard_by_laser, vec.add(origin, vec.of(x, y, z)), self);
+    const drop = self.dimension.spawnEntity(projectile_blizzard_by_laser, vec.add(origin, vec.of(x, y, z)), self);
+    drop.velocity = vec.of(0, -0.1, 0);
   }
 }
 
-export function winterFormation(self: Entity, origin: Vector3, laser: boolean, pattern: number) {
-  for (const [x, z] of formations[pattern - 1]) {
-    const location = vec.add(origin, vec.of(x, 0, z));
-    if (laser) spawnLaser(self, location);
-    else self.dimension.spawnEntity(entity_ice_thorn, location, self);
-  }
+type Formation = "laser" | "ice" | "blackstone";
+
+export function winterFormation(self: Entity, origin: Vector3, kind: Formation, pattern: number) {
+  const positions = formations[pattern - 1].map(([x, z]) => vec.add(origin, vec.of(x, 0, z)));
+  if (kind === "laser") for (const position of positions) spawnLaser(self, position);
+  else spawnThorns(self, positions, kind);
 }
 
 const formationGroups = [
@@ -90,8 +91,8 @@ function spreadOrigin(self: Entity, center: Vector3) {
   const { dimension } = self;
   const x = Math.floor(center.x + Math.random() * 16 - 8) + 0.5;
   const z = Math.floor(center.z + Math.random() * 16 - 8) + 0.5;
-  const top = dimension.id === "overworld" ? 319.999 : 255.999;
-  const hit = dimension.raycastBlock(vec.of(x, top, z), vec.of(0, -1, 0), dimension.id === "overworld" ? 384 : 256);
+  // A roof over the fight (notably in the Nether) must not take the whole formation.
+  const hit = dimension.raycastBlock(vec.of(x, center.y + 2, z), vec.of(0, -1, 0), 16);
   if (!hit) return;
   const location = vec.of(x, hit.block.position.y + 1, z);
   const above = dimension.getBlock(location);
@@ -100,11 +101,30 @@ function spreadOrigin(self: Entity, center: Vector3) {
   return location;
 }
 
-export function winterSpreadFormation(self: Entity, center: Vector3, laser: boolean) {
+export function winterSpreadFormation(self: Entity, center: Vector3, kind: Formation) {
   const group = formationGroups[Math.floor(Math.random() * formationGroups.length)];
   for (let i = 0; i < group.count; i++) {
     const pattern = group.patterns.length === 1 ? group.patterns[0] : group.patterns[Math.floor(Math.random() * group.patterns.length)];
     const origin = spreadOrigin(self, center);
-    if (origin) winterFormation(self, origin, laser, pattern);
+    if (origin) winterFormation(self, origin, kind, pattern);
   }
+}
+
+const crystalRing = [
+  [3, 0], [3, 1], [2, 2], [1, 3], [0, 3], [-1, 3], [-2, 2], [-3, 1],
+  [-3, 0], [-3, -1], [-2, -2], [-1, -3], [0, -3], [1, -3], [2, -2], [3, -1],
+] as const;
+
+export function winterCrystal({ id }: Entity) {
+  let age = 0;
+  const timer = system.runInterval(() => {
+    age += 2;
+    const crystal = world.getEntity(id);
+    if (!crystal?.isAlive || age >= 3600) { system.clearRun(timer); return; }
+    if (age % 6 === 4) {
+      const [x, z] = crystalRing[((age - 4) % 96) / 6];
+      spawnThorns(crystal, [vec.add(crystal.position, vec.of(x, 0, z))], "ice");
+    }
+    if (age % 200 === 0) winterFormation(crystal, crystal.position, "laser", 1 + Math.floor(Math.random() * 8));
+  }, 2);
 }

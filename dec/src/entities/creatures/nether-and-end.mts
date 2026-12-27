@@ -7,7 +7,8 @@ import {
   projectile_sun_energy,
 } from "../projectiles.mts";
 import * as entities from "../../loot/entities.mts";
-import { golemPursuit, meleeHunter } from "../behaviors.mts";
+import { explodeWithoutFire, golemPursuit, meleeHunter, otherMobFamilies } from "../behaviors.mts";
+import { world } from "@dec-development/rimeweave/runtime";
 import * as summons from "../summons.mts";
 import { ai, defineEntity } from "@dec-development/rimeweave/entity";
 import * as lifecycle from "../lifecycle.mts";
@@ -79,6 +80,27 @@ export const entity_ash_pufferfish = defineEntity({
     texture: "dec:textures/entity/fish/ash_pufferfish.png",
   },
   experience: [1, 3],
+  actions: {
+    idle: {},
+    inflating: { duration: 40, next: "half" },
+    half: { duration: 40, next: "idle" },
+    // 完全膨胀后引信只有 1.5 秒，先于 3 秒的泄气计时结束。
+    full: { duration: 30, next: "explode" },
+    explode: { onEnter: explodeWithoutFire },
+  },
+  on: {
+    tick(self, current) {
+      if (current !== "idle" && current !== "half") return;
+      const nearby = self.dimension.getEntities({ location: self.position, radius: 2.5, exclude: [self] });
+      const threatened = nearby.some(other => {
+        if (!other.isAlive || other.typeId === self.typeId) return false;
+        const player = world.getPlayer(other.id);
+        if (player) return player.gameMode !== "creative" && player.gameMode !== "spectator";
+        return other.isHostile || other.getBody?.().animal;
+      });
+      if (threatened) return current === "idle" ? "inflating" : "full";
+    },
+  },
   behaviors: [
     ai.wander(3, { speedMultiplier: 1 }),
     ai.tempt(5, { items: [item_crab_leg], speedMultiplier: 1.2 }),
@@ -223,7 +245,7 @@ export const entity_ender_witch = defineEntity({
   behaviors: [
     ai.retaliate(1),
     ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: true }),
-    ai.avoid(5, { targets: ["player"], distance: 8 }),
+    ai.avoid(5, { targets: ["player"], distance: 8, walkSpeed: 0.6, sprintSpeed: 1 }),
     ai.wander(8, { speedMultiplier: 0.6 }),
     ai.lookAtPlayer(9, { distance: 3, probability: 1 }),
     ai.float(20),
@@ -262,6 +284,7 @@ export const entity_lava_lizard = defineEntity({
           interval: 240,
           distance: 10,
         }),
+        ai.nearestTarget(2, { targets: otherMobFamilies, mustSee: true }),
         ...lavaLizardPatrol,
       ],
     },

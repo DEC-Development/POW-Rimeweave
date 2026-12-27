@@ -24,7 +24,7 @@ export const structureStarts: readonly StructureStart[] = [
   {
     id: "ash_castle",
     biomes: b => b.basaltDeltas,
-    pool: pools.ashCastle, depth: 11, height: [-124, -120]
+    pool: pools.ashCastle, depth: 11, height: [4, 8]
   },
   {
     id: "bamboo_raft",
@@ -54,7 +54,7 @@ export const structureStarts: readonly StructureStart[] = [
   {
     id: "deep_garden",
     biomes: crimsonForest,
-    pool: pools.deepGarden, depth: 11, height: [-110, -42]
+    pool: pools.deepGarden, depth: 11, height: [18, 86]
   },
   {
     id: "enchanted_house",
@@ -104,7 +104,7 @@ export const structureStarts: readonly StructureStart[] = [
   {
     id: "magic_forest",
     biomes: b => b.overworld && b.forest && !b.taiga && !b.frozen && !b.darkOak && !b.river && !b.lakes && !b.ocean,
-    pool: pools.magicForestMagicTree, phase: "terrain", depth: 4, height: -10, surface: true
+    pool: pools.magicForestMagicTree, phase: "terrain", depth: 4, height: -10, surface: true, maxDistance: 128
   },
   {
     id: "muddy_altar",
@@ -169,7 +169,7 @@ export const structureStarts: readonly StructureStart[] = [
   {
     id: "soul_room",
     biomes: b => b.soulsandValley,
-    pool: pools.soulRoomRoomBoss, depth: 11, height: -125
+    pool: pools.soulRoomRoomBoss, depth: 11, height: 3, maxDistance: 128
   },
   {
     id: "storehouse_plain",

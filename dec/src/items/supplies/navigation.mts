@@ -14,7 +14,7 @@ import { sound } from "../../effects.mts";
 import { place, consume } from "../use.mts";
 import { wall } from "../../blocks/terrain.mts";
 import { navigation } from "../../creative.mts";
-import { rollTasks, readTask, submit } from "../../quests/scroll.mts";
+import { useScroll } from "../../quests/scroll-menu.mts";
 
 export const item_fire_heart = defineItem({
   creative: navigation,
@@ -110,31 +110,7 @@ export const item_magic_scroll_blue = defineItem({
   maxStackSize: 1,
   data: { orders: "", page: 0 },
   onUse(self, player) {
-    // 首次使用只展示，防止潜行时意外提交。再次普通使用翻页，潜行使用确认。
-    const first = !self.data.orders;
-    if (first) self.data.orders = rollTasks();
-    const pages = self.data.orders;
-    const size = pages.split(",").length;
-    if (!first && !player.movement.sneaking) self.data.page = (self.data.page + 1) % size;
-    const index = self.data.page;
-    const { task } = readTask(pages, index);
-    if (!first && player.movement.sneaking) {
-      if (!submit(player, task, item_magic_scroll_blue)) player.sendMessage("§c未满足任务条件，请检查装备、等级和材料。");
-      return;
-    }
-    player.sendMessage(
-      "§b蓝魔法卷轴 " +
-        (index + 1) +
-        "/" +
-        size +
-        " · " +
-        task.lore +
-        " §f" +
-        task.title +
-        "\n" +
-        task.text +
-        "\n§e使用翻页，潜行使用提交。完成一项后消耗卷轴。",
-    );
+    return useScroll(self, player);
   },
 });
 

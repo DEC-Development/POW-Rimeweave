@@ -51,7 +51,13 @@ export const entity_fire_storm = defineEntity({
   canClimb: true,
   spawnable: false,
   navigation: "fly",
-  appearance: { model: "layer", layer: "BLAZE", texture: "dec:textures/entity/fire_storm.png" },
+  appearance: {
+    model: "layer",
+    layer: "BLAZE",
+    animation: "native",
+    scale: 0.5,
+    texture: "dec:textures/entity/fire_storm.png",
+  },
   damageResistance: {
     fire: 1,
   },

@@ -1,3 +1,4 @@
+import { openGuide, openHunt } from "../../quests/books.mts";
 import { l_items_hunter_book } from "../../loot/items.mts";
 import { defineItem } from "@dec-development/rimeweave/item";
 import { other_books } from "../../creative.mts";
@@ -5,7 +6,6 @@ import { world } from "@dec-development/rimeweave/runtime";
 
 export const item_guide_book = defineItem({
   creative: other_books,
-  use: { durationTicks: 200, movementModifier: 0.7 },
   id: "guide_book",
   glint: true,
   cooldownCategory: "guide_book",
@@ -15,12 +15,7 @@ export const item_guide_book = defineItem({
   handEquipped: true,
   cooldown: 200,
   onUse(self, player) {
-    player.sendMessage("§a指导书");
-    player.sendMessage(
-      "§a你很虚弱，所以请不要让它们轻易的靠近你。在夜间需额外消息，否则怪物能轻易将你撕成碎片。如果雾气在夜间聚集，为了你的安全，请不要出门。",
-    );
-    player.sendMessage("§a");
-    player.sendMessage("§a");
+    return openGuide(self, player);
   },
 });
 
@@ -38,8 +33,7 @@ export const item_hunter_book = defineItem({
     const target = world.data.get<{ x: number; z: number }>(key);
     const { x, z } = player.position;
     if (target && (Math.abs(x - target.x) > 3 || Math.abs(z - target.z) > 3)) {
-      player.sendMessage("§a你还没有到达任务地点\n任务地点 " + target.x + ", " + target.z);
-      return;
+      return openHunt(self, player, target);
     }
     // 原脚本判断 Math.random() > 0，几乎总取正向 5000 格，保留其实际分布。
     const next = {
@@ -53,6 +47,6 @@ export const item_hunter_book = defineItem({
       world.sendMessage("§a" + player.name + " 已到达任务地点");
     }
     world.sendMessage("§a新任务地点已发布");
-    player.sendMessage("§a任务地点 " + next.x + ", " + next.z);
+    return openHunt(self, player, next);
   },
 });

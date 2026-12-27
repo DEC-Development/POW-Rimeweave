@@ -18,31 +18,33 @@ export function readTask(choices: string, index: number) {
   return { task, count: ids.length };
 }
 
-// 先检查全部条件，只在最后一步同时消耗材料和当前主手卷轴。
-// 大宗订单可分散在不同槽位，禁止用背包中另一张卷轴代交。
-export function submit(p: Player, t: Order, scroll: ItemRef) {
-  const bag = p.inventory;
-  if (!bag || p.experience.level < t.level) return false;
-  const held = p.selectedSlot;
-  if (bag.get(held)?.typeId !== world.typeId(scroll)) return false;
-  const edits: SlotExchange[] = [{ slot: held, consume: scroll, count: 1 }];
-  for (const need of t.needs) {
-    if (need.slot) {
-      if (!matchesItem(p.equipment.get(need.slot)?.typeId, need.item)) return false;
-      continue;
-    }
+// 预览和提交使用同一套匹配规则。提交时重新计算，不复用预览时的背包快照。
+export function taskProgress(p: Player, t: Order, bag = p.inventory) {
+  const level = p.experience.level;
+  const edits: SlotExchange[] = [];
+  const counts = t.needs.map(need => {
+    if (need.slot) return matchesItem(p.equipment.get(need.slot)?.typeId, need.item) ? 1 : 0;
     let left = need.count;
-    for (let i = 0; i < Math.min(36, bag.size) && left > 0; i++) {
+    for (let i = 0; bag && i < Math.min(36, bag.size) && left > 0; i++) {
       const s = bag.get(i);
-      if (!s) continue;
-      if (!matchesItem(s.typeId, need.item)) continue;
+      if (!s || !matchesItem(s.typeId, need.item)) continue;
       const n = Math.min(s.count, left);
       edits.push({ slot: i, consume: s, count: n });
       left -= n;
     }
-    if (left) return false;
-  }
-  if (!bag.exchange(edits)) return false;
+    return need.count - left;
+  });
+  const ready = level >= t.level && counts.every((n, i) => n >= t.needs[i].count);
+  return { level, counts, ready, edits };
+}
+
+// 装备和等级只检查。材料可分散在多个槽位，与当前主手卷轴一次扣除。
+export function submit(p: Player, t: Order, scroll: ItemRef) {
+  const bag = p.inventory;
+  const held = p.selectedSlot;
+  if (!bag || bag.get(held)?.typeId !== world.typeId(scroll)) return false;
+  const { ready, edits } = taskProgress(p, t, bag);
+  if (!ready || !bag.exchange([{ slot: held, consume: scroll, count: 1 }, ...edits])) return false;
   p.giveLoot(t.reward);
   p.addExperience(t.xp);
   p.sendMessage("§a" + t.complete + " +" + t.xp + " 经验");

@@ -1,5 +1,14 @@
 import { defineItem } from "@dec-development/rimeweave/item";
+import { world, type ItemType, type Player } from "@dec-development/rimeweave/runtime";
 import { summon_items } from "../../creative.mts";
+
+// 用实际主手格扣一件，扣除失败时不推进召唤台状态。
+export function consumeSummonItem(player: Player, item: ItemType) {
+  if (!world.matchesType(player.equipment.get("mainhand"), item)) return false;
+  return player.gameMode === "creative" || player.inventory?.exchange([
+    { slot: player.selectedSlot, consume: item, count: 1 },
+  ]) === true;
+}
 
 export const item_ash_key = defineItem({
   creative: summon_items,
