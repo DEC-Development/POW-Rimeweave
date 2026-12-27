@@ -297,7 +297,7 @@ export function escapedSoulForm(self: Entity, scope: EntityResources, soldierTyp
       const carrier = world.getEntity(owner);
       if (carrier?.isAlive && world.matchesType(carrier, soulCarrier))
         world.spawnParticle(ghostSpurtSlowParticle.id, { ...carrier.position, y: carrier.position.y + 1, dimension: carrier.dimension.id });
-    }, 10);
+    }, 1);
   }
   let age = self.data.get<number>("dec_soul_form_age") ?? 0;
   const shielded = () => age < 200;
@@ -320,9 +320,9 @@ export function escapedSoulForm(self: Entity, scope: EntityResources, soldierTyp
 }
 
 export function shadowSoul(self: Entity, scope: EntityResources, partnerType: EntityType, guardianType: EntityType, first: boolean) {
+  const owner = self.data.get<string>("dec_boss_owner");
   const sibling = (type: EntityType) => {
-    const owner = self.data.get<string>("dec_boss_owner");
-    if (owner) return self.dimension.getEntities({ typeId: type, location: self.position, radius: 64,
+    if (owner) return self.dimension.getEntities({ typeId: type,
       predicate: candidate => candidate.isAlive && candidate.data.get("dec_boss_owner") === owner })[0];
   };
   const solo = () => {
@@ -331,6 +331,11 @@ export function shadowSoul(self: Entity, scope: EntityResources, partnerType: En
     if (attributes.get(self, "attackDamage")?.writable) attributes.setBase(self, "attackDamage", 20);
     world.spawnParticle(ghostSpurtBigParticle.id, { ...self.position, y: self.position.y + 1, dimension: self.dimension.id });
   };
+  if (owner && events.entity.death.supported) scope.own(events.entity.death.subscribe(({ entity, tags, position, dimensionId }) => {
+    if (!world.matchesType(entity, partnerType) || (dimensionId && dimensionId !== self.dimension.id)) return;
+    if (position && distance(position, self.position) > 64) return;
+    if (tags?.includes("dec_boss_owner=" + owner) || world.getEntity(entity.id)?.data.get("dec_boss_owner") === owner) solo();
+  }));
   scope.interval(() => {
     // The support animation keeps running after the other shadow dies.
     const guardian = sibling(guardianType);
@@ -338,22 +343,19 @@ export function shadowSoul(self: Entity, scope: EntityResources, partnerType: En
     guardian?.addEffect("minecraft:resistance", { duration: 100, amplifier: 2 });
     if (self.state !== "solo" && !sibling(partnerType)) solo();
   }, 20);
-  if (first) {
-    const start = scope.interval(() => {
-      start();
-      if (self.state === "idle" && sibling(partnerType)?.state !== "attack") self.actions?.start("attack", { interrupt: true });
-    }, 1);
-  }
-  let remaining = 200;
+  // One clock for the pair keeps both ten-second turns intact on the hand-off tick.
+  if (!first) return;
+  if (self.state === "idle" && sibling(partnerType)?.state !== "attack")
+    self.actions?.start("attack", { interrupt: true });
   scope.interval(() => {
-    if (self.state !== "attack") { remaining = 200; return; }
-    if (--remaining) return;
-    remaining = 200;
+    if (self.state === "solo") return;
     const partner = sibling(partnerType);
     if (!partner) return solo();
-    if (partner.actions?.start("attack", { interrupt: true }) || partner.state === "attack")
-      self.actions?.start("idle", { interrupt: true });
-  }, 1);
+    if (distance(self.position, partner.position) > 64) return;
+    const [attacker, waiting] = self.state === "attack" ? [self, partner] : [partner, self];
+    if (waiting.actions?.start("attack", { interrupt: true }) || waiting.state === "attack")
+      attacker.actions?.start("idle", { interrupt: true });
+  }, 200);
 }
 
 export function advanceHeart(self: Entity) {
@@ -379,13 +381,172 @@ export function commanderRange(self: Entity): "melee" | "ranged" | undefined {
   if (length >= 8 || self.state === "idle" || self.dimension.raycastBlock(self.eyePosition, delta, length)) return self.state === "ranged" ? undefined : "ranged";
 }
 
+// 高空出生时，地面选敌可能搜不到下方玩家。
+function airTarget(self: Entity) {
+  const target = self.attackTarget;
+  if (target?.isAlive && target.dimension.id === self.dimension.id && distance(self.position, target.position) <= 64) return target;
+  return nearbyPlayers(self, 64).filter(player => player.gameMode === "survival" || player.gameMode === "adventure")
+    .sort((a, b) => distance(self.position, a.position) - distance(self.position, b.position))[0];
+}
+
+// 一个攻击期有四轮，每轮沿用原版 100 刻间隔。锁定后只用玩家实时位置判定碰撞。
+export function predatorFlight(self: Entity, scope: EntityResources,
+  cue: (self: Entity, stage: "climb" | "lock" | "dive" | "pullout", aim: Vector3) => void) {
+  const stop = vec.of(0, 0, 0);
+  let tick = 0, angle = 0, radius = 0, height = 0, turn = 1;
+  let target: Entity | undefined, previous: Vector3 | undefined, retreat: Vector3 | undefined;
+  let aim = stop, direction = stop;
+
+  // 只驱动速度，碰撞仍由宿主处理。提前探测躯干、两翼和头顶，受阻时不向前推进。
+  function fly(velocity: Vector3) {
+    const speed = vec.length(velocity);
+    if (!speed) { self.velocity = stop; return true; }
+    const axis = vec.normalize(velocity), feet = self.position;
+    const side = vec.scale(vec.normalize(vec.of(axis.z, 0, -axis.x)), 1.25);
+    for (const origin of [feet, vec.add(feet, side), vec.subtract(feet, side),
+      vec.add(feet, vec.of(0, 2.25, 0)), vec.add(feet, vec.of(0, 4.5, 0))]) {
+      if (self.dimension.raycastBlock(origin, axis, speed)) {
+        self.velocity = stop;
+        return false;
+      }
+    }
+    self.velocity = velocity;
+    return true;
+  }
+
+  scope.interval(() => {
+    if (self.state !== "attack") {
+      if (target) self.velocity = stop;
+      tick = 0;
+      target = undefined;
+      return;
+    }
+    const frame = tick % 100;
+    if (frame < 66 && frame % 5 === 0) target = airTarget(self);
+    if (!target || (frame <= 66 && (!target.isAlive || target.dimension.id !== self.dimension.id))) {
+      self.velocity = stop;
+      tick = 0;
+      return;
+    }
+    tick++;
+    // 即使目标在俯冲中离场，也要走完本轮脱离动作，不能提前锁定另一人。
+    const present = target.isAlive && target.dimension.id === self.dimension.id;
+    const here = self.position, to = present ? target.position : aim;
+    const center = present ? vec.of(to.x, (to.y + target.eyePosition.y) / 2, to.z) : aim;
+    if (frame === 0) {
+      previous = retreat = undefined;
+      angle = Math.atan2(here.z - to.z, here.x - to.x);
+      radius = 5 + Math.random() * 4;
+      height = 3 + Math.random() * 3;
+    }
+    if (frame < 50) {
+      if (Math.random() < 1 / 150) radius = 5 + Math.random() * 4;
+      if (Math.random() < 1 / 250) height = Math.max(3, height - 4 + Math.random() * 9);
+      angle += turn * 0.6 / radius;
+      const goal = vec.add(to, vec.of(radius * Math.cos(angle), height, radius * Math.sin(angle)));
+      const delta = vec.subtract(goal, here);
+      self.lookAt(goal);
+      if (!fly(vec.scale(vec.normalize(delta), Math.min(0.6, vec.length(delta))))) {
+        turn *= -1;
+        fly(vec.of(0, 0.6, 0));
+      }
+      return;
+    }
+    if (frame < 66) {
+      // 两次振翅，每次抬升后滑行，随后悬停半秒标出锁定点。
+      const beat = (frame - 50) % 8;
+      if (!beat) cue(self, "climb", center);
+      self.lookAt(center);
+      fly(vec.of(0, 0.8 * (1 - beat / 8), 0));
+      return;
+    }
+    if (frame === 66) {
+      aim = center;
+      direction = vec.normalize(vec.subtract(aim, here));
+      self.lookAt(aim);
+      self.velocity = stop;
+      cue(self, "lock", aim);
+    }
+    if (frame < 76) return;
+    if (frame === 76) cue(self, "dive", aim);
+    if (!retreat) {
+      // 沿上一刻真实移动的线段扫掠，避免高速掠过漏判，也不预判未走过的路程。
+      let hit = false;
+      if (previous && present) {
+        const path = vec.subtract(here, previous), length = vec.length(path), axis = vec.normalize(path);
+        const sight = vec.subtract(center, previous);
+        const along = Math.max(0, Math.min(length, vec.dot(sight, axis)));
+        const closest = vec.add(previous, vec.scale(axis, along));
+        if (length && distance(closest, center) <= 1.25 &&
+            (!vec.length(sight) || !self.dimension.raycastBlock(previous, vec.normalize(sight), vec.length(sight)))) {
+          target.damage(12, { cause: "melee", source: self });
+          hit = true;
+        }
+      }
+      const remaining = vec.dot(vec.subtract(aim, here), direction);
+      const stalled = previous && distance(previous, here) < 0.01;
+      const advance = !hit && !stalled && remaining > 0.01 && frame < 90;
+      if (advance && fly(vec.scale(direction, Math.min(2.4, remaining)))) {
+        previous = here;
+        return;
+      }
+      // 越过落点时顺势拉开，遇墙则反向爬升。一次命中或落空后本轮不再判伤。
+      const horizontal = vec.normalize(vec.of(direction.x, 0, direction.z));
+      retreat = vec.scale(horizontal, advance || stalled ? -0.8 : 0.8);
+      cue(self, "pullout", here);
+    }
+    const exit = vec.add(retreat, vec.of(0, 0.4, 0));
+    self.lookAt(vec.add(self.eyePosition, exit));
+    if (!fly(exit)) fly(vec.of(0, 0.4, 0));
+  }, 1);
+}
+
+export function ashSwordFlight(self: Entity, scope: EntityResources) {
+  const delay = () => 4 + Math.floor(Math.random() * 7);
+  let remaining = delay(), angle = 0, height = 10 + Math.random() * 10, scan = 0;
+  let target: Entity | undefined;
+  scope.interval(() => {
+    if (--scan <= 0) {
+      target = airTarget(self);
+      scan = 20;
+    }
+    if (!target?.isAlive || target.dimension.id !== self.dimension.id || distance(self.position, target.position) > 64) {
+      self.velocity = vec.of(0, 0, 0);
+      return;
+    }
+    const here = self.position, to = target.position;
+    const circling = --remaining > 0;
+    if (circling && Math.random() < 1 / 350) height = 10 + Math.random() * 10 - 4 + Math.random() * 9;
+    angle += 0.1 / 30;
+    const goal = circling ? vec.add(to, vec.of(30 * Math.cos(angle), height, 30 * Math.sin(angle))) :
+      vec.of(to.x, (to.y + target.eyePosition.y) / 2, to.z);
+    const delta = vec.subtract(goal, here), length = vec.length(delta);
+    const step = Math.min(length, circling ? 0.1 : 1.6);
+    const direction = vec.normalize(delta);
+    const blocked = step > 0 && self.dimension.raycastBlock(here, direction, step);
+    if (!circling && (blocked || length <= step)) {
+      if (!blocked) target.damage(10, { cause: "melee", source: self });
+      remaining = delay();
+      angle = Math.atan2(here.z - to.z, here.x - to.x);
+      self.velocity = vec.of(0, 0, 0);
+      return;
+    }
+    if (length) self.lookAt(goal);
+    self.velocity = blocked ? vec.of(0, 0, 0) : vec.scale(direction, step);
+  }, 1);
+}
+
 export function ashKnightMovement(self: Entity, scope: EntityResources, horseType: EntityType,
   phantom: (self: Entity, position: Vector3) => void, thorns: (self: Entity) => void) {
   const horseNearby = () => self.dimension.getEntities({ typeId: horseType, location: self.position, radius: 5,
     predicate: horse => horse.isAlive }).length > 0;
   const warnings = [0, 20, 40, 50, 60, 70, 80, 85, 90, 95];
-  let close = false, still = 0;
+  let close = false, still = 0, speed = 0.2, applied = speed, state = self.state;
   scope.interval(() => {
+    if (state !== self.state) {
+      state = self.state;
+      applied = 0.2;
+    }
     const target = self.attackTarget;
     if (!target?.isAlive || distance(self.position, target.position) > 64) {
       close = false;
@@ -393,14 +554,28 @@ export function ashKnightMovement(self: Entity, scope: EntityResources, horseTyp
       return;
     }
     const range = distance(self.position, target.position);
-    if (range >= 10 || self.dimension.raycastBlock(self.eyePosition, vec.subtract(target.eyePosition, self.eyePosition), distance(self.eyePosition, target.eyePosition))) {
+    if (range >= 10) {
       close = false;
-    } else if (!close && range <= 4) {
-      close = true;
-      if (!horseNearby()) {
-        if (Math.random() < 0.75) phantom(self, vec.add(self.position, vec.of(1, 5, 1)));
-        else thorns(self);
+      speed = 0.37;
+    } else if (close || range <= 4) {
+      const sight = vec.subtract(target.eyePosition, self.eyePosition);
+      speed = 0.24;
+      if (self.dimension.raycastBlock(self.eyePosition, vec.normalize(sight), vec.length(sight))) {
+        close = false;
+      } else if (!close && range <= 4) {
+        close = true;
+        if (!horseNearby()) {
+          if (Math.random() < 0.75) phantom(self, vec.add(self.position, vec.of(1, 5, 1)));
+          else thorns(self);
+          self.actions?.start("hit_ground", { interrupt: true });
+        }
       }
+    }
+    // 等待分支由动作设置为 0.1。退出后再应用目标传感器选定的步速。
+    if (self.state === "swords" || self.state === "thorns") applied = 0.1;
+    else if (speed !== applied) {
+      if (attributes.get(self, "movementSpeed")?.writable) attributes.setBase(self, "movementSpeed", speed);
+      applied = speed;
     }
     const velocity = self.vehicle?.velocity ?? self.velocity;
     if (Math.hypot(velocity.x, velocity.z) > 0.01) { still = 0; return; }
@@ -410,16 +585,27 @@ export function ashKnightMovement(self: Entity, scope: EntityResources, horseTyp
           { ...player.position, y: player.position.y + 1, dimension: self.dimension.id });
       }
     }
-    still += 5;
-    if (still < 100) return;
+    if (++still < 100) return;
     still = 0;
-    if (horseNearby()) phantom(self, vec.add(self.position, vec.of(0, 3, 0)));
-    else {
+    if (horseNearby()) {
+      self.actions?.start("mounted_summon", { interrupt: true });
+      phantom(self, vec.add(self.position, vec.of(0, 3, 0)));
+    } else {
       const player = nearbyPlayers(self, 64).filter(candidate => candidate.tags.includes("gaming"))
         .sort((a, b) => distance(self.position, a.position) - distance(self.position, b.position))[0];
       if (player) moveTo(self, player.position);
+      world.spawnParticle(ashKnightHeadTeleportParticle.id, { ...self.position, dimension: self.dimension.id });
     }
-  }, 5);
+  }, 1);
+}
+
+export function winterDespawn(child: Entity, ticks: number) {
+  child.run(async actor => {
+    await actor.waitTicks(ticks);
+    if (!actor.isAlive) return;
+    world.spawnParticle(everlastingWinterExplodeParticle.id, { ...actor.position, y: actor.position.y + 1, dimension: actor.dimension.id });
+    actor.remove();
+  }, { channel: "winter_despawn", interrupt: true });
 }
 
 export function winterGhastArrival(self: Entity, scope: EntityResources, anchor: EntityType, spirit: EntityType, frozenGhast: EntityType) {
@@ -440,11 +626,11 @@ export function winterGhastArrival(self: Entity, scope: EntityResources, anchor:
   }, 1);
   const absorb = () => {
     const ghast = self.dimension.getEntities({ typeId: frozenGhast, location: self.position, radius: 2,
-      predicate: candidate => candidate.isAlive && candidate.data.get("dec_boss_owner") === self.id })[0];
+      predicate: candidate => candidate.isAlive })
+      .sort((a, b) => distance(a.position, self.position) - distance(b.position, self.position))[0];
     if (!ghast) return;
     self.addEffect("minecraft:regeneration", { duration: 40, amplifier: 10 });
-    world.spawnParticle(everlastingWinterExplodeParticle.id, { ...ghast.position, y: ghast.position.y + 1, dimension: self.dimension.id });
-    ghast.remove();
+    winterDespawn(ghast, 4);
   };
   const stop = scope.interval(() => { stop(); absorb(); scope.interval(absorb, 40); }, 10);
 }
@@ -458,6 +644,15 @@ export function winterGhastSecond(
   summon: (self: Entity) => void,
   formation: (self: Entity, marker: Entity, laser: boolean) => void,
 ) {
+  let age = self.data.get<number>("dec_winter_age") ?? 0;
+  if (self.setScaleFactor && age < 600) {
+    self.setScaleFactor(0.2 + 0.8 * age / 600);
+    const grow = scope.interval(() => {
+      self.data.set("dec_winter_age", ++age);
+      self.setScaleFactor?.(0.2 + 0.8 * age / 600);
+      if (age === 600) grow();
+    }, 1);
+  }
   const marker = () => {
     const tag = self.tags.find(value => value.startsWith("dec_winter_anchor="));
     if (tag) {

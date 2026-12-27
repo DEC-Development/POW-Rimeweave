@@ -3,6 +3,7 @@ import * as chestplate from "../items/armor/chestplate.mts";
 import * as helmet from "../items/armor/helmet.mts";
 import * as leggings from "../items/armor/leggings.mts";
 import { item_witch_hat } from "../items/fashion/clothes-helmets.mts";
+import { item_artificial_meat } from "../items/food/artificial-meat.mts";
 import * as cookedFood from "../items/food/cooked-food.mts";
 import * as crop from "../items/food/crop.mts";
 import * as miscFood from "../items/food/misc-food.mts";
@@ -12,6 +13,7 @@ import { item_gingerbread_totem } from "../items/magic/totems.mts";
 import { item_blood_meat } from "../items/supplies/night-event-items.mts";
 import * as sword from "../items/melee/sword.mts";
 import {
+  item_echo_shard,
   item_shell,
   item_spiral_shell,
   item_star_debris,
@@ -477,10 +479,10 @@ export const tasks: Order[] = [
     reward: rewards.l_tasks_030,
     lore: "Ao Ch Ao",
     title: "矿物交易！",
-    text: "提交2回响碎片。奖励：21-48铁锭，978点经验。",
+    text: "提交2影击碎片。用回响碎片单独合成。奖励：21-48铁锭，978点经验。",
     level: 0,
     needs: [
-      { slot: "", item: vanillaItems.echo_shard, count: 2 }
+      { slot: "", item: item_echo_shard, count: 2 }
     ],
     xp: 978,
     complete: "任务完成！"
@@ -1108,10 +1110,10 @@ export const tasks: Order[] = [
     reward: rewards.l_tasks_078,
     lore: "Ao Oa Gx",
     title: "食物订单",
-    text: "提交15熟牛肉（原包缺少人造肉）。奖励：572点经验。",
+    text: "提交15人造肉。奖励：572点经验。",
     level: 0,
     needs: [
-      { slot: "", item: vanillaItems.cooked_beef, count: 15 }
+      { slot: "", item: item_artificial_meat, count: 15 }
     ],
     xp: 572,
     complete: "任务完成！"

@@ -1,7 +1,56 @@
 import { system, vec, world, type Entity, type Vector3 } from "@dec-development/rimeweave/runtime";
 import { frozenLaserSmallParticle } from "../particles/bursts.mts";
 import { spawnThorns } from "./summon-skills.mts";
-import { projectile_blizzard_by_laser } from "./projectiles.mts";
+import { projectile_blizzard_by_laser, type projectile_blizzard_energy } from "./projectiles.mts";
+
+// ExEntityQuery.getFacingMatrix and the local ^x ^y axes of the second phase.
+export function winterAxes(forward: Vector3) {
+  const left = forward.x || forward.z ? vec.normalize(vec.of(forward.z, 0, -forward.x)) : vec.of(1, 0, 0);
+  const up = vec.of(forward.y * left.z, forward.z * left.x - forward.x * left.z, -forward.y * left.x);
+  return { left, up };
+}
+
+// ExEntity.shootProj overrides air inertia per shot. Keep the registered projectile and
+// compensate for its native multiplier only in air, including after the caster moves on.
+const blizzardShots = new Map<Entity, number>();
+function winterAirInertia(shot: Entity, ratio: number) {
+  if (ratio === 1) return;
+  blizzardShots.set(shot, ratio);
+  if (blizzardShots.size > 1) return;
+  const timer = system.runInterval(() => {
+    for (const [projectile, factor] of blizzardShots) {
+      if (!projectile.isAlive) { blizzardShots.delete(projectile); continue; }
+      const block = projectile.dimension.getBlock(projectile.position)?.typeId;
+      if (block !== "minecraft:water" && block !== "minecraft:flowing_water" && block !== "minecraft:bubble_column")
+        projectile.velocity = vec.scale(projectile.velocity, factor);
+    }
+    if (!blizzardShots.size) system.clearRun(timer);
+  }, 1);
+}
+
+// DecServer.everlastingWinterGhastBlizzardExe fixes the plane once per round.
+export function winterBlizzardRings(self: Entity, projectile: typeof projectile_blizzard_energy, forward: Vector3, round: number) {
+  const { left, up } = winterAxes(forward);
+  const inner = Math.min(3 + round * 0.5, 6), outer = Math.min(5 + round, 8);
+  const inertia = 1.1 + round * 0.05;
+  const jitter = () => Math.tan(20 * Math.PI / 180) * (Math.random() - 0.5);
+  return (tick: number, target: Vector3) => {
+    const center = vec.add(self.position, vec.of(0, 1, 0));
+    const end = vec.add(target, vec.of(0, 1, 0));
+    const fire = (radius: number, degrees: number, speed: number, air: number, scatter: boolean) => {
+      const angle = tick * degrees * Math.PI / 180;
+      const offset = vec.add(vec.scale(left, radius * Math.cos(angle)), vec.scale(up, radius * Math.sin(angle)));
+      const start = vec.add(center, offset);
+      let aim = vec.normalize(vec.subtract(end, start));
+      if (scatter) aim = vec.normalize(vec.add(aim, vec.of(jitter(), jitter(), jitter())));
+      const shot = self.dimension.spawnEntity(projectile, start, self);
+      shot.velocity = vec.scale(aim, speed);
+      winterAirInertia(shot, air / projectile.inertia!);
+    };
+    fire(inner, 13, Math.min(0.05 + round * 0.01, 0.08), Math.min(inertia, 1.5), false);
+    fire(outer, -30, Math.min(0.04 + round * 0.01, 0.07), Math.min(inertia, 1.4), true);
+  };
+}
 
 // Blackstone, ice and laser attacks use the same eight sets of ordered offsets.
 const formations = [
@@ -106,7 +155,8 @@ export function winterSpreadFormation(self: Entity, center: Vector3, kind: Forma
   for (let i = 0; i < group.count; i++) {
     const pattern = group.patterns.length === 1 ? group.patterns[0] : group.patterns[Math.floor(Math.random() * group.patterns.length)];
     const origin = spreadOrigin(self, center);
-    if (origin) winterFormation(self, origin, kind, pattern);
+    // A failed spreadplayers leaves the group at the selected player's position.
+    if (origin || kind !== "blackstone") winterFormation(self, origin ?? center, kind, pattern);
   }
 }
 

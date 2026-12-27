@@ -8,11 +8,10 @@ import {
 } from "../projectiles.mts";
 import * as entities from "../../loot/entities.mts";
 import { explodeWithoutFire, meleeHunter, visibleTargetWithin, wanderingCaster } from "../behaviors.mts";
-import { ai, defineEntity } from "@dec-development/rimeweave/entity";
+import { ai, entity } from "@dec-development/rimeweave/entity";
 import * as lifecycle from "../lifecycle.mts";
 
-export const entity_dark_snow_man = defineEntity({
-  id: "dark_snow_man",
+export const entity_dark_snow_man = entity("dark_snow_man", {
   health: 8,
   size: { width: 0.4, height: 1.8 },
   movement: 0.2,
@@ -39,8 +38,7 @@ export const entity_dark_snow_man = defineEntity({
   loot: entities.l_entities_dark_snow_man,
 });
 
-export const entity_everlasting_winter_shadow = defineEntity({
-  id: "everlasting_winter_shadow",
+export const entity_everlasting_winter_shadow = entity("everlasting_winter_shadow", {
   health: 50,
   size: { width: 0.6, height: 1.8 },
   canClimb: false,
@@ -58,8 +56,7 @@ export const entity_everlasting_winter_shadow = defineEntity({
   behaviors: [],
 });
 
-export const entity_evil_snow_man = defineEntity({
-  id: "evil_snow_man",
+export const entity_evil_snow_man = entity("evil_snow_man", {
   health: 10,
   size: { width: 0.4, height: 1.8 },
   movement: 0.2,
@@ -87,8 +84,7 @@ export const entity_evil_snow_man = defineEntity({
   loot: entities.l_entities_evil_snow_man,
 });
 
-export const entity_frozen_ghast = defineEntity({
-  id: "frozen_ghast",
+export const entity_frozen_ghast = entity("frozen_ghast", {
   on: {
     load(self) {
       lifecycle.chooseGhastAttack(self);
@@ -150,8 +146,7 @@ export const entity_frozen_ghast = defineEntity({
   },
 });
 
-export const entity_frozen_heart_sleeping = defineEntity({
-  id: "frozen_heart_sleeping",
+export const entity_frozen_heart_sleeping = entity("frozen_heart_sleeping", {
   health: 1000000,
   size: { width: 1, height: 1 },
   canClimb: false,
@@ -163,8 +158,7 @@ export const entity_frozen_heart_sleeping = defineEntity({
   behaviors: [],
 });
 
-export const entity_frozen_man = defineEntity({
-  id: "frozen_man",
+export const entity_frozen_man = entity("frozen_man", {
   health: 20,
   size: { width: 0.4, height: 1.8 },
   movement: 0.12,
@@ -190,8 +184,7 @@ export const entity_frozen_man = defineEntity({
   ],
 });
 
-export const entity_frozen_shadow = defineEntity({
-  id: "frozen_shadow",
+export const entity_frozen_shadow = entity("frozen_shadow", {
   health: 24,
   size: { width: 0.6, height: 1.8 },
   movement: 4,
@@ -216,8 +209,7 @@ export const entity_frozen_shadow = defineEntity({
   behaviors: [ai.nearestTarget(1, { targets: ["player"], mustSee: false })],
 });
 
-export const entity_frozen_spider = defineEntity({
-  id: "frozen_spider",
+export const entity_frozen_spider = entity("frozen_spider", {
   health: 20,
   size: { width: 1.4, height: 0.9 },
   movement: 0.3,
@@ -245,8 +237,7 @@ export const entity_frozen_spider = defineEntity({
   loot: entities.l_entities_frozen_spider,
 });
 
-export const entity_ice_bat = defineEntity({
-  id: "ice_bat",
+export const entity_ice_bat = entity("ice_bat", {
   on: {
     load(self, scope) {
       lifecycle.dive(self, scope, 2, 60, 60);
@@ -266,8 +257,7 @@ export const entity_ice_bat = defineEntity({
   behaviors: [ai.nearestTarget(1, { targets: ["player"], mustSee: false })],
 });
 
-export const entity_ice_blaze = defineEntity({
-  id: "ice_blaze",
+export const entity_ice_blaze = entity("ice_blaze", {
   health: 28,
   size: { width: 0.6, height: 1.8 },
   movement: 0.005,
@@ -300,8 +290,7 @@ export const entity_ice_blaze = defineEntity({
   loot: entities.l_entities_ice_blaze,
 });
 
-export const entity_ice_creeper = defineEntity({
-  id: "ice_creeper",
+export const entity_ice_creeper = entity("ice_creeper", {
   actions: {
     idle: {},
     // 冰冻事件在 3 秒触发，早于 3.3 秒的零威力爆炸。
@@ -366,8 +355,7 @@ const iceMonsterGoals = [
   ai.lookAtPlayer(8, { distance: 6, probability: 0.02 }),
 ];
 
-export const entity_ice_monster = defineEntity({
-  id: "ice_monster",
+export const entity_ice_monster = entity("ice_monster", {
   health: 100,
   size: { width: 1.2, height: 2.9 },
   movement: 0.25,
@@ -399,8 +387,7 @@ export const entity_ice_monster = defineEntity({
   loot: entities.l_entities_ice_monster,
 });
 
-export const entity_ice_spirit = defineEntity({
-  id: "ice_spirit",
+export const entity_ice_spirit = entity("ice_spirit", {
   health: 20,
   size: { width: 0.6, height: 0.6 },
   movement: 0.3,
@@ -422,8 +409,7 @@ export const entity_ice_spirit = defineEntity({
   loot: entities.l_entities_ice_spirit,
 });
 
-export const entity_ice_wizard = defineEntity({
-  id: "ice_wizard",
+export const entity_ice_wizard = entity("ice_wizard", {
   health: 120,
   size: { width: 0.6, height: 1.9 },
   movement: 0.5,
@@ -438,8 +424,7 @@ export const entity_ice_wizard = defineEntity({
   loot: entities.l_entities_ice_wizard,
 });
 
-export const entity_ice_zombie = defineEntity({
-  ...refs.entity_ice_zombie,
+export const entity_ice_zombie = entity(refs.entity_ice_zombie, {
   health: 30,
   size: { width: 0.6, height: 1.8 },
   movement: 0.23,
@@ -494,8 +479,7 @@ export const entity_ice_zombie = defineEntity({
   loot: entities.l_entities_ice_zombie,
 });
 
-export const entity_polar_wolf = defineEntity({
-  id: "polar_wolf",
+export const entity_polar_wolf = entity("polar_wolf", {
   health: 30,
   size: { width: 0.9, height: 1.2 },
   movement: 0.35,
@@ -533,8 +517,7 @@ export const entity_polar_wolf = defineEntity({
   ],
 });
 
-export const entity_tnt_snow_man = defineEntity({
-  id: "tnt_snow_man",
+export const entity_tnt_snow_man = entity("tnt_snow_man", {
   actions: {
     idle: {},
     armed: { duration: 30, movement: 0, behaviors: [ai.float(0)], next: "explode" },

@@ -3,6 +3,7 @@ import { createBossBarriers } from "../../shared/boss-barrier.mts";
 import { ruinStages } from "./ruin-summoners.mts";
 import "./worldgen/mistvale-endgame.mts";
 import "./entities/magic-puppet.mts";
+import "./items/supplies/minerals.mts";
 
 // TPOW 原结界由全队共享三次死亡，切换阶段保留参战者和已用次数。
 const nextStage = new Map<string, string | undefined>();

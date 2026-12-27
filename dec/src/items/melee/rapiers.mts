@@ -1,11 +1,11 @@
 import { item_lightning_stone } from "../references.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { combo, setScore } from "../../player/stats.mts";
 import { sustain, dash, nearby } from "../../combat/melee.mts";
 import { rapiers } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-export const item_dead_wood_rapier = defineItem({
+export const item_dead_wood_rapier = item("dead_wood_rapier", {
   creative: rapiers,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -14,10 +14,9 @@ export const item_dead_wood_rapier = defineItem({
   durabilityDamageChance: "default",
   repair: { items: [] },
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "dead_wood_rapier",
   fuelTicks: 100,
   cooldownCategory: "rapier",
-  displayName: "枯木之握",
+  name: "枯木之握",
   texture: "textures/items/dead_wood_rapier",
   maxStackSize: 1,
   durability: 322,
@@ -65,7 +64,7 @@ export const item_dead_wood_rapier = defineItem({
   },
 });
 
-export const item_rapier = defineItem({
+export const item_rapier = item("rapier", {
   creative: rapiers,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -73,9 +72,8 @@ export const item_rapier = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "rapier",
   cooldownCategory: "rapier",
-  displayName: "刺剑",
+  name: "刺剑",
   texture: "textures/items/rapier",
   maxStackSize: 1,
   durability: 512,
@@ -120,7 +118,7 @@ export const item_rapier = defineItem({
   },
 });
 
-export const item_thunder_rapier = defineItem({
+export const item_thunder_rapier = item("thunder_rapier", {
   creative: rapiers,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -128,9 +126,8 @@ export const item_thunder_rapier = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "thunder_rapier",
   cooldownCategory: "rapier",
-  displayName: "破雷",
+  name: "破雷",
   texture: "textures/items/thunder_rapier",
   maxStackSize: 1,
   durability: 316,

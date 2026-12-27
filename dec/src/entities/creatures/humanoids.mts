@@ -6,10 +6,9 @@ import {
 } from "../projectiles.mts";
 import * as entities from "../../loot/entities.mts";
 import * as summons from "../summons.mts";
-import { ai, defineEntity } from "@dec-development/rimeweave/entity";
+import { ai, entity } from "@dec-development/rimeweave/entity";
 
-export const entity_archer = defineEntity({
-  id: "archer",
+export const entity_archer = entity("archer", {
   health: 24,
   size: { width: 0.6, height: 1.9 },
   movement: 0.35,
@@ -39,8 +38,7 @@ export const entity_archer = defineEntity({
   ],
 });
 
-export const entity_carnager = defineEntity({
-  id: "carnager",
+export const entity_carnager = entity("carnager", {
   health: 25,
   size: { width: 0.6, height: 1.9 },
   movement: 0.29,
@@ -70,8 +68,7 @@ export const entity_carnager = defineEntity({
   loot: entities.l_entities_carnager,
 });
 
-export const entity_doctor = defineEntity({
-  id: "doctor",
+export const entity_doctor = entity("doctor", {
   health: 20,
   size: { width: 0.6, height: 1.9 },
   movement: 0.5,
@@ -88,8 +85,7 @@ export const entity_doctor = defineEntity({
   ],
 });
 
-export const entity_goblin = defineEntity({
-  id: "goblin",
+export const entity_goblin = entity("goblin", {
   health: 18,
   size: { width: 0.8, height: 1.3 },
   movement: 0.35,
@@ -118,8 +114,7 @@ export const entity_goblin = defineEntity({
   loot: entities.l_entities_goblin,
 });
 
-export const entity_goblin_sniper = defineEntity({
-  id: "goblin_sniper",
+export const entity_goblin_sniper = entity("goblin_sniper", {
   health: 12,
   size: { width: 0.8, height: 1.3 },
   movement: 0.2,
@@ -153,8 +148,7 @@ export const entity_goblin_sniper = defineEntity({
   loot: entities.l_entities_goblin_sniper,
 });
 
-export const entity_goblin_wizard = defineEntity({
-  id: "goblin_wizard",
+export const entity_goblin_wizard = entity("goblin_wizard", {
   health: 12,
   size: { width: 0.8, height: 1.3 },
   movement: 0.25,
@@ -190,8 +184,7 @@ export const entity_goblin_wizard = defineEntity({
   loot: entities.l_entities_goblin_wizard,
 });
 
-export const entity_illusioner = defineEntity({
-  id: "illusioner",
+export const entity_illusioner = entity("illusioner", {
   health: 32,
   size: { width: 0.6, height: 1.9 },
   movement: 0.5,
@@ -223,8 +216,7 @@ export const entity_illusioner = defineEntity({
   ],
 });
 
-export const entity_murloc = defineEntity({
-  id: "murloc",
+export const entity_murloc = entity("murloc", {
   health: 8,
   size: { width: 0.6, height: 1.9 },
   movement: 0.12,
@@ -259,8 +251,7 @@ export const entity_murloc = defineEntity({
   loot: entities.l_entities_murloc,
 });
 
-export const entity_murloc_wizard = defineEntity({
-  id: "murloc_wizard",
+export const entity_murloc_wizard = entity("murloc_wizard", {
   health: 8,
   size: { width: 0.6, height: 1.9 },
   movement: 0.12,
@@ -301,8 +292,7 @@ export const entity_murloc_wizard = defineEntity({
   loot: entities.l_entities_murloc,
 });
 
-export const entity_pirate = defineEntity({
-  id: "pirate",
+export const entity_pirate = entity("pirate", {
   health: 28,
   size: { width: 0.6, height: 1.9 },
   movement: 0.37,
@@ -333,8 +323,7 @@ export const entity_pirate = defineEntity({
   loot: entities.l_entities_pirate,
 });
 
-export const entity_rumorer = defineEntity({
-  id: "rumorer",
+export const entity_rumorer = entity("rumorer", {
   health: 28,
   size: { width: 0.7, height: 1.2 },
   movement: 0.31,
@@ -357,8 +346,7 @@ export const entity_rumorer = defineEntity({
   loot: entities.l_entities_rumorer,
 });
 
-export const entity_soldier = defineEntity({
-  id: "soldier",
+export const entity_soldier = entity("soldier", {
   health: 18,
   size: { width: 0.6, height: 1.9 },
   movement: 0.3,

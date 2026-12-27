@@ -9,8 +9,11 @@ import { entity_everlasting_winter_crystal } from "./devices.mts";
 import { projectile_blizzard_energy, projectile_poison_powder, projectile_wave_energy_inaccurated } from "./projectiles.mts";
 import { distance, markerCleanup, moveTo, ownedSpawn, protectOnSpawn } from "./lifecycle.mts";
 import { ashAlly, chase, combatPlayers, expireSummon, spawnThorns, swordPhantom, winterAlly } from "./summon-skills.mts";
-import { abyssalControllerSpawnParticle, abyssalShadowDisappearParticle, ashHorseHeadTeleportParticle, ashHorseHeadTpSuccessParticle, ashKnightHeadTeleportParticle, ashSwordPhantomParticle, everlastingWinterExplodeParticle } from "../particles/bursts.mts";
-import { winterCrystal, winterFormation, winterSpreadFormation } from "./winter-ghast-formations.mts";
+import { abyssalControllerSpawnParticle, abyssalShadowDisappearParticle, ashHorseHeadTeleportParticle, ashHorseHeadTpSuccessParticle, ashKnightHeadTeleportParticle, ashSwordPhantomParticle, frozenShieldParticle } from "../particles/bursts.mts";
+import { winterAxes, winterBlizzardRings, winterCrystal, winterFormation, winterSpreadFormation } from "./winter-ghast-formations.mts";
+import { blizzardBigWakeParticle, everlastingWinterBigWakeParticle } from "../particles/trails.mts";
+import { winterDespawn } from "./lifecycle.mts";
+import { events } from "@dec-development/rimeweave/runtime";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import type { ActionActor } from "@dec-development/rimeweave/entity";
 import { enchantSummons } from "./phase-skills.mts";
@@ -29,20 +32,25 @@ export function enchantIllager(self: Entity, scope: EntityResources, stage: 1 | 
     knockbackRoar(self, radius, damage, force, 0.4, target => target.isHostile || immune.has(target.typeId));
   };
   if (stage === 3) {
-    if (self.data.get("dec_enchant_roared")) return;
+    if (self.data.get("dec_enchant_roared")) {
+      self.actions?.start("attack");
+      return;
+    }
     const opening = scope.interval(() => {
       opening();
       self.data.set("dec_enchant_roared", true);
       roar(8, 5, 3);
+      self.actions?.start("attack");
     }, 40);
     return;
   }
   let summon = Math.random() < 1 / 3;
   let remaining = summon ? 200 : 40;
-  enchantSummons(self, scope, true, () => summon);
+  const resetCast = enchantSummons(self, scope, true, () => summon);
   scope.interval(() => {
     if (--remaining > 0) return;
-    if (!summon) roar(6, 4, 6);
+    if (summon) resetCast();
+    else roar(6, 4, 6);
     summon = Math.random() < 1 / 3;
     remaining = summon ? 200 : 40;
   }, 1);
@@ -50,7 +58,8 @@ export function enchantIllager(self: Entity, scope: EntityResources, stage: 1 | 
 
 export async function roar(self: Actor, immune: ReadonlySet<string>) {
   await self.waitTicks(10);
-  knockbackRoar(self, 4, 6, 3, 0.4, target => target.isHostile || immune.has(target.typeId));
+  // DEC 的 monster 族按原包名单判定，原版生物才使用宿主的敌对标记。
+  knockbackRoar(self, 4, 6, 3, 0.4, target => world.isLocalType(target.typeId) ? immune.has(target.typeId) : target.isHostile);
   await self.waitTicks(8);
   expireSummon(ownedSpawn(self, entity_elf_of_leaves), 400);
   await self.waitTicks(6);
@@ -60,6 +69,14 @@ export async function roar(self: Actor, immune: ReadonlySet<string>) {
 export function abyssalController(self: Entity, scope: EntityResources) {
   const flash = () => world.spawnParticle(abyssalControllerSpawnParticle.id, { ...self.position, dimension: self.dimension.id });
   if (protectOnSpawn(self, 120)) for (let i = 0; i < 3; i++) flash();
+  // 两个控制器状态每刻交替，均在绝对高度 60 生成同一圈气泡。
+  const bubbles = [[29, 0], [-29, 0], [0, 29], [0, -29], [-21, -21], [21, -21], [-21, 21], [21, 21]];
+  scope.interval(() => {
+    const { x, z } = self.position;
+    for (const [dx, dz] of bubbles) world.spawnParticle("dec:bubble_line_particle", {
+      x: x + dx, y: 60, z: z + dz, dimension: self.dimension.id,
+    });
+  }, 1);
   let cue = 0;
   scope.interval(() => {
     // Both timelines first fire at 5 s. Summon at the old position before teleporting.
@@ -74,7 +91,7 @@ export function abyssalController(self: Entity, scope: EntityResources) {
     }
     if (cue % 6 === 0) {
       flash();
-      const target = combatPlayers(self, 256)[0];
+      const target = combatPlayers(self, Infinity)[0];
       if (target) {
         const a = Math.random() * 2 * Math.PI, r = 8 + Math.random() * 8;
         moveTo(self, vec.add(target.position, vec.of(Math.cos(a) * r, 0, Math.sin(a) * r)));
@@ -110,8 +127,18 @@ export async function pillager(self: Actor, phase: Phase, duration: number) {
   self.actions.start(next, { interrupt: true });
 }
 
+export function predatorFlightCue(self: Entity, cue: "climb" | "lock" | "dive" | "pullout", aim: Entity["position"]) {
+  if (cue === "lock") {
+    world.spawnParticle("dec:bat_dust_spurt_particle", { ...aim, dimension: self.dimension.id });
+    return;
+  }
+  const sound = cue === "dive" ? "entity.phantom.swoop" : cue === "climb" ? "entity.phantom.flap" : "entity.bat.takeoff";
+  self.dimension.playSound(vanillaSounds[sound], self.position);
+}
+
 export async function predator(self: Actor, phase: Phase, duration: number) {
-  const cues = phase === "summon" ? [40, 70, 86, 98] : phase === "attack" ? [20] : [];
+  // 出生组没有覆盖 variant，默认值 0 同样播放 attack 时间轴，但此时还没有俯冲 AI。
+  const cues = phase === "summon" ? [40, 70, 86, 98] : [20];
   const type = phase === "summon" ? entity_vampire_bat_by_boss : entity_bat_charger;
   let next: Phase;
   do {
@@ -120,7 +147,7 @@ export async function predator(self: Actor, phase: Phase, duration: number) {
       for (const tick of cues) {
         await self.waitTicks(tick - last);
         const child = ownedSpawn(self, type);
-        if (phase === "attack") chase(child, "bat");
+        if (phase !== "summon") chase(child, "bat");
         last = tick;
       }
       await self.waitTicks(100 - last);
@@ -153,6 +180,10 @@ export function ashThorn(self: Entity) {
   if (target) winterSpreadFormation(self, target.position, "blackstone");
 }
 
+export function ashHitGround(self: Entity) {
+  self.dimension.playSound(vanillaSounds["entity.generic.explode"], self.position);
+}
+
 export function ashGroundStrike(self: Entity) {
   winterSpreadFormation(self, self.position, "blackstone");
 }
@@ -160,7 +191,8 @@ export function ashGroundStrike(self: Entity) {
 export function ashHorse(self: Entity, scope: EntityResources) {
   protectOnSpawn(self, 100, 100);
   const protectKnight = () => {
-    for (const knight of self.dimension.getEntities({ typeId: entity_ash_knight, location: self.position, radius: 64 })) {
+    // protect_knight 的 @e 仅按类型筛选，和附近 5 格的下马技能判定无关。
+    for (const knight of self.dimension.getEntities({ typeId: entity_ash_knight })) {
       if (knight.isAlive) knight.addEffect("minecraft:resistance", { duration: 40, amplifier: 7 });
     }
   };
@@ -169,7 +201,8 @@ export function ashHorse(self: Entity, scope: EntityResources) {
   // Sprint is driven by has_target, independently of the 12 s melee and 2 s summon timers.
   let sprint = 0;
   scope.interval(() => {
-    if (!self.attackTarget?.isAlive) { sprint = 0; return; }
+    const target = self.attackTarget;
+    if (!target?.isAlive || ashAlly(target)) { sprint = 0; return; }
     sprint = (sprint + 1) % 200;
     if (sprint === 10) self.addEffect("minecraft:speed", { duration: 40, amplifier: 3, showParticles: false });
     if (sprint >= 10 && sprint <= 50 && sprint % 5 === 0) spawnThorns(self, [self.position], "blackstone");
@@ -178,11 +211,13 @@ export function ashHorse(self: Entity, scope: EntityResources) {
 
 function ashCast(self: Entity, knight: boolean) {
   const target = self.attackTarget;
-  if (!target?.isAlive || distance(self.position, target.position) > 64) return;
-  const room = (type: EntityType) => 8 - self.dimension.getEntities({ typeId: type, location: self.position, radius: 16 }).length;
+  if (!target?.isAlive || distance(self.position, target.position) > 64 || ashAlly(target)) return;
+  const room = (type: EntityType) => 8 - self.dimension.getEntities({ typeId: type, location: self.position, radius: 16,
+    predicate: child => child.isAlive }).length;
   const chaos = knight && room(entity_elf_of_chaos) > 0 && (room(entity_elf_of_ash) <= 0 || Math.random() < 1 / 3);
   const type = chaos ? entity_elf_of_chaos : knight ? entity_elf_of_ash : entity_ash_bomb;
   const count = Math.min(chaos ? 1 : 2, room(type));
+  if (count > 0) self.dimension.playSound(vanillaSounds["entity.evoker.prepare_summon"], self.position);
   for (let i = 0; i < count; i++) {
     const position = vec.add(self.position, vec.of(chaos ? 2 : i ? -10 : 10, 0, 0));
     expireSummon(ownedSpawn(self, type, position), 1200);
@@ -233,49 +268,129 @@ export function knockbackRoar(self: Entity, radius: number, damage: number, hori
   }
 }
 
+export function winterProtection(self: Entity, scope: EntityResources) {
+  const before = events.entity.hurt.before;
+  if (!before.supported) return;
+  scope.own(before.subscribe(event => {
+    if (event.entity.id !== self.id || !event.source) return;
+    const source = world.getEntity(event.source.id);
+    if (source && winterAlly(source)) event.cancel();
+  }));
+}
+
 export function winterRoar(self: Entity) {
   knockbackRoar(self, 5, 8, 4, 3, winterAlly);
 }
 
 export function winterShadow(self: Entity) {
-  expireSummon(ownedSpawn(self, winter.entity_everlasting_winter_shadow), 2400, everlastingWinterExplodeParticle.id);
+  winterDespawn(ownedSpawn(self, winter.entity_everlasting_winter_shadow), 2400);
 }
 
-// Sweep the actual path for ten ticks so a fast dash cannot skip a target or hit through a wall ahead.
+// The two wake trails overlap. dec:sustain_damage queries the current position
+// ten times at two-tick intervals for each impulse, without a per-target hit list.
 async function winterDash(self: Actor) {
-  const target = self.attackTarget;
-  if (!target?.isAlive) return;
-  self.lookAt(target.eyePosition);
-  winterShadow(self);
-  const dx = target.position.x - self.position.x, dz = target.position.z - self.position.z;
-  const length = Math.hypot(dx, dz) || 1;
-  await self.waitTicks(2);
-  if (!self.attackTarget?.isAlive) return;
-  self.velocity = { x: dx * 5 / length, y: self.velocity.y, z: dz * 5 / length };
-  const struck = new Set<string>();
-  let previous = self.position;
-  for (let tick = 0; tick < 10; tick++) {
+  for (let tick = 1; tick <= 60; tick++) {
     await self.waitTicks(1);
-    const current = self.position;
-    const path = vec.subtract(current, previous);
-    const span = vec.length(path);
-    const location = vec.add(previous, vec.scale(path, 0.5));
-    for (const victim of self.dimension.getEntities({ location, radius: 2 + span / 2, exclude: [self] })) {
-      if (!victim.isAlive || victim.health === undefined || struck.has(victim.id) || winterAlly(victim)) continue;
-      const offset = vec.subtract(victim.position, previous);
-      const t = span ? (path.x * offset.x + path.y * offset.y + path.z * offset.z) / (span * span) : 0;
-      if (distance(offset, vec.scale(path, Math.min(1, Math.max(0, t)))) > 2) continue;
-      struck.add(victim.id);
+    if (!self.attackTarget?.isAlive) return;
+    if (tick === 15 || tick === 35) self.actions.start("sprint_pose", { interrupt: true });
+    if (tick >= 15 && tick < 55 && tick % 2 === 1) {
+      self.emit(everlastingWinterBigWakeParticle.id);
+      self.emit(blizzardBigWakeParticle.id);
+    }
+    if (tick >= 35 && tick < 55) self.emit(blizzardBigWakeParticle.id);
+    if (tick === 18 || tick === 38) {
+      const nearest = winterPlayers(self).sort((a, b) => distance(a.position, self.position) - distance(b.position, self.position))[0];
+      if (nearest) self.lookAt(nearest.eyePosition);
+      winterShadow(self);
+    }
+    if (tick === 20 || tick === 40) {
+      self.playSound(vanillaSounds["entity.player.attack.strong"], { volume: 10 });
+      const { x, z } = self.viewDirection;
+      const scale = 5 / (Math.hypot(x, z) + 0.000001);
+      self.applyImpulse(vec.of(x * scale, 0, z * scale));
+    }
+    if (tick < 20 || tick >= 60 || tick % 2) continue;
+    for (const victim of self.dimension.getEntities({ location: self.position, radius: 2, exclude: [self] })) {
+      if (!victim.isAlive || victim.health === undefined || winterAlly(victim) ||
+        ["minecraft:item", "minecraft:painting", "minecraft:armor_stand"].includes(victim.typeId)) continue;
       victim.damage(12, { damageType: "minecraft:freeze", source: self });
     }
-    previous = current;
   }
 }
 
 const winterGhastSummonOffsets = [[20, 0], [-20, 0], [0, 20], [0, -20], [13, 13], [-13, 13], [-13, -13], [13, -13]] as const;
 
-export function winterBlizzard(self: Entity) {
-  if (self.attackTarget?.isAlive) scatterProjectiles(self, projectile_blizzard_energy, 7, 0.05, 0.6);
+function winterPlayers(self: Entity) {
+  return world.getPlayers().filter(player => player.isAlive && player.dimension.id === self.dimension.id &&
+    player.gameMode !== "creative" && player.gameMode !== "spectator" && distance(player.position, self.position) <= 64);
+}
+
+function winterShadows(self: Entity) {
+  return self.dimension.getEntities({ typeId: winter.entity_everlasting_winter_shadow, location: self.position, radius: 64,
+    predicate: shadow => shadow.isAlive });
+}
+
+export function winterBlizzardCamera() {
+  const players = world.getPlayers().filter(player => player.isAlive && player.gameMode !== "creative" && player.gameMode !== "spectator");
+  const player = players[Math.floor(Math.random() * players.length)];
+  try {
+    player?.runCommand("camera @s fade time 10 0 10 color 180 180 200");
+  } catch {
+    // Camera fade is a Bedrock command.
+  }
+}
+
+// DecServer.everlastingWinterGhastBlizzard checks for shadows before every round,
+// but only teleports to one starting with the second round.
+export async function winterBlizzard(self: Actor) {
+  for (let round = 0; self.isAlive && self.attackTarget?.isAlive; round++) {
+    const shadows = winterShadows(self);
+    if (!shadows.length) return;
+    if (round > 0) winterShadowStep(self, shadows);
+    const first = winterPlayers(self)[0];
+    if (!first) return;
+    const facing = vec.normalize(vec.subtract(first.position, self.position));
+    self.lookAt(vec.add(self.eyePosition, facing));
+    self.actions.start("float_pose", { interrupt: true });
+    self.addEffect("minecraft:levitation", { duration: 130, showParticles: false });
+    const fire = winterBlizzardRings(self, projectile_blizzard_energy, facing, round);
+    const interval = Math.max(5 - round, 1);
+    for (let tick = 0; tick < 110; tick += interval) {
+      const players = winterPlayers(self);
+      if (!players.length || !self.attackTarget?.isAlive) return;
+      fire(tick, players[Math.floor(Math.random() * players.length)].position);
+      await self.waitTicks(interval);
+    }
+  }
+}
+
+// minecraft:from_boss applies follow_mob to either phase. Only phase one is
+// also targeted by animation.frozen_ghast.from_boss's 0.1-block teleport.
+function winterFrozenGhast(self: Entity, ghast: Entity, firstPhase: boolean) {
+  world.spawnParticle(frozenShieldParticle.id, { ...ghast.position, dimension: ghast.dimension.id });
+  expireSummon(ghast, 600);
+  const ownerId = self.id, id = ghast.id;
+  // The 80 ms loop fires at 20 and 60 ms. Both cues can fall in one game tick.
+  let nextMoveMs = 20;
+  const follow = system.runInterval(() => {
+    const child = world.getEntity(id), owner = world.getEntity(ownerId);
+    if (!child?.isAlive || !owner?.isAlive || owner.dimension.id !== child.dimension.id) { system.clearRun(follow); return; }
+    if (!firstPhase) {
+      const delta = vec.subtract(owner.position, child.position);
+      const range = vec.length(delta);
+      if (range > 1 && range <= 64 && !child.attackTarget?.isAlive) child.velocity = vec.scale(vec.normalize(delta), 0.02);
+      return;
+    }
+    nextMoveMs -= 50;
+    while (nextMoveMs <= 0) {
+      nextMoveMs += 40;
+      const delta = vec.subtract(owner.position, child.position);
+      if (vec.length(delta) > 64) continue;
+      child.lookAt(owner.position);
+      const next = vec.add(child.position, vec.scale(vec.normalize(delta), 0.1));
+      if (child.dimension.getBlock(next)?.typeId === "minecraft:air") moveTo(child, next);
+    }
+  }, 1);
 }
 
 export function winterAvoidSkill(self: Entity) {
@@ -287,38 +402,23 @@ export function winterAvoidSkill(self: Entity) {
   } else if (choice === 1) {
     const [x, z] = winterGhastSummonOffsets[Math.floor(Math.random() * winterGhastSummonOffsets.length)];
     const ghast = ownedSpawn(self, winter.entity_frozen_ghast, vec.add(self.position, vec.of(x, 6, z)));
-    expireSummon(ghast, 600);
-    const ownerId = self.id;
-    const id = ghast.id;
-    const follow = system.runInterval(() => {
-      const child = world.getEntity(id), owner = world.getEntity(ownerId);
-      if (!child?.isAlive || !owner?.isAlive || owner.dimension.id !== child.dimension.id) { system.clearRun(follow); return; }
-      const delta = vec.subtract(owner.position, child.position);
-      const range = vec.length(delta);
-      if (range <= 1 || range > 64) return;
-      child.lookAt(owner.position);
-      const direction = vec.normalize(delta);
-      if (!child.dimension.raycastBlock(child.position, direction, 0.1)) moveTo(child, vec.add(child.position, vec.scale(direction, 0.1)));
-    }, 1);
+    winterFrozenGhast(self, ghast, true);
   } else winterCrystal(ownedSpawn(self, entity_everlasting_winter_crystal));
 }
 
-export function winterShadowStep(self: Entity) {
-  const shadows = self.dimension.getEntities({ typeId: winter.entity_everlasting_winter_shadow, location: self.position, radius: 64,
-    predicate: shadow => shadow.data.get("dec_boss_owner") === self.id && shadow.isAlive });
+export function winterShadowStep(self: Entity, shadows = winterShadows(self)) {
+  if (!shadows.length) return;
   const shadow = shadows[Math.floor(Math.random() * shadows.length)];
-  if (!shadow) return;
   moveTo(self, shadow.position);
-  expireSummon(shadow, 4, everlastingWinterExplodeParticle.id);
+  winterDespawn(shadow, 4);
 }
 
-
 type WinterApproach = "melee" | "roar" | "sprint";
-
 type WinterAction = WinterApproach | "idle" | "avoid" | "blizzard";
+type WinterPose = "laser_pose" | "sprint_pose" | "float_pose";
 
 export async function winterApproach(
-  self: ActionActor<WinterAction> & Pick<Actor, "waitTicks">,
+  self: ActionActor<WinterAction | WinterPose> & Pick<Actor, "waitTicks">,
   approach: WinterApproach,
   pick: () => WinterAction,
 ) {
@@ -331,13 +431,8 @@ export async function winterApproach(
       await self.waitTicks(10);
       if (self.attackTarget?.isAlive) winterRoar(self);
       await self.waitTicks(10);
-    } else if (approach === "sprint") {
-      await self.waitTicks(18);
-      await winterDash(self);
-      await self.waitTicks(8);
-      await winterDash(self);
-      await self.waitTicks(10);
-    } else await self.waitTicks(100);
+    } else if (approach === "sprint") await winterDash(self);
+    else await self.waitTicks(100);
     if (!self.attackTarget?.isAlive) return;
     next = pick();
   } while (next === approach);
@@ -346,16 +441,17 @@ export async function winterApproach(
 
 
 export function winterSecondSummons(self: Entity) {
-  const forward = self.viewDirection;
-  const left = vec.normalize(vec.of(forward.z, 0, -forward.x));
-  const up = vec.of(-forward.y * left.z, forward.z * left.x - forward.x * left.z, forward.y * left.x);
+  const { left, up } = winterAxes(self.viewDirection);
   const offsets = [vec.scale(left, 6), vec.scale(left, -6), vec.scale(up, 6), vec.scale(up, -6)];
   for (let i = 0; i < 3; i++) {
     const roll = Math.floor(Math.random() * 8);
     const type = roll < 4 ? winter.entity_frozen_shadow : winter.entity_frozen_ghast;
     const child = ownedSpawn(self, type, vec.add(self.position, offsets[roll % 4]));
     if (roll < 4) chase(child, "shadow");
-    else expireSummon(child, 600);
+    else {
+      child.rotation = self.rotation;
+      winterFrozenGhast(self, child, false);
+    }
   }
 }
 
@@ -380,14 +476,17 @@ export function ashHeadSkills(self: Entity, scope: EntityResources, anchor: Enti
   function teleport() {
     const players = combatPlayers(self, 70);
     const target = players[Math.floor(Math.random() * players.length)];
+    const warning = knight ? ashKnightHeadTeleportParticle : ashHorseHeadTeleportParticle;
+    world.spawnParticle(warning.id, { ...self.position, dimension: self.dimension.id });
     if (!target) return;
     const marker = ownedSpawn(self, anchor, vec.add(target.position, vec.of(0, 1, 0)));
     const release = markerCleanup(scope, marker);
-    const warning = knight ? ashKnightHeadTeleportParticle : ashHorseHeadTeleportParticle;
-    world.spawnParticle(warning.id, { ...self.position, dimension: self.dimension.id });
+    let age = 0;
     const warn = scope.interval(() => {
+      // 骑士锚点在每个 0.2 秒周期的 0.1 秒处提示，马头锚点每刻提示。
+      if (knight && ++age % 4 !== 2) return;
       if (marker.isAlive) world.spawnParticle(warning.id, { ...marker.position, y: marker.position.y + (knight ? 0 : 3), dimension: marker.dimension.id });
-    }, knight ? 4 : 1);
+    }, 1);
     const stop = scope.interval(() => {
       stop();
       warn();

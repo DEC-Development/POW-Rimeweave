@@ -10,7 +10,7 @@ import {
   item_ice_nugget,
   item_steel_nugget,
 } from "../supplies/nuggets.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { world, vec } from "@dec-development/rimeweave/runtime";
 import { mana, setScore } from "../../player/stats.mts";
 import { particle } from "../../effects.mts";
@@ -18,7 +18,7 @@ import { nearby, ahead } from "../../combat/melee.mts";
 import { sickles } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-export const item_blood_sickle = defineItem({
+export const item_blood_sickle = item("blood_sickle", {
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
   movementBonus: { walking: -0.01 },
@@ -27,9 +27,8 @@ export const item_blood_sickle = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "blood_sickle",
   cooldownCategory: "blood_sickle",
-  displayName: "血色镰刀",
+  name: "血色镰刀",
   texture: "textures/items/blood_sickle",
   maxStackSize: 1,
   durability: 302,
@@ -104,7 +103,7 @@ export const item_blood_sickle = defineItem({
   },
 });
 
-export const item_copper_sickle = defineItem({
+export const item_copper_sickle = item("copper_sickle", {
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
   movementBonus: { walking: -0.01 },
@@ -112,8 +111,7 @@ export const item_copper_sickle = defineItem({
   enchantable: { slot: "axe", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "copper_sickle",
-  displayName: "黄铜镰刀",
+  name: "黄铜镰刀",
   texture: "textures/items/copper_sickle",
   maxStackSize: 1,
   durability: 251,
@@ -155,7 +153,7 @@ export const item_copper_sickle = defineItem({
   },
 });
 
-export const item_diamond_sickle = defineItem({
+export const item_diamond_sickle = item("diamond_sickle", {
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
   movementBonus: { walking: -0.01 },
@@ -163,8 +161,7 @@ export const item_diamond_sickle = defineItem({
   enchantable: { slot: "axe", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "diamond_sickle",
-  displayName: "钻石镰刀",
+  name: "钻石镰刀",
   texture: "textures/items/diamond_sickle",
   maxStackSize: 1,
   durability: 1562,
@@ -206,7 +203,7 @@ export const item_diamond_sickle = defineItem({
   },
 });
 
-export const item_everlasting_winter_sickle = defineItem({
+export const item_everlasting_winter_sickle = item("everlasting_winter_sickle", {
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
   movementBonus: { walking: -0.01 },
@@ -215,9 +212,8 @@ export const item_everlasting_winter_sickle = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 600000, movementModifier: "default" },
-  id: "everlasting_winter_sickle",
   cooldownCategory: "everlasting_winter_sickle",
-  displayName: "永冬镰刀",
+  name: "永冬镰刀",
   texture: "textures/items/everlasting_winter_sickle",
   maxStackSize: 1,
   durability: 1645,
@@ -276,7 +272,7 @@ export const item_everlasting_winter_sickle = defineItem({
   },
 });
 
-export const item_ghost_sickle = defineItem({
+export const item_ghost_sickle = item("ghost_sickle", {
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
   movementBonus: { walking: -0.01 },
@@ -284,8 +280,7 @@ export const item_ghost_sickle = defineItem({
   enchantable: { slot: "axe", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "ghost_sickle",
-  displayName: "灵魂收割者",
+  name: "灵魂收割者",
   texture: "textures/items/ghost_sickle",
   maxStackSize: 1,
   durability: 2048,
@@ -336,7 +331,7 @@ export const item_ghost_sickle = defineItem({
   },
 });
 
-export const item_gold_sickle = defineItem({
+export const item_gold_sickle = item("gold_sickle", {
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
   movementBonus: { walking: -0.01 },
@@ -344,8 +339,7 @@ export const item_gold_sickle = defineItem({
   enchantable: { slot: "axe", value: 22 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "gold_sickle",
-  displayName: "金镰刀",
+  name: "金镰刀",
   texture: "textures/items/gold_sickle",
   maxStackSize: 1,
   durability: 132,
@@ -387,7 +381,7 @@ export const item_gold_sickle = defineItem({
   },
 });
 
-export const item_iron_sickle = defineItem({
+export const item_iron_sickle = item("iron_sickle", {
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
   movementBonus: { walking: -0.01 },
@@ -395,8 +389,7 @@ export const item_iron_sickle = defineItem({
   enchantable: { slot: "axe", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "iron_sickle",
-  displayName: "铁镰刀",
+  name: "铁镰刀",
   texture: "textures/items/iron_sickle",
   maxStackSize: 1,
   durability: 251,
@@ -438,7 +431,7 @@ export const item_iron_sickle = defineItem({
   },
 });
 
-export const item_netherite_sickle = defineItem({
+export const item_netherite_sickle = item("netherite_sickle", {
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
   movementBonus: { walking: -0.015 },
@@ -446,8 +439,7 @@ export const item_netherite_sickle = defineItem({
   enchantable: { slot: "axe", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "netherite_sickle",
-  displayName: "下界合金镰刀",
+  name: "下界合金镰刀",
   texture: "textures/items/netherite_sickle",
   maxStackSize: 1,
   durability: 2031,
@@ -488,7 +480,7 @@ export const item_netherite_sickle = defineItem({
   },
 });
 
-export const item_steel_sickle = defineItem({
+export const item_steel_sickle = item("steel_sickle", {
   creative: sickles,
   weaponClass: { family: "melee", style: "sickle" },
   movementBonus: { walking: -0.015 },
@@ -496,8 +488,7 @@ export const item_steel_sickle = defineItem({
   enchantable: { slot: "axe", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "steel_sickle",
-  displayName: "钢镰刀",
+  name: "钢镰刀",
   texture: "textures/items/steel_sickle",
   maxStackSize: 1,
   durability: 723,

@@ -76,6 +76,7 @@ import {
 import { l_entities_soul_blaze } from "../loot/entities.mts";
 import {
   events,
+  vec,
   world,
   type EntityType,
   type EntityDamageEvent,
@@ -110,11 +111,13 @@ export function onDeath({ entity, source, position, dimensionId, tags }: EntityD
   const mob = world.getEntity(entity.id);
   const deathTags = tags ?? mob?.tags ?? [];
   const linkedId = (prefix: string) => deathTags.find(tag => tag.startsWith(prefix))?.slice(prefix.length);
-  // Owner-linked deaths also work when the host has already discarded the victim's location.
+  const where = position ?? mob?.position;
   const ownerId = linkedId("dec_boss_owner=") ?? mob?.data.get<string>("dec_boss_owner");
   if (ownerId) {
     const owner = world.getEntity(ownerId);
-    if (owner?.isAlive && (!dimensionId || owner.dimension.id === dimensionId)) {
+    // Original soul death events target their boss within 64 blocks. Some hosts only retain tags.
+    const dimension = dimensionId ?? mob?.dimension.id;
+    if (owner?.isAlive && (!dimension || owner.dimension.id === dimension) && (!where || vec.distance(owner.position, where) <= 64)) {
       if (world.matchesType(entity, entity_soul_soldier) && world.matchesType(owner, entity_escaped_soul)) {
         soulFeedback(owner);
       } else if ((world.matchesType(entity, entity_entity_soul) && world.matchesType(owner, entity_escaped_soul_1)) ||
@@ -123,7 +126,6 @@ export function onDeath({ entity, source, position, dimensionId, tags }: EntityD
       } else if (world.matchesType(entity, entity_escaped_soul_entity)) finishSoulForm(owner, entity.id);
     }
   }
-  const where = position ?? mob?.position;
   const dimension = dimensionId ? world.getDimension(dimensionId) : mob?.dimension;
   if (!where || !dimension) return;
   const spawn = (type: EntityType) => dimension.spawnEntity(type, where, mob);

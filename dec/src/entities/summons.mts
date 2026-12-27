@@ -25,6 +25,7 @@ import {
 import * as summons from "./creatures/summons.mts";
 import { entity_blackstone_thorn, entity_illusioner_blindness, entity_shadow_fuse, entity_shadow_portal } from "./devices.mts";
 import { vec, world, type Entity, type EntityType, type EntityResources } from "@dec-development/rimeweave/runtime";
+import { spawnThorns } from "./summon-skills.mts";
 import { distance as spatialDistance, moveTo, nearbyPlayers, ownedSpawn, protectOnSpawn, soulOffset } from "./lifecycle.mts";
 
 type Position = Entity["position"];
@@ -107,6 +108,7 @@ function hasRoom(self: Entity, type: EntityType, cap: Cap): boolean {
 function spawn(frame: Frame, type: EntityType, origin: Position, angle: number, radius: number, lifetime?: number): void {
   const { self, age, expiry } = frame;
   const position = { x: origin.x + Math.cos(angle) * radius, y: origin.y, z: origin.z + Math.sin(angle) * radius };
+  if (type === entity_blackstone_thorn) return spawnThorns(self, [position], "blackstone");
   const child = type === entity_shadow_of_deep ? ownedSpawn(self, type, position) : self.dimension.spawnEntity(type, position, self);
   if (lifetime !== undefined) expiry.set(child.id, age + lifetime);
 }
@@ -242,13 +244,41 @@ function* pillagerFangRings(): Cast {
   return 0;
 }
 
+// 0.03 秒为 0.6 刻。按累计时间取整，同刻的尖牙一起生成，沿起手时的方向排成直线。
+function* pillagerFangLine(): Cast {
+  let frame = yield 60;
+  const origin = frame.self.position, target = frame.target.position;
+  const angle = Math.atan2(target.z - origin.z, target.x - origin.x);
+  for (let i = 0; i < 40; i++) {
+    const delay = i === 0 ? 0 : Math.ceil(i * 0.6) - Math.ceil((i - 1) * 0.6);
+    if (delay) frame = yield delay;
+    spawn(frame, fangs, origin, angle, i + 1, fangLifetime);
+  }
+  return 0;
+}
+
+function* pillagerReinforcements(type: EntityType, count: number): Cast {
+  const { self } = yield 80;
+  const room = 8 - self.dimension.getEntities({ typeId: type, location: self.position, radius: 16, predicate: mob => mob.isAlive }).length;
+  for (let i = 0; i < Math.min(room, count); i++) {
+    const angle = i * Math.PI * 2 / count;
+    const child = ownedSpawn(self, type, vec.add(self.position, vec.of(Math.cos(angle) * 10, 0, Math.sin(angle) * 10)));
+    // entity_lifespan 属于增援本身，国王死亡后仍须到期撤场。
+    child.run(async mob => {
+      await mob.waitTicks(400);
+      if (mob.isAlive) mob.remove();
+    });
+  }
+  return 200;
+}
+
 export function kingOfPillager(self: Entity): void {
   tick(self, ({ self }, distance, offer) => {
     if (distance > 256) return;
     if (distance <= 3) offer(4, pillagerFangRings());
-    if (distance >= 3) offer(5, summonLine(fangs, 60, 0, 40, 40, 1, fangLifetime));
-    offerCircle(self, offer, 2, summons.entity_pillager_by_boss, { delay: 80, cooldown: 200, count: 3, radius: 10, lifetime: 400, cap: eightNearby });
-    offerCircle(self, offer, 2, summons.entity_vindicator_by_boss, { delay: 80, cooldown: 200, count: 2, radius: 10, lifetime: 400, cap: eightNearby });
+    if (distance >= 3) offer(5, pillagerFangLine());
+    if (hasRoom(self, summons.entity_pillager_by_boss, eightNearby)) offer(2, pillagerReinforcements(summons.entity_pillager_by_boss, 3));
+    if (hasRoom(self, summons.entity_vindicator_by_boss, eightNearby)) offer(2, pillagerReinforcements(summons.entity_vindicator_by_boss, 2));
   }, self.state === "summon");
 }
 
@@ -342,8 +372,15 @@ export function deepHostSkills(self: Entity, scope: EntityResources, third: bool
 }
 
 export function escapedSoulSoldiers(self: Entity, scope: EntityResources, final: boolean) {
+  // The summon command checks @e[family=!soul,r=64], including non-player entities.
+  const souls = new Set([
+    "soul", "little_soul", "real_soul", "soul_blaze", "soul_insect", "soul_skeleton", "soul_soldier", "soul_zombie",
+    "entity_soul", "entity_soul_1", "shadow_soul_1", "shadow_soul_2", "escaped_soul", "escaped_soul_1",
+    "escaped_soul_2", "escaped_soul_3", "escaped_soul_entity",
+  ]);
   const summon = () => {
-    if (!nearbyPlayers(self, 64).length) return;
+    const nearby = self.dimension.getEntities({ location: self.position, radius: 64, exclude: [self] });
+    if (!nearby.some(entity => entity.isAlive && (!world.isLocalType(entity.typeId) || !souls.has(entity.typeId.split(":")[1])))) return;
     const position = soulOffset(self.position);
     for (let i = 0; i < (final ? 5 : 1); i++) ownedSpawn(self, entity_soul_soldier, position);
   };

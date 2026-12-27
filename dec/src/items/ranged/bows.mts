@@ -1,8 +1,7 @@
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 
-export const item_iron_bow = defineItem({
-  id: "iron_bow",
-  displayName: "铁弓",
+export const item_iron_bow = item("iron_bow", {
+  name: "铁弓",
   texture: "textures/items/iron_bow_standby",
   maxStackSize: 1,
   ranged: {

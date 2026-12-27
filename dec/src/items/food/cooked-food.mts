@@ -1,10 +1,9 @@
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { cookedFood } from "../../creative.mts";
 
-export const item_cooked_brain = defineItem({
+export const item_cooked_brain = item("cooked_brain", {
   creative: cookedFood,
-  id: "cooked_brain",
-  displayName: "煮熟的大脑",
+  name: "煮熟的大脑",
   texture: "textures/items/cooked_brain",
   maxStackSize: 64,
   food: {
@@ -23,10 +22,9 @@ export const item_cooked_brain = defineItem({
   },
 });
 
-export const item_crab_leg_cooked = defineItem({
+export const item_crab_leg_cooked = item("crab_leg_cooked", {
   creative: cookedFood,
-  id: "crab_leg_cooked",
-  displayName: "烤熟的螃蟹腿",
+  name: "烤熟的螃蟹腿",
   texture: "textures/items/crab_leg_cooked",
   maxStackSize: 64,
   food: {
@@ -40,10 +38,9 @@ export const item_crab_leg_cooked = defineItem({
   },
 });
 
-export const item_fried_egg = defineItem({
+export const item_fried_egg = item("fried_egg", {
   creative: cookedFood,
-  id: "fried_egg",
-  displayName: "煎蛋",
+  name: "煎蛋",
   texture: "textures/items/fried_egg",
   maxStackSize: 64,
   food: {
@@ -57,10 +54,9 @@ export const item_fried_egg = defineItem({
   },
 });
 
-export const item_fried_melon_seed = defineItem({
+export const item_fried_melon_seed = item("fried_melon_seed", {
   creative: cookedFood,
-  id: "fried_melon_seed",
-  displayName: "炒瓜子",
+  name: "炒瓜子",
   texture: "textures/items/fried_melon_seed",
   maxStackSize: 64,
   food: {
@@ -74,10 +70,9 @@ export const item_fried_melon_seed = defineItem({
   },
 });
 
-export const item_perch_cooked = defineItem({
+export const item_perch_cooked = item("perch_cooked", {
   creative: cookedFood,
-  id: "perch_cooked",
-  displayName: "烤鲈鱼",
+  name: "烤鲈鱼",
   texture: "textures/items/perch_cooked",
   maxStackSize: 64,
   food: {
@@ -91,10 +86,9 @@ export const item_perch_cooked = defineItem({
   },
 });
 
-export const item_tropical_fish_cooked = defineItem({
+export const item_tropical_fish_cooked = item("tropical_fish_cooked", {
   creative: cookedFood,
-  id: "tropical_fish_cooked",
-  displayName: "烤熟的热带鱼",
+  name: "烤熟的热带鱼",
   texture: "textures/items/tropical_fish_cooked",
   maxStackSize: 64,
   food: {

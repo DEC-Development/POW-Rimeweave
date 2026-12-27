@@ -10,11 +10,10 @@ import * as entities from "../../loot/entities.mts";
 import { explodeWithoutFire, golemPursuit, meleeHunter, otherMobFamilies } from "../behaviors.mts";
 import { world } from "@dec-development/rimeweave/runtime";
 import * as summons from "../summons.mts";
-import { ai, defineEntity } from "@dec-development/rimeweave/entity";
+import { ai, entity } from "@dec-development/rimeweave/entity";
 import * as lifecycle from "../lifecycle.mts";
 
-export const entity_ash_blaze = defineEntity({
-  id: "ash_blaze",
+export const entity_ash_blaze = entity("ash_blaze", {
   health: 30,
   size: { width: 0.6, height: 1.8 },
   movement: 0.005,
@@ -47,8 +46,7 @@ export const entity_ash_blaze = defineEntity({
   loot: entities.l_entities_ash_blaze,
 });
 
-export const entity_ash_bomb = defineEntity({
-  ...refs.entity_ash_bomb,
+export const entity_ash_bomb = entity(refs.entity_ash_bomb, {
   health: 10,
   size: { width: 1, height: 0.5 },
   followRange: 64,
@@ -65,8 +63,7 @@ export const entity_ash_bomb = defineEntity({
   ],
 });
 
-export const entity_ash_pufferfish = defineEntity({
-  id: "ash_pufferfish",
+export const entity_ash_pufferfish = entity("ash_pufferfish", {
   health: 6,
   size: { width: 0.8, height: 0.8 },
   movement: 0.13,
@@ -107,8 +104,7 @@ export const entity_ash_pufferfish = defineEntity({
   ],
 });
 
-export const entity_ash_sword_phantom = defineEntity({
-  id: "ash_sword_phantom",
+export const entity_ash_sword_phantom = entity("ash_sword_phantom", {
   health: 8,
   size: { width: 1, height: 1 },
   movement: 4,
@@ -133,8 +129,7 @@ export const entity_ash_sword_phantom = defineEntity({
   behaviors: [ai.nearestTarget(1, { targets: ["player"], mustSee: false })],
 });
 
-export const entity_crimson_slime = defineEntity({
-  id: "crimson_slime",
+export const entity_crimson_slime = entity("crimson_slime", {
   health: 4,
   size: { width: 1.04, height: 1.04 },
   movement: 0.4,
@@ -151,8 +146,7 @@ export const entity_crimson_slime = defineEntity({
   ],
 });
 
-export const entity_end_stone_golem = defineEntity({
-  ...refs.entity_end_stone_golem,
+export const entity_end_stone_golem = entity(refs.entity_end_stone_golem, {
   health: 60,
   size: { width: 1.4, height: 2.9 },
   movement: 0.21,
@@ -173,8 +167,7 @@ export const entity_end_stone_golem = defineEntity({
   loot: entities.l_entities_end_stone_golem,
 });
 
-export const entity_ender_snail = defineEntity({
-  id: "ender_snail",
+export const entity_ender_snail = entity("ender_snail", {
   health: 30,
   size: { width: 0.8, height: 0.8 },
   movement: 0.2,
@@ -193,8 +186,7 @@ export const entity_ender_snail = defineEntity({
   ],
 });
 
-export const entity_ender_snake = defineEntity({
-  id: "ender_snake",
+export const entity_ender_snake = entity("ender_snake", {
   health: 30,
   size: { width: 1, height: 0.6 },
   movement: 0.02,
@@ -230,8 +222,7 @@ export const entity_ender_snake = defineEntity({
   loot: entities.l_entities_ender_snake,
 });
 
-export const entity_ender_witch = defineEntity({
-  id: "ender_witch",
+export const entity_ender_witch = entity("ender_witch", {
   health: 10,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -259,8 +250,7 @@ const lavaLizardPatrol = [
   ai.randomLook(10),
 ];
 
-export const entity_lava_lizard = defineEntity({
-  id: "lava_lizard",
+export const entity_lava_lizard = entity("lava_lizard", {
   health: 8,
   size: { width: 1.2, height: 0.6 },
   movement: 0.16,
@@ -301,8 +291,7 @@ export const entity_lava_lizard = defineEntity({
   loot: entities.l_entities_lava_lizard,
 });
 
-export const entity_nether_creeper = defineEntity({
-  id: "nether_creeper",
+export const entity_nether_creeper = entity("nether_creeper", {
   on: {
     load(self, scope) {
       lifecycle.arm(self, scope, 2.5, 6, 60, () =>
@@ -340,8 +329,7 @@ export const entity_nether_creeper = defineEntity({
   loot: entities.l_entities_nether_creeper,
 });
 
-export const entity_nether_phantom = defineEntity({
-  id: "nether_phantom",
+export const entity_nether_phantom = entity("nether_phantom", {
   on: {
     load(self, scope) {
       lifecycle.dive(self, scope, 8, 600, 600);
@@ -367,8 +355,7 @@ export const entity_nether_phantom = defineEntity({
   loot: entities.l_entities_nether_phantom,
 });
 
-export const entity_nether_skeleton = defineEntity({
-  ...refs.entity_nether_skeleton,
+export const entity_nether_skeleton = entity(refs.entity_nether_skeleton, {
   health: 38,
   size: { width: 0.6, height: 1.8 },
   movement: 0.3,
@@ -425,8 +412,7 @@ export const entity_nether_skeleton = defineEntity({
   loot: entities.l_entities_nether_skeleton,
 });
 
-export const entity_nether_skeleton_wizard = defineEntity({
-  ...refs.entity_nether_skeleton_wizard,
+export const entity_nether_skeleton_wizard = entity(refs.entity_nether_skeleton_wizard, {
   health: 28,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -469,8 +455,7 @@ export const entity_nether_skeleton_wizard = defineEntity({
   loot: entities.l_entities_nether_skeleton_wizard,
 });
 
-export const entity_warped_skeleton = defineEntity({
-  ...refs.entity_warped_skeleton,
+export const entity_warped_skeleton = entity(refs.entity_warped_skeleton, {
   health: 18,
   size: { width: 0.63, height: 1.98 },
   movement: 0.28,

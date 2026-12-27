@@ -1,47 +1,43 @@
 import { entity_gingerbread_man_by_totem } from "../../entities/references.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { world, type ItemType, type Player } from "@dec-development/rimeweave/runtime";
 import { mana, setScore } from "../../player/stats.mts";
 import { sound } from "../../effects.mts";
 import { totems } from "../../creative.mts";
 
-export const item_energy_totem = defineItem({
+export const item_energy_totem = item("energy_totem", {
   creative: totems,
   stackedByData: false,
-  id: "energy_totem",
-  displayName: "能量图腾",
+  name: "能量图腾",
   texture: "textures/items/energy_totem",
   maxStackSize: 1,
   allowOffhand: true,
 });
 
-export const item_fire_totem = defineItem({
+export const item_fire_totem = item("fire_totem", {
   creative: totems,
   stackedByData: false,
-  id: "fire_totem",
   fuelTicks: 3600,
-  displayName: "火焰图腾",
+  name: "火焰图腾",
   texture: "textures/items/fire_totem",
   maxStackSize: 1,
   allowOffhand: true,
 });
 
-export const item_gingerbread_totem = defineItem({
+export const item_gingerbread_totem = item("gingerbread_totem", {
   creative: totems,
   stackedByData: false,
-  id: "gingerbread_totem",
-  displayName: "姜饼图腾",
+  name: "姜饼图腾",
   texture: "textures/items/gingerbread_totem",
   maxStackSize: 1,
   allowOffhand: true,
 });
 
-export const item_ocean_totem = defineItem({
+export const item_ocean_totem = item("ocean_totem", {
   creative: totems,
   stackedByData: false,
-  id: "ocean_totem",
-  displayName: "海洋图腾",
+  name: "海洋图腾",
   texture: "textures/items/ocean_totem",
   maxStackSize: 1,
   allowOffhand: true,

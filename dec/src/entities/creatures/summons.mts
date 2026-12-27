@@ -14,11 +14,10 @@ import {
   l_entities_vindicator_gear,
 } from "../../loot/entities.mts";
 import { meleeHunter } from "../behaviors.mts";
-import { ai, defineEntity } from "@dec-development/rimeweave/entity";
+import { ai, entity } from "@dec-development/rimeweave/entity";
 import * as lifecycle from "../lifecycle.mts";
 
-export const entity_bat_charger = defineEntity({
-  id: "bat_charger",
+export const entity_bat_charger = entity("bat_charger", {
   health: 20,
   size: { width: 0.8, height: 1.44 },
   movement: 4,
@@ -42,8 +41,7 @@ export const entity_bat_charger = defineEntity({
   behaviors: [ai.nearestTarget(1, { targets: ["player"], mustSee: false })],
 });
 
-export const entity_enchant_armor = defineEntity({
-  id: "enchant_armor",
+export const entity_enchant_armor = entity("enchant_armor", {
   health: 50,
   size: { width: 0.6, height: 1.8 },
   movement: 0.1,
@@ -91,8 +89,7 @@ export const entity_enchant_armor = defineEntity({
   loot: l_empty,
 });
 
-export const entity_enchant_armor_by_boss = defineEntity({
-  id: "enchant_armor_by_boss",
+export const entity_enchant_armor_by_boss = entity("enchant_armor_by_boss", {
   health: 50,
   size: { width: 0.6, height: 1.8 },
   movement: 0.1,
@@ -115,8 +112,7 @@ export const entity_enchant_armor_by_boss = defineEntity({
   behaviors: [...meleeHunter],
 });
 
-export const entity_enchant_diamond_armor = defineEntity({
-  id: "enchant_diamond_armor",
+export const entity_enchant_diamond_armor = entity("enchant_diamond_armor", {
   health: 60,
   size: { width: 0.6, height: 1.8 },
   movement: 0.1,
@@ -139,8 +135,7 @@ export const entity_enchant_diamond_armor = defineEntity({
   behaviors: [...meleeHunter],
 });
 
-export const entity_ender_witch_puppet = defineEntity({
-  id: "ender_witch_puppet",
+export const entity_ender_witch_puppet = entity("ender_witch_puppet", {
   health: 2,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -172,8 +167,7 @@ export const entity_ender_witch_puppet = defineEntity({
   ],
 });
 
-export const entity_friendly_little_soul = defineEntity({
-  ...refs.entity_friendly_little_soul,
+export const entity_friendly_little_soul = entity(refs.entity_friendly_little_soul, {
   health: 8,
   size: { width: 0.6, height: 1.5 },
   movement: 0.2,
@@ -199,8 +193,7 @@ export const entity_friendly_little_soul = defineEntity({
   ],
 });
 
-export const entity_friendly_spider = defineEntity({
-  ...refs.entity_friendly_spider,
+export const entity_friendly_spider = entity(refs.entity_friendly_spider, {
   health: 15,
   size: { width: 0.7, height: 0.45 },
   movement: 0.3,
@@ -228,8 +221,7 @@ export const entity_friendly_spider = defineEntity({
   ],
 });
 
-export const entity_ghost_diamond_axe = defineEntity({
-  id: "ghost_diamond_axe",
+export const entity_ghost_diamond_axe = entity("ghost_diamond_axe", {
   health: 30,
   size: { width: 0.4, height: 1.8 },
   movement: 0.2,
@@ -252,8 +244,7 @@ export const entity_ghost_diamond_axe = defineEntity({
   ],
 });
 
-export const entity_ghost_diamond_staff = defineEntity({
-  id: "ghost_diamond_staff",
+export const entity_ghost_diamond_staff = entity("ghost_diamond_staff", {
   health: 40,
   size: { width: 0.6, height: 1.8 },
   movement: 0.005,
@@ -285,8 +276,7 @@ export const entity_ghost_diamond_staff = defineEntity({
   ],
 });
 
-export const entity_ghost_diamond_sword = defineEntity({
-  id: "ghost_diamond_sword",
+export const entity_ghost_diamond_sword = entity("ghost_diamond_sword", {
   on: {
     load(self, scope) {
       lifecycle.dive(self, scope, 7, 10, 10);
@@ -310,8 +300,7 @@ export const entity_ghost_diamond_sword = defineEntity({
   behaviors: [ai.nearestTarget(1, { targets: ["player"], mustSee: false })],
 });
 
-export const entity_ghost_iron_axe = defineEntity({
-  id: "ghost_iron_axe",
+export const entity_ghost_iron_axe = entity("ghost_iron_axe", {
   health: 15,
   size: { width: 0.4, height: 1.8 },
   movement: 0.2,
@@ -334,8 +323,7 @@ export const entity_ghost_iron_axe = defineEntity({
   ],
 });
 
-export const entity_ghost_iron_sword = defineEntity({
-  id: "ghost_iron_sword",
+export const entity_ghost_iron_sword = entity("ghost_iron_sword", {
   on: {
     load(self, scope) {
       lifecycle.dive(self, scope, 6, 10, 10);
@@ -359,8 +347,7 @@ export const entity_ghost_iron_sword = defineEntity({
   behaviors: [ai.nearestTarget(1, { targets: ["player"], mustSee: false })],
 });
 
-export const entity_ghost_wooden_staff = defineEntity({
-  id: "ghost_wooden_staff",
+export const entity_ghost_wooden_staff = entity("ghost_wooden_staff", {
   health: 20,
   size: { width: 0.6, height: 1.8 },
   movement: 0.005,
@@ -390,8 +377,7 @@ export const entity_ghost_wooden_staff = defineEntity({
   ],
 });
 
-export const entity_ghost_wooden_sword = defineEntity({
-  ...refs.entity_ghost_wooden_sword,
+export const entity_ghost_wooden_sword = entity(refs.entity_ghost_wooden_sword, {
   on: {
     load(self, scope) {
       lifecycle.dive(self, scope, 4, 10, 10);
@@ -414,8 +400,7 @@ export const entity_ghost_wooden_sword = defineEntity({
   behaviors: [ai.nearestTarget(1, { targets: ["monster"], mustSee: false })],
 });
 
-export const entity_gingerbread_man_by_totem = defineEntity({
-  ...refs.entity_gingerbread_man_by_totem,
+export const entity_gingerbread_man_by_totem = entity(refs.entity_gingerbread_man_by_totem, {
   health: 3,
   size: { width: 0.18, height: 0.54 },
   movement: 0.25,
@@ -455,8 +440,7 @@ export const entity_gingerbread_man_by_totem = defineEntity({
   ],
 });
 
-export const entity_illusioner_puppet = defineEntity({
-  id: "illusioner_puppet",
+export const entity_illusioner_puppet = entity("illusioner_puppet", {
   health: 20,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -490,8 +474,7 @@ export const entity_illusioner_puppet = defineEntity({
   ],
 });
 
-export const entity_pillager_by_boss = defineEntity({
-  id: "pillager_by_boss",
+export const entity_pillager_by_boss = entity("pillager_by_boss", {
   health: 24,
   size: { width: 0.6, height: 1.9 },
   movement: 0.35,
@@ -517,8 +500,7 @@ export const entity_pillager_by_boss = defineEntity({
   ],
 });
 
-export const entity_shadow_skeleton_puppet = defineEntity({
-  ...refs.entity_shadow_skeleton_puppet,
+export const entity_shadow_skeleton_puppet = entity(refs.entity_shadow_skeleton_puppet, {
   health: 10,
   size: { width: 0.6, height: 1.9 },
   followRange: 64,
@@ -548,8 +530,7 @@ export const entity_shadow_skeleton_puppet = defineEntity({
   ],
 });
 
-export const entity_shadow_zombie_puppet = defineEntity({
-  ...refs.entity_shadow_zombie_puppet,
+export const entity_shadow_zombie_puppet = entity(refs.entity_shadow_zombie_puppet, {
   health: 30,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -582,8 +563,7 @@ export const entity_shadow_zombie_puppet = defineEntity({
   ],
 });
 
-export const entity_vampire_bat_by_boss = defineEntity({
-  id: "vampire_bat_by_boss",
+export const entity_vampire_bat_by_boss = entity("vampire_bat_by_boss", {
   on: {
     load(self, scope) {
       lifecycle.dive(self, scope, 2, 60, 60);
@@ -602,8 +582,7 @@ export const entity_vampire_bat_by_boss = defineEntity({
   behaviors: [ai.nearestTarget(1, { targets: ["player"], mustSee: false })],
 });
 
-export const entity_vindicator_by_boss = defineEntity({
-  id: "vindicator_by_boss",
+export const entity_vindicator_by_boss = entity("vindicator_by_boss", {
   health: 24,
   size: { width: 0.6, height: 1.9 },
   movement: 0.35,

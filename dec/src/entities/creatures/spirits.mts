@@ -3,11 +3,10 @@ import { projectile_ash_energy, projectile_soul_fireball, projectile_wave_energy
 import { l_empty } from "../../loot/empty.mts";
 import * as entities from "../../loot/entities.mts";
 import { hostilePatrol, meleeHunter } from "../behaviors.mts";
-import { ai, defineEntity } from "@dec-development/rimeweave/entity";
+import { ai, entity } from "@dec-development/rimeweave/entity";
 import * as lifecycle from "../lifecycle.mts";
 
-export const entity_abyssal_shadow = defineEntity({
-  id: "abyssal_shadow",
+export const entity_abyssal_shadow = entity("abyssal_shadow", {
   health: 10,
   size: { width: 1, height: 1 },
   followRange: 64,
@@ -32,8 +31,7 @@ export const entity_abyssal_shadow = defineEntity({
   ],
 });
 
-export const entity_elf_of_ash = defineEntity({
-  id: "elf_of_ash",
+export const entity_elf_of_ash = entity("elf_of_ash", {
   health: 20,
   size: { width: 0.4, height: 0.8 },
   movement: 0.005,
@@ -67,8 +65,7 @@ export const entity_elf_of_ash = defineEntity({
   ],
 });
 
-export const entity_elf_of_chaos = defineEntity({
-  id: "elf_of_chaos",
+export const entity_elf_of_chaos = entity("elf_of_chaos", {
   health: 100,
   size: { width: 0.6, height: 2 },
   movement: 0.25,
@@ -86,8 +83,7 @@ export const entity_elf_of_chaos = defineEntity({
   behaviors: [...hostilePatrol],
 });
 
-export const entity_elf_of_deep = defineEntity({
-  id: "elf_of_deep",
+export const entity_elf_of_deep = entity("elf_of_deep", {
   health: 10,
   size: { width: 0.4, height: 0.8 },
   movement: 1,
@@ -112,8 +108,7 @@ export const entity_elf_of_deep = defineEntity({
   loot: entities.l_entities_elf_of_deep,
 });
 
-export const entity_elf_of_dust = defineEntity({
-  ...refs.entity_elf_of_dust,
+export const entity_elf_of_dust = entity(refs.entity_elf_of_dust, {
   health: 20,
   size: { width: 0.4, height: 0.8 },
   movement: 0.005,
@@ -152,8 +147,7 @@ export const entity_elf_of_dust = defineEntity({
   ],
 });
 
-export const entity_elf_of_leaves = defineEntity({
-  id: "elf_of_leaves",
+export const entity_elf_of_leaves = entity("elf_of_leaves", {
   on: {
     load(self, scope) {
       lifecycle.dive(self, scope, 4, 100, 100);
@@ -173,8 +167,7 @@ export const entity_elf_of_leaves = defineEntity({
   behaviors: [ai.nearestTarget(1, { targets: ["player"], mustSee: false })],
 });
 
-export const entity_little_soul = defineEntity({
-  id: "little_soul",
+export const entity_little_soul = entity("little_soul", {
   health: 3,
   size: { width: 0.6, height: 1.5 },
   movement: 0.2,
@@ -195,8 +188,7 @@ export const entity_little_soul = defineEntity({
   ],
 });
 
-export const entity_player_ghost = defineEntity({
-  id: "player_ghost",
+export const entity_player_ghost = entity("player_ghost", {
   health: 20,
   size: { width: 0.6, height: 1.9 },
   movement: 0.27,
@@ -214,8 +206,7 @@ export const entity_player_ghost = defineEntity({
   ],
 });
 
-export const entity_real_soul = defineEntity({
-  id: "real_soul",
+export const entity_real_soul = entity("real_soul", {
   health: 150,
   size: { width: 1.2, height: 3 },
   movement: 0.12,
@@ -230,8 +221,7 @@ export const entity_real_soul = defineEntity({
   behaviors: [...meleeHunter],
 });
 
-export const entity_shadow_archer = defineEntity({
-  id: "shadow_archer",
+export const entity_shadow_archer = entity("shadow_archer", {
   health: 23,
   size: { width: 0.6, height: 1.8 },
   movement: 0.3,
@@ -265,8 +255,7 @@ export const entity_shadow_archer = defineEntity({
   loot: l_empty,
 });
 
-export const entity_shadow_creeper = defineEntity({
-  id: "shadow_creeper",
+export const entity_shadow_creeper = entity("shadow_creeper", {
   health: 30,
   size: { width: 0.6, height: 1.8 },
   movement: 0.3,
@@ -295,8 +284,7 @@ export const entity_shadow_creeper = defineEntity({
   ],
 });
 
-export const entity_shadow_of_deep = defineEntity({
-  id: "shadow_of_deep",
+export const entity_shadow_of_deep = entity("shadow_of_deep", {
   health: 40,
   size: { width: 0.6, height: 1.9 },
   movement: 0.3,
@@ -318,8 +306,7 @@ export const entity_shadow_of_deep = defineEntity({
   loot: entities.l_entities_shadow_of_deep,
 });
 
-export const entity_shadow_of_sea = defineEntity({
-  id: "shadow_of_sea",
+export const entity_shadow_of_sea = entity("shadow_of_sea", {
   health: 8,
   size: { width: 0.9, height: 0.5 },
   movement: 0.15,
@@ -345,8 +332,7 @@ export const entity_shadow_of_sea = defineEntity({
   ],
 });
 
-export const entity_son_of_chaos = defineEntity({
-  ...refs.entity_son_of_chaos,
+export const entity_son_of_chaos = entity(refs.entity_son_of_chaos, {
   health: 40,
   size: { width: 0.7, height: 1.45 },
   movement: 0.22,
@@ -369,8 +355,7 @@ export const entity_son_of_chaos = defineEntity({
   ],
 });
 
-export const entity_son_of_nature = defineEntity({
-  ...refs.entity_son_of_nature,
+export const entity_son_of_nature = entity(refs.entity_son_of_nature, {
   health: 20,
   size: { width: 0.7, height: 1.45 },
   movement: 0.2,
@@ -393,8 +378,7 @@ export const entity_son_of_nature = defineEntity({
   ],
 });
 
-export const entity_soul = defineEntity({
-  id: "soul",
+export const entity_soul = entity("soul", {
   on: {
     load(self, scope) {
       lifecycle.watchSoul(self, scope);
@@ -422,8 +406,7 @@ export const entity_soul = defineEntity({
   ],
 });
 
-export const entity_soul_blaze = defineEntity({
-  id: "soul_blaze",
+export const entity_soul_blaze = entity("soul_blaze", {
   health: 18,
   size: { width: 0.5, height: 1.8 },
   movement: 0.25,
@@ -455,8 +438,7 @@ export const entity_soul_blaze = defineEntity({
   ],
 });
 
-export const entity_soul_insect = defineEntity({
-  id: "soul_insect",
+export const entity_soul_insect = entity("soul_insect", {
   health: 38,
   size: { width: 0.8, height: 0.6 },
   movement: 0.4,
@@ -479,8 +461,7 @@ export const entity_soul_insect = defineEntity({
   loot: entities.l_entities_soul_insect,
 });
 
-export const entity_soul_soldier = defineEntity({
-  id: "soul_soldier",
+export const entity_soul_soldier = entity("soul_soldier", {
   health: 40,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,

@@ -21,20 +21,19 @@ import {
   l_blocks_soul_soil_diamond_ore,
 } from "../loot/blocks.mts";
 import { wildflower } from "./plants.mts";
-import { defineBlock } from "@dec-development/rimeweave/block";
+import { block } from "@dec-development/rimeweave/block";
 import { nature } from "../creative.mts";
 
-export const block_ancient_ice = defineBlock({
+export const block_ancient_ice = block(refs.block_ancient_ice, {
   creative: nature,
   mapColor: "#547CC6",
   lightDampening: 10,
   tags: ["stone"],
   opacity: "cutout",
-  ...refs.block_ancient_ice,
   preferredTool: "pickaxe",
   friction: 0.43,
   redstoneConductor: true,
-  displayName: "远古冰块",
+  name: "远古冰块",
   texture: "textures/blocks/ancient_ice",
   light: 0,
   destroyTime: 5,
@@ -42,14 +41,13 @@ export const block_ancient_ice = defineBlock({
   dropsSelf: true,
 });
 
-export const block_black_flower_block = defineBlock({
+export const block_black_flower_block = block("black_flower_block", {
   creative: nature,
   mapColor: "#150F0F",
   lightDampening: 0,
   opacity: "cutout",
-  id: "black_flower_block",
   redstoneConductor: false,
-  displayName: "黑花团",
+  name: "黑花团",
   texture: "textures/blocks/black_flower_block",
   light: 0,
   destroyTime: 0.2,
@@ -57,14 +55,13 @@ export const block_black_flower_block = defineBlock({
   dropsSelf: true,
 });
 
-export const block_blue_flower_block = defineBlock({
+export const block_blue_flower_block = block("blue_flower_block", {
   creative: nature,
   mapColor: "#1C92D6",
   lightDampening: 0,
   opacity: "cutout",
-  id: "blue_flower_block",
   redstoneConductor: false,
-  displayName: "蓝花团",
+  name: "蓝花团",
   texture: "textures/blocks/blue_flower_block",
   light: 0,
   destroyTime: 0.2,
@@ -72,16 +69,15 @@ export const block_blue_flower_block = defineBlock({
   dropsSelf: true,
 });
 
-export const block_blue_gem_ore = defineBlock({
+export const block_blue_gem_ore = block("blue_gem_ore", {
   creative: nature,
   mapColor: "#747474",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "blue_gem_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "蓝宝石矿",
+  name: "蓝宝石矿",
   texture: "textures/blocks/blue_gem_ore",
   light: 0,
   destroyTime: 1.2,
@@ -90,17 +86,16 @@ export const block_blue_gem_ore = defineBlock({
   loot: l_blocks_blue_gem_ore,
 });
 
-export const block_blue_ice_brick_block = defineBlock({
+export const block_blue_ice_brick_block = block("blue_ice_brick_block", {
   creative: nature,
   mapColor: "#BBDBFF",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "blue_ice_brick_block",
   preferredTool: "pickaxe",
   friction: 0.48,
   redstoneConductor: true,
-  displayName: "蓝冰砖块",
+  name: "蓝冰砖块",
   texture: "textures/blocks/blue_ice_brick_block",
   light: 0,
   destroyTime: 3.5,
@@ -108,17 +103,16 @@ export const block_blue_ice_brick_block = defineBlock({
   dropsSelf: true,
 });
 
-export const block_chiseled_ice_brick = defineBlock({
+export const block_chiseled_ice_brick = block("chiseled_ice_brick", {
   creative: nature,
   mapColor: "#BBDBFF",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "chiseled_ice_brick",
   preferredTool: "pickaxe",
   friction: 0.45,
   redstoneConductor: true,
-  displayName: "雕文冰砖",
+  name: "雕文冰砖",
   texture: "textures/blocks/chiseled_ice_brick",
   light: 0,
   destroyTime: 1.9,
@@ -126,14 +120,13 @@ export const block_chiseled_ice_brick = defineBlock({
   dropsSelf: true,
 });
 
-export const block_compress_flower_block = defineBlock({
+export const block_compress_flower_block = block("compress_flower_block", {
   creative: nature,
   mapColor: "#184123",
   lightDampening: 7,
   opacity: "cutout",
-  id: "compress_flower_block",
   redstoneConductor: true,
-  displayName: "压缩花团",
+  name: "压缩花团",
   texture: "textures/blocks/compress_flower_block",
   light: 0,
   destroyTime: 0.3,
@@ -141,17 +134,16 @@ export const block_compress_flower_block = defineBlock({
   dropsSelf: true,
 });
 
-export const block_compressed_ice = defineBlock({
+export const block_compressed_ice = block(refs.block_compressed_ice, {
   creative: nature,
   mapColor: "#6A8ABD",
   lightDampening: 8,
   tags: ["stone"],
   opacity: "cutout",
-  ...refs.block_compressed_ice,
   preferredTool: "pickaxe",
   friction: 0.5,
   redstoneConductor: true,
-  displayName: "压缩冰",
+  name: "压缩冰",
   texture: "textures/blocks/compressed_ice",
   light: 0,
   destroyTime: 1.5,
@@ -159,16 +151,15 @@ export const block_compressed_ice = defineBlock({
   dropsSelf: true,
 });
 
-export const block_end_coal_ore = defineBlock({
+export const block_end_coal_ore = block("end_coal_ore", {
   creative: nature,
   mapColor: "#EEF6B4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "end_coal_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "末影煤矿",
+  name: "末影煤矿",
   texture: "textures/blocks/end_coal_ore",
   light: 0,
   destroyTime: 1.5,
@@ -177,16 +168,15 @@ export const block_end_coal_ore = defineBlock({
   loot: l_blocks_end_coal_ore,
 });
 
-export const block_end_diamond_ore = defineBlock({
+export const block_end_diamond_ore = block("end_diamond_ore", {
   creative: nature,
   mapColor: "#EEF6B4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "end_diamond_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "末影钻石矿",
+  name: "末影钻石矿",
   texture: "textures/blocks/end_diamond_ore",
   light: 0,
   destroyTime: 1.8,
@@ -195,16 +185,15 @@ export const block_end_diamond_ore = defineBlock({
   loot: l_blocks_end_diamond_ore,
 });
 
-export const block_end_emerald_ore = defineBlock({
+export const block_end_emerald_ore = block("end_emerald_ore", {
   creative: nature,
   mapColor: "#EEF6B4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "end_emerald_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "末影绿宝石矿",
+  name: "末影绿宝石矿",
   texture: "textures/blocks/end_emerald_ore",
   light: 0,
   destroyTime: 1.5,
@@ -213,16 +202,15 @@ export const block_end_emerald_ore = defineBlock({
   loot: l_blocks_end_emerald_ore,
 });
 
-export const block_end_gold_ore = defineBlock({
+export const block_end_gold_ore = block("end_gold_ore", {
   creative: nature,
   mapColor: "#EEF6B4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "end_gold_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "末影金矿",
+  name: "末影金矿",
   texture: "textures/blocks/end_gold_ore",
   light: 0,
   destroyTime: 1.3,
@@ -231,16 +219,15 @@ export const block_end_gold_ore = defineBlock({
   loot: l_blocks_end_gold_ore,
 });
 
-export const block_end_iron_ore = defineBlock({
+export const block_end_iron_ore = block("end_iron_ore", {
   creative: nature,
   mapColor: "#EEF6B4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "end_iron_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "末影铁矿",
+  name: "末影铁矿",
   texture: "textures/blocks/end_iron_ore",
   light: 0,
   destroyTime: 1.6,
@@ -249,16 +236,15 @@ export const block_end_iron_ore = defineBlock({
   loot: l_blocks_end_iron_ore,
 });
 
-export const block_end_lapis_ore = defineBlock({
+export const block_end_lapis_ore = block("end_lapis_ore", {
   creative: nature,
   mapColor: "#EEF6B4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "end_lapis_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "末影青金石矿",
+  name: "末影青金石矿",
   texture: "textures/blocks/end_lapis_ore",
   light: 0,
   destroyTime: 1.3,
@@ -267,16 +253,15 @@ export const block_end_lapis_ore = defineBlock({
   loot: l_blocks_end_lapis_ore,
 });
 
-export const block_end_ore = defineBlock({
+export const block_end_ore = block("end_ore", {
   creative: nature,
   mapColor: "#F6FABD",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "end_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "末影矿",
+  name: "末影矿",
   texture: "textures/blocks/end_ore",
   light: 0,
   destroyTime: 3.5,
@@ -285,16 +270,15 @@ export const block_end_ore = defineBlock({
   loot: l_blocks_end_ore,
 });
 
-export const block_end_redstone_ore = defineBlock({
+export const block_end_redstone_ore = block("end_redstone_ore", {
   creative: nature,
   mapColor: "#EEF6B4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "end_redstone_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "末影红石矿",
+  name: "末影红石矿",
   texture: "textures/blocks/end_redstone_ore",
   light: 0,
   destroyTime: 1.4,
@@ -303,12 +287,11 @@ export const block_end_redstone_ore = defineBlock({
   loot: l_blocks_end_redstone_ore,
 });
 
-export const block_ice_bookshelf = defineBlock({
+export const block_ice_bookshelf = block("ice_bookshelf", {
   creative: nature,
   mapColor: "#BBDBFF",
   lightDampening: 15,
   tags: ["stone"],
-  id: "ice_bookshelf",
   preferredTool: "pickaxe",
   materials: {
     north: "sides", south: "sides", east: "sides", west: "sides",
@@ -318,7 +301,7 @@ export const block_ice_bookshelf = defineBlock({
   },
   friction: 0.45,
   redstoneConductor: true,
-  displayName: "冰书架",
+  name: "冰书架",
   texture: "textures/blocks/ice_bookshelf_side",
   light: 0,
   destroyTime: 1.5,
@@ -327,17 +310,16 @@ export const block_ice_bookshelf = defineBlock({
   loot: l_blocks_ice_bookshelf,
 });
 
-export const block_ice_brick_block = defineBlock({
+export const block_ice_brick_block = block(refs.block_ice_brick_block, {
   creative: nature,
   mapColor: "#BBDBFF",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  ...refs.block_ice_brick_block,
   preferredTool: "pickaxe",
   friction: 0.48,
   redstoneConductor: true,
-  displayName: "冰砖块",
+  name: "冰砖块",
   texture: "textures/blocks/ice_brick_block",
   light: 0,
   destroyTime: 1.7,
@@ -345,15 +327,14 @@ export const block_ice_brick_block = defineBlock({
   dropsSelf: true,
 });
 
-export const block_ice_lantern = defineBlock({
+export const block_ice_lantern = block("ice_lantern", {
   creative: nature,
   mapColor: "#BBDBFF",
   lightDampening: 0,
   opacity: "cutout",
-  id: "ice_lantern",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "冰灯",
+  name: "冰灯",
   texture: "textures/blocks/ice_lantern",
   light: 15,
   destroyTime: 2,
@@ -361,17 +342,16 @@ export const block_ice_lantern = defineBlock({
   dropsSelf: true,
 });
 
-export const block_ice_mixed_brick = defineBlock({
+export const block_ice_mixed_brick = block("ice_mixed_brick", {
   creative: nature,
   mapColor: "#BBDBFF",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "ice_mixed_brick",
   preferredTool: "pickaxe",
   friction: 0.46,
   redstoneConductor: true,
-  displayName: "混合冰砖",
+  name: "混合冰砖",
   texture: "textures/blocks/ice_mixed_brick",
   light: 0,
   destroyTime: 1.5,
@@ -379,16 +359,15 @@ export const block_ice_mixed_brick = defineBlock({
   dropsSelf: true,
 });
 
-export const block_lava_ore = defineBlock({
+export const block_lava_ore = block("lava_ore", {
   creative: nature,
   mapColor: "#511515",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "lava_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "岩浆矿石",
+  name: "岩浆矿石",
   texture: "textures/blocks/lava_ore",
   light: 0,
   destroyTime: 2.5,
@@ -396,16 +375,15 @@ export const block_lava_ore = defineBlock({
   dropsSelf: true,
 });
 
-export const block_lurk_grass = defineBlock({
+export const block_lurk_grass = block("lurk_grass", {
   creative: nature,
   mapColor: "#00847D",
   lightDampening: 0,
   ...wildflower,
-  id: "lurk_grass",
   pistonReaction: "destroy",
   redstoneConductor: false,
   support: { face: "up", blocks: ["minecraft:end_stone", block_lurk_end_stone] },
-  displayName: "潜影草",
+  name: "潜影草",
   texture: "textures/blocks/lurk_grass",
   collision: false,
   selection: {
@@ -416,7 +394,7 @@ export const block_lurk_grass = defineBlock({
   dropsSelf: true,
 });
 
-export const block_lurk_log = defineBlock({
+export const block_lurk_log = block("lurk_log", {
   creative: nature,
   mapColor: "#27C3C2",
   lightDampening: 15,
@@ -430,10 +408,9 @@ export const block_lurk_log = defineBlock({
     up: { texture: "textures/blocks/lurk_log_up" },
     down: { texture: "textures/blocks/lurk_log_up" },
   },
-  id: "lurk_log",
   preferredTool: "axe",
   redstoneConductor: true,
-  displayName: "潜影木",
+  name: "潜影木",
   texture: "textures/blocks/lurk_log_side",
   light: 0,
   destroyTime: 1,
@@ -441,16 +418,15 @@ export const block_lurk_log = defineBlock({
   dropsSelf: true,
 });
 
-export const block_nether_coal_ore = defineBlock({
+export const block_nether_coal_ore = block("nether_coal_ore", {
   creative: nature,
   mapColor: "#EEF6B4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "nether_coal_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "地狱煤矿",
+  name: "地狱煤矿",
   texture: "textures/blocks/nether_coal_ore",
   light: 0,
   destroyTime: 1.2,
@@ -459,16 +435,15 @@ export const block_nether_coal_ore = defineBlock({
   loot: l_blocks_nether_coal_ore,
 });
 
-export const block_nether_diamond_ore = defineBlock({
+export const block_nether_diamond_ore = block("nether_diamond_ore", {
   creative: nature,
   mapColor: "#EEF6B4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "nether_diamond_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "地狱钻石矿",
+  name: "地狱钻石矿",
   texture: "textures/blocks/nether_diamond_ore",
   light: 0,
   destroyTime: 1.6,
@@ -477,16 +452,15 @@ export const block_nether_diamond_ore = defineBlock({
   loot: l_blocks_nether_diamond_ore,
 });
 
-export const block_nether_emerald_ore = defineBlock({
+export const block_nether_emerald_ore = block("nether_emerald_ore", {
   creative: nature,
   mapColor: "#EEF6B4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "nether_emerald_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "地狱绿宝石矿",
+  name: "地狱绿宝石矿",
   texture: "textures/blocks/nether_emerald_ore",
   light: 0,
   destroyTime: 1.3,
@@ -495,16 +469,15 @@ export const block_nether_emerald_ore = defineBlock({
   loot: l_blocks_nether_emerald_ore,
 });
 
-export const block_nether_iron_ore = defineBlock({
+export const block_nether_iron_ore = block("nether_iron_ore", {
   creative: nature,
   mapColor: "#EEF6B4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "nether_iron_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "地狱铁矿",
+  name: "地狱铁矿",
   texture: "textures/blocks/nether_iron_ore",
   light: 0,
   destroyTime: 1.3,
@@ -513,16 +486,15 @@ export const block_nether_iron_ore = defineBlock({
   loot: l_blocks_nether_iron_ore,
 });
 
-export const block_nether_lapis_ore = defineBlock({
+export const block_nether_lapis_ore = block("nether_lapis_ore", {
   creative: nature,
   mapColor: "#EEF6B4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "nether_lapis_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "地狱青金石矿",
+  name: "地狱青金石矿",
   texture: "textures/blocks/nether_lapis_ore",
   light: 0,
   destroyTime: 1.1,
@@ -531,16 +503,15 @@ export const block_nether_lapis_ore = defineBlock({
   loot: l_blocks_nether_lapis_ore,
 });
 
-export const block_nether_redstone_ore = defineBlock({
+export const block_nether_redstone_ore = block("nether_redstone_ore", {
   creative: nature,
   mapColor: "#EEF6B4",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "nether_redstone_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "地狱红石矿",
+  name: "地狱红石矿",
   texture: "textures/blocks/nether_redstone_ore",
   light: 0,
   destroyTime: 1.2,
@@ -549,14 +520,13 @@ export const block_nether_redstone_ore = defineBlock({
   loot: l_blocks_nether_redstone_ore,
 });
 
-export const block_pink_flower_block = defineBlock({
+export const block_pink_flower_block = block("pink_flower_block", {
   creative: nature,
   mapColor: "#DDA1F7",
   lightDampening: 0,
   opacity: "cutout",
-  id: "pink_flower_block",
   redstoneConductor: false,
-  displayName: "粉花团",
+  name: "粉花团",
   texture: "textures/blocks/pink_flower_block",
   light: 0,
   destroyTime: 0.2,
@@ -564,14 +534,13 @@ export const block_pink_flower_block = defineBlock({
   dropsSelf: true,
 });
 
-export const block_red_flower_block = defineBlock({
+export const block_red_flower_block = block("red_flower_block", {
   creative: nature,
   mapColor: "#ED302C",
   lightDampening: 15,
   opacity: "cutout",
-  id: "red_flower_block",
   redstoneConductor: true,
-  displayName: "红花团",
+  name: "红花团",
   texture: "textures/blocks/red_flower_block",
   light: 0,
   destroyTime: 0.2,
@@ -579,16 +548,15 @@ export const block_red_flower_block = defineBlock({
   dropsSelf: true,
 });
 
-export const block_red_gem_ore = defineBlock({
+export const block_red_gem_ore = block("red_gem_ore", {
   creative: nature,
   mapColor: "#747474",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "red_gem_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "红宝石矿",
+  name: "红宝石矿",
   texture: "textures/blocks/red_gem_ore",
   light: 0,
   destroyTime: 1.2,
@@ -597,15 +565,14 @@ export const block_red_gem_ore = defineBlock({
   loot: l_blocks_red_gem_ore,
 });
 
-export const block_soul_soil_diamond_ore = defineBlock({
+export const block_soul_soil_diamond_ore = block("soul_soil_diamond_ore", {
   creative: nature,
   mapColor: "#49372C",
   lightDampening: 15,
   opacity: "cutout",
-  id: "soul_soil_diamond_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "镶钻的灵魂土",
+  name: "镶钻的灵魂土",
   texture: "textures/blocks/soul_soil_diamond_ore",
   light: 0,
   destroyTime: 1.6,
@@ -614,16 +581,15 @@ export const block_soul_soil_diamond_ore = defineBlock({
   loot: l_blocks_soul_soil_diamond_ore,
 });
 
-export const block_stream_ore = defineBlock({
+export const block_stream_ore = block("stream_ore", {
   creative: nature,
   mapColor: "#747474",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "stream_ore",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "溪流矿",
+  name: "溪流矿",
   texture: "textures/blocks/stream_ore",
   light: 0,
   destroyTime: 1.2,
@@ -631,16 +597,15 @@ export const block_stream_ore = defineBlock({
   dropsSelf: true,
 });
 
-export const block_uranium_ore = defineBlock({
+export const block_uranium_ore = block(refs.block_uranium_ore, {
   creative: nature,
   mapColor: "#747474",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  ...refs.block_uranium_ore,
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "铀矿石",
+  name: "铀矿石",
   texture: "textures/blocks/uranium_ore",
   light: 0,
   destroyTime: 1.6,
@@ -648,14 +613,13 @@ export const block_uranium_ore = defineBlock({
   dropsSelf: true,
 });
 
-export const block_white_flower_block = defineBlock({
+export const block_white_flower_block = block("white_flower_block", {
   creative: nature,
   mapColor: "#9BBDBD",
   lightDampening: 15,
   opacity: "cutout",
-  id: "white_flower_block",
   redstoneConductor: true,
-  displayName: "白花团",
+  name: "白花团",
   texture: "textures/blocks/white_flower_block",
   light: 0,
   destroyTime: 0.2,
@@ -663,14 +627,13 @@ export const block_white_flower_block = defineBlock({
   dropsSelf: true,
 });
 
-export const block_yellow_flower_block = defineBlock({
+export const block_yellow_flower_block = block("yellow_flower_block", {
   creative: nature,
   mapColor: "#FED639",
   lightDampening: 15,
   opacity: "cutout",
-  id: "yellow_flower_block",
   redstoneConductor: false,
-  displayName: "黄花团",
+  name: "黄花团",
   texture: "textures/blocks/yellow_flower_block",
   light: 0,
   destroyTime: 0.2,

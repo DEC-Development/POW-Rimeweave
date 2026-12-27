@@ -4,13 +4,13 @@ import { item_dandelion } from "../food/flower.mts";
 import { item_flower_essence } from "../supplies/decorations.mts";
 import { item_pure_ingot } from "../supplies/ingots.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { sound } from "../../effects.mts";
 import { shoot } from "../../combat/ranged.mts";
 import { spears } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-export const item_angel_purification = defineItem({
+export const item_angel_purification = item(refs.item_angel_purification, {
   creative: spears,
   weaponClass: { family: "melee", style: "spear" },
   stackedByData: false,
@@ -18,9 +18,8 @@ export const item_angel_purification = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  ...refs.item_angel_purification,
   cooldownCategory: "spear",
-  displayName: "净化使者",
+  name: "净化使者",
   texture: "textures/items/angel_purification",
   maxStackSize: 1,
   durability: 502,

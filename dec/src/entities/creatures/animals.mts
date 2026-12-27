@@ -3,11 +3,10 @@ import * as refs from "../references.mts";
 import { l_empty } from "../../loot/empty.mts";
 import * as entities from "../../loot/entities.mts";
 import { meleeHunter } from "../behaviors.mts";
-import { ai, defineEntity } from "@dec-development/rimeweave/entity";
+import { ai, entity } from "@dec-development/rimeweave/entity";
 import * as lifecycle from "../lifecycle.mts";
 
-export const entity_angry_chicken = defineEntity({
-  ...refs.entity_angry_chicken,
+export const entity_angry_chicken = entity(refs.entity_angry_chicken, {
   health: 4,
   size: { width: 0.6, height: 0.8 },
   movement: 0.4,
@@ -33,8 +32,7 @@ export const entity_angry_chicken = defineEntity({
   ],
 });
 
-export const entity_brown_bear = defineEntity({
-  id: "brown_bear",
+export const entity_brown_bear = entity("brown_bear", {
   health: 30,
   size: { width: 1.3, height: 1.4 },
   movement: 0.28,
@@ -76,8 +74,7 @@ export const entity_brown_bear = defineEntity({
   loot: entities.l_entities_brown_bear,
 });
 
-export const entity_clam = defineEntity({
-  id: "clam",
+export const entity_clam = entity("clam", {
   health: 30,
   size: { width: 0.2, height: 0.1 },
   movement: 0.005,
@@ -125,8 +122,7 @@ export const entity_clam = defineEntity({
   loot: entities.l_entities_clam,
 });
 
-export const entity_crab = defineEntity({
-  id: "crab",
+export const entity_crab = entity("crab", {
   health: 10,
   size: { width: 0.2, height: 0.1 },
   movement: 0.15,
@@ -174,8 +170,7 @@ export const entity_crab = defineEntity({
   loot: l_empty,
 });
 
-export const entity_jungle_spider = defineEntity({
-  id: "jungle_spider",
+export const entity_jungle_spider = entity("jungle_spider", {
   health: 8,
   size: { width: 0.4, height: 0.2 },
   movement: 0.33,
@@ -203,8 +198,7 @@ export const entity_jungle_spider = defineEntity({
   loot: entities.l_entities_jungle_spider,
 });
 
-export const entity_little_bat = defineEntity({
-  ...refs.entity_little_bat,
+export const entity_little_bat = entity(refs.entity_little_bat, {
   on: {
     load(self, scope) {
       lifecycle.dive(self, scope, 6, 60, 60);
@@ -229,8 +223,7 @@ export const entity_little_bat = defineEntity({
   behaviors: [ai.nearestTarget(1, { targets: ["monster"], mustSee: false })],
 });
 
-export const entity_nautilus = defineEntity({
-  id: "nautilus",
+export const entity_nautilus = entity("nautilus", {
   health: 10,
   size: { width: 0.3, height: 0.3 },
   movement: 0.05,
@@ -248,8 +241,7 @@ export const entity_nautilus = defineEntity({
   loot: entities.l_entities_nautilus,
 });
 
-export const entity_radiate_spider = defineEntity({
-  id: "radiate_spider",
+export const entity_radiate_spider = entity("radiate_spider", {
   health: 32,
   size: { width: 1.68, height: 1.08 },
   movement: 0.3,
@@ -281,8 +273,7 @@ export const entity_radiate_spider = defineEntity({
   loot: entities.l_entities_radiate_spider,
 });
 
-export const entity_sardine = defineEntity({
-  id: "sardine",
+export const entity_sardine = entity("sardine", {
   health: 6,
   size: { width: 0.6, height: 0.3 },
   movement: 0.1,
@@ -304,8 +295,7 @@ export const entity_sardine = defineEntity({
   loot: entities.l_entities_sardine,
 });
 
-export const entity_sea_urchin = defineEntity({
-  id: "sea_urchin",
+export const entity_sea_urchin = entity("sea_urchin", {
   health: 6,
   size: { width: 0.8, height: 0.8 },
   movement: 0.01,
@@ -326,8 +316,7 @@ export const entity_sea_urchin = defineEntity({
   loot: entities.l_entities_sea_urchin,
 });
 
-export const entity_vampire_bat = defineEntity({
-  id: "vampire_bat",
+export const entity_vampire_bat = entity("vampire_bat", {
   on: {
     load(self, scope) {
       lifecycle.dive(self, scope, 1, 60, 60);
@@ -348,8 +337,7 @@ export const entity_vampire_bat = defineEntity({
   loot: entities.l_entities_vampire_bat,
 });
 
-export const entity_werewolf = defineEntity({
-  ...refs.entity_werewolf,
+export const entity_werewolf = entity(refs.entity_werewolf, {
   health: 50,
   size: { width: 0.6, height: 1.9 },
   movement: 0.23,

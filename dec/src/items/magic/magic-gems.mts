@@ -1,16 +1,15 @@
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { score, setScore } from "../../player/stats.mts";
 import { consume } from "../use.mts";
 import { magic_gems } from "../../creative.mts";
 
-export const item_blue_gem = defineItem({
+export const item_blue_gem = item("blue_gem", {
   creative: magic_gems,
   stackedByData: false,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  id: "blue_gem",
   glint: true,
   cooldownCategory: "blue_gem",
-  displayName: "蓝宝石",
+  name: "蓝宝石",
   texture: "textures/items/blue_gem",
   maxStackSize: 64,
   cooldown: 6,
@@ -26,14 +25,13 @@ export const item_blue_gem = defineItem({
   },
 });
 
-export const item_red_gem = defineItem({
+export const item_red_gem = item("red_gem", {
   creative: magic_gems,
   stackedByData: false,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  id: "red_gem",
   glint: true,
   cooldownCategory: "red_gem",
-  displayName: "红宝石",
+  name: "红宝石",
   texture: "textures/items/red_gem",
   maxStackSize: 64,
   cooldown: 6,

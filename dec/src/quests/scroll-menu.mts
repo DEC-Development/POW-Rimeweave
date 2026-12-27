@@ -14,7 +14,6 @@ const materialNames: Record<string, string[]> = {
   "021": ["冰锭", "铁锭", "金锭"],
   "022": ["溪流石", "紫水晶碎片"],
   "025": ["溪流石", "海晶碎片"],
-  "030": ["回响碎片"],
 };
 
 function needName(task: Order, i: number) {

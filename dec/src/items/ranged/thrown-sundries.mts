@@ -2,17 +2,16 @@ import { everlastingWinterSeepParticle } from "../../particles/trails.mts";
 import * as projectiles from "../../entities/projectiles.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import { triggerRing } from "../magic/rings.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { sound, particle } from "../../effects.mts";
 import { consume } from "../use.mts";
 import { shoot } from "../../combat/ranged.mts";
 import { thrown_sundries } from "../../creative.mts";
 
-export const item_ash_pufferfish = defineItem({
+export const item_ash_pufferfish = item("ash_pufferfish", {
   creative: thrown_sundries,
-  id: "ash_pufferfish",
   cooldownCategory: "missile",
-  displayName: "红肿灰烬豚",
+  name: "红肿灰烬豚",
   texture: "textures/items/ash_pufferfish",
   maxStackSize: 16,
   cooldown: 60,
@@ -23,12 +22,11 @@ export const item_ash_pufferfish = defineItem({
   },
 });
 
-export const item_dragon_fireball_by_player = defineItem({
+export const item_dragon_fireball_by_player = item("dragon_fireball_by_player", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
-  id: "dragon_fireball_by_player",
   cooldownCategory: "missile",
-  displayName: "龙息弹",
+  name: "龙息弹",
   texture: "textures/items/dragon_fireball_by_player",
   maxStackSize: 64,
   cooldown: 60,
@@ -39,23 +37,21 @@ export const item_dragon_fireball_by_player = defineItem({
   },
 });
 
-export const item_frozen_ball = defineItem({
+export const item_frozen_ball = item("frozen_ball", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
-  id: "frozen_ball",
-  displayName: "冰霜魔法球",
+  name: "冰霜魔法球",
   texture: "textures/items/frozen_ball",
   maxStackSize: 64,
   projectile: projectiles.projectile_frozen_ball,
   throwable: {},
 });
 
-export const item_gas_bomb = defineItem({
+export const item_gas_bomb = item("gas_bomb", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
-  id: "gas_bomb",
   cooldownCategory: "missile",
-  displayName: "毒气弹",
+  name: "毒气弹",
   texture: "textures/items/gas_bomb",
   maxStackSize: 64,
   cooldown: 80,
@@ -66,13 +62,12 @@ export const item_gas_bomb = defineItem({
   },
 });
 
-export const item_grapeshot_frozen_ball = defineItem({
+export const item_grapeshot_frozen_ball = item("grapeshot_frozen_ball", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "grapeshot_frozen_ball",
   cooldownCategory: "missile",
-  displayName: "霰弹冰霜魔法球",
+  name: "霰弹冰霜魔法球",
   texture: "textures/items/grapeshot_frozen_ball",
   maxStackSize: 64,
   cooldown: 20,
@@ -86,12 +81,11 @@ export const item_grapeshot_frozen_ball = defineItem({
   },
 });
 
-export const item_leaves_knife = defineItem({
+export const item_leaves_knife = item("leaves_knife", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
-  id: "leaves_knife",
   cooldownCategory: "missilemissile",
-  displayName: "绿叶飞刀",
+  name: "绿叶飞刀",
   texture: "textures/items/leaves_knife",
   maxStackSize: 64,
   cooldown: 10,
@@ -99,12 +93,11 @@ export const item_leaves_knife = defineItem({
   throwable: {},
 });
 
-export const item_levitation_cloud = defineItem({
+export const item_levitation_cloud = item("levitation_cloud", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
-  id: "levitation_cloud",
   cooldownCategory: "missile",
-  displayName: "悬浮云",
+  name: "悬浮云",
   texture: "textures/items/levitation_cloud",
   maxStackSize: 64,
   cooldown: 40,
@@ -115,23 +108,21 @@ export const item_levitation_cloud = defineItem({
   },
 });
 
-export const item_mind_controller = defineItem({
+export const item_mind_controller = item("mind_controller", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
-  id: "mind_controller",
-  displayName: "束缚者",
+  name: "束缚者",
   texture: "textures/items/mind_controller",
   maxStackSize: 64,
   projectile: projectiles.projectile_mind_controller,
   throwable: {},
 });
 
-export const item_muddy_ball = defineItem({
+export const item_muddy_ball = item("muddy_ball", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown" },
-  id: "muddy_ball",
   cooldownCategory: "missile",
-  displayName: "泥球",
+  name: "泥球",
   texture: "textures/items/muddy_ball",
   maxStackSize: 64,
   cooldown: 20,
@@ -142,13 +133,12 @@ export const item_muddy_ball = defineItem({
   },
 });
 
-export const item_poison_bag = defineItem({
+export const item_poison_bag = item("poison_bag", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown" },
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "poison_bag",
   cooldownCategory: "missile",
-  displayName: "毒囊",
+  name: "毒囊",
   texture: "textures/items/poison_bag",
   maxStackSize: 64,
   cooldown: 50,
@@ -160,12 +150,11 @@ export const item_poison_bag = defineItem({
   },
 });
 
-export const item_small_stone_block = defineItem({
+export const item_small_stone_block = item("small_stone_block", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown" },
-  id: "small_stone_block",
   cooldownCategory: "missile",
-  displayName: "小石块",
+  name: "小石块",
   texture: "textures/items/small_stone_block",
   maxStackSize: 64,
   cooldown: 80,
@@ -176,12 +165,11 @@ export const item_small_stone_block = defineItem({
   },
 });
 
-export const item_smoke_bomb = defineItem({
+export const item_smoke_bomb = item("smoke_bomb", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown" },
-  id: "smoke_bomb",
   cooldownCategory: "missile",
-  displayName: "烟雾弹",
+  name: "烟雾弹",
   texture: "textures/items/smoke_bomb",
   maxStackSize: 64,
   cooldown: 60,
@@ -192,12 +180,11 @@ export const item_smoke_bomb = defineItem({
   },
 });
 
-export const item_soul_fireball = defineItem({
+export const item_soul_fireball = item("soul_fireball", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
-  id: "soul_fireball",
   cooldownCategory: "missile",
-  displayName: "灵魂烈焰弹",
+  name: "灵魂烈焰弹",
   texture: "textures/items/soul_fireball",
   maxStackSize: 64,
   cooldown: 30,
@@ -208,13 +195,12 @@ export const item_soul_fireball = defineItem({
   },
 });
 
-export const item_sticky_ash = defineItem({
+export const item_sticky_ash = item("sticky_ash", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
-  id: "sticky_ash",
   fuelTicks: 400,
   cooldownCategory: "missile",
-  displayName: "粘稠灰烬",
+  name: "粘稠灰烬",
   texture: "textures/items/sticky_ash",
   maxStackSize: 64,
   cooldown: 20,
@@ -225,12 +211,11 @@ export const item_sticky_ash = defineItem({
   },
 });
 
-export const item_throwable_bomb = defineItem({
+export const item_throwable_bomb = item("throwable_bomb", {
   creative: thrown_sundries,
   weaponClass: { family: "thrown", style: "sundries" },
-  id: "throwable_bomb",
   cooldownCategory: "missile",
-  displayName: "炸药包",
+  name: "炸药包",
   texture: "textures/items/throwable_bomb",
   maxStackSize: 64,
   handEquipped: false,

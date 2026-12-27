@@ -17,7 +17,7 @@ import {
   item_steel_nugget,
 } from "../supplies/nuggets.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { world, vec, items, type Player, type Vector3 } from "@dec-development/rimeweave/runtime";
 import { mana, combo, setScore, wet } from "../../player/stats.mts";
 import { sound, particle } from "../../effects.mts";
@@ -26,15 +26,14 @@ import { shoot } from "../../combat/ranged.mts";
 import { sword } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-export const item_amethyst_sword = defineItem({
+export const item_amethyst_sword = item("amethyst_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 20 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "amethyst_sword",
-  displayName: "紫水晶剑",
+  name: "紫水晶剑",
   texture: "textures/items/amethyst_sword",
   maxStackSize: 1,
   durability: 66,
@@ -68,17 +67,16 @@ export const item_amethyst_sword = defineItem({
   },
 });
 
-export const item_bamboo_yataghan = defineItem({
+export const item_bamboo_yataghan = item("bamboo_yataghan", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "bamboo_yataghan",
   fuelTicks: 100,
   cooldownCategory: "sword",
-  displayName: "竹长剑",
+  name: "竹长剑",
   texture: "textures/items/bamboo_yataghan",
   maxStackSize: 1,
   durability: 60,
@@ -111,7 +109,7 @@ export const item_bamboo_yataghan = defineItem({
   },
 });
 
-export const item_blizzard_sword = defineItem({
+export const item_blizzard_sword = item("blizzard_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   movementBonus: { walking: 0.02 },
@@ -119,8 +117,7 @@ export const item_blizzard_sword = defineItem({
   enchantable: { slot: "sword", value: 10 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "blizzard_sword",
-  displayName: "暴雪之剑",
+  name: "暴雪之剑",
   texture: "textures/items/blizzard_sword",
   maxStackSize: 1,
   durability: 965,
@@ -149,7 +146,7 @@ export const item_blizzard_sword = defineItem({
   },
 });
 
-export const item_blue_of_the_sea = defineItem({
+export const item_blue_of_the_sea = item("blue_of_the_sea", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -157,9 +154,8 @@ export const item_blue_of_the_sea = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "blue_of_the_sea",
   cooldownCategory: "sword",
-  displayName: "海之忧伤",
+  name: "海之忧伤",
   texture: "textures/items/blue_of_the_sea",
   maxStackSize: 1,
   durability: 412,
@@ -198,15 +194,14 @@ export const item_blue_of_the_sea = defineItem({
   },
 });
 
-export const item_bone_sword = defineItem({
+export const item_bone_sword = item("bone_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 10 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "bone_sword",
-  displayName: "骨刃",
+  name: "骨刃",
   texture: "textures/items/bone_sword",
   maxStackSize: 1,
   durability: 128,
@@ -236,15 +231,14 @@ export const item_bone_sword = defineItem({
   },
 });
 
-export const item_cactus_sword = defineItem({
+export const item_cactus_sword = item("cactus_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "cactus_sword",
-  displayName: "仙人掌巨剑",
+  name: "仙人掌巨剑",
   texture: "textures/items/cactus_sword",
   maxStackSize: 1,
   durability: 23,
@@ -270,15 +264,14 @@ export const item_cactus_sword = defineItem({
   },
 });
 
-export const item_candy_cane = defineItem({
+export const item_candy_cane = item("candy_cane", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 25 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "candy_cane",
-  displayName: "拐棍糖",
+  name: "拐棍糖",
   texture: "textures/items/candy_cane",
   maxStackSize: 1,
   durability: 85,
@@ -316,7 +309,7 @@ export const item_candy_cane = defineItem({
   },
 });
 
-export const item_sharp_coral = defineItem({
+export const item_sharp_coral = item("sharp_coral", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   movementBonus: { swimming: 0.01 },
@@ -324,8 +317,7 @@ export const item_sharp_coral = defineItem({
   enchantable: { slot: "sword", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "sharp_coral",
-  displayName: "尖锐珊瑚",
+  name: "尖锐珊瑚",
   texture: "textures/items/sharp_coral",
   maxStackSize: 1,
   durability: 64,
@@ -351,7 +343,7 @@ export const item_sharp_coral = defineItem({
   },
 });
 
-export const item_coral_sword = defineItem({
+export const item_coral_sword = item("coral_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   movementBonus: { swimming: 0.02 },
@@ -359,8 +351,7 @@ export const item_coral_sword = defineItem({
   enchantable: { slot: "sword", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "coral_sword",
-  displayName: "珊瑚剑",
+  name: "珊瑚剑",
   texture: "textures/items/coral_sword",
   maxStackSize: 1,
   durability: 256,
@@ -387,7 +378,7 @@ export const item_coral_sword = defineItem({
   },
 });
 
-export const item_corrupted_sword = defineItem({
+export const item_corrupted_sword = item("corrupted_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -396,8 +387,7 @@ export const item_corrupted_sword = defineItem({
   durabilityDamageChance: "default",
   repair: { items: [] },
   use: { durationTicks: 72000, movementModifier: "default" },
-  id: "corrupted_sword",
-  displayName: "堕落之剑",
+  name: "堕落之剑",
   texture: "textures/items/corrupted_sword",
   maxStackSize: 1,
   durability: 34,
@@ -417,7 +407,7 @@ export const item_corrupted_sword = defineItem({
   },
 });
 
-export const item_cudgel = defineItem({
+export const item_cudgel = item("cudgel", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -426,8 +416,7 @@ export const item_cudgel = defineItem({
   durabilityDamageChance: "default",
   repair: { items: [] },
   use: { durationTicks: 72000, movementModifier: "default" },
-  id: "cudgel",
-  displayName: "木棒",
+  name: "木棒",
   texture: "textures/items/cudgel",
   maxStackSize: 1,
   durability: 85,
@@ -447,13 +436,12 @@ export const item_cudgel = defineItem({
   },
 });
 
-export const item_decrepit_atlantis = defineItem({
+export const item_decrepit_atlantis = item("decrepit_atlantis", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 15 },
-  id: "decrepit_atlantis",
-  displayName: "破旧的亚特兰蒂斯",
+  name: "破旧的亚特兰蒂斯",
   texture: "textures/items/decrepit_atlantis",
   maxStackSize: 1,
   handEquipped: true,
@@ -473,7 +461,7 @@ export const item_decrepit_atlantis = defineItem({
   },
 });
 
-export const item_dust_destroyer = defineItem({
+export const item_dust_destroyer = item("dust_destroyer", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -481,9 +469,8 @@ export const item_dust_destroyer = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "dust_destroyer",
   cooldownCategory: "dust_destroyer",
-  displayName: "尘灭者",
+  name: "尘灭者",
   texture: "textures/items/dust_destroyer",
   maxStackSize: 1,
   durability: 2045,
@@ -519,7 +506,7 @@ export const item_dust_destroyer = defineItem({
   },
 });
 
-export const item_emerald_sword = defineItem({
+export const item_emerald_sword = item("emerald_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   movementBonus: { walking: 0.005 },
@@ -527,8 +514,7 @@ export const item_emerald_sword = defineItem({
   enchantable: { slot: "sword", value: 20 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "emerald_sword",
-  displayName: "绿宝石剑",
+  name: "绿宝石剑",
   texture: "textures/items/emerald_sword",
   maxStackSize: 1,
   durability: 326,
@@ -555,7 +541,7 @@ export const item_emerald_sword = defineItem({
   },
 });
 
-export const item_everlasting_winter_sword = defineItem({
+export const item_everlasting_winter_sword = item("everlasting_winter_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -563,9 +549,8 @@ export const item_everlasting_winter_sword = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "everlasting_winter_sword",
   cooldownCategory: "sword",
-  displayName: "永冬长剑",
+  name: "永冬长剑",
   texture: "textures/items/everlasting_winter_sword",
   maxStackSize: 1,
   durability: 1712,
@@ -603,7 +588,7 @@ export const item_everlasting_winter_sword = defineItem({
   },
 });
 
-export const item_fang_mace = defineItem({
+export const item_fang_mace = item("fang_mace", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -612,8 +597,7 @@ export const item_fang_mace = defineItem({
   durabilityDamageChance: "default",
   repair: { items: [] },
   use: { durationTicks: 72000, movementModifier: "default" },
-  id: "fang_mace",
-  displayName: "狼牙棒",
+  name: "狼牙棒",
   texture: "textures/items/fang_mace",
   maxStackSize: 1,
   durability: 94,
@@ -633,15 +617,14 @@ export const item_fang_mace = defineItem({
   },
 });
 
-export const item_ghost_sword = defineItem({
+export const item_ghost_sword = item("ghost_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "ghost_sword",
-  displayName: "灵魂吸收者",
+  name: "灵魂吸收者",
   texture: "textures/items/ghost_sword",
   maxStackSize: 1,
   durability: 4095,
@@ -684,15 +667,14 @@ export const item_ghost_sword = defineItem({
   },
 });
 
-export const item_gingerbread_sword = defineItem({
+export const item_gingerbread_sword = item("gingerbread_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 30 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "gingerbread_sword",
-  displayName: "姜饼剑",
+  name: "姜饼剑",
   texture: "textures/items/gingerbread_sword",
   maxStackSize: 1,
   durability: 123,
@@ -730,7 +712,7 @@ export const item_gingerbread_sword = defineItem({
   },
 });
 
-export const item_growth = defineItem({
+export const item_growth = item("growth", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -738,9 +720,8 @@ export const item_growth = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "growth",
   cooldownCategory: "sword",
-  displayName: "生长者",
+  name: "生长者",
   texture: "textures/items/growth",
   maxStackSize: 1,
   durability: 502,
@@ -786,13 +767,12 @@ export const item_growth = defineItem({
   },
 });
 
-export const item_hard_lollipop = defineItem({
+export const item_hard_lollipop = item("hard_lollipop", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   durabilityDamageChance: "default",
-  id: "hard_lollipop",
-  displayName: "硬化棒棒糖",
+  name: "硬化棒棒糖",
   texture: "textures/items/hard_lollipop",
   maxStackSize: 1,
   durability: 256,
@@ -827,7 +807,7 @@ export const item_hard_lollipop = defineItem({
   },
 });
 
-export const item_ice_sword = defineItem({
+export const item_ice_sword = item("ice_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   movementBonus: { walking: 0.01 },
@@ -835,8 +815,7 @@ export const item_ice_sword = defineItem({
   enchantable: { slot: "sword", value: 10 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "ice_sword",
-  displayName: "冰棱",
+  name: "冰棱",
   texture: "textures/items/ice_sword",
   maxStackSize: 1,
   durability: 436,
@@ -865,7 +844,7 @@ export const item_ice_sword = defineItem({
   },
 });
 
-export const item_lapis_sword = defineItem({
+export const item_lapis_sword = item("lapis_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   movementBonus: { walking: 0.005 },
@@ -873,8 +852,7 @@ export const item_lapis_sword = defineItem({
   enchantable: { slot: "sword", value: 30 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "lapis_sword",
-  displayName: "青金石剑",
+  name: "青金石剑",
   texture: "textures/items/lapis_sword",
   maxStackSize: 1,
   durability: 125,
@@ -901,15 +879,14 @@ export const item_lapis_sword = defineItem({
   },
 });
 
-export const item_lava_sword = defineItem({
+export const item_lava_sword = item("lava_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 10 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "lava_sword",
-  displayName: "岩浆之剑",
+  name: "岩浆之剑",
   texture: "textures/items/lava_sword",
   maxStackSize: 1,
   durability: 1024,
@@ -937,13 +914,12 @@ export const item_lava_sword = defineItem({
   },
 });
 
-export const item_lollipop = defineItem({
+export const item_lollipop = item("lollipop", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   durabilityDamageChance: "default",
-  id: "lollipop",
-  displayName: "棒棒糖",
+  name: "棒棒糖",
   texture: "textures/items/lollipop",
   maxStackSize: 1,
   durability: 64,
@@ -978,14 +954,13 @@ export const item_lollipop = defineItem({
   },
 });
 
-export const item_long_bread = defineItem({
+export const item_long_bread = item("long_bread", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 15 },
   durabilityDamageChance: "default",
-  id: "long_bread",
-  displayName: "长面包",
+  name: "长面包",
   texture: "textures/items/long_bread",
   maxStackSize: 1,
   durability: 64,
@@ -1019,7 +994,7 @@ export const item_long_bread = defineItem({
   },
 });
 
-export const item_night_sword = defineItem({
+export const item_night_sword = item("night_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   movementBonus: { walking: 0.01 },
@@ -1028,9 +1003,8 @@ export const item_night_sword = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "night_sword",
   cooldownCategory: "sword",
-  displayName: "夜之刃",
+  name: "夜之刃",
   texture: "textures/items/night_sword",
   maxStackSize: 1,
   durability: 4320,
@@ -1079,7 +1053,7 @@ export const item_night_sword = defineItem({
   },
 });
 
-export const item_radiate_sword = defineItem({
+export const item_radiate_sword = item("radiate_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -1087,9 +1061,8 @@ export const item_radiate_sword = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "radiate_sword",
   cooldownCategory: "sword",
-  displayName: "堕落圣刃",
+  name: "堕落圣刃",
   texture: "textures/items/radiate_sword",
   maxStackSize: 1,
   durability: 1024,
@@ -1126,7 +1099,7 @@ export const item_radiate_sword = defineItem({
   },
 });
 
-export const item_scale_sword = defineItem({
+export const item_scale_sword = item("scale_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   movementBonus: { swimming: 0.04 },
@@ -1135,9 +1108,8 @@ export const item_scale_sword = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "scale_sword",
   cooldownCategory: "sword",
-  displayName: "鳞之刃",
+  name: "鳞之刃",
   texture: "textures/items/scale_sword",
   maxStackSize: 1,
   durability: 1024,
@@ -1245,15 +1217,14 @@ export const item_scale_sword = defineItem({
   },
 });
 
-export const item_scimitar = defineItem({
+export const item_scimitar = item("scimitar", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   enchantable: { slot: "sword", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 72000, movementModifier: "default" },
-  id: "scimitar",
-  displayName: "弯刀",
+  name: "弯刀",
   texture: "textures/items/scimitar",
   maxStackSize: 1,
   durability: 231,
@@ -1281,7 +1252,7 @@ export const item_scimitar = defineItem({
 });
 
 
-export const item_star_sword = defineItem({
+export const item_star_sword = item("star_sword", {
   creative: sword,
   tags: ["use_skill_count"],
   weaponClass: { family: "melee", style: "sword" },
@@ -1290,8 +1261,7 @@ export const item_star_sword = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "star_sword",
-  displayName: "迸发之星",
+  name: "迸发之星",
   texture: "textures/items/star_sword",
   maxStackSize: 1,
   durability: 4096,
@@ -1357,15 +1327,14 @@ export const item_star_sword = defineItem({
   },
 });
 
-export const item_steel_sword = defineItem({
+export const item_steel_sword = item("steel_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "steel_sword",
-  displayName: "钢剑",
+  name: "钢剑",
   texture: "textures/items/steel_sword",
   maxStackSize: 1,
   durability: 851,
@@ -1392,7 +1361,7 @@ export const item_steel_sword = defineItem({
   },
 });
 
-export const item_storm_giant_sword = defineItem({
+export const item_storm_giant_sword = item("storm_giant_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -1400,9 +1369,8 @@ export const item_storm_giant_sword = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 600000, movementModifier: "default" },
-  id: "storm_giant_sword",
   cooldownCategory: "sword",
-  displayName: "风暴巨剑",
+  name: "风暴巨剑",
   texture: "textures/items/storm_giant_sword",
   maxStackSize: 1,
   durability: 533,
@@ -1441,14 +1409,13 @@ export const item_storm_giant_sword = defineItem({
   },
 });
 
-export const item_sword_fish = defineItem({
+export const item_sword_fish = item("sword_fish", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   durabilityDamageChance: "default",
   repair: { items: [] },
-  id: "sword_fish",
-  displayName: "剑鱼",
+  name: "剑鱼",
   texture: "textures/items/sword_fish",
   maxStackSize: 1,
   durability: 256,
@@ -1479,7 +1446,7 @@ export const item_sword_fish = defineItem({
   },
 });
 
-export const item_sword_of_deep = defineItem({
+export const item_sword_of_deep = item("sword_of_deep", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -1487,9 +1454,8 @@ export const item_sword_of_deep = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "sword_of_deep",
   cooldownCategory: "sword",
-  displayName: "黑域",
+  name: "黑域",
   texture: "textures/items/sword_of_deep",
   maxStackSize: 1,
   durability: 1023,
@@ -1526,7 +1492,7 @@ export const item_sword_of_deep = defineItem({
   },
 });
 
-export const item_sword_of_guard = defineItem({
+export const item_sword_of_guard = item("sword_of_guard", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -1534,9 +1500,8 @@ export const item_sword_of_guard = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "sword_of_guard",
   cooldownCategory: "sword",
-  displayName: "侍卫之灵",
+  name: "侍卫之灵",
   texture: "textures/items/sword_of_guard",
   maxStackSize: 1,
   durability: 231,
@@ -1571,15 +1536,14 @@ export const item_sword_of_guard = defineItem({
   },
 });
 
-export const item_sword_of_halloween = defineItem({
+export const item_sword_of_halloween = item("sword_of_halloween", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "sword_of_halloween",
-  displayName: "万圣之刃",
+  name: "万圣之刃",
   texture: "textures/items/sword_of_halloween",
   maxStackSize: 1,
   durability: 513,
@@ -1621,7 +1585,7 @@ export const item_sword_of_halloween = defineItem({
   },
 });
 
-export const item_the_imperial_sword = defineItem({
+export const item_the_imperial_sword = item("the_imperial_sword", {
   creative: sword,
   tags: ["use_skill_count"],
   weaponClass: { family: "melee", style: "sword" },
@@ -1630,8 +1594,7 @@ export const item_the_imperial_sword = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "the_imperial_sword",
-  displayName: "尚方宝剑",
+  name: "尚方宝剑",
   texture: "textures/items/the_imperial_sword",
   maxStackSize: 1,
   durability: 564,
@@ -1694,7 +1657,7 @@ export const item_the_imperial_sword = defineItem({
   },
 });
 
-export const item_turtle_sword = defineItem({
+export const item_turtle_sword = item("turtle_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -1702,8 +1665,7 @@ export const item_turtle_sword = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 72000, movementModifier: "default" },
-  id: "turtle_sword",
-  displayName: "龟刃剑",
+  name: "龟刃剑",
   texture: "textures/items/turtle_sword",
   maxStackSize: 1,
   durability: 712,
@@ -1730,7 +1692,7 @@ export const item_turtle_sword = defineItem({
   },
 });
 
-export const item_village_guardian = defineItem({
+export const item_village_guardian = item("village_guardian", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
@@ -1738,9 +1700,8 @@ export const item_village_guardian = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "village_guardian",
   cooldownCategory: "village_portal",
-  displayName: "村庄守卫",
+  name: "村庄守卫",
   texture: "textures/items/village_guardian",
   maxStackSize: 1,
   durability: 513,
@@ -1797,7 +1758,7 @@ export const item_village_guardian = defineItem({
   },
 });
 
-export const item_vortex = defineItem({
+export const item_vortex = item("vortex", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   movementBonus: { swimming: 0.03 },
@@ -1806,9 +1767,8 @@ export const item_vortex = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "vortex",
   cooldownCategory: "sword",
-  displayName: "旋涡",
+  name: "旋涡",
   texture: "textures/items/vortex",
   maxStackSize: 1,
   durability: 832,
@@ -1889,14 +1849,13 @@ export const item_vortex = defineItem({
   },
 });
 
-export const item_warden_sword = defineItem({
+export const item_warden_sword = item("warden_sword", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 7 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "warden_sword",
   cooldownCategory: "sword",
   // 持续使用 1.5 秒才结算。魔力不足时不会扣耐久。
   use: {
@@ -1913,7 +1872,7 @@ export const item_warden_sword = defineItem({
     if (player.gameMode !== "creative" && player.equipment.get("mainhand")?.typeId === self.typeId)
       items.damageHeld(player, 1);
   },
-  displayName: "匿潜刃",
+  name: "匿潜刃",
   texture: "textures/items/warden_sword",
   maxStackSize: 1,
   durability: 563,
@@ -1942,14 +1901,13 @@ export const item_warden_sword = defineItem({
   },
 });
 
-export const item_wind_of_shadow = defineItem({
+export const item_wind_of_shadow = item("wind_of_shadow", {
   creative: sword,
   weaponClass: { family: "melee", style: "sword" },
   stackedByData: false,
   enchantable: { slot: "sword", value: 15 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
-  id: "wind_of_shadow",
   cooldownCategory: "sword",
   // 起手隐身和蓄力完成后的爆发分别扣一次耐久。
   use: {
@@ -1962,7 +1920,7 @@ export const item_wind_of_shadow = defineItem({
     if (player.gameMode !== "creative" && player.equipment.get("mainhand")?.typeId === self.typeId)
       items.damageHeld(player, 1);
   },
-  displayName: "暗影之风",
+  name: "暗影之风",
   texture: "textures/items/wind_of_shadow",
   maxStackSize: 1,
   durability: 524,

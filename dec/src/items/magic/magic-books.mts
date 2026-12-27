@@ -10,7 +10,7 @@ import {
 import { item_ice_brick, item_ice_ingot } from "../supplies/ingots.mts";
 import { item_ice_nugget, item_lapis_nugget } from "../supplies/nuggets.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { mana, combo, setScore } from "../../player/stats.mts";
 import { sound, particle } from "../../effects.mts";
@@ -19,7 +19,7 @@ import { shoot } from "../../combat/ranged.mts";
 import { magic_books } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-export const item_flare_magic_book = defineItem({
+export const item_flare_magic_book = item("flare_magic_book", {
   creative: magic_books,
   tags: ["use_skill_count"],
   weaponClass: { family: "magic", style: "magic_book" },
@@ -27,9 +27,8 @@ export const item_flare_magic_book = defineItem({
   enchantable: { slot: "flintsteel", value: 20 },
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  id: "flare_magic_book",
   fuelTicks: 400,
-  displayName: "耀斑魔法书",
+  name: "耀斑魔法书",
   texture: "textures/items/flare_magic_book",
   maxStackSize: 1,
   durability: 4096,
@@ -85,15 +84,14 @@ export const item_flare_magic_book = defineItem({
   },
 });
 
-export const item_lapis_magic_book = defineItem({
+export const item_lapis_magic_book = item("lapis_magic_book", {
   creative: magic_books,
   stackedByData: false,
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  id: "lapis_magic_book",
   fuelTicks: 200,
   cooldownCategory: "lapis_magic_book",
-  displayName: "青金石魔法书",
+  name: "青金石魔法书",
   texture: "textures/items/lapis_magic_book",
   maxStackSize: 1,
   durability: 156,
@@ -119,17 +117,16 @@ export const item_lapis_magic_book = defineItem({
   },
 });
 
-export const item_snowball_magic_book = defineItem({
+export const item_snowball_magic_book = item("snowball_magic_book", {
   creative: magic_books,
   weaponClass: { family: "magic", style: "magic_book" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 5 },
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  id: "snowball_magic_book",
   fuelTicks: 200,
   cooldownCategory: "magic_book",
-  displayName: "冰冻能量书",
+  name: "冰冻能量书",
   texture: "textures/items/snowball_magic_book",
   maxStackSize: 1,
   durability: 436,
@@ -154,17 +151,16 @@ export const item_snowball_magic_book = defineItem({
   },
 });
 
-export const item_wave_magic_book = defineItem({
+export const item_wave_magic_book = item("wave_magic_book", {
   creative: magic_books,
   weaponClass: { family: "magic", style: "magic_book" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 18 },
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  id: "wave_magic_book",
   fuelTicks: 200,
   cooldownCategory: "magic_book",
-  displayName: "波涌魔法书",
+  name: "波涌魔法书",
   texture: "textures/items/wave_magic_book",
   maxStackSize: 1,
   durability: 533,
@@ -187,17 +183,16 @@ export const item_wave_magic_book = defineItem({
   },
 });
 
-export const item_wooden_enchant_book = defineItem({
+export const item_wooden_enchant_book = item("wooden_enchant_book", {
   creative: magic_books,
   weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 33 },
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  id: "wooden_enchant_book",
   fuelTicks: 200,
   cooldownCategory: "magic_book",
-  displayName: "木制附魔书",
+  name: "木制附魔书",
   texture: "textures/items/wooden_enchant_book",
   maxStackSize: 1,
   durability: 189,

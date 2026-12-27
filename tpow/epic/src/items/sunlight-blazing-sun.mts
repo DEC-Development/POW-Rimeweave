@@ -1,4 +1,4 @@
-import { defineEntity, motion } from "@dec-development/rimeweave/entity";
+import { entity, motion } from "@dec-development/rimeweave/entity";
 import { itemRef } from "@dec-development/rimeweave/resource";
 import {
   events,
@@ -28,6 +28,16 @@ function wieldsBlade(entity: Entity) {
   );
 }
 
+// 伤害可能同步触发另一名玩家的套装反击。只在原事件作用期间排除施术者。
+export function withSkillUser(player: Entity, attack: () => void) {
+  const added = player.addTag("skill_user");
+  try {
+    attack();
+  } finally {
+    if (added) player.removeTag("skill_user");
+  }
+}
+
 export function canHit(entity: Entity): boolean {
   if (
     entity.typeId === vanillaEntities.item ||
@@ -39,14 +49,37 @@ export function canHit(entity: Entity): boolean {
   return !tags.includes("wbmsyh") && !tags.includes("skill_user");
 }
 
-// 根据耀阳当前位置判断标记，不在目标或持剑者身上遗留全局标签。
-export function isMarked(entity: Entity) {
-  return (
-    !wieldsBlade(entity) &&
-    entity
-      .nearbyEntities(5, { typeId: blazingSun })
-      .some((sun) => vec.distance(entity.position, sun.position) < 5)
-  );
+// WPB/animations/EPIC/blazing_sun.animation.json，标记可被 attack1/2 消耗，下一次脉冲才补上。
+function refreshMarks(sun: Entity, marked: Set<string>) {
+  const origin = sun.position;
+  for (const target of sun.nearbyEntities(16)) {
+    if (!target.health || world.matchesType(target, blazingSun)) continue;
+    const distance = vec.distance(origin, target.position);
+    const tags = target.tags;
+    const protectedTeam = tags.includes("wbmsyh");
+    const empowered = wieldsBlade(target) && (distance <= 6 || tags.includes("blazing_sun"));
+    if (empowered && !tags.includes("blazing_sun")) {
+      target.addTag("blazing_sun");
+      marked.add(target.id);
+    } else if (!empowered && tags.includes("blazing_sun")) {
+      target.removeTag("blazing_sun");
+    }
+    if (!protectedTeam) {
+      const inRange = !empowered && distance < 5;
+      if (inRange && !tags.includes("blazing_sun_target")) {
+        target.addTag("blazing_sun_target");
+        marked.add(target.id);
+      } else if (!inRange && tags.includes("blazing_sun_target")) {
+        target.removeTag("blazing_sun_target");
+      }
+    } else if (distance <= 3 && empowered) {
+      target.addEffect(vanillaEffects.invisibility, {
+        duration: 60,
+        amplifier: 255,
+        showParticles: false,
+      });
+    }
+  }
 }
 
 export function sunDamage(target: Entity, amount: number, source?: Entity) {
@@ -63,7 +96,10 @@ function targets(dimension: Dimension, location: Vector3) {
   return dimension.getEntities({
     location,
     radius: 5,
-    predicate: (target) => canHit(target) && !wieldsBlade(target),
+    predicate: (target) => {
+      const tags = target.tags;
+      return !!target.health && !tags.includes("wbmsyh") && !tags.includes("blazing_sun");
+    },
   });
 }
 
@@ -81,6 +117,16 @@ function defend(sun: Entity) {
 
 function trackSun(sun: Entity, resources: EntityResources) {
   let age = sun.data.get<number>("sunlight_age") ?? 0;
+  sun.addTag("wbmsyh");
+  const marked = new Set<string>();
+  resources.own(() => {
+    for (const id of marked) {
+      const target = world.getEntity(id);
+      if (!target || target.nearbyEntities(6, { typeId: blazingSun, exclude: [sun] }).length) continue;
+      target.removeTag("blazing_sun_target");
+      target.removeTag("blazing_sun");
+    }
+  });
   if (age === 0) {
     for (const target of targets(sun.dimension, sun.position)) {
       target.addEffect(vanillaEffects.slowness, {
@@ -90,9 +136,13 @@ function trackSun(sun: Entity, resources: EntityResources) {
       });
     }
   }
-  // 原耀阳动画每 0.1 秒更新一次。计时随实体卸载暂停。
+  // 时间轴从 0.05 秒起，每 0.1 秒标记一次。落地伤害在第 54 刻。
   resources.interval(() => {
-    age += 2;
+    age++;
+    if (age % 2 === 1) {
+      refreshMarks(sun, marked);
+      return;
+    }
     if (age >= fading + fadeTime) {
       burst(sun.dimension, sun.position, sun);
       sun.remove();
@@ -105,25 +155,12 @@ function trackSun(sun: Entity, resources: EntityResources) {
         sunDamage(target, 30, sun);
       }
     }
-    for (const player of sun.nearbyEntities(3, { typeId: vanillaEntities.player })) {
-      if (player.tags.includes("wbmsyh") && wieldsBlade(player)) {
-        player.addEffect(vanillaEffects.invisibility, {
-          duration: 60,
-          amplifier: 255,
-          showParticles: false,
-        });
-      }
-    }
-  }, 2);
+  }, 1);
 
   function protectedFrom(sourceId?: string) {
     if (age < landing || age >= fading) return true;
     const attacker = sourceId && world.getEntity(sourceId);
-    return (
-      attacker &&
-      (attacker.tags.includes("wbmsyh") ||
-        (wieldsBlade(attacker) && vec.distance(attacker.position, sun.position) <= 6))
-    );
+    return attacker && (attacker.tags.includes("wbmsyh") || attacker.tags.includes("blazing_sun"));
   }
   const hurt = events.entity.hurt;
   if (hurt.before.supported)
@@ -185,8 +222,7 @@ const descend = motion.hold(
   ),
 );
 
-export const blazingSun = defineEntity({
-  id: "blazing_sun",
+export const blazingSun = entity("blazing_sun", {
   spawnable: false,
   health: 200,
   bossBar: { name: "§e>耀阳<", range: 6, darkenSky: false },

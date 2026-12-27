@@ -1,21 +1,20 @@
 import { whiteStarParticle } from "../../particles/bursts.mts";
 import { item_magic_powder } from "../references.mts";
 import { item_lapis_nugget } from "../supplies/nuggets.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { mana, setScore } from "../../player/stats.mts";
 import { particle } from "../../effects.mts";
 import { consume } from "../use.mts";
 import { crystal_nucleus } from "../../creative.mts";
 
-export const item_crystal_nucleus = defineItem({
+export const item_crystal_nucleus = item("crystal_nucleus", {
   creative: crystal_nucleus,
   stackedByData: false,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  id: "crystal_nucleus",
   glint: true,
   cooldownCategory: "magic_nucleus",
-  displayName: "魔法晶核",
+  name: "魔法晶核",
   texture: "textures/items/crystal_nucleus",
   maxStackSize: 64,
   cooldown: 60,
@@ -29,14 +28,13 @@ export const item_crystal_nucleus = defineItem({
   },
 });
 
-export const item_diamond_crystal_nucleus = defineItem({
+export const item_diamond_crystal_nucleus = item("diamond_crystal_nucleus", {
   creative: crystal_nucleus,
   stackedByData: false,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  id: "diamond_crystal_nucleus",
   glint: true,
   cooldownCategory: "magic_nucleus",
-  displayName: "钻石晶核",
+  name: "钻石晶核",
   texture: "textures/items/diamond_crystal_nucleus",
   maxStackSize: 64,
   cooldown: 60,
@@ -50,14 +48,13 @@ export const item_diamond_crystal_nucleus = defineItem({
   },
 });
 
-export const item_ender_crystal_nucleus = defineItem({
+export const item_ender_crystal_nucleus = item("ender_crystal_nucleus", {
   creative: crystal_nucleus,
   stackedByData: false,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  id: "ender_crystal_nucleus",
   glint: true,
   cooldownCategory: "magic_nucleus",
-  displayName: "末影晶核",
+  name: "末影晶核",
   texture: "textures/items/ender_crystal_nucleus",
   maxStackSize: 64,
   cooldown: 60,
@@ -71,15 +68,14 @@ export const item_ender_crystal_nucleus = defineItem({
   },
 });
 
-export const item_final_crystal_nucleus = defineItem({
+export const item_final_crystal_nucleus = item("final_crystal_nucleus", {
   creative: crystal_nucleus,
   stackedByData: false,
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  id: "final_crystal_nucleus",
   glint: true,
   cooldownCategory: "final_crystal_nucleus",
-  displayName: "终极晶核",
+  name: "终极晶核",
   texture: "textures/items/final_crystal_nucleus",
   maxStackSize: 1,
   durability: 2340,
@@ -105,15 +101,14 @@ export const item_final_crystal_nucleus = defineItem({
   },
 });
 
-export const item_infinite_crystal_nucleus_1 = defineItem({
+export const item_infinite_crystal_nucleus_1 = item("infinite_crystal_nucleus_1", {
   creative: crystal_nucleus,
   stackedByData: false,
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  id: "infinite_crystal_nucleus_1",
   glint: true,
   cooldownCategory: "infinite_crystal_nucleus",
-  displayName: "无限晶核I",
+  name: "无限晶核I",
   texture: "textures/items/infinite_crystal_nucleus_1",
   maxStackSize: 1,
   durability: 942,
@@ -139,15 +134,14 @@ export const item_infinite_crystal_nucleus_1 = defineItem({
   },
 });
 
-export const item_infinite_crystal_nucleus_2 = defineItem({
+export const item_infinite_crystal_nucleus_2 = item("infinite_crystal_nucleus_2", {
   creative: crystal_nucleus,
   stackedByData: false,
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  id: "infinite_crystal_nucleus_2",
   glint: true,
   cooldownCategory: "infinite_crystal_nucleus",
-  displayName: "无限晶核II",
+  name: "无限晶核II",
   texture: "textures/items/infinite_crystal_nucleus_2",
   maxStackSize: 1,
   durability: 1245,
@@ -173,15 +167,14 @@ export const item_infinite_crystal_nucleus_2 = defineItem({
   },
 });
 
-export const item_infinite_crystal_nucleus_3 = defineItem({
+export const item_infinite_crystal_nucleus_3 = item("infinite_crystal_nucleus_3", {
   creative: crystal_nucleus,
   stackedByData: false,
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  id: "infinite_crystal_nucleus_3",
   glint: true,
   cooldownCategory: "infinite_crystal_nucleus",
-  displayName: "无限晶核III",
+  name: "无限晶核III",
   texture: "textures/items/infinite_crystal_nucleus_3",
   maxStackSize: 1,
   durability: 1672,

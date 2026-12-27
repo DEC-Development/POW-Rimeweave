@@ -1,16 +1,15 @@
 import { setHeartLevel } from "../../player/hearts.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { consume } from "../use.mts";
 import { heart_eggs } from "../../creative.mts";
 
-export const item_ender_egg = defineItem({
+export const item_ender_egg = item("ender_egg", {
   creative: heart_eggs,
   stackedByData: false,
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "ender_egg",
   glint: true,
   cooldownCategory: "ender_egg",
-  displayName: "末影蛋",
+  name: "末影蛋",
   texture: "textures/items/ender_egg",
   maxStackSize: 64,
   cooldown: 6,
@@ -31,14 +30,13 @@ export const item_ender_egg = defineItem({
   },
 });
 
-export const item_heart_egg = defineItem({
+export const item_heart_egg = item("heart_egg", {
   creative: heart_eggs,
   stackedByData: false,
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "heart_egg",
   glint: true,
   cooldownCategory: "heart_egg",
-  displayName: "活力蛋",
+  name: "活力蛋",
   texture: "textures/items/heart_egg",
   maxStackSize: 64,
   cooldown: 6,
@@ -65,14 +63,13 @@ export const item_heart_egg = defineItem({
   },
 });
 
-export const item_spurt_egg = defineItem({
+export const item_spurt_egg = item("spurt_egg", {
   creative: heart_eggs,
   stackedByData: false,
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "spurt_egg",
   glint: true,
   cooldownCategory: "spurt_egg",
-  displayName: "迸发蛋",
+  name: "迸发蛋",
   texture: "textures/items/spurt_egg",
   maxStackSize: 64,
   cooldown: 6,

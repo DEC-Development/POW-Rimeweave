@@ -3,33 +3,30 @@ import * as refs from "../references.mts";
 import { l_items_christmas_sock, l_items_red_bag } from "../../loot/items.mts";
 import { l_template_mask } from "../../loot/template.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { sound } from "../../effects.mts";
 import { place, consume } from "../use.mts";
 import { readPage } from "../../quests/story.mts";
 import { decorations } from "../../creative.mts";
 
-export const item_bat_wing = defineItem({
+export const item_bat_wing = item("bat_wing", {
   creative: decorations,
-  id: "bat_wing",
-  displayName: "残缺蝙蝠翅",
+  name: "残缺蝙蝠翅",
   texture: "textures/items/bat_wing",
   maxStackSize: 64,
 });
 
-export const item_blue_gem_debris = defineItem({
+export const item_blue_gem_debris = item("blue_gem_debris", {
   creative: decorations,
-  id: "blue_gem_debris",
-  displayName: "蓝宝石碎片",
+  name: "蓝宝石碎片",
   texture: "textures/items/blue_gem_debris",
   maxStackSize: 64,
 });
 
-export const item_christmas_gift = defineItem({
+export const item_christmas_gift = item("christmas_gift", {
   creative: decorations,
   blockPlacer: block_christmas_gift_block,
-  id: "christmas_gift",
-  displayName: "圣诞礼物",
+  name: "圣诞礼物",
   texture: "textures/items/christmas_gift",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -37,13 +34,12 @@ export const item_christmas_gift = defineItem({
   },
 });
 
-export const item_christmas_sock = defineItem({
+export const item_christmas_sock = item("christmas_sock", {
   creative: decorations,
   stackedByData: true,
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "christmas_sock",
   cooldownCategory: "christmas_sock",
-  displayName: "圣诞袜",
+  name: "圣诞袜",
   texture: "textures/items/christmas_sock",
   maxStackSize: 64,
   cooldown: 60,
@@ -54,39 +50,43 @@ export const item_christmas_sock = defineItem({
   },
 });
 
-export const item_cob = defineItem({
+export const item_cob = item("cob", {
   creative: decorations,
-  id: "cob",
   compostChance: 0.3,
-  displayName: "玉米棒",
+  name: "玉米棒",
   texture: "textures/items/cob",
   maxStackSize: 64,
 });
 
-export const item_complete_bat_wing = defineItem({
+export const item_complete_bat_wing = item("complete_bat_wing", {
   creative: decorations,
-  id: "complete_bat_wing",
-  displayName: "完整蝙蝠翅",
+  name: "完整蝙蝠翅",
   texture: "textures/items/complete_bat_wing",
   maxStackSize: 64,
 });
 
-export const item_dark_debris = defineItem({
+// 原委托 030 直接检查 dec:echo_shard，独立于原版回响碎片。
+export const item_echo_shard = item("echo_shard", {
   creative: decorations,
-  ...refs.item_dark_debris,
-  displayName: "暗夜碎片",
+  name: "影击碎片",
+  texture: "textures/items/echo_shard",
+  maxStackSize: 64,
+});
+
+export const item_dark_debris = item(refs.item_dark_debris, {
+  creative: decorations,
+  name: "暗夜碎片",
   texture: "textures/items/dark_debris",
   maxStackSize: 64,
 });
 
-export const item_drift_bottle = defineItem({
+export const item_drift_bottle = item("drift_bottle", {
   creative: decorations,
   stackedByData: false,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  id: "drift_bottle",
   glint: true,
   cooldownCategory: "drift_bottle",
-  displayName: "漂流瓶",
+  name: "漂流瓶",
   texture: "textures/items/drift_bottle",
   maxStackSize: 1,
   cooldown: 60,
@@ -102,192 +102,169 @@ export const item_drift_bottle = defineItem({
   },
 });
 
-export const item_empty_totem = defineItem({
+export const item_empty_totem = item("empty_totem", {
   creative: decorations,
-  id: "empty_totem",
-  displayName: "空图腾",
+  name: "空图腾",
   texture: "textures/items/empty_totem",
   maxStackSize: 64,
 });
 
-export const item_ender_bone = defineItem({
+export const item_ender_bone = item("ender_bone", {
   creative: decorations,
-  id: "ender_bone",
-  displayName: "末影骨",
+  name: "末影骨",
   texture: "textures/items/ender_bone",
   maxStackSize: 64,
 });
 
-export const item_ender_breath = defineItem({
+export const item_ender_breath = item(refs.item_ender_breath, {
   creative: decorations,
-  ...refs.item_ender_breath,
-  displayName: "末影之息",
+  name: "末影之息",
   texture: "textures/items/ender_breath",
   maxStackSize: 64,
 });
 
-export const item_ender_core = defineItem({
+export const item_ender_core = item(refs.item_ender_core, {
   creative: decorations,
-  ...refs.item_ender_core,
-  displayName: "末影核心",
+  name: "末影核心",
   texture: "textures/items/ender_core",
   maxStackSize: 64,
 });
 
-export const item_ender_powder = defineItem({
+export const item_ender_powder = item(refs.item_ender_powder, {
   creative: decorations,
-  ...refs.item_ender_powder,
-  displayName: "末影粉末",
+  name: "末影粉末",
   texture: "textures/items/ender_powder",
   maxStackSize: 64,
 });
 
-export const item_ender_stone = defineItem({
+export const item_ender_stone = item(refs.item_ender_stone, {
   creative: decorations,
-  ...refs.item_ender_stone,
-  displayName: "末影石",
+  name: "末影石",
   texture: "textures/items/ender_stone",
   maxStackSize: 64,
 });
 
-export const item_ender_substance = defineItem({
+export const item_ender_substance = item("ender_substance", {
   creative: decorations,
-  id: "ender_substance",
-  displayName: "潜影物质",
+  name: "潜影物质",
   texture: "textures/items/ender_substance",
   maxStackSize: 64,
 });
 
-export const item_enriched_uranium = defineItem({
+export const item_enriched_uranium = item(refs.item_enriched_uranium, {
   creative: decorations,
-  ...refs.item_enriched_uranium,
-  displayName: "浓缩铀",
+  name: "浓缩铀",
   texture: "textures/items/enriched_uranium",
   maxStackSize: 64,
 });
 
-export const item_eye_of_nature = defineItem({
+export const item_eye_of_nature = item("eye_of_nature", {
   creative: decorations,
-  id: "eye_of_nature",
-  displayName: "自然之眼",
+  name: "自然之眼",
   texture: "textures/items/eye_of_nature",
   maxStackSize: 64,
 });
 
-export const item_flower_essence = defineItem({
+export const item_flower_essence = item(refs.item_flower_essence, {
   creative: decorations,
-  ...refs.item_flower_essence,
-  displayName: "花之精华",
+  name: "花之精华",
   texture: "textures/items/flower_essence",
   maxStackSize: 64,
 });
 
-export const item_frozen_power_debris = defineItem({
+export const item_frozen_power_debris = item("frozen_power_debris", {
   creative: decorations,
-  id: "frozen_power_debris",
-  displayName: "冰霜能量碎片",
+  name: "冰霜能量碎片",
   texture: "textures/items/frozen_power_debris",
   maxStackSize: 64,
 });
 
-export const item_ghost_essence = defineItem({
+export const item_ghost_essence = item(refs.item_ghost_essence, {
   creative: decorations,
-  ...refs.item_ghost_essence,
-  displayName: "幽魂精华",
+  name: "幽魂精华",
   texture: "textures/items/ghost_essence",
   maxStackSize: 64,
 });
 
-export const item_gold_yuanbao = defineItem({
+export const item_gold_yuanbao = item(refs.item_gold_yuanbao, {
   creative: decorations,
-  ...refs.item_gold_yuanbao,
-  displayName: "金元宝",
+  name: "金元宝",
   texture: "textures/items/gold_yuanbao",
   maxStackSize: 64,
 });
 
-export const item_golden_fence = defineItem({
+export const item_golden_fence = item("golden_fence", {
   creative: decorations,
   use: { animation: "eat" },
-  id: "golden_fence",
-  displayName: "流金栅栏",
+  name: "流金栅栏",
   texture: "textures/items/golden_fence",
   maxStackSize: 64,
 });
 
-export const item_health_stone = defineItem({
+export const item_health_stone = item(refs.item_health_stone, {
   creative: decorations,
-  ...refs.item_health_stone,
-  displayName: "生命石",
+  name: "生命石",
   texture: "textures/items/health_stone",
   maxStackSize: 64,
 });
 
-export const item_hemp_rope = defineItem({
+export const item_hemp_rope = item("hemp_rope", {
   creative: decorations,
-  id: "hemp_rope",
-  displayName: "麻绳",
+  name: "麻绳",
   texture: "textures/items/hemp_rope",
   maxStackSize: 64,
 });
 
-export const item_high_concentration_uranium = defineItem({
+export const item_high_concentration_uranium = item(refs.item_high_concentration_uranium, {
   creative: decorations,
-  ...refs.item_high_concentration_uranium,
-  displayName: "高纯度铀",
+  name: "高纯度铀",
   texture: "textures/items/high_concentration_uranium",
   maxStackSize: 64,
 });
 
-export const item_ice_heart = defineItem({
+export const item_ice_heart = item("ice_heart", {
   creative: decorations,
-  id: "ice_heart",
-  displayName: "冰冻之心",
+  name: "冰冻之心",
   texture: "textures/items/ice_heart",
   maxStackSize: 64,
 });
 
-export const item_iron_key = defineItem({
+export const item_iron_key = item("iron_key", {
   creative: decorations,
-  id: "iron_key",
   glint: false,
-  displayName: "铁钥匙",
+  name: "铁钥匙",
   texture: "textures/items/iron_key",
   maxStackSize: 64,
 });
 
-export const item_lava_essence = defineItem({
+export const item_lava_essence = item("lava_essence", {
   creative: decorations,
-  id: "lava_essence",
-  displayName: "岩浆精华",
+  name: "岩浆精华",
   texture: "textures/items/lava_essence",
   maxStackSize: 64,
 });
 
-export const item_lightning_stone = defineItem({
+export const item_lightning_stone = item(refs.item_lightning_stone, {
   creative: decorations,
-  ...refs.item_lightning_stone,
-  displayName: "雷电石",
+  name: "雷电石",
   texture: "textures/items/lightning_stone",
   maxStackSize: 64,
 });
 
-export const item_magic_article = defineItem({
+export const item_magic_article = item("magic_article", {
   creative: decorations,
-  id: "magic_article",
   glint: true,
-  displayName: "魔法充能条",
+  name: "魔法充能条",
   texture: "textures/items/magic_article",
   maxStackSize: 64,
 });
 
-export const item_magic_mask_bag = defineItem({
+export const item_magic_mask_bag = item("magic_mask_bag", {
   creative: decorations,
   stackedByData: true,
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "magic_mask_bag",
   cooldownCategory: "magic_mask_bag",
-  displayName: "魔法面具袋",
+  name: "魔法面具袋",
   texture: "textures/items/magic_mask_bag",
   maxStackSize: 64,
   cooldown: 60,
@@ -298,46 +275,41 @@ export const item_magic_mask_bag = defineItem({
   },
 });
 
-export const item_magic_powder = defineItem({
+export const item_magic_powder = item(refs.item_magic_powder, {
   creative: decorations,
-  ...refs.item_magic_powder,
-  displayName: "魔法粉末",
+  name: "魔法粉末",
   texture: "textures/items/magic_powder",
   maxStackSize: 64,
 });
 
-export const item_mysterious_key_debris = defineItem({
+export const item_mysterious_key_debris = item("mysterious_key_debris", {
   creative: decorations,
-  id: "mysterious_key_debris",
-  displayName: "神秘钥匙碎片",
+  name: "神秘钥匙碎片",
   texture: "textures/items/mysterious_key_debris",
   maxStackSize: 64,
 });
 
-export const item_old_book = defineItem({
+export const item_old_book = item(refs.item_old_book, {
   creative: decorations,
   stackedByData: false,
-  ...refs.item_old_book,
   glint: false,
   fuelTicks: 200,
-  displayName: "古老的书",
+  name: "古老的书",
   texture: "textures/items/old_book",
   maxStackSize: 1,
 });
 
-export const item_patterned_vase_red = defineItem({
+export const item_patterned_vase_red = item("patterned_vase_red", {
   creative: decorations,
   use: { animation: "eat" },
-  id: "patterned_vase_red",
-  displayName: "红色纹饰花瓶",
+  name: "红色纹饰花瓶",
   texture: "textures/items/patterned_vase_red",
   maxStackSize: 64,
 });
 
-export const item_poison_gland = defineItem({
+export const item_poison_gland = item("poison_gland", {
   creative: decorations,
-  id: "poison_gland",
-  displayName: "剧毒腺体",
+  name: "剧毒腺体",
   texture: "textures/items/poison_gland",
   maxStackSize: 64,
   food: {
@@ -354,10 +326,9 @@ export const item_poison_gland = defineItem({
   },
 });
 
-export const item_pollution_algae = defineItem({
+export const item_pollution_algae = item(refs.item_pollution_algae, {
   creative: decorations,
-  ...refs.item_pollution_algae,
-  displayName: "污染海藻",
+  name: "污染海藻",
   texture: "textures/items/pollution_algae",
   maxStackSize: 64,
   food: {
@@ -382,22 +353,20 @@ export const item_pollution_algae = defineItem({
   },
 });
 
-export const item_pulse_stone = defineItem({
+export const item_pulse_stone = item("pulse_stone", {
   creative: decorations,
   stackedByData: false,
-  id: "pulse_stone",
-  displayName: "脉冲石",
+  name: "脉冲石",
   texture: "textures/items/pulse_stone",
   maxStackSize: 64,
 });
 
-export const item_red_bag = defineItem({
+export const item_red_bag = item("red_bag", {
   creative: decorations,
   stackedByData: true,
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "red_bag",
   cooldownCategory: "red_bag",
-  displayName: "红包",
+  name: "红包",
   texture: "textures/items/red_bag",
   maxStackSize: 64,
   cooldown: 60,
@@ -408,45 +377,40 @@ export const item_red_bag = defineItem({
   },
 });
 
-export const item_red_gem_debris = defineItem({
+export const item_red_gem_debris = item("red_gem_debris", {
   creative: decorations,
   use: { animation: "eat" },
-  id: "red_gem_debris",
-  displayName: "红宝石碎片",
+  name: "红宝石碎片",
   texture: "textures/items/red_gem_debris",
   maxStackSize: 64,
 });
 
-export const item_rough_steel = defineItem({
+export const item_rough_steel = item("rough_steel", {
   creative: decorations,
-  id: "rough_steel",
-  displayName: "粗制钢料",
+  name: "粗制钢料",
   texture: "textures/items/rough_steel",
   maxStackSize: 64,
 });
 
-export const item_shell = defineItem({
+export const item_shell = item("shell", {
   creative: decorations,
-  id: "shell",
-  displayName: "贝壳",
+  name: "贝壳",
   texture: "textures/items/shell",
   maxStackSize: 64,
 });
 
-export const item_sliver_yuanbao = defineItem({
+export const item_sliver_yuanbao = item(refs.item_sliver_yuanbao, {
   creative: decorations,
-  ...refs.item_sliver_yuanbao,
-  displayName: "银元宝",
+  name: "银元宝",
   texture: "textures/items/sliver_yuanbao",
   maxStackSize: 64,
 });
 
-export const item_small_stone = defineItem({
+export const item_small_stone = item(refs.item_small_stone, {
   creative: decorations,
   stackedByData: true,
   blockPlacer: block_small_stone_block_entity,
-  ...refs.item_small_stone,
-  displayName: "小石子",
+  name: "小石子",
   texture: "textures/items/small_stone",
   maxStackSize: 64,
   allowOffhand: true,
@@ -455,64 +419,57 @@ export const item_small_stone = defineItem({
   },
 });
 
-export const item_soul = defineItem({
+export const item_soul = item(refs.item_soul, {
   creative: decorations,
-  ...refs.item_soul,
-  displayName: "灵魂",
+  name: "灵魂",
   texture: "textures/items/soul",
   maxStackSize: 64,
 });
 
-export const item_spiral_shell = defineItem({
+export const item_spiral_shell = item("spiral_shell", {
   creative: decorations,
-  id: "spiral_shell",
-  displayName: "螺蛳",
+  name: "螺蛳",
   texture: "textures/items/spiral_shell",
   maxStackSize: 64,
 });
 
-export const item_star_debris = defineItem({
+export const item_star_debris = item(refs.item_star_debris, {
   creative: decorations,
-  ...refs.item_star_debris,
   fuelTicks: 1600,
-  displayName: "星体碎片",
+  name: "星体碎片",
   texture: "textures/items/star_debris",
   maxStackSize: 64,
 });
 
-export const item_straw_rope = defineItem({
+export const item_straw_rope = item("straw_rope", {
   creative: decorations,
-  id: "straw_rope",
-  displayName: "草绳",
+  name: "草绳",
   texture: "textures/items/straw_rope",
   maxStackSize: 64,
 });
 
-export const item_stream_stone = defineItem({
+export const item_stream_stone = item(refs.item_stream_stone, {
   creative: decorations,
-  ...refs.item_stream_stone,
-  displayName: "溪流石",
+  name: "溪流石",
   texture: "textures/items/stream_stone",
   maxStackSize: 64,
 });
 
-export const item_sun_stone = defineItem({
+export const item_sun_stone = item("sun_stone", {
   creative: decorations,
-  id: "sun_stone",
-  displayName: "日光石",
+  name: "日光石",
   texture: "textures/items/sun_stone",
   maxStackSize: 64,
 });
 
-export const item_unknow_book = defineItem({
+export const item_unknow_book = item("unknow_book", {
   creative: decorations,
   stackedByData: false,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  id: "unknow_book",
   glint: true,
   fuelTicks: 200,
   cooldownCategory: "unknow_book",
-  displayName: "未知的书",
+  name: "未知的书",
   texture: "textures/items/unknow_book",
   maxStackSize: 1,
   cooldown: 20,
@@ -551,34 +508,30 @@ export const item_unknow_book = defineItem({
   },
 });
 
-export const item_uranium = defineItem({
+export const item_uranium = item(refs.item_uranium, {
   creative: decorations,
-  ...refs.item_uranium,
-  displayName: "铀",
+  name: "铀",
   texture: "textures/items/uranium",
   maxStackSize: 64,
 });
 
-export const item_waste = defineItem({
+export const item_waste = item(refs.item_waste, {
   creative: decorations,
-  ...refs.item_waste,
-  displayName: "废料",
+  name: "废料",
   texture: "textures/items/waste",
   maxStackSize: 64,
 });
 
-export const item_wine_glass = defineItem({
+export const item_wine_glass = item(refs.item_wine_glass, {
   creative: decorations,
-  ...refs.item_wine_glass,
-  displayName: "酒杯",
+  name: "酒杯",
   texture: "textures/items/wine_glass",
   maxStackSize: 64,
 });
 
-export const item_wither_substance = defineItem({
+export const item_wither_substance = item(refs.item_wither_substance, {
   creative: decorations,
-  ...refs.item_wither_substance,
-  displayName: "凋零物质",
+  name: "凋零物质",
   texture: "textures/items/wither_substance",
   maxStackSize: 64,
 });

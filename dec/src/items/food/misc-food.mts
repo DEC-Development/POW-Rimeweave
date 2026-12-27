@@ -1,11 +1,10 @@
 import { item_wine_glass } from "../references.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { miscFood } from "../../creative.mts";
 
-export const item_a_bowl_of_rice = defineItem({
+export const item_a_bowl_of_rice = item("a_bowl_of_rice", {
   creative: miscFood,
-  id: "a_bowl_of_rice",
-  displayName: "一碗饭",
+  name: "一碗饭",
   texture: "textures/items/a_bowl_of_rice",
   maxStackSize: 64,
   food: {
@@ -20,10 +19,9 @@ export const item_a_bowl_of_rice = defineItem({
   },
 });
 
-export const item_apple_juice = defineItem({
+export const item_apple_juice = item("apple_juice", {
   creative: miscFood,
-  id: "apple_juice",
-  displayName: "苹果汁",
+  name: "苹果汁",
   texture: "textures/items/apple_juice",
   maxStackSize: 64,
   food: {
@@ -40,10 +38,9 @@ export const item_apple_juice = defineItem({
   },
 });
 
-export const item_apple_pie = defineItem({
+export const item_apple_pie = item("apple_pie", {
   creative: miscFood,
-  id: "apple_pie",
-  displayName: "苹果派",
+  name: "苹果派",
   texture: "textures/items/apple_pie",
   maxStackSize: 64,
   food: {
@@ -60,10 +57,9 @@ export const item_apple_pie = defineItem({
   },
 });
 
-export const item_brain_rice = defineItem({
+export const item_brain_rice = item("brain_rice", {
   creative: miscFood,
-  id: "brain_rice",
-  displayName: "脑花拌饭",
+  name: "脑花拌饭",
   texture: "textures/items/brain_rice",
   maxStackSize: 64,
   food: {
@@ -79,10 +75,9 @@ export const item_brain_rice = defineItem({
   },
 });
 
-export const item_candy = defineItem({
+export const item_candy = item("candy", {
   creative: miscFood,
-  id: "candy",
-  displayName: "糖果",
+  name: "糖果",
   texture: "textures/items/candy",
   maxStackSize: 64,
   food: {
@@ -96,10 +91,9 @@ export const item_candy = defineItem({
   },
 });
 
-export const item_chocolate_cookie = defineItem({
+export const item_chocolate_cookie = item("chocolate_cookie", {
   creative: miscFood,
-  id: "chocolate_cookie",
-  displayName: "巧克力饼干",
+  name: "巧克力饼干",
   texture: "textures/items/chocolate_cookie",
   maxStackSize: 64,
   food: {
@@ -113,10 +107,9 @@ export const item_chocolate_cookie = defineItem({
   },
 });
 
-export const item_chocolates = defineItem({
+export const item_chocolates = item("chocolates", {
   creative: miscFood,
-  id: "chocolates",
-  displayName: "巧克力",
+  name: "巧克力",
   texture: "textures/items/chocolates",
   maxStackSize: 64,
   food: {
@@ -136,10 +129,9 @@ export const item_chocolates = defineItem({
   },
 });
 
-export const item_coffee_of_lileyi = defineItem({
+export const item_coffee_of_lileyi = item("coffee_of_lileyi", {
   creative: miscFood,
-  id: "coffee_of_lileyi",
-  displayName: "LiLeyi的咖啡",
+  name: "LiLeyi的咖啡",
   texture: "textures/items/coffee_of_lileyi",
   maxStackSize: 64,
   food: {
@@ -166,10 +158,9 @@ export const item_coffee_of_lileyi = defineItem({
   },
 });
 
-export const item_gingerbread_man = defineItem({
+export const item_gingerbread_man = item("gingerbread_man", {
   creative: miscFood,
-  id: "gingerbread_man",
-  displayName: "姜饼人",
+  name: "姜饼人",
   texture: "textures/items/gingerbread_man",
   maxStackSize: 64,
   food: {
@@ -186,10 +177,9 @@ export const item_gingerbread_man = defineItem({
   },
 });
 
-export const item_ice_cream = defineItem({
+export const item_ice_cream = item("ice_cream", {
   creative: miscFood,
-  id: "ice_cream",
-  displayName: "冰淇淋",
+  name: "冰淇淋",
   texture: "textures/items/ice_cream",
   maxStackSize: 64,
   food: {
@@ -203,10 +193,9 @@ export const item_ice_cream = defineItem({
   },
 });
 
-export const item_leek_cooked = defineItem({
+export const item_leek_cooked = item("leek_cooked", {
   creative: miscFood,
-  id: "leek_cooked",
-  displayName: "熟韭菜",
+  name: "熟韭菜",
   texture: "textures/items/leek_cooked",
   maxStackSize: 64,
   food: {
@@ -220,11 +209,10 @@ export const item_leek_cooked = defineItem({
   },
 });
 
-export const item_magic_ice_cream = defineItem({
+export const item_magic_ice_cream = item("magic_ice_cream", {
   creative: miscFood,
-  id: "magic_ice_cream",
   cooldownCategory: "magic_ice_cream",
-  displayName: "魔法冰淇淋",
+  name: "魔法冰淇淋",
   texture: "textures/items/magic_ice_cream",
   maxStackSize: 64,
   cooldown: 1200,
@@ -244,10 +232,9 @@ export const item_magic_ice_cream = defineItem({
   },
 });
 
-export const item_potato_rice = defineItem({
+export const item_potato_rice = item("potato_rice", {
   creative: miscFood,
-  id: "potato_rice",
-  displayName: "土豆焖饭",
+  name: "土豆焖饭",
   texture: "textures/items/potato_rice",
   maxStackSize: 64,
   food: {
@@ -263,10 +250,9 @@ export const item_potato_rice = defineItem({
   },
 });
 
-export const item_pumpkin_candy = defineItem({
+export const item_pumpkin_candy = item("pumpkin_candy", {
   creative: miscFood,
-  id: "pumpkin_candy",
-  displayName: "南瓜糖",
+  name: "南瓜糖",
   texture: "textures/items/pumpkin_candy",
   maxStackSize: 64,
   food: {
@@ -280,10 +266,9 @@ export const item_pumpkin_candy = defineItem({
   },
 });
 
-export const item_rice = defineItem({
+export const item_rice = item("rice", {
   creative: miscFood,
-  id: "rice",
-  displayName: "大米",
+  name: "大米",
   texture: "textures/items/rice",
   maxStackSize: 64,
   food: {
@@ -297,10 +282,9 @@ export const item_rice = defineItem({
   },
 });
 
-export const item_rice_wine = defineItem({
+export const item_rice_wine = item("rice_wine", {
   creative: miscFood,
-  id: "rice_wine",
-  displayName: "米酒",
+  name: "米酒",
   texture: "textures/items/rice_wine",
   maxStackSize: 64,
   food: {
@@ -321,10 +305,9 @@ export const item_rice_wine = defineItem({
   },
 });
 
-export const item_tofu = defineItem({
+export const item_tofu = item("tofu", {
   creative: miscFood,
-  id: "tofu",
-  displayName: "豆腐",
+  name: "豆腐",
   texture: "textures/items/tofu",
   maxStackSize: 64,
   food: {

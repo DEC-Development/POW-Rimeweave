@@ -1,8 +1,7 @@
-import { defineEntity } from "@dec-development/rimeweave/entity";
+import { entity } from "@dec-development/rimeweave/entity";
 import * as nuke from "./nuke.mts";
 
-export const entity_blackstone_thorn = defineEntity({
-  id: "blackstone_thorn",
+export const entity_blackstone_thorn = entity("blackstone_thorn", {
   health: 27,
   size: { width: 1, height: 2 },
   canClimb: false,
@@ -23,8 +22,7 @@ export const entity_blackstone_thorn = defineEntity({
   behaviors: [],
 });
 
-export const entity_empty = defineEntity({
-  id: "empty",
+export const entity_empty = entity("empty", {
   health: 20,
   size: { width: 0.01, height: 0.01 },
   canClimb: false,
@@ -43,8 +41,7 @@ export const entity_empty = defineEntity({
   behaviors: [],
 });
 
-export const entity_everlasting_winter_crystal = defineEntity({
-  id: "everlasting_winter_crystal",
+export const entity_everlasting_winter_crystal = entity("everlasting_winter_crystal", {
   health: 100,
   size: { width: 1, height: 2 },
   gravity: true,
@@ -69,8 +66,7 @@ export const entity_everlasting_winter_crystal = defineEntity({
   behaviors: [],
 });
 
-export const entity_frozen_laser_small = defineEntity({
-  id: "frozen_laser_small",
+export const entity_frozen_laser_small = entity("frozen_laser_small", {
   health: 100000,
   size: { width: 0.01, height: 0.01 },
   canClimb: false,
@@ -80,8 +76,7 @@ export const entity_frozen_laser_small = defineEntity({
   behaviors: [],
 });
 
-export const entity_gravestone = defineEntity({
-  id: "gravestone",
+export const entity_gravestone = entity("gravestone", {
   health: 2,
   size: { width: 0.6875, height: 1 },
   gravity: false,
@@ -97,8 +92,7 @@ export const entity_gravestone = defineEntity({
   behaviors: [],
 });
 
-export const entity_group = defineEntity({
-  id: "group",
+export const entity_group = entity("group", {
   health: 100000,
   size: { width: 0.01, height: 0.01 },
   gravity: false,
@@ -110,8 +104,7 @@ export const entity_group = defineEntity({
   behaviors: [],
 });
 
-export const entity_height_judge = defineEntity({
-  id: "height_judge",
+export const entity_height_judge = entity("height_judge", {
   health: 100000,
   size: { width: 0.01, height: 0.01 },
   gravity: false,
@@ -132,8 +125,7 @@ export const entity_height_judge = defineEntity({
   behaviors: [],
 });
 
-export const entity_ice_thorn = defineEntity({
-  id: "ice_thorn",
+export const entity_ice_thorn = entity("ice_thorn", {
   health: 6,
   size: { width: 1, height: 2 },
   canClimb: false,
@@ -154,8 +146,7 @@ export const entity_ice_thorn = defineEntity({
   behaviors: [],
 });
 
-export const entity_illusioner_blindness = defineEntity({
-  id: "illusioner_blindness",
+export const entity_illusioner_blindness = entity("illusioner_blindness", {
   health: 1,
   size: { width: 0.6, height: 1.9 },
   canClimb: false,
@@ -165,8 +156,7 @@ export const entity_illusioner_blindness = defineEntity({
   behaviors: [],
 });
 
-export const entity_mine = defineEntity({
-  id: "mine",
+export const entity_mine = entity("mine", {
   // 踩中地雷时立即引爆。
   health: 20,
   size: { width: 0.01, height: 0.01 },
@@ -186,8 +176,7 @@ export const entity_mine = defineEntity({
   behaviors: [],
 });
 
-export const entity_nuke = defineEntity({
-  id: "nuke",
+export const entity_nuke = entity("nuke", {
   health: 20,
   size: { width: 0.98, height: 0.98 },
   canClimb: false,
@@ -212,8 +201,7 @@ export const entity_nuke = defineEntity({
   },
 });
 
-export const entity_scarecrow = defineEntity({
-  id: "scarecrow",
+export const entity_scarecrow = entity("scarecrow", {
   health: 100000,
   size: { width: 0.6, height: 1.8 },
   gravity: true,
@@ -226,8 +214,7 @@ export const entity_scarecrow = defineEntity({
   behaviors: [],
 });
 
-export const entity_shadow_fuse = defineEntity({
-  id: "shadow_fuse",
+export const entity_shadow_fuse = entity("shadow_fuse", {
   health: 100000,
   size: { width: 0.01, height: 0.01 },
   gravity: false,
@@ -239,8 +226,7 @@ export const entity_shadow_fuse = defineEntity({
   behaviors: [],
 });
 
-export const entity_shadow_portal = defineEntity({
-  id: "shadow_portal",
+export const entity_shadow_portal = entity("shadow_portal", {
   health: 100000,
   size: { width: 0.01, height: 0.01 },
   gravity: false,
@@ -253,8 +239,7 @@ export const entity_shadow_portal = defineEntity({
   behaviors: [],
 });
 
-export const entity_snow_energy_fuse = defineEntity({
-  id: "snow_energy_fuse",
+export const entity_snow_energy_fuse = entity("snow_energy_fuse", {
   health: 20,
   size: { width: 0.01, height: 0.01 },
   canClimb: false,
@@ -264,8 +249,7 @@ export const entity_snow_energy_fuse = defineEntity({
   behaviors: [],
 });
 
-export const entity_village_portal = defineEntity({
-  id: "village_portal",
+export const entity_village_portal = entity("village_portal", {
   health: 100000,
   size: { width: 0.01, height: 0.01 },
   gravity: false,

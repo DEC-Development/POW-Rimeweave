@@ -1,4 +1,4 @@
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { clothes_helmets } from "../../creative.mts";
 import { clothingRepair, woolRepair } from "../wearable-presets.mts";
 
@@ -13,11 +13,10 @@ const clothesHelmetEquipment = {
   category: "decoration",
 } as const;
 
-export const item_archer_hat = defineItem({
+export const item_archer_hat = item("archer_hat", {
   ...clothesHelmetDefaults,
   enchantable: { slot: "armor_head", value: 10 },
-  id: "archer_hat",
-  displayName: "射手帽",
+  name: "射手帽",
   texture: "textures/items/archer_hat",
   durability: 342,
   equipment: {
@@ -30,11 +29,10 @@ export const item_archer_hat = defineItem({
   repair: woolRepair,
 });
 
-export const item_black_courtesy = defineItem({
+export const item_black_courtesy = item("black_courtesy", {
   ...clothesHelmetDefaults,
   enchantable: { slot: "armor_head", value: 10 },
-  id: "black_courtesy",
-  displayName: "黑礼帽",
+  name: "黑礼帽",
   texture: "textures/items/black_courtesy",
   durability: 124,
   equipment: {
@@ -47,11 +45,10 @@ export const item_black_courtesy = defineItem({
   repair: woolRepair,
 });
 
-export const item_blue_cat_ears = defineItem({
+export const item_blue_cat_ears = item("blue_cat_ears", {
   ...clothesHelmetDefaults,
   enchantable: { slot: "armor_head", value: 50 },
-  id: "blue_cat_ears",
-  displayName: "蓝色猫耳",
+  name: "蓝色猫耳",
   texture: "textures/items/blue_cat_ears",
   durabilityDamageChance: { min: 90, max: 100 },
   durability: 105,
@@ -65,11 +62,10 @@ export const item_blue_cat_ears = defineItem({
   repair: clothingRepair,
 });
 
-export const item_christmas_cap = defineItem({
+export const item_christmas_cap = item("christmas_cap", {
   ...clothesHelmetDefaults,
   enchantable: { slot: "armor_head", value: 30 },
-  id: "christmas_cap",
-  displayName: "圣诞帽",
+  name: "圣诞帽",
   texture: "textures/items/christmas_cap",
   durability: 64,
   equipment: {
@@ -82,11 +78,10 @@ export const item_christmas_cap = defineItem({
   repair: woolRepair,
 });
 
-export const item_farmer_hat = defineItem({
+export const item_farmer_hat = item("farmer_hat", {
   ...clothesHelmetDefaults,
   enchantable: { slot: "armor_head", value: 10 },
-  id: "farmer_hat",
-  displayName: "草帽",
+  name: "草帽",
   texture: "textures/items/farmer_hat",
   durability: 225,
   equipment: {
@@ -99,11 +94,10 @@ export const item_farmer_hat = defineItem({
   repair: woolRepair,
 });
 
-export const item_glass_tank = defineItem({
+export const item_glass_tank = item("glass_tank", {
   ...clothesHelmetDefaults,
   enchantable: { slot: "armor_head", value: 30 },
-  id: "glass_tank",
-  displayName: "玻璃缸",
+  name: "玻璃缸",
   texture: "textures/items/glass_tank",
   durabilityDamageChance: { min: 60, max: 100 },
   durability: 125,
@@ -121,11 +115,10 @@ export const item_glass_tank = defineItem({
   },
 });
 
-export const item_hanyi_hair_accessories = defineItem({
+export const item_hanyi_hair_accessories = item("hanyi_hair_accessories", {
   ...clothesHelmetDefaults,
   enchantable: { slot: "armor_head", value: 35 },
-  id: "hanyi_hair_accessories",
-  displayName: "寒翼发饰",
+  name: "寒翼发饰",
   texture: "textures/items/hanyi_hair_accessories",
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 275,
@@ -139,11 +132,10 @@ export const item_hanyi_hair_accessories = defineItem({
   repair: clothingRepair,
 });
 
-export const item_stray_helmet = defineItem({
+export const item_stray_helmet = item("stray_helmet", {
   ...clothesHelmetDefaults,
   enchantable: { slot: "armor_head", value: 10 },
-  id: "stray_helmet",
-  displayName: "流浪者头盔",
+  name: "流浪者头盔",
   texture: "textures/items/stray_helmet",
   durability: 64,
   equipment: {
@@ -156,11 +148,10 @@ export const item_stray_helmet = defineItem({
   repair: woolRepair,
 });
 
-export const item_witch_hat = defineItem({
+export const item_witch_hat = item("witch_hat", {
   ...clothesHelmetDefaults,
   enchantable: { slot: "armor_head", value: 30 },
-  id: "witch_hat",
-  displayName: "女巫帽",
+  name: "女巫帽",
   texture: "textures/items/witch_hat",
   durability: 64,
   equipment: {

@@ -1,4 +1,4 @@
-import { defineBlock } from "@dec-development/rimeweave/block";
+import { block } from "@dec-development/rimeweave/block";
 import { defineLootTable } from "@dec-development/rimeweave/loot";
 import { world } from "@dec-development/rimeweave/runtime";
 import { vanillaBlocks, vanillaItems, vanillaSounds } from "@dec-development/rimeweave/vanilla";
@@ -36,8 +36,8 @@ const stores = {
   ] }),
 };
 
-export const mistCache = defineBlock({
-  id: "mist_cache", displayName: "雾境藏匣", texture: "textures/blocks/mist_cache",
+export const mistCache = block("mist_cache", {
+  name: "雾境藏匣", texture: "textures/blocks/mist_cache",
   mapColor: "#457269", light: 6, lightDampening: 15, destroyTime: 4, explosionResistance: 40,
   dropsSelf: false, loot: l_empty, pistonReaction: "block",
   onInteract(block, player) {

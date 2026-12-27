@@ -1,15 +1,14 @@
 import { item_sharp_coral } from "../melee/sword.mts";
 import { item_coral_ingot, item_glass_ingot } from "./ingots.mts";
 import { item_emerald_nugget } from "./nuggets.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { pickaxe } from "../../creative.mts";
 
-export const item_amethyst_pickaxe = defineItem({
+export const item_amethyst_pickaxe = item("amethyst_pickaxe", {
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 20 },
   durabilityDamageChance: "default",
-  id: "amethyst_pickaxe",
-  displayName: "紫水晶镐",
+  name: "紫水晶镐",
   texture: "textures/items/amethyst_pickaxe",
   maxStackSize: 1,
   durability: 230,
@@ -43,12 +42,11 @@ export const item_amethyst_pickaxe = defineItem({
   },
 });
 
-export const item_coral_pickaxe = defineItem({
+export const item_coral_pickaxe = item("coral_pickaxe", {
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 16 },
   durabilityDamageChance: "default",
-  id: "coral_pickaxe",
-  displayName: "珊瑚镐",
+  name: "珊瑚镐",
   texture: "textures/items/coral_pickaxe",
   maxStackSize: 1,
   durability: 280,
@@ -75,12 +73,11 @@ export const item_coral_pickaxe = defineItem({
   },
 });
 
-export const item_emerald_pickaxe = defineItem({
+export const item_emerald_pickaxe = item("emerald_pickaxe", {
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 21 },
   durabilityDamageChance: "default",
-  id: "emerald_pickaxe",
-  displayName: "绿宝石镐",
+  name: "绿宝石镐",
   texture: "textures/items/emerald_pickaxe",
   maxStackSize: 1,
   durability: 648,
@@ -107,12 +104,11 @@ export const item_emerald_pickaxe = defineItem({
   },
 });
 
-export const item_glass_pickaxe = defineItem({
+export const item_glass_pickaxe = item("glass_pickaxe", {
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 2 },
   durabilityDamageChance: "default",
-  id: "glass_pickaxe",
-  displayName: "玻璃镐",
+  name: "玻璃镐",
   texture: "textures/items/glass_pickaxe",
   maxStackSize: 1,
   durability: 64,
@@ -148,12 +144,11 @@ export const item_glass_pickaxe = defineItem({
   },
 });
 
-export const item_slime_pickaxe = defineItem({
+export const item_slime_pickaxe = item("slime_pickaxe", {
   creative: pickaxe,
   enchantable: { slot: "pickaxe", value: 50 },
   durabilityDamageChance: "default",
-  id: "slime_pickaxe",
-  displayName: "史莱姆镐",
+  name: "史莱姆镐",
   texture: "textures/items/slime_pickaxe",
   maxStackSize: 1,
   durability: 537,

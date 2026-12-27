@@ -1,4 +1,4 @@
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { masks } from "../../creative.mts";
 
 const paperMaskRepair = {
@@ -27,10 +27,9 @@ const maskEquipment = {
   geometry: "models/armor/head_geometry.clothes.geo.json",
 } as const;
 
-export const item_frank_mask = defineItem({
+export const item_frank_mask = item("frank_mask", {
   ...maskDefaults,
-  id: "frank_mask",
-  displayName: "弗兰克面具",
+  name: "弗兰克面具",
   texture: "textures/items/frank_mask",
   equipment: {
     ...maskEquipment,
@@ -53,10 +52,9 @@ export const item_frank_mask = defineItem({
   },
 });
 
-export const item_abyssal_controller_mask = defineItem({
+export const item_abyssal_controller_mask = item("abyssal_controller_mask", {
   ...maskDefaults,
-  id: "abyssal_controller_mask",
-  displayName: "深海牢笼面具",
+  name: "深海牢笼面具",
   texture: "textures/items/abyssal_controller_mask",
   equipment: {
     ...maskEquipment,
@@ -64,10 +62,9 @@ export const item_abyssal_controller_mask = defineItem({
   },
 });
 
-export const item_agent_mask = defineItem({
+export const item_agent_mask = item("agent_mask", {
   ...maskDefaults,
-  id: "agent_mask",
-  displayName: "机器人面具",
+  name: "机器人面具",
   texture: "textures/items/agent_mask",
   equipment: {
     ...maskEquipment,
@@ -75,10 +72,9 @@ export const item_agent_mask = defineItem({
   },
 });
 
-export const item_alex_mask = defineItem({
+export const item_alex_mask = item("alex_mask", {
   ...maskDefaults,
-  id: "alex_mask",
-  displayName: "艾利克斯面具",
+  name: "艾利克斯面具",
   texture: "textures/items/alex_mask",
   equipment: {
     ...maskEquipment,
@@ -86,10 +82,9 @@ export const item_alex_mask = defineItem({
   },
 });
 
-export const item_allay_mask = defineItem({
+export const item_allay_mask = item("allay_mask", {
   ...maskDefaults,
-  id: "allay_mask",
-  displayName: "悦灵面具",
+  name: "悦灵面具",
   texture: "textures/items/allay_mask",
   equipment: {
     ...maskEquipment,
@@ -97,10 +92,9 @@ export const item_allay_mask = defineItem({
   },
 });
 
-export const item_arctic_fox_mask = defineItem({
+export const item_arctic_fox_mask = item("arctic_fox_mask", {
   ...maskDefaults,
-  id: "arctic_fox_mask",
-  displayName: "雪狐面具",
+  name: "雪狐面具",
   texture: "textures/items/arctic_fox_mask",
   equipment: {
     ...maskEquipment,
@@ -108,10 +102,9 @@ export const item_arctic_fox_mask = defineItem({
   },
 });
 
-export const item_ash_blaze_mask = defineItem({
+export const item_ash_blaze_mask = item("ash_blaze_mask", {
   ...maskDefaults,
-  id: "ash_blaze_mask",
-  displayName: "灰烬烈焰人面具",
+  name: "灰烬烈焰人面具",
   texture: "textures/items/ash_blaze_mask",
   equipment: {
     ...maskEquipment,
@@ -119,10 +112,9 @@ export const item_ash_blaze_mask = defineItem({
   },
 });
 
-export const item_ash_knight_mask = defineItem({
+export const item_ash_knight_mask = item("ash_knight_mask", {
   ...maskDefaults,
-  id: "ash_knight_mask",
-  displayName: "灰烬骑士面具",
+  name: "灰烬骑士面具",
   texture: "textures/items/ash_knight_mask",
   equipment: {
     ...maskEquipment,
@@ -130,10 +122,9 @@ export const item_ash_knight_mask = defineItem({
   },
 });
 
-export const item_ash_pufferfish_mask = defineItem({
+export const item_ash_pufferfish_mask = item("ash_pufferfish_mask", {
   ...maskDefaults,
-  id: "ash_pufferfish_mask",
-  displayName: "灰烬河豚面具",
+  name: "灰烬河豚面具",
   texture: "textures/items/ash_pufferfish_mask",
   equipment: {
     ...maskEquipment,
@@ -141,10 +132,9 @@ export const item_ash_pufferfish_mask = defineItem({
   },
 });
 
-export const item_axolotl_blue_mask = defineItem({
+export const item_axolotl_blue_mask = item("axolotl_blue_mask", {
   ...maskDefaults,
-  id: "axolotl_blue_mask",
-  displayName: "蓝色美西螈面具",
+  name: "蓝色美西螈面具",
   texture: "textures/items/axolotl_blue_mask",
   equipment: {
     ...maskEquipment,
@@ -152,10 +142,9 @@ export const item_axolotl_blue_mask = defineItem({
   },
 });
 
-export const item_axolotl_cyan_mask = defineItem({
+export const item_axolotl_cyan_mask = item("axolotl_cyan_mask", {
   ...maskDefaults,
-  id: "axolotl_cyan_mask",
-  displayName: "青色美西螈面具",
+  name: "青色美西螈面具",
   texture: "textures/items/axolotl_cyan_mask",
   equipment: {
     ...maskEquipment,
@@ -163,10 +152,9 @@ export const item_axolotl_cyan_mask = defineItem({
   },
 });
 
-export const item_axolotl_gold_mask = defineItem({
+export const item_axolotl_gold_mask = item("axolotl_gold_mask", {
   ...maskDefaults,
-  id: "axolotl_gold_mask",
-  displayName: "金色美西螈面具",
+  name: "金色美西螈面具",
   texture: "textures/items/axolotl_gold_mask",
   equipment: {
     ...maskEquipment,
@@ -174,10 +162,9 @@ export const item_axolotl_gold_mask = defineItem({
   },
 });
 
-export const item_axolotl_lucy_mask = defineItem({
+export const item_axolotl_lucy_mask = item("axolotl_lucy_mask", {
   ...maskDefaults,
-  id: "axolotl_lucy_mask",
-  displayName: "粉红色美西螈面具",
+  name: "粉红色美西螈面具",
   texture: "textures/items/axolotl_lucy_mask",
   equipment: {
     ...maskEquipment,
@@ -185,10 +172,9 @@ export const item_axolotl_lucy_mask = defineItem({
   },
 });
 
-export const item_axolotl_wild_mask = defineItem({
+export const item_axolotl_wild_mask = item("axolotl_wild_mask", {
   ...maskDefaults,
-  id: "axolotl_wild_mask",
-  displayName: "棕色面具",
+  name: "棕色面具",
   texture: "textures/items/axolotl_wild_mask",
   equipment: {
     ...maskEquipment,
@@ -196,10 +182,9 @@ export const item_axolotl_wild_mask = defineItem({
   },
 });
 
-export const item_bat_mask = defineItem({
+export const item_bat_mask = item("bat_mask", {
   ...maskDefaults,
-  id: "bat_mask",
-  displayName: "蝙蝠面具",
+  name: "蝙蝠面具",
   texture: "textures/items/bat_mask",
   equipment: {
     ...maskEquipment,
@@ -207,10 +192,9 @@ export const item_bat_mask = defineItem({
   },
 });
 
-export const item_bee_mask = defineItem({
+export const item_bee_mask = item("bee_mask", {
   ...maskDefaults,
-  id: "bee_mask",
-  displayName: "蜜蜂面具",
+  name: "蜜蜂面具",
   texture: "textures/items/bee_mask",
   equipment: {
     ...maskEquipment,
@@ -218,10 +202,9 @@ export const item_bee_mask = defineItem({
   },
 });
 
-export const item_blaze_mask = defineItem({
+export const item_blaze_mask = item("blaze_mask", {
   ...maskDefaults,
-  id: "blaze_mask",
-  displayName: "烈焰人面具",
+  name: "烈焰人面具",
   texture: "textures/items/blaze_mask",
   equipment: {
     ...maskEquipment,
@@ -229,10 +212,9 @@ export const item_blaze_mask = defineItem({
   },
 });
 
-export const item_boomber_mask = defineItem({
+export const item_boomber_mask = item("boomber_mask", {
   ...maskDefaults,
-  id: "boomber_mask",
-  displayName: "轰炸者面具",
+  name: "轰炸者面具",
   texture: "textures/items/boomber_mask",
   equipment: {
     ...maskEquipment,
@@ -240,10 +222,9 @@ export const item_boomber_mask = defineItem({
   },
 });
 
-export const item_brown_bear_mask = defineItem({
+export const item_brown_bear_mask = item("brown_bear_mask", {
   ...maskDefaults,
-  id: "brown_bear_mask",
-  displayName: "棕熊面具",
+  name: "棕熊面具",
   texture: "textures/items/brown_bear_mask",
   equipment: {
     ...maskEquipment,
@@ -251,10 +232,9 @@ export const item_brown_bear_mask = defineItem({
   },
 });
 
-export const item_brown_mooshroom_mask = defineItem({
+export const item_brown_mooshroom_mask = item("brown_mooshroom_mask", {
   ...maskDefaults,
-  id: "brown_mooshroom_mask",
-  displayName: "棕色蘑菇牛面具",
+  name: "棕色蘑菇牛面具",
   texture: "textures/items/brown_mooshroom_mask",
   equipment: {
     ...maskEquipment,
@@ -262,10 +242,9 @@ export const item_brown_mooshroom_mask = defineItem({
   },
 });
 
-export const item_cave_spider_mask = defineItem({
+export const item_cave_spider_mask = item("cave_spider_mask", {
   ...maskDefaults,
-  id: "cave_spider_mask",
-  displayName: "洞穴蜘蛛面具",
+  name: "洞穴蜘蛛面具",
   texture: "textures/items/cave_spider_mask",
   equipment: {
     ...maskEquipment,
@@ -273,10 +252,9 @@ export const item_cave_spider_mask = defineItem({
   },
 });
 
-export const item_chicken_mask = defineItem({
+export const item_chicken_mask = item("chicken_mask", {
   ...maskDefaults,
-  id: "chicken_mask",
-  displayName: "小鸡面具",
+  name: "小鸡面具",
   texture: "textures/items/chicken_mask",
   equipment: {
     ...maskEquipment,
@@ -284,10 +262,9 @@ export const item_chicken_mask = defineItem({
   },
 });
 
-export const item_cow_mask = defineItem({
+export const item_cow_mask = item("cow_mask", {
   ...maskDefaults,
-  id: "cow_mask",
-  displayName: "牛面具",
+  name: "牛面具",
   texture: "textures/items/cow_mask",
   equipment: {
     ...maskEquipment,
@@ -295,10 +272,9 @@ export const item_cow_mask = defineItem({
   },
 });
 
-export const item_creeper_mask = defineItem({
+export const item_creeper_mask = item("creeper_mask", {
   ...maskDefaults,
-  id: "creeper_mask",
-  displayName: "苦力怕面具",
+  name: "苦力怕面具",
   texture: "textures/items/creeper_mask",
   equipment: {
     ...maskEquipment,
@@ -306,10 +282,9 @@ export const item_creeper_mask = defineItem({
   },
 });
 
-export const item_crimson_slime_mask = defineItem({
+export const item_crimson_slime_mask = item("crimson_slime_mask", {
   ...maskDefaults,
-  id: "crimson_slime_mask",
-  displayName: "猩红史莱姆面具",
+  name: "猩红史莱姆面具",
   texture: "textures/items/crimson_slime_mask",
   equipment: {
     ...maskEquipment,
@@ -317,10 +292,9 @@ export const item_crimson_slime_mask = defineItem({
   },
 });
 
-export const item_dark_snow_man_mask = defineItem({
+export const item_dark_snow_man_mask = item("dark_snow_man_mask", {
   ...maskDefaults,
-  id: "dark_snow_man_mask",
-  displayName: "暗黑雪人面具",
+  name: "暗黑雪人面具",
   texture: "textures/items/dark_snow_man_mask",
   equipment: {
     ...maskEquipment,
@@ -328,10 +302,9 @@ export const item_dark_snow_man_mask = defineItem({
   },
 });
 
-export const item_dark_werewolf_mask = defineItem({
+export const item_dark_werewolf_mask = item("dark_werewolf_mask", {
   ...maskDefaults,
-  id: "dark_werewolf_mask",
-  displayName: "暗狼人面具",
+  name: "暗狼人面具",
   texture: "textures/items/dark_werewolf_mask",
   equipment: {
     ...maskEquipment,
@@ -339,10 +312,9 @@ export const item_dark_werewolf_mask = defineItem({
   },
 });
 
-export const item_dark_zombie_mask = defineItem({
+export const item_dark_zombie_mask = item("dark_zombie_mask", {
   ...maskDefaults,
-  id: "dark_zombie_mask",
-  displayName: "暗黑僵尸面具",
+  name: "暗黑僵尸面具",
   texture: "textures/items/dark_zombie_mask",
   equipment: {
     ...maskEquipment,
@@ -350,10 +322,9 @@ export const item_dark_zombie_mask = defineItem({
   },
 });
 
-export const item_dolphin_mask = defineItem({
+export const item_dolphin_mask = item("dolphin_mask", {
   ...maskDefaults,
-  id: "dolphin_mask",
-  displayName: "海豚面具",
+  name: "海豚面具",
   texture: "textures/items/dolphin_mask",
   equipment: {
     ...maskEquipment,
@@ -361,10 +332,9 @@ export const item_dolphin_mask = defineItem({
   },
 });
 
-export const item_drowned_mask = defineItem({
+export const item_drowned_mask = item("drowned_mask", {
   ...maskDefaults,
-  id: "drowned_mask",
-  displayName: "溺尸面具",
+  name: "溺尸面具",
   texture: "textures/items/drowned_mask",
   equipment: {
     ...maskEquipment,
@@ -372,10 +342,9 @@ export const item_drowned_mask = defineItem({
   },
 });
 
-export const item_elf_of_ash_mask = defineItem({
+export const item_elf_of_ash_mask = item("elf_of_ash_mask", {
   ...maskDefaults,
-  id: "elf_of_ash_mask",
-  displayName: "灰烬精灵面具",
+  name: "灰烬精灵面具",
   texture: "textures/items/elf_of_ash_mask",
   equipment: {
     ...maskEquipment,
@@ -383,10 +352,9 @@ export const item_elf_of_ash_mask = defineItem({
   },
 });
 
-export const item_elf_of_chaos_mask = defineItem({
+export const item_elf_of_chaos_mask = item("elf_of_chaos_mask", {
   ...maskDefaults,
-  id: "elf_of_chaos_mask",
-  displayName: "混乱精灵面具面具",
+  name: "混乱精灵面具面具",
   texture: "textures/items/elf_of_chaos_mask",
   equipment: {
     ...maskEquipment,
@@ -394,10 +362,9 @@ export const item_elf_of_chaos_mask = defineItem({
   },
 });
 
-export const item_elf_of_deep_mask = defineItem({
+export const item_elf_of_deep_mask = item("elf_of_deep_mask", {
   ...maskDefaults,
-  id: "elf_of_deep_mask",
-  displayName: "深渊精灵面具",
+  name: "深渊精灵面具",
   texture: "textures/items/elf_of_deep_mask",
   equipment: {
     ...maskEquipment,
@@ -405,10 +372,9 @@ export const item_elf_of_deep_mask = defineItem({
   },
 });
 
-export const item_elf_of_leaves_mask = defineItem({
+export const item_elf_of_leaves_mask = item("elf_of_leaves_mask", {
   ...maskDefaults,
-  id: "elf_of_leaves_mask",
-  displayName: "绿叶精灵面具",
+  name: "绿叶精灵面具",
   texture: "textures/items/elf_of_leaves_mask",
   equipment: {
     ...maskEquipment,
@@ -416,10 +382,9 @@ export const item_elf_of_leaves_mask = defineItem({
   },
 });
 
-export const item_end_stone_golem_mask = defineItem({
+export const item_end_stone_golem_mask = item("end_stone_golem_mask", {
   ...maskDefaults,
-  id: "end_stone_golem_mask",
-  displayName: "末地石傀儡面具",
+  name: "末地石傀儡面具",
   texture: "textures/items/end_stone_golem_mask",
   equipment: {
     ...maskEquipment,
@@ -427,10 +392,9 @@ export const item_end_stone_golem_mask = defineItem({
   },
 });
 
-export const item_ender_witch_mask = defineItem({
+export const item_ender_witch_mask = item("ender_witch_mask", {
   ...maskDefaults,
-  id: "ender_witch_mask",
-  displayName: "末影女巫面具",
+  name: "末影女巫面具",
   texture: "textures/items/ender_witch_mask",
   equipment: {
     ...maskEquipment,
@@ -438,10 +402,9 @@ export const item_ender_witch_mask = defineItem({
   },
 });
 
-export const item_enderman_mask = defineItem({
+export const item_enderman_mask = item("enderman_mask", {
   ...maskDefaults,
-  id: "enderman_mask",
-  displayName: "末影人面具",
+  name: "末影人面具",
   texture: "textures/items/enderman_mask",
   equipment: {
     ...maskEquipment,
@@ -449,10 +412,9 @@ export const item_enderman_mask = defineItem({
   },
 });
 
-export const item_entity_soul_mask = defineItem({
+export const item_entity_soul_mask = item("entity_soul_mask", {
   ...maskDefaults,
-  id: "entity_soul_mask",
-  displayName: "实体灵魂面具",
+  name: "实体灵魂面具",
   texture: "textures/items/entity_soul_mask",
   equipment: {
     ...maskEquipment,
@@ -460,10 +422,9 @@ export const item_entity_soul_mask = defineItem({
   },
 });
 
-export const item_everlasting_winter_ghast_mask = defineItem({
+export const item_everlasting_winter_ghast_mask = item("everlasting_winter_ghast_mask", {
   ...maskDefaults,
-  id: "everlasting_winter_ghast_mask",
-  displayName: "永冬恶魂面具",
+  name: "永冬恶魂面具",
   texture: "textures/items/everlasting_winter_ghast_mask",
   equipment: {
     ...maskEquipment,
@@ -471,10 +432,9 @@ export const item_everlasting_winter_ghast_mask = defineItem({
   },
 });
 
-export const item_evil_snow_man_mask = defineItem({
+export const item_evil_snow_man_mask = item("evil_snow_man_mask", {
   ...maskDefaults,
-  id: "evil_snow_man_mask",
-  displayName: "邪恶雪人面具",
+  name: "邪恶雪人面具",
   texture: "textures/items/evil_snow_man_mask",
   equipment: {
     ...maskEquipment,
@@ -482,10 +442,9 @@ export const item_evil_snow_man_mask = defineItem({
   },
 });
 
-export const item_fox_mask = defineItem({
+export const item_fox_mask = item("fox_mask", {
   ...maskDefaults,
-  id: "fox_mask",
-  displayName: "狐狸面具",
+  name: "狐狸面具",
   texture: "textures/items/fox_mask",
   equipment: {
     ...maskEquipment,
@@ -493,10 +452,9 @@ export const item_fox_mask = defineItem({
   },
 });
 
-export const item_frozen_spider_mask = defineItem({
+export const item_frozen_spider_mask = item("frozen_spider_mask", {
   ...maskDefaults,
-  id: "frozen_spider_mask",
-  displayName: "冰冻蜘蛛面具",
+  name: "冰冻蜘蛛面具",
   texture: "textures/items/frozen_spider_mask",
   equipment: {
     ...maskEquipment,
@@ -504,10 +462,9 @@ export const item_frozen_spider_mask = defineItem({
   },
 });
 
-export const item_gargoyle_mask = defineItem({
+export const item_gargoyle_mask = item("gargoyle_mask", {
   ...maskDefaults,
-  id: "gargoyle_mask",
-  displayName: "石像鬼面具",
+  name: "石像鬼面具",
   texture: "textures/items/gargoyle_mask",
   equipment: {
     ...maskEquipment,
@@ -515,10 +472,9 @@ export const item_gargoyle_mask = defineItem({
   },
 });
 
-export const item_ghast_mask = defineItem({
+export const item_ghast_mask = item("ghast_mask", {
   ...maskDefaults,
-  id: "ghast_mask",
-  displayName: "恶魂面具",
+  name: "恶魂面具",
   texture: "textures/items/ghast_mask",
   equipment: {
     ...maskEquipment,
@@ -526,10 +482,9 @@ export const item_ghast_mask = defineItem({
   },
 });
 
-export const item_gingerbread_man_mask = defineItem({
+export const item_gingerbread_man_mask = item("gingerbread_man_mask", {
   ...maskDefaults,
-  id: "gingerbread_man_mask",
-  displayName: "姜饼人面具",
+  name: "姜饼人面具",
   texture: "textures/items/gingerbread_man_mask",
   equipment: {
     ...maskEquipment,
@@ -537,10 +492,9 @@ export const item_gingerbread_man_mask = defineItem({
   },
 });
 
-export const item_goblin_mask = defineItem({
+export const item_goblin_mask = item("goblin_mask", {
   ...maskDefaults,
-  id: "goblin_mask",
-  displayName: "哥布林面具",
+  name: "哥布林面具",
   texture: "textures/items/goblin_mask",
   equipment: {
     ...maskEquipment,
@@ -548,10 +502,9 @@ export const item_goblin_mask = defineItem({
   },
 });
 
-export const item_guardian_elder_mask = defineItem({
+export const item_guardian_elder_mask = item("guardian_elder_mask", {
   ...maskDefaults,
-  id: "guardian_elder_mask",
-  displayName: "守卫者面具",
+  name: "守卫者面具",
   texture: "textures/items/guardian_elder_mask",
   equipment: {
     ...maskEquipment,
@@ -559,10 +512,9 @@ export const item_guardian_elder_mask = defineItem({
   },
 });
 
-export const item_guardian_mask = defineItem({
+export const item_guardian_mask = item("guardian_mask", {
   ...maskDefaults,
-  id: "guardian_mask",
-  displayName: "远古守卫者面具",
+  name: "远古守卫者面具",
   texture: "textures/items/guardian_mask",
   equipment: {
     ...maskEquipment,
@@ -570,10 +522,9 @@ export const item_guardian_mask = defineItem({
   },
 });
 
-export const item_host_of_deep_mask = defineItem({
+export const item_host_of_deep_mask = item("host_of_deep_mask", {
   ...maskDefaults,
-  id: "host_of_deep_mask",
-  displayName: "深渊之主面具",
+  name: "深渊之主面具",
   texture: "textures/items/host_of_deep_mask",
   equipment: {
     ...maskEquipment,
@@ -581,10 +532,9 @@ export const item_host_of_deep_mask = defineItem({
   },
 });
 
-export const item_husk_mask = defineItem({
+export const item_husk_mask = item("husk_mask", {
   ...maskDefaults,
-  id: "husk_mask",
-  displayName: "剥皮者面具",
+  name: "剥皮者面具",
   texture: "textures/items/husk_mask",
   equipment: {
     ...maskEquipment,
@@ -592,10 +542,9 @@ export const item_husk_mask = defineItem({
   },
 });
 
-export const item_ice_blaze_mask = defineItem({
+export const item_ice_blaze_mask = item("ice_blaze_mask", {
   ...maskDefaults,
-  id: "ice_blaze_mask",
-  displayName: "寒霜人面具",
+  name: "寒霜人面具",
   texture: "textures/items/ice_blaze_mask",
   equipment: {
     ...maskEquipment,
@@ -603,10 +552,9 @@ export const item_ice_blaze_mask = defineItem({
   },
 });
 
-export const item_ice_zombie_mask = defineItem({
+export const item_ice_zombie_mask = item("ice_zombie_mask", {
   ...maskDefaults,
-  id: "ice_zombie_mask",
-  displayName: "寒冰僵尸面具",
+  name: "寒冰僵尸面具",
   texture: "textures/items/ice_zombie_mask",
   equipment: {
     ...maskEquipment,
@@ -614,10 +562,9 @@ export const item_ice_zombie_mask = defineItem({
   },
 });
 
-export const item_illager_mask = defineItem({
+export const item_illager_mask = item("illager_mask", {
   ...maskDefaults,
-  id: "illager_mask",
-  displayName: "刌民面具",
+  name: "刌民面具",
   texture: "textures/items/illager_mask",
   equipment: {
     ...maskEquipment,
@@ -625,10 +572,9 @@ export const item_illager_mask = defineItem({
   },
 });
 
-export const item_iron_golem_mask = defineItem({
+export const item_iron_golem_mask = item("iron_golem_mask", {
   ...maskDefaults,
-  id: "iron_golem_mask",
-  displayName: "铁傀儡面具",
+  name: "铁傀儡面具",
   texture: "textures/items/iron_golem_mask",
   equipment: {
     ...maskEquipment,
@@ -636,10 +582,9 @@ export const item_iron_golem_mask = defineItem({
   },
 });
 
-export const item_leaves_golem_mask = defineItem({
+export const item_leaves_golem_mask = item("leaves_golem_mask", {
   ...maskDefaults,
-  id: "leaves_golem_mask",
-  displayName: "绿叶精华面具",
+  name: "绿叶精华面具",
   texture: "textures/items/leaves_golem_mask",
   equipment: {
     ...maskEquipment,
@@ -647,10 +592,9 @@ export const item_leaves_golem_mask = defineItem({
   },
 });
 
-export const item_magma_cube_mask = defineItem({
+export const item_magma_cube_mask = item("magma_cube_mask", {
   ...maskDefaults,
-  id: "magma_cube_mask",
-  displayName: "岩浆怪面具",
+  name: "岩浆怪面具",
   texture: "textures/items/magma_cube_mask",
   equipment: {
     ...maskEquipment,
@@ -658,10 +602,9 @@ export const item_magma_cube_mask = defineItem({
   },
 });
 
-export const item_mooshroom_mask = defineItem({
+export const item_mooshroom_mask = item("mooshroom_mask", {
   ...maskDefaults,
-  id: "mooshroom_mask",
-  displayName: "蘑菇牛面具",
+  name: "蘑菇牛面具",
   texture: "textures/items/mooshroom_mask",
   equipment: {
     ...maskEquipment,
@@ -669,10 +612,9 @@ export const item_mooshroom_mask = defineItem({
   },
 });
 
-export const item_mummy_mask = defineItem({
+export const item_mummy_mask = item("mummy_mask", {
   ...maskDefaults,
-  id: "mummy_mask",
-  displayName: "木乃伊面具",
+  name: "木乃伊面具",
   texture: "textures/items/mummy_mask",
   equipment: {
     ...maskEquipment,
@@ -680,10 +622,9 @@ export const item_mummy_mask = defineItem({
   },
 });
 
-export const item_mummy_skeleton_mask = defineItem({
+export const item_mummy_skeleton_mask = item("mummy_skeleton_mask", {
   ...maskDefaults,
-  id: "mummy_skeleton_mask",
-  displayName: "干尸面具",
+  name: "干尸面具",
   texture: "textures/items/mummy_skeleton_mask",
   equipment: {
     ...maskEquipment,
@@ -691,10 +632,9 @@ export const item_mummy_skeleton_mask = defineItem({
   },
 });
 
-export const item_mushroom_mask = defineItem({
+export const item_mushroom_mask = item("mushroom_mask", {
   ...maskDefaults,
-  id: "mushroom_mask",
-  displayName: "蘑菇面具",
+  name: "蘑菇面具",
   texture: "textures/items/mushroom_mask",
   equipment: {
     ...maskEquipment,
@@ -702,10 +642,9 @@ export const item_mushroom_mask = defineItem({
   },
 });
 
-export const item_mystical_skeleton_mask = defineItem({
+export const item_mystical_skeleton_mask = item("mystical_skeleton_mask", {
   ...maskDefaults,
-  id: "mystical_skeleton_mask",
-  displayName: "神秘骷髅面具",
+  name: "神秘骷髅面具",
   texture: "textures/items/mystical_skeleton_mask",
   equipment: {
     ...maskEquipment,
@@ -713,10 +652,9 @@ export const item_mystical_skeleton_mask = defineItem({
   },
 });
 
-export const item_nether_creeper_mask = defineItem({
+export const item_nether_creeper_mask = item("nether_creeper_mask", {
   ...maskDefaults,
-  id: "nether_creeper_mask",
-  displayName: "地狱苦力怕面具",
+  name: "地狱苦力怕面具",
   texture: "textures/items/nether_creeper_mask",
   equipment: {
     ...maskEquipment,
@@ -724,10 +662,9 @@ export const item_nether_creeper_mask = defineItem({
   },
 });
 
-export const item_nether_golem_mask = defineItem({
+export const item_nether_golem_mask = item("nether_golem_mask", {
   ...maskDefaults,
-  id: "nether_golem_mask",
-  displayName: "地狱傀儡面具",
+  name: "地狱傀儡面具",
   texture: "textures/items/nether_golem_mask",
   equipment: {
     ...maskEquipment,
@@ -735,10 +672,9 @@ export const item_nether_golem_mask = defineItem({
   },
 });
 
-export const item_nether_phantom_mask = defineItem({
+export const item_nether_phantom_mask = item("nether_phantom_mask", {
   ...maskDefaults,
-  id: "nether_phantom_mask",
-  displayName: "地狱幻翼面具",
+  name: "地狱幻翼面具",
   texture: "textures/items/nether_phantom_mask",
   equipment: {
     ...maskEquipment,
@@ -746,10 +682,9 @@ export const item_nether_phantom_mask = defineItem({
   },
 });
 
-export const item_nether_skeleton_mask = defineItem({
+export const item_nether_skeleton_mask = item("nether_skeleton_mask", {
   ...maskDefaults,
-  id: "nether_skeleton_mask",
-  displayName: "地狱骷髅面具",
+  name: "地狱骷髅面具",
   texture: "textures/items/nether_skeleton_mask",
   equipment: {
     ...maskEquipment,
@@ -757,10 +692,9 @@ export const item_nether_skeleton_mask = defineItem({
   },
 });
 
-export const item_nether_skeleton_wizard_mask = defineItem({
+export const item_nether_skeleton_wizard_mask = item("nether_skeleton_wizard_mask", {
   ...maskDefaults,
-  id: "nether_skeleton_wizard_mask",
-  displayName: "地狱骷髅法师面具",
+  name: "地狱骷髅法师面具",
   texture: "textures/items/nether_skeleton_wizard_mask",
   equipment: {
     ...maskEquipment,
@@ -768,10 +702,9 @@ export const item_nether_skeleton_wizard_mask = defineItem({
   },
 });
 
-export const item_obsidian_golem_mask = defineItem({
+export const item_obsidian_golem_mask = item("obsidian_golem_mask", {
   ...maskDefaults,
-  id: "obsidian_golem_mask",
-  displayName: "黑曜石傀儡面具",
+  name: "黑曜石傀儡面具",
   texture: "textures/items/obsidian_golem_mask",
   equipment: {
     ...maskEquipment,
@@ -779,10 +712,9 @@ export const item_obsidian_golem_mask = defineItem({
   },
 });
 
-export const item_old_monster_mask = defineItem({
+export const item_old_monster_mask = item("old_monster_mask", {
   ...maskDefaults,
-  id: "old_monster_mask",
-  displayName: "老怪物面具",
+  name: "老怪物面具",
   texture: "textures/items/old_monster_mask",
   equipment: {
     ...maskEquipment,
@@ -790,10 +722,9 @@ export const item_old_monster_mask = defineItem({
   },
 });
 
-export const item_phantom_mask = defineItem({
+export const item_phantom_mask = item("phantom_mask", {
   ...maskDefaults,
-  id: "phantom_mask",
-  displayName: "幻翼面具面具",
+  name: "幻翼面具面具",
   texture: "textures/items/phantom_mask",
   equipment: {
     ...maskEquipment,
@@ -801,10 +732,9 @@ export const item_phantom_mask = defineItem({
   },
 });
 
-export const item_pig_mask = defineItem({
+export const item_pig_mask = item("pig_mask", {
   ...maskDefaults,
-  id: "pig_mask",
-  displayName: "猪面具",
+  name: "猪面具",
   texture: "textures/items/pig_mask",
   equipment: {
     ...maskEquipment,
@@ -812,10 +742,9 @@ export const item_pig_mask = defineItem({
   },
 });
 
-export const item_pigzombie_mask = defineItem({
+export const item_pigzombie_mask = item("pigzombie_mask", {
   ...maskDefaults,
-  id: "pigzombie_mask",
-  displayName: "僵尸猪人面具",
+  name: "僵尸猪人面具",
   texture: "textures/items/pigzombie_mask",
   equipment: {
     ...maskEquipment,
@@ -823,10 +752,9 @@ export const item_pigzombie_mask = defineItem({
   },
 });
 
-export const item_player_ghost_mask = defineItem({
+export const item_player_ghost_mask = item("player_ghost_mask", {
   ...maskDefaults,
-  id: "player_ghost_mask",
-  displayName: "鬼魂面具",
+  name: "鬼魂面具",
   texture: "textures/items/player_ghost_mask",
   equipment: {
     ...maskEquipment,
@@ -834,10 +762,9 @@ export const item_player_ghost_mask = defineItem({
   },
 });
 
-export const item_polar_wolf_mask = defineItem({
+export const item_polar_wolf_mask = item("polar_wolf_mask", {
   ...maskDefaults,
-  id: "polar_wolf_mask",
-  displayName: "北极狼面具",
+  name: "北极狼面具",
   texture: "textures/items/polar_wolf_mask",
   equipment: {
     ...maskEquipment,
@@ -845,10 +772,9 @@ export const item_polar_wolf_mask = defineItem({
   },
 });
 
-export const item_polarbear_mask = defineItem({
+export const item_polarbear_mask = item("polarbear_mask", {
   ...maskDefaults,
-  id: "polarbear_mask",
-  displayName: "北极熊面具",
+  name: "北极熊面具",
   texture: "textures/items/polarbear_mask",
   equipment: {
     ...maskEquipment,
@@ -856,10 +782,9 @@ export const item_polarbear_mask = defineItem({
   },
 });
 
-export const item_predators_mask = defineItem({
+export const item_predators_mask = item("predators_mask", {
   ...maskDefaults,
-  id: "predators_mask",
-  displayName: "扑食者面具",
+  name: "扑食者面具",
   texture: "textures/items/predators_mask",
   equipment: {
     ...maskEquipment,
@@ -867,10 +792,9 @@ export const item_predators_mask = defineItem({
   },
 });
 
-export const item_prehistoric_monster_mask = defineItem({
+export const item_prehistoric_monster_mask = item("prehistoric_monster_mask", {
   ...maskDefaults,
-  id: "prehistoric_monster_mask",
-  displayName: "远古怪物面具",
+  name: "远古怪物面具",
   texture: "textures/items/prehistoric_monster_mask",
   equipment: {
     ...maskEquipment,
@@ -878,10 +802,9 @@ export const item_prehistoric_monster_mask = defineItem({
   },
 });
 
-export const item_pufferfish_mask = defineItem({
+export const item_pufferfish_mask = item("pufferfish_mask", {
   ...maskDefaults,
-  id: "pufferfish_mask",
-  displayName: "河豚面具",
+  name: "河豚面具",
   texture: "textures/items/pufferfish_mask",
   equipment: {
     ...maskEquipment,
@@ -889,10 +812,9 @@ export const item_pufferfish_mask = defineItem({
   },
 });
 
-export const item_radiate_creeper_mask = defineItem({
+export const item_radiate_creeper_mask = item("radiate_creeper_mask", {
   ...maskDefaults,
-  id: "radiate_creeper_mask",
-  displayName: "辐射苦力怕面具",
+  name: "辐射苦力怕面具",
   texture: "textures/items/radiate_creeper_mask",
   equipment: {
     ...maskEquipment,
@@ -900,10 +822,9 @@ export const item_radiate_creeper_mask = defineItem({
   },
 });
 
-export const item_radiate_enderman_mask = defineItem({
+export const item_radiate_enderman_mask = item("radiate_enderman_mask", {
   ...maskDefaults,
-  id: "radiate_enderman_mask",
-  displayName: "辐射末影人面具",
+  name: "辐射末影人面具",
   texture: "textures/items/radiate_enderman_mask",
   equipment: {
     ...maskEquipment,
@@ -911,10 +832,9 @@ export const item_radiate_enderman_mask = defineItem({
   },
 });
 
-export const item_rumorer_mask = defineItem({
+export const item_rumorer_mask = item("rumorer_mask", {
   ...maskDefaults,
-  id: "rumorer_mask",
-  displayName: "灵异面具",
+  name: "灵异面具",
   texture: "textures/items/rumorer_mask",
   equipment: {
     ...maskEquipment,
@@ -922,10 +842,9 @@ export const item_rumorer_mask = defineItem({
   },
 });
 
-export const item_sea_turtle_mask = defineItem({
+export const item_sea_turtle_mask = item("sea_turtle_mask", {
   ...maskDefaults,
-  id: "sea_turtle_mask",
-  displayName: "海龟面具",
+  name: "海龟面具",
   texture: "textures/items/sea_turtle_mask",
   equipment: {
     ...maskEquipment,
@@ -933,10 +852,9 @@ export const item_sea_turtle_mask = defineItem({
   },
 });
 
-export const item_shadow_creeper_mask = defineItem({
+export const item_shadow_creeper_mask = item("shadow_creeper_mask", {
   ...maskDefaults,
-  id: "shadow_creeper_mask",
-  displayName: "暗影苦力怕面具",
+  name: "暗影苦力怕面具",
   texture: "textures/items/shadow_creeper_mask",
   equipment: {
     ...maskEquipment,
@@ -944,10 +862,9 @@ export const item_shadow_creeper_mask = defineItem({
   },
 });
 
-export const item_shadow_of_sea_mask = defineItem({
+export const item_shadow_of_sea_mask = item("shadow_of_sea_mask", {
   ...maskDefaults,
-  id: "shadow_of_sea_mask",
-  displayName: "幻翼海妖面具",
+  name: "幻翼海妖面具",
   texture: "textures/items/shadow_of_sea_mask",
   equipment: {
     ...maskEquipment,
@@ -955,10 +872,9 @@ export const item_shadow_of_sea_mask = defineItem({
   },
 });
 
-export const item_shadow_skeleton_mask = defineItem({
+export const item_shadow_skeleton_mask = item("shadow_skeleton_mask", {
   ...maskDefaults,
-  id: "shadow_skeleton_mask",
-  displayName: "幻翼骷髅面具",
+  name: "幻翼骷髅面具",
   texture: "textures/items/shadow_skeleton_mask",
   equipment: {
     ...maskEquipment,
@@ -966,10 +882,9 @@ export const item_shadow_skeleton_mask = defineItem({
   },
 });
 
-export const item_shadow_zombie_mask = defineItem({
+export const item_shadow_zombie_mask = item("shadow_zombie_mask", {
   ...maskDefaults,
-  id: "shadow_zombie_mask",
-  displayName: "幻翼僵尸面具",
+  name: "幻翼僵尸面具",
   texture: "textures/items/shadow_zombie_mask",
   equipment: {
     ...maskEquipment,
@@ -977,10 +892,9 @@ export const item_shadow_zombie_mask = defineItem({
   },
 });
 
-export const item_shulker_mask = defineItem({
+export const item_shulker_mask = item("shulker_mask", {
   ...maskDefaults,
-  id: "shulker_mask",
-  displayName: "潜影贝面具",
+  name: "潜影贝面具",
   texture: "textures/items/shulker_mask",
   equipment: {
     ...maskEquipment,
@@ -988,10 +902,9 @@ export const item_shulker_mask = defineItem({
   },
 });
 
-export const item_skeleton_assassin_mask = defineItem({
+export const item_skeleton_assassin_mask = item("skeleton_assassin_mask", {
   ...maskDefaults,
-  id: "skeleton_assassin_mask",
-  displayName: "骷髅刺客面具",
+  name: "骷髅刺客面具",
   texture: "textures/items/skeleton_assassin_mask",
   equipment: {
     ...maskEquipment,
@@ -999,10 +912,9 @@ export const item_skeleton_assassin_mask = defineItem({
   },
 });
 
-export const item_skeleton_knight_mask = defineItem({
+export const item_skeleton_knight_mask = item("skeleton_knight_mask", {
   ...maskDefaults,
-  id: "skeleton_knight_mask",
-  displayName: "骷髅骑士面具",
+  name: "骷髅骑士面具",
   texture: "textures/items/skeleton_knight_mask",
   equipment: {
     ...maskEquipment,
@@ -1010,10 +922,9 @@ export const item_skeleton_knight_mask = defineItem({
   },
 });
 
-export const item_skeleton_mask = defineItem({
+export const item_skeleton_mask = item("skeleton_mask", {
   ...maskDefaults,
-  id: "skeleton_mask",
-  displayName: "骷髅面具",
+  name: "骷髅面具",
   texture: "textures/items/skeleton_mask",
   equipment: {
     ...maskEquipment,
@@ -1021,10 +932,9 @@ export const item_skeleton_mask = defineItem({
   },
 });
 
-export const item_slime_mask = defineItem({
+export const item_slime_mask = item("slime_mask", {
   ...maskDefaults,
-  id: "slime_mask",
-  displayName: "史莱姆面具",
+  name: "史莱姆面具",
   texture: "textures/items/slime_mask",
   equipment: {
     ...maskEquipment,
@@ -1032,10 +942,9 @@ export const item_slime_mask = defineItem({
   },
 });
 
-export const item_soul_blaze_mask = defineItem({
+export const item_soul_blaze_mask = item("soul_blaze_mask", {
   ...maskDefaults,
-  id: "soul_blaze_mask",
-  displayName: "灵魂烈焰人面具",
+  name: "灵魂烈焰人面具",
   texture: "textures/items/soul_blaze_mask",
   equipment: {
     ...maskEquipment,
@@ -1043,10 +952,9 @@ export const item_soul_blaze_mask = defineItem({
   },
 });
 
-export const item_soul_skeleton_mask = defineItem({
+export const item_soul_skeleton_mask = item("soul_skeleton_mask", {
   ...maskDefaults,
-  id: "soul_skeleton_mask",
-  displayName: "灵魂骷髅面具",
+  name: "灵魂骷髅面具",
   texture: "textures/items/soul_skeleton_mask",
   equipment: {
     ...maskEquipment,
@@ -1054,10 +962,9 @@ export const item_soul_skeleton_mask = defineItem({
   },
 });
 
-export const item_soul_zombie_mask = defineItem({
+export const item_soul_zombie_mask = item("soul_zombie_mask", {
   ...maskDefaults,
-  id: "soul_zombie_mask",
-  displayName: "灵魂僵尸面具",
+  name: "灵魂僵尸面具",
   texture: "textures/items/soul_zombie_mask",
   equipment: {
     ...maskEquipment,
@@ -1065,10 +972,9 @@ export const item_soul_zombie_mask = defineItem({
   },
 });
 
-export const item_spider_mask = defineItem({
+export const item_spider_mask = item("spider_mask", {
   ...maskDefaults,
-  id: "spider_mask",
-  displayName: "蜘蛛面具",
+  name: "蜘蛛面具",
   texture: "textures/items/spider_mask",
   equipment: {
     ...maskEquipment,
@@ -1076,10 +982,9 @@ export const item_spider_mask = defineItem({
   },
 });
 
-export const item_squid_mask = defineItem({
+export const item_squid_mask = item("squid_mask", {
   ...maskDefaults,
-  id: "squid_mask",
-  displayName: "鱿鱼面具",
+  name: "鱿鱼面具",
   texture: "textures/items/squid_mask",
   equipment: {
     ...maskEquipment,
@@ -1087,10 +992,9 @@ export const item_squid_mask = defineItem({
   },
 });
 
-export const item_steve_mask = defineItem({
+export const item_steve_mask = item("steve_mask", {
   ...maskDefaults,
-  id: "steve_mask",
-  displayName: "史蒂夫面具",
+  name: "史蒂夫面具",
   texture: "textures/items/steve_mask",
   equipment: {
     ...maskEquipment,
@@ -1098,10 +1002,9 @@ export const item_steve_mask = defineItem({
   },
 });
 
-export const item_stray_mask = defineItem({
+export const item_stray_mask = item("stray_mask", {
   ...maskDefaults,
-  id: "stray_mask",
-  displayName: "流浪者面具",
+  name: "流浪者面具",
   texture: "textures/items/stray_mask",
   equipment: {
     ...maskEquipment,
@@ -1109,10 +1012,9 @@ export const item_stray_mask = defineItem({
   },
 });
 
-export const item_strider_mask = defineItem({
+export const item_strider_mask = item("strider_mask", {
   ...maskDefaults,
-  id: "strider_mask",
-  displayName: "炽足兽面具",
+  name: "炽足兽面具",
   texture: "textures/items/strider_mask",
   equipment: {
     ...maskEquipment,
@@ -1120,10 +1022,9 @@ export const item_strider_mask = defineItem({
   },
 });
 
-export const item_swamp_drowned_mask = defineItem({
+export const item_swamp_drowned_mask = item("swamp_drowned_mask", {
   ...maskDefaults,
-  id: "swamp_drowned_mask",
-  displayName: "淤骸面具",
+  name: "淤骸面具",
   texture: "textures/items/swamp_drowned_mask",
   equipment: {
     ...maskEquipment,
@@ -1131,10 +1032,9 @@ export const item_swamp_drowned_mask = defineItem({
   },
 });
 
-export const item_swamp_golem_mask = defineItem({
+export const item_swamp_golem_mask = item("swamp_golem_mask", {
   ...maskDefaults,
-  id: "swamp_golem_mask",
-  displayName: "沼泽巨怪面具",
+  name: "沼泽巨怪面具",
   texture: "textures/items/swamp_golem_mask",
   equipment: {
     ...maskEquipment,
@@ -1142,10 +1042,9 @@ export const item_swamp_golem_mask = defineItem({
   },
 });
 
-export const item_tnt_creeper_mask = defineItem({
+export const item_tnt_creeper_mask = item("tnt_creeper_mask", {
   ...maskDefaults,
-  id: "tnt_creeper_mask",
-  displayName: "TNT苦力怕面具",
+  name: "TNT苦力怕面具",
   texture: "textures/items/tnt_creeper_mask",
   equipment: {
     ...maskEquipment,
@@ -1153,10 +1052,9 @@ export const item_tnt_creeper_mask = defineItem({
   },
 });
 
-export const item_vengeful_ghost_mask = defineItem({
+export const item_vengeful_ghost_mask = item("vengeful_ghost_mask", {
   ...maskDefaults,
-  id: "vengeful_ghost_mask",
-  displayName: "怨魂面具",
+  name: "怨魂面具",
   texture: "textures/items/vengeful_ghost_mask",
   equipment: {
     ...maskEquipment,
@@ -1164,10 +1062,9 @@ export const item_vengeful_ghost_mask = defineItem({
   },
 });
 
-export const item_vex_mask = defineItem({
+export const item_vex_mask = item("vex_mask", {
   ...maskDefaults,
-  id: "vex_mask",
-  displayName: "恼鬼面具",
+  name: "恼鬼面具",
   texture: "textures/items/vex_mask",
   equipment: {
     ...maskEquipment,
@@ -1175,10 +1072,9 @@ export const item_vex_mask = defineItem({
   },
 });
 
-export const item_villager_mask = defineItem({
+export const item_villager_mask = item("villager_mask", {
   ...maskDefaults,
-  id: "villager_mask",
-  displayName: "村民面具",
+  name: "村民面具",
   texture: "textures/items/villager_mask",
   equipment: {
     ...maskEquipment,
@@ -1186,10 +1082,9 @@ export const item_villager_mask = defineItem({
   },
 });
 
-export const item_wandering_trader_mask = defineItem({
+export const item_wandering_trader_mask = item("wandering_trader_mask", {
   ...maskDefaults,
-  id: "wandering_trader_mask",
-  displayName: "流浪商人面具",
+  name: "流浪商人面具",
   texture: "textures/items/wandering_trader_mask",
   equipment: {
     ...maskEquipment,
@@ -1197,10 +1092,9 @@ export const item_wandering_trader_mask = defineItem({
   },
 });
 
-export const item_warped_skeleton_mask = defineItem({
+export const item_warped_skeleton_mask = item("warped_skeleton_mask", {
   ...maskDefaults,
-  id: "warped_skeleton_mask",
-  displayName: "扭曲骷髅面具",
+  name: "扭曲骷髅面具",
   texture: "textures/items/warped_skeleton_mask",
   equipment: {
     ...maskEquipment,
@@ -1208,10 +1102,9 @@ export const item_warped_skeleton_mask = defineItem({
   },
 });
 
-export const item_werewolf_mask = defineItem({
+export const item_werewolf_mask = item("werewolf_mask", {
   ...maskDefaults,
-  id: "werewolf_mask",
-  displayName: "狼人面具",
+  name: "狼人面具",
   texture: "textures/items/werewolf_mask",
   equipment: {
     ...maskEquipment,
@@ -1219,10 +1112,9 @@ export const item_werewolf_mask = defineItem({
   },
 });
 
-export const item_witch_mask = defineItem({
+export const item_witch_mask = item("witch_mask", {
   ...maskDefaults,
-  id: "witch_mask",
-  displayName: "女巫面具",
+  name: "女巫面具",
   texture: "textures/items/witch_mask",
   equipment: {
     ...maskEquipment,
@@ -1230,10 +1122,9 @@ export const item_witch_mask = defineItem({
   },
 });
 
-export const item_wither_invulnerable_mask = defineItem({
+export const item_wither_invulnerable_mask = item("wither_invulnerable_mask", {
   ...maskDefaults,
-  id: "wither_invulnerable_mask",
-  displayName: "坚固凋灵面具面具",
+  name: "坚固凋灵面具面具",
   texture: "textures/items/wither_invulnerable_mask",
   equipment: {
     ...maskEquipment,
@@ -1241,10 +1132,9 @@ export const item_wither_invulnerable_mask = defineItem({
   },
 });
 
-export const item_wither_mask = defineItem({
+export const item_wither_mask = item("wither_mask", {
   ...maskDefaults,
-  id: "wither_mask",
-  displayName: "凋零面具",
+  name: "凋零面具",
   texture: "textures/items/wither_mask",
   equipment: {
     ...maskEquipment,
@@ -1252,10 +1142,9 @@ export const item_wither_mask = defineItem({
   },
 });
 
-export const item_wither_skeleton_mask = defineItem({
+export const item_wither_skeleton_mask = item("wither_skeleton_mask", {
   ...maskDefaults,
-  id: "wither_skeleton_mask",
-  displayName: "凋灵骷髅面具",
+  name: "凋灵骷髅面具",
   texture: "textures/items/wither_skeleton_mask",
   equipment: {
     ...maskEquipment,
@@ -1263,10 +1152,9 @@ export const item_wither_skeleton_mask = defineItem({
   },
 });
 
-export const item_wolf_mask = defineItem({
+export const item_wolf_mask = item("wolf_mask", {
   ...maskDefaults,
-  id: "wolf_mask",
-  displayName: "狼面具",
+  name: "狼面具",
   texture: "textures/items/wolf_mask",
   equipment: {
     ...maskEquipment,
@@ -1274,10 +1162,9 @@ export const item_wolf_mask = defineItem({
   },
 });
 
-export const item_zombie_mask = defineItem({
+export const item_zombie_mask = item("zombie_mask", {
   ...maskDefaults,
-  id: "zombie_mask",
-  displayName: "僵尸面具",
+  name: "僵尸面具",
   texture: "textures/items/zombie_mask",
   equipment: {
     ...maskEquipment,
@@ -1285,10 +1172,9 @@ export const item_zombie_mask = defineItem({
   },
 });
 
-export const item_zombie_summoner_mask = defineItem({
+export const item_zombie_summoner_mask = item("zombie_summoner_mask", {
   ...maskDefaults,
-  id: "zombie_summoner_mask",
-  displayName: "僵尸召唤师面具",
+  name: "僵尸召唤师面具",
   texture: "textures/items/zombie_summoner_mask",
   equipment: {
     ...maskEquipment,
@@ -1296,10 +1182,9 @@ export const item_zombie_summoner_mask = defineItem({
   },
 });
 
-export const item_zombie_villager_mask = defineItem({
+export const item_zombie_villager_mask = item("zombie_villager_mask", {
   ...maskDefaults,
-  id: "zombie_villager_mask",
-  displayName: "僵尸村民面具",
+  name: "僵尸村民面具",
   texture: "textures/items/zombie_villager_mask",
   equipment: {
     ...maskEquipment,
@@ -1307,10 +1192,9 @@ export const item_zombie_villager_mask = defineItem({
   },
 });
 
-export const item_zombie_warrior_mask = defineItem({
+export const item_zombie_warrior_mask = item("zombie_warrior_mask", {
   ...maskDefaults,
-  id: "zombie_warrior_mask",
-  displayName: "僵尸战士面具",
+  name: "僵尸战士面具",
   texture: "textures/items/zombie_warrior_mask",
   equipment: {
     ...maskEquipment,

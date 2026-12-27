@@ -7,7 +7,7 @@ import {
   item_lava_nugget,
   item_steel_nugget,
 } from "../supplies/nuggets.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { helmet } from "../../creative.mts";
 import {
   amethystRepair,
@@ -23,11 +23,10 @@ const armorHelmetDefaults = {
   durabilityDamageChance: { min: 60, max: 100 },
 } as const;
 
-export const item_amethyst_helmet = defineItem({
+export const item_amethyst_helmet = item("amethyst_helmet", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 30 },
-  id: "amethyst_helmet",
-  displayName: "紫水晶头盔",
+  name: "紫水晶头盔",
   texture: "textures/items/amethyst_helmet",
   durability: 152,
   equipment: {
@@ -41,12 +40,11 @@ export const item_amethyst_helmet = defineItem({
   repair: amethystRepair,
 });
 
-export const item_blue_gem_hat = defineItem({
+export const item_blue_gem_hat = item("blue_gem_hat", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 37 },
   durabilityDamageChance: "default",
-  id: "blue_gem_hat",
-  displayName: "蓝宝石帽",
+  name: "蓝宝石帽",
   texture: "textures/items/blue_gem_hat",
   durability: 441,
   equipment: {
@@ -61,11 +59,10 @@ export const item_blue_gem_hat = defineItem({
   repair: woolRepair,
 });
 
-export const item_crying_helmet = defineItem({
+export const item_crying_helmet = item("crying_helmet", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 15 },
-  id: "crying_helmet",
-  displayName: "曜泣头盔",
+  name: "曜泣头盔",
   texture: "textures/items/crying_helmet",
   durability: 648,
   equipment: {
@@ -80,12 +77,11 @@ export const item_crying_helmet = defineItem({
   repair: cryingObsidianRepair,
 });
 
-export const item_dirt_helmet = defineItem({
+export const item_dirt_helmet = item("dirt_helmet", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 15 },
   durabilityDamageChance: "default",
-  id: "dirt_helmet",
-  displayName: "泥土头盔",
+  name: "泥土头盔",
   texture: "textures/items/dirt_helmet",
   durability: 32,
   equipment: {
@@ -105,11 +101,10 @@ export const item_dirt_helmet = defineItem({
   },
 });
 
-export const item_emerald_helmet = defineItem({
+export const item_emerald_helmet = item("emerald_helmet", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 30 },
-  id: "emerald_helmet",
-  displayName: "绿宝石头盔",
+  name: "绿宝石头盔",
   texture: "textures/items/emerald_helmet",
   durability: 144,
   equipment: {
@@ -131,11 +126,10 @@ export const item_emerald_helmet = defineItem({
   },
 });
 
-export const item_everlasting_winter_helmet = defineItem({
+export const item_everlasting_winter_helmet = item("everlasting_winter_helmet", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 10 },
-  id: "everlasting_winter_helmet",
-  displayName: "永冬头盔",
+  name: "永冬头盔",
   texture: "textures/items/everlasting_winter_helmet",
   durability: 1612,
   equipment: {
@@ -158,11 +152,10 @@ export const item_everlasting_winter_helmet = defineItem({
   },
 });
 
-export const item_frozen_helmet = defineItem({
+export const item_frozen_helmet = item("frozen_helmet", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 20 },
-  id: "frozen_helmet",
-  displayName: "霜冻头盔",
+  name: "霜冻头盔",
   texture: "textures/items/frozen_helmet",
   durability: 245,
   equipment: {
@@ -185,11 +178,10 @@ export const item_frozen_helmet = defineItem({
   },
 });
 
-export const item_knight_helmet = defineItem({
+export const item_knight_helmet = item("knight_helmet", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 30 },
-  id: "knight_helmet",
-  displayName: "骑士头盔",
+  name: "骑士头盔",
   texture: "textures/items/knight_helmet",
   durability: 231,
   equipment: {
@@ -209,11 +201,10 @@ export const item_knight_helmet = defineItem({
   },
 });
 
-export const item_lava_helmet = defineItem({
+export const item_lava_helmet = item("lava_helmet", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 7 },
-  id: "lava_helmet",
-  displayName: "狱岩头盔",
+  name: "狱岩头盔",
   texture: "textures/items/lava_helmet",
   durability: 300,
   equipment: {
@@ -235,12 +226,11 @@ export const item_lava_helmet = defineItem({
   },
 });
 
-export const item_red_gem_hat = defineItem({
+export const item_red_gem_hat = item("red_gem_hat", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 45 },
   durabilityDamageChance: "default",
-  id: "red_gem_hat",
-  displayName: "红宝石帽",
+  name: "红宝石帽",
   texture: "textures/items/red_gem_hat",
   durability: 741,
   equipment: {
@@ -255,11 +245,10 @@ export const item_red_gem_hat = defineItem({
   repair: woolRepair,
 });
 
-export const item_rupert_helmet = defineItem({
+export const item_rupert_helmet = item("rupert_helmet", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 15 },
-  id: "rupert_helmet",
-  displayName: "鲁伯特头盔",
+  name: "鲁伯特头盔",
   texture: "textures/items/rupert_helmet",
   durability: 260,
   equipment: {
@@ -273,11 +262,10 @@ export const item_rupert_helmet = defineItem({
   repair: rupertRepair,
 });
 
-export const item_shulker_helmet = defineItem({
+export const item_shulker_helmet = item("shulker_helmet", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 15 },
-  id: "shulker_helmet",
-  displayName: "潜影头盔",
+  name: "潜影头盔",
   texture: "textures/items/shulker_helmet",
   durabilityDamageChance: { min: 90, max: 100 },
   durability: 120,
@@ -297,11 +285,10 @@ export const item_shulker_helmet = defineItem({
   },
 });
 
-export const item_steel_helmet = defineItem({
+export const item_steel_helmet = item("steel_helmet", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 10 },
-  id: "steel_helmet",
-  displayName: "钢头盔",
+  name: "钢头盔",
   texture: "textures/items/steel_helmet",
   durability: 205,
   equipment: {
@@ -322,11 +309,10 @@ export const item_steel_helmet = defineItem({
   },
 });
 
-export const item_stone_helmet = defineItem({
+export const item_stone_helmet = item("stone_helmet", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 15 },
-  id: "stone_helmet",
-  displayName: "石头头盔",
+  name: "石头头盔",
   texture: "textures/items/stone_helmet",
   durabilityDamageChance: { min: 95, max: 100 },
   durability: 40,
@@ -355,12 +341,11 @@ export const item_stone_helmet = defineItem({
   },
 });
 
-export const item_wood_helmet = defineItem({
+export const item_wood_helmet = item("wood_helmet", {
   ...armorHelmetDefaults,
   enchantable: { slot: "armor_head", value: 20 },
-  id: "wood_helmet",
   fuelTicks: 200,
-  displayName: "木叶头冠",
+  name: "木叶头冠",
   texture: "textures/items/wood_helmet",
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 137,

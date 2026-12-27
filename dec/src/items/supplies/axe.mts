@@ -3,7 +3,7 @@ import { item_stream_stone } from "../references.mts";
 import { item_sharp_coral } from "../melee/sword.mts";
 import { item_coral_ingot, item_glass_ingot, item_steel_ingot } from "./ingots.mts";
 import { item_emerald_nugget, item_steel_nugget } from "./nuggets.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { combo, setScore } from "../../player/stats.mts";
 import { particle } from "../../effects.mts";
@@ -11,13 +11,12 @@ import { spin } from "../../combat/melee.mts";
 import { axe } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-export const item_amethyst_axe = defineItem({
+export const item_amethyst_axe = item("amethyst_axe", {
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 30 },
   durabilityDamageChance: "default",
-  id: "amethyst_axe",
-  displayName: "紫水晶斧",
+  name: "紫水晶斧",
   texture: "textures/items/amethyst_axe",
   maxStackSize: 1,
   durability: 56,
@@ -51,15 +50,14 @@ export const item_amethyst_axe = defineItem({
   },
 });
 
-export const item_copper_battleaxe = defineItem({
+export const item_copper_battleaxe = item("copper_battleaxe", {
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 14 },
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "copper_battleaxe",
   cooldownCategory: "weapon",
-  displayName: "黄铜战斧",
+  name: "黄铜战斧",
   texture: "textures/items/copper_battleaxe",
   maxStackSize: 1,
   durability: 212,
@@ -129,13 +127,12 @@ export const item_copper_battleaxe = defineItem({
   },
 });
 
-export const item_coral_axe = defineItem({
+export const item_coral_axe = item("coral_axe", {
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 16 },
   durabilityDamageChance: "default",
-  id: "coral_axe",
-  displayName: "珊瑚斧",
+  name: "珊瑚斧",
   texture: "textures/items/coral_axe",
   maxStackSize: 1,
   durability: 280,
@@ -162,13 +159,12 @@ export const item_coral_axe = defineItem({
   },
 });
 
-export const item_emerald_axe = defineItem({
+export const item_emerald_axe = item("emerald_axe", {
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 26 },
   durabilityDamageChance: "default",
-  id: "emerald_axe",
-  displayName: "绿宝石斧",
+  name: "绿宝石斧",
   texture: "textures/items/emerald_axe",
   maxStackSize: 1,
   durability: 648,
@@ -195,13 +191,12 @@ export const item_emerald_axe = defineItem({
   },
 });
 
-export const item_glass_axe = defineItem({
+export const item_glass_axe = item("glass_axe", {
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 30 },
   durabilityDamageChance: "default",
-  id: "glass_axe",
-  displayName: "玻璃斧",
+  name: "玻璃斧",
   texture: "textures/items/glass_axe",
   maxStackSize: 1,
   durability: 64,
@@ -237,13 +232,12 @@ export const item_glass_axe = defineItem({
   },
 });
 
-export const item_slime_axe = defineItem({
+export const item_slime_axe = item("slime_axe", {
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 50 },
   durabilityDamageChance: "default",
-  id: "slime_axe",
-  displayName: "史莱姆斧",
+  name: "史莱姆斧",
   texture: "textures/items/slime_axe",
   maxStackSize: 1,
   durability: 537,
@@ -270,15 +264,14 @@ export const item_slime_axe = defineItem({
   },
 });
 
-export const item_steel_battleaxe = defineItem({
+export const item_steel_battleaxe = item("steel_battleaxe", {
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 15 },
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "steel_battleaxe",
   cooldownCategory: "weapon",
-  displayName: "钢战斧",
+  name: "钢战斧",
   texture: "textures/items/steel_battleaxe",
   maxStackSize: 1,
   durability: 452,
@@ -348,15 +341,14 @@ export const item_steel_battleaxe = defineItem({
   },
 });
 
-export const item_storm_battleaxe = defineItem({
+export const item_storm_battleaxe = item("storm_battleaxe", {
   creative: axe,
   weaponClass: { family: "melee", style: "axe" },
   enchantable: { slot: "axe", value: 10 },
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "storm_battleaxe",
   cooldownCategory: "weapon",
-  displayName: "暴风眼",
+  name: "暴风眼",
   texture: "textures/items/storm_battleaxe",
   maxStackSize: 1,
   durability: 487,

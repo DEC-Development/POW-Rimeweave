@@ -1,8 +1,8 @@
-import { defineEntity } from "@dec-development/rimeweave/entity";
-import { events, world, type EntityDeathEvent } from "@dec-development/rimeweave/runtime";
+import { ai, entity } from "@dec-development/rimeweave/entity";
+import { events, system, world, type EntityDeathEvent } from "@dec-development/rimeweave/runtime";
 import { guardLoot } from "../loot/ruin-bosses.mts";
-import { guardVisual, guardShadowVisual } from "./ruin-visuals.mts";
-import { arenaCenter, blast, fight } from "./guard-god-skills.mts";
+import { guardFirstVisual, guardVisual, guardShadowVisual } from "./ruin-visuals.mts";
+import { arenaCenter, blast, dashTicks, fight, windupTicks } from "./guard-god-skills.mts";
 
 const body = {
   health: 1000,
@@ -11,51 +11,54 @@ const body = {
   knockbackResistance: 1,
   damageResistance: { fire: 1, fall: 1 },
   spawnable: false,
-  behaviors: [],
+  behaviors: [ai.retaliate(2), ai.nearestTarget(3, { targets: ["player"], mustSee: false })],
 };
 const bossBar = { name: "守卫战神", range: 128, darkenSky: true };
 const attacks = {
   idle: { play: "stance" },
   cast: { play: "shoot", duration: 20 },
-  slash: { play: "melee_attack", duration: 29 },
 };
-const heavy = { play: "melee_skill_all", duration: 94 };
+const mobile = {
+  ...attacks,
+  melee_ready: { play: "sword", blendTicks: 2 },
+  range_ready: { play: "staff", blendTicks: 2 },
+  slash: { play: "melee_attack", duration: 29, next: "melee_ready" },
+  windup: { play: ["sword", "windup"], duration: windupTicks, blendTicks: 2 },
+  dash: { play: ["sword", "dash"], duration: dashTicks, blendTicks: 2, next: "melee_ready" },
+} as const;
+const heavy = { play: "melee_skill_all", duration: 94, blendTicks: 2, next: "melee_ready" } as const;
 
-export const entity_god_of_guard_shadow = defineEntity({
+export const entity_god_of_guard_shadow = entity("god_of_guard_shadow", {
   ...body,
   ...guardShadowVisual,
-  id: "god_of_guard_shadow",
   health: 3000,
-  actions: { ...attacks, rush: { play: "shadow_melee_skill", duration: 35 } },
+  actions: mobile,
 });
 
-export const entity_god_of_guard_first = defineEntity({
+export const entity_god_of_guard_first = entity("god_of_guard_first", {
   ...body,
-  ...guardVisual,
-  id: "god_of_guard_first",
+  ...guardFirstVisual,
   bossBar,
   attackDamage: 50,
   actions: attacks,
   on: { load(self, scope) { fight(self, scope, 1); } },
 });
 
-export const entity_god_of_guard_second = defineEntity({
+export const entity_god_of_guard_second = entity("god_of_guard_second", {
   ...body,
   ...guardVisual,
-  id: "god_of_guard_second",
   bossBar,
-  actions: { ...attacks, heavy },
+  actions: { ...mobile, heavy },
   on: { load(self, scope) { fight(self, scope, 2, entity_god_of_guard_shadow); } },
 });
 
-export const entity_god_of_guard_third = defineEntity({
+export const entity_god_of_guard_third = entity("god_of_guard_third", {
   ...body,
   ...guardVisual,
-  id: "god_of_guard_third",
   bossBar,
   attackDamage: 50,
   loot: guardLoot,
-  actions: { ...attacks, heavy, rush: { play: "sword", duration: 35 } },
+  actions: { ...mobile, heavy },
   on: { load(self, scope) { fight(self, scope, 3); } },
 });
 
@@ -81,7 +84,12 @@ function onDeath({ entity, cause, position, dimensionId, tags }: EntityDeathEven
   }
   // A killing blow can land mid-dive. Return to the original arena floor for the next form.
   const inside = Math.abs(where.x - center.x) <= 32 && Math.abs(where.z - center.z) <= 32;
-  const successor = dimension.spawnEntity(next, inside ? { ...where, y: center.y } : center);
-  successor.addTag(`guard_center=${center.x},${center.y},${center.z}`);
+  // Both fatal transformations in the behavior pack have a 0.5 s delay.
+  const transition = system.runInterval(() => {
+    system.clearRun(transition);
+    const successor = dimension.spawnEntity(next, inside ? { ...where, y: center.y } : center);
+    successor.addTag(`guard_center=${center.x},${center.y},${center.z}`);
+    for (const tag of snapshot) if (tag.startsWith("guard_player=")) successor.addTag(tag);
+  }, 10);
 }
 if (events.entity.death.supported) events.entity.death.subscribe(onDeath);

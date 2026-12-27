@@ -1,17 +1,16 @@
 import * as refs from "../references.mts";
 import { l_items_experience_book, l_items_experience_book_empty } from "../../loot/items.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { consume } from "../use.mts";
 import { enchantedBook } from "../../creative.mts";
 
-export const item_experience_book = defineItem({
+export const item_experience_book = item(refs.item_experience_book, {
   creative: enchantedBook,
   use: { durationTicks: 200, movementModifier: 0.7 },
-  ...refs.item_experience_book,
   glint: true,
   fuelTicks: 400,
   cooldownCategory: "experience_book",
-  displayName: "经验书",
+  name: "经验书",
   texture: "textures/items/experience_book",
   maxStackSize: 64,
   handEquipped: true,
@@ -23,13 +22,12 @@ export const item_experience_book = defineItem({
   },
 });
 
-export const item_experience_book_empty = defineItem({
+export const item_experience_book_empty = item(refs.item_experience_book_empty, {
   creative: enchantedBook,
   use: { durationTicks: 200, movementModifier: 0.7 },
-  ...refs.item_experience_book_empty,
   fuelTicks: 200,
   cooldownCategory: "experience_book",
-  displayName: "空的经验书",
+  name: "空的经验书",
   texture: "textures/items/experience_book",
   maxStackSize: 64,
   handEquipped: false,
@@ -42,13 +40,12 @@ export const item_experience_book_empty = defineItem({
   },
 });
 
-export const item_experience_book_pro_empty = defineItem({
+export const item_experience_book_pro_empty = item("experience_book_pro_empty", {
   creative: enchantedBook,
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "experience_book_pro_empty",
   fuelTicks: 200,
   cooldownCategory: "experience_book",
-  displayName: "空的汲取之书",
+  name: "空的汲取之书",
   texture: "textures/items/experience_book_pro_empty",
   maxStackSize: 64,
   handEquipped: false,

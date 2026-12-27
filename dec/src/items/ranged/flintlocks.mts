@@ -5,7 +5,7 @@ import { item_bomber_bullet, item_exploding_pellets, item_flintlock_bullet } fro
 import { item_lava_ingot } from "../supplies/ingots.mts";
 import { world } from "@dec-development/rimeweave/runtime";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { mana, setScore } from "../../player/stats.mts";
 import { sound, particle } from "../../effects.mts";
@@ -13,15 +13,14 @@ import { shoot } from "../../combat/ranged.mts";
 import { flintlocks } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-export const item_bomber = defineItem({
+export const item_bomber = item("bomber", {
   creative: flintlocks,
   weaponClass: { family: "ranged" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 10 },
   durabilityDamageChance: "default",
-  id: "bomber",
   cooldownCategory: "gun",
-  displayName: "轰炸者",
+  name: "轰炸者",
   texture: "textures/items/bomber",
   maxStackSize: 1,
   durability: 352,
@@ -42,14 +41,13 @@ export const item_bomber = defineItem({
   },
 });
 
-export const item_catapult = defineItem({
+export const item_catapult = item("catapult", {
   creative: flintlocks,
   weaponClass: { family: "ranged" },
   enchantable: { slot: "flintsteel", value: 10 },
   durabilityDamageChance: "default",
-  id: "catapult",
   cooldownCategory: "catapult",
-  displayName: "弹弓",
+  name: "弹弓",
   texture: "textures/items/catapult",
   maxStackSize: 1,
   durability: 75,
@@ -73,7 +71,7 @@ export const item_catapult = defineItem({
   },
 });
 
-export const item_echo_of_deep = defineItem({
+export const item_echo_of_deep = item("echo_of_deep", {
   creative: flintlocks,
   weaponClass: { family: "ranged" },
   movementBonus: { sneaking: -0.06 },
@@ -81,10 +79,9 @@ export const item_echo_of_deep = defineItem({
   enchantable: { slot: "flintsteel", value: 18 },
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  id: "echo_of_deep",
   fuelTicks: 200,
   cooldownCategory: "gun",
-  displayName: "深渊回影",
+  name: "深渊回影",
   texture: "textures/items/echo_of_deep",
   maxStackSize: 1,
   durability: 2012,
@@ -107,16 +104,15 @@ export const item_echo_of_deep = defineItem({
   },
 });
 
-export const item_everlasting_winter_flintlock = defineItem({
+export const item_everlasting_winter_flintlock = item("everlasting_winter_flintlock", {
   creative: flintlocks,
   weaponClass: { family: "ranged" },
   movementBonus: { sneaking: -0.06 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 24 },
   durabilityDamageChance: "default",
-  id: "everlasting_winter_flintlock",
   cooldownCategory: "gun",
-  displayName: "永冬枪",
+  name: "永冬枪",
   texture: "textures/items/everlasting_winter_flintlock",
   maxStackSize: 1,
   durability: 1668,
@@ -132,16 +128,15 @@ export const item_everlasting_winter_flintlock = defineItem({
   },
 });
 
-export const item_flintlock = defineItem({
+export const item_flintlock = item("flintlock", {
   creative: flintlocks,
   weaponClass: { family: "ranged" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 13 },
   durabilityDamageChance: "default",
-  id: "flintlock",
   fuelTicks: 200,
   cooldownCategory: "gun",
-  displayName: "燧发枪",
+  name: "燧发枪",
   texture: "textures/items/flintlock",
   maxStackSize: 1,
   durability: 230,
@@ -157,17 +152,16 @@ export const item_flintlock = defineItem({
   },
 });
 
-export const item_flintlock_pro = defineItem({
+export const item_flintlock_pro = item("flintlock_pro", {
   creative: flintlocks,
   weaponClass: { family: "ranged" },
   movementBonus: { sneaking: -0.06 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 14 },
   durabilityDamageChance: "default",
-  id: "flintlock_pro",
   fuelTicks: 200,
   cooldownCategory: "gun",
-  displayName: "强力燧发枪",
+  name: "强力燧发枪",
   texture: "textures/items/flintlock_pro",
   maxStackSize: 1,
   durability: 784,
@@ -183,16 +177,15 @@ export const item_flintlock_pro = defineItem({
   },
 });
 
-export const item_ghost_flintlock = defineItem({
+export const item_ghost_flintlock = item("ghost_flintlock", {
   creative: flintlocks,
   weaponClass: { family: "ranged" },
   movementBonus: { sneaking: -0.06 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 18 },
   durabilityDamageChance: "default",
-  id: "ghost_flintlock",
   cooldownCategory: "gun",
-  displayName: "幽魂猎杀者",
+  name: "幽魂猎杀者",
   texture: "textures/items/ghost_flintlock",
   maxStackSize: 1,
   durability: 3759,
@@ -207,16 +200,15 @@ export const item_ghost_flintlock = defineItem({
   },
 });
 
-export const item_lava_flintlock = defineItem({
+export const item_lava_flintlock = item("lava_flintlock", {
   creative: flintlocks,
   weaponClass: { family: "ranged" },
   movementBonus: { sneaking: -0.06 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 11 },
   durabilityDamageChance: "default",
-  id: "lava_flintlock",
   cooldownCategory: "gun",
-  displayName: "岩浆涌动",
+  name: "岩浆涌动",
   texture: "textures/items/lava_flintlock",
   maxStackSize: 1,
   durability: 968,
@@ -231,17 +223,16 @@ export const item_lava_flintlock = defineItem({
   },
 });
 
-export const item_short_flintlock = defineItem({
+export const item_short_flintlock = item("short_flintlock", {
   creative: flintlocks,
   weaponClass: { family: "ranged" },
   movementBonus: { walking: 0.01 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 10 },
   durabilityDamageChance: "default",
-  id: "short_flintlock",
   fuelTicks: 200,
   cooldownCategory: "gun",
-  displayName: "短燧发枪",
+  name: "短燧发枪",
   texture: "textures/items/short_flintlock",
   maxStackSize: 1,
   durability: 120,
@@ -256,16 +247,15 @@ export const item_short_flintlock = defineItem({
   },
 });
 
-export const item_star_flintlock = defineItem({
+export const item_star_flintlock = item("star_flintlock", {
   creative: flintlocks,
   weaponClass: { family: "ranged" },
   movementBonus: { sneaking: -0.06 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 17 },
   durabilityDamageChance: "default",
-  id: "star_flintlock",
   cooldownCategory: "gun",
-  displayName: "星落",
+  name: "星落",
   texture: "textures/items/star_flintlock",
   maxStackSize: 1,
   durability: 3855,
@@ -280,16 +270,15 @@ export const item_star_flintlock = defineItem({
   },
 });
 
-export const item_storm_flintlock = defineItem({
+export const item_storm_flintlock = item("storm_flintlock", {
   creative: flintlocks,
   weaponClass: { family: "ranged" },
   movementBonus: { sneaking: -0.06 },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 26 },
   durabilityDamageChance: "default",
-  id: "storm_flintlock",
   cooldownCategory: "gun",
-  displayName: "风暴之迁",
+  name: "风暴之迁",
   texture: "textures/items/storm_flintlock",
   maxStackSize: 1,
   durability: 394,

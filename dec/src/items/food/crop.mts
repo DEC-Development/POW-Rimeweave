@@ -1,21 +1,19 @@
 import { item_cob } from "../supplies/decorations.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { crop } from "../../creative.mts";
 
-export const item_autumn_leaves = defineItem({
+export const item_autumn_leaves = item("autumn_leaves", {
   creative: crop,
-  id: "autumn_leaves",
   compostChance: 0.3,
-  displayName: "秋叶",
+  name: "秋叶",
   texture: "textures/items/autumn_leaves",
   maxStackSize: 64,
 });
 
-export const item_bizarre_chilli = defineItem({
+export const item_bizarre_chilli = item("bizarre_chilli", {
   creative: crop,
-  id: "bizarre_chilli",
   compostChance: 0.65,
-  displayName: "奇异椒",
+  name: "奇异椒",
   texture: "textures/items/bizarre_chilli",
   maxStackSize: 64,
   food: {
@@ -62,11 +60,10 @@ export const item_bizarre_chilli = defineItem({
   },
 });
 
-export const item_bracken = defineItem({
+export const item_bracken = item("bracken", {
   creative: crop,
-  id: "bracken",
   compostChance: 0.3,
-  displayName: "蕨菜",
+  name: "蕨菜",
   texture: "textures/items/bracken",
   maxStackSize: 64,
   food: {
@@ -80,11 +77,10 @@ export const item_bracken = defineItem({
   },
 });
 
-export const item_corn = defineItem({
+export const item_corn = item("corn", {
   creative: crop,
-  id: "corn",
   compostChance: 0.65,
-  displayName: "玉米",
+  name: "玉米",
   texture: "textures/items/corn",
   maxStackSize: 64,
   food: {
@@ -101,11 +97,10 @@ export const item_corn = defineItem({
   },
 });
 
-export const item_diamond_apple = defineItem({
+export const item_diamond_apple = item("diamond_apple", {
   creative: crop,
   stackedByData: true,
-  id: "diamond_apple",
-  displayName: "钻石苹果",
+  name: "钻石苹果",
   texture: "textures/items/diamond_apple",
   maxStackSize: 64,
   handEquipped: false,
@@ -128,13 +123,12 @@ export const item_diamond_apple = defineItem({
   },
 });
 
-export const item_diamond_apple_enchanted = defineItem({
+export const item_diamond_apple_enchanted = item("diamond_apple_enchanted", {
   creative: crop,
   stackedByData: true,
   hoverTextColor: "light_purple",
-  id: "diamond_apple_enchanted",
   glint: true,
-  displayName: "附魔钻石苹果",
+  name: "附魔钻石苹果",
   texture: "textures/items/diamond_apple",
   maxStackSize: 64,
   handEquipped: false,
@@ -160,10 +154,9 @@ export const item_diamond_apple_enchanted = defineItem({
   },
 });
 
-export const item_emerald_apple = defineItem({
+export const item_emerald_apple = item("emerald_apple", {
   creative: crop,
-  id: "emerald_apple",
-  displayName: "绿宝石苹果",
+  name: "绿宝石苹果",
   texture: "textures/items/emerald_apple",
   maxStackSize: 64,
   food: {
@@ -186,12 +179,11 @@ export const item_emerald_apple = defineItem({
   },
 });
 
-export const item_emerald_apple_enchanted = defineItem({
+export const item_emerald_apple_enchanted = item("emerald_apple_enchanted", {
   creative: crop,
   hoverTextColor: "light_purple",
-  id: "emerald_apple_enchanted",
   glint: true,
-  displayName: "附魔绿宝石苹果",
+  name: "附魔绿宝石苹果",
   texture: "textures/items/emerald_apple",
   maxStackSize: 64,
   food: {
@@ -216,11 +208,10 @@ export const item_emerald_apple_enchanted = defineItem({
   },
 });
 
-export const item_fritillary = defineItem({
+export const item_fritillary = item("fritillary", {
   creative: crop,
-  id: "fritillary",
   compostChance: 0.65,
-  displayName: "贝母",
+  name: "贝母",
   texture: "textures/items/fritillary",
   maxStackSize: 64,
   food: {
@@ -238,11 +229,10 @@ export const item_fritillary = defineItem({
   },
 });
 
-export const item_houttuynia = defineItem({
+export const item_houttuynia = item("houttuynia", {
   creative: crop,
-  id: "houttuynia",
   compostChance: 0.3,
-  displayName: "折耳根",
+  name: "折耳根",
   texture: "textures/items/houttuynia",
   maxStackSize: 64,
   food: {
@@ -260,10 +250,9 @@ export const item_houttuynia = defineItem({
   },
 });
 
-export const item_iron_apple = defineItem({
+export const item_iron_apple = item("iron_apple", {
   creative: crop,
-  id: "iron_apple",
-  displayName: "铁苹果",
+  name: "铁苹果",
   texture: "textures/items/iron_apple",
   maxStackSize: 64,
   food: {
@@ -282,12 +271,11 @@ export const item_iron_apple = defineItem({
   },
 });
 
-export const item_iron_apple_enchanted = defineItem({
+export const item_iron_apple_enchanted = item("iron_apple_enchanted", {
   creative: crop,
   hoverTextColor: "light_purple",
-  id: "iron_apple_enchanted",
   glint: true,
-  displayName: "附魔铁苹果",
+  name: "附魔铁苹果",
   texture: "textures/items/iron_apple",
   maxStackSize: 64,
   food: {
@@ -308,11 +296,10 @@ export const item_iron_apple_enchanted = defineItem({
   },
 });
 
-export const item_lapis_apple = defineItem({
+export const item_lapis_apple = item("lapis_apple", {
   creative: crop,
-  id: "lapis_apple",
   cooldownCategory: "apple",
-  displayName: "青金石苹果",
+  name: "青金石苹果",
   texture: "textures/items/lapis_apple",
   maxStackSize: 64,
   cooldown: 600,
@@ -333,11 +320,10 @@ export const item_lapis_apple = defineItem({
   },
 });
 
-export const item_leek = defineItem({
+export const item_leek = item("leek", {
   creative: crop,
-  id: "leek",
   compostChance: 0.5,
-  displayName: "韭菜",
+  name: "韭菜",
   texture: "textures/items/leek",
   maxStackSize: 64,
   food: {
@@ -351,11 +337,10 @@ export const item_leek = defineItem({
   },
 });
 
-export const item_melon_piece = defineItem({
+export const item_melon_piece = item("melon_piece", {
   creative: crop,
-  id: "melon_piece",
   compostChance: 0.3,
-  displayName: "西瓜片",
+  name: "西瓜片",
   texture: "textures/items/melon_piece",
   maxStackSize: 64,
   food: {
@@ -369,11 +354,10 @@ export const item_melon_piece = defineItem({
   },
 });
 
-export const item_mooli = defineItem({
+export const item_mooli = item("mooli", {
   creative: crop,
-  id: "mooli",
   compostChance: 0.5,
-  displayName: "白萝卜",
+  name: "白萝卜",
   texture: "textures/items/mooli",
   maxStackSize: 64,
   food: {
@@ -387,12 +371,11 @@ export const item_mooli = defineItem({
   },
 });
 
-export const item_pine_cone = defineItem({
+export const item_pine_cone = item("pine_cone", {
   creative: crop,
-  id: "pine_cone",
   fuelTicks: 100,
   compostChance: 0.1,
-  displayName: "松果",
+  name: "松果",
   texture: "textures/items/pine_cone",
   maxStackSize: 64,
   food: {
@@ -406,10 +389,9 @@ export const item_pine_cone = defineItem({
   },
 });
 
-export const item_redstone_apple = defineItem({
+export const item_redstone_apple = item("redstone_apple", {
   creative: crop,
-  id: "redstone_apple",
-  displayName: "红石苹果",
+  name: "红石苹果",
   texture: "textures/items/redstone_apple",
   maxStackSize: 64,
   food: {
@@ -427,12 +409,11 @@ export const item_redstone_apple = defineItem({
   },
 });
 
-export const item_redstone_apple_enchanted = defineItem({
+export const item_redstone_apple_enchanted = item("redstone_apple_enchanted", {
   creative: crop,
   hoverTextColor: "light_purple",
-  id: "redstone_apple_enchanted",
   glint: true,
-  displayName: "附魔红石苹果",
+  name: "附魔红石苹果",
   texture: "textures/items/redstone_apple",
   maxStackSize: 64,
   food: {
@@ -452,11 +433,10 @@ export const item_redstone_apple_enchanted = defineItem({
   },
 });
 
-export const item_uranium_apple = defineItem({
+export const item_uranium_apple = item("uranium_apple", {
   creative: crop,
   stackedByData: true,
-  id: "uranium_apple",
-  displayName: "铀苹果",
+  name: "铀苹果",
   texture: "textures/items/uranium_apple",
   maxStackSize: 64,
   handEquipped: false,

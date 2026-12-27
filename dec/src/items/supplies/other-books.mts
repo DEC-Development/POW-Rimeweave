@@ -1,15 +1,14 @@
 import { openGuide, openHunt } from "../../quests/books.mts";
 import { l_items_hunter_book } from "../../loot/items.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { other_books } from "../../creative.mts";
 import { world } from "@dec-development/rimeweave/runtime";
 
-export const item_guide_book = defineItem({
+export const item_guide_book = item("guide_book", {
   creative: other_books,
-  id: "guide_book",
   glint: true,
   cooldownCategory: "guide_book",
-  displayName: "指引之书",
+  name: "指引之书",
   texture: "textures/items/guide_book",
   maxStackSize: 64,
   handEquipped: true,
@@ -19,12 +18,11 @@ export const item_guide_book = defineItem({
   },
 });
 
-export const item_hunter_book = defineItem({
+export const item_hunter_book = item("hunter_book", {
   creative: other_books,
   stackedByData: false,
-  id: "hunter_book",
   glint: false,
-  displayName: "猎人之书",
+  name: "猎人之书",
   texture: "textures/items/hunter_book",
   maxStackSize: 1,
   onUse(self, player) {

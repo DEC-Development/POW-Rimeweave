@@ -1,55 +1,49 @@
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { magic_accessories } from "../../creative.mts";
 
-export const item_alchemic_stone = defineItem({
+export const item_alchemic_stone = item("alchemic_stone", {
   creative: magic_accessories,
-  id: "alchemic_stone",
-  displayName: "炼金石",
+  name: "炼金石",
   texture: "textures/items/alchemic_stone",
   maxStackSize: 1,
   allowOffhand: true,
 });
 
-export const item_herb_bag = defineItem({
+export const item_herb_bag = item("herb_bag", {
   creative: magic_accessories,
-  id: "herb_bag",
-  displayName: "草药包",
+  name: "草药包",
   texture: "textures/items/herb_bag",
   maxStackSize: 1,
   allowOffhand: true,
 });
 
-export const item_magic_surge_core = defineItem({
+export const item_magic_surge_core = item("magic_surge_core", {
   creative: magic_accessories,
-  id: "magic_surge_core",
-  displayName: "魔法涌动核心",
+  name: "魔法涌动核心",
   texture: "textures/items/magic_surge_core",
   maxStackSize: 1,
   allowOffhand: true,
 });
 
-export const item_shadow_feather = defineItem({
+export const item_shadow_feather = item("shadow_feather", {
   creative: magic_accessories,
-  id: "shadow_feather",
-  displayName: "暗影羽",
+  name: "暗影羽",
   texture: "textures/items/shadow_feather",
   maxStackSize: 1,
   allowOffhand: true,
 });
 
-export const item_tear_from_dream = defineItem({
+export const item_tear_from_dream = item("tear_from_dream", {
   creative: magic_accessories,
-  id: "tear_from_dream",
-  displayName: "梦境之泪",
+  name: "梦境之泪",
   texture: "textures/items/tear_from_dream",
   maxStackSize: 1,
   allowOffhand: true,
 });
 
-export const item_time_compass = defineItem({
+export const item_time_compass = item("time_compass", {
   creative: magic_accessories,
-  id: "time_compass",
-  displayName: "时间指针",
+  name: "时间指针",
   texture: "textures/items/time_compass",
   maxStackSize: 1,
   allowOffhand: true,

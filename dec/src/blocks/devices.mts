@@ -16,7 +16,7 @@ import {
 import { l_empty } from "../loot/empty.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import { wildflower } from "./plants.mts";
-import { defineBlock } from "@dec-development/rimeweave/block";
+import { block } from "@dec-development/rimeweave/block";
 import { world, vec } from "@dec-development/rimeweave/runtime";
 import { sound, particle } from "../effects.mts";
 import { consume } from "../items/use.mts";
@@ -25,17 +25,16 @@ import { spreadFlesh } from "./growth.mts";
 import { mining, cage } from "./area.mts";
 import { devices } from "../creative.mts";
 
-export const block_ash_cage = defineBlock({
+export const block_ash_cage = block("ash_cage", {
   creative: devices,
   mapColor: "#BBDBFF",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "ash_cage",
   preferredTool: "pickaxe",
   friction: 0.45,
   redstoneConductor: true,
-  displayName: "灰烬牢笼",
+  name: "灰烬牢笼",
   texture: "textures/blocks/ash_cage",
   light: 0,
   destroyTime: 3.2,
@@ -50,14 +49,13 @@ export const block_ash_cage = defineBlock({
   },
 });
 
-export const block_broken_dirt = defineBlock({
+export const block_broken_dirt = block(refs.block_broken_dirt, {
   creative: devices,
   mapColor: "#8E6045",
   lightDampening: 15,
   opacity: "cutout",
-  ...refs.block_broken_dirt,
   redstoneConductor: true,
-  displayName: "破碎土",
+  name: "破碎土",
   texture: "textures/blocks/broken_dirt",
   light: 0,
   destroyTime: 0.7,
@@ -65,35 +63,30 @@ export const block_broken_dirt = defineBlock({
   dropsSelf: true,
 });
 
-export const block_cave_crate = defineBlock({
+export const block_cave_crate = block("cave_crate", {
   creative: devices,
   mapColor: "#6E6B66",
   lightDampening: 15,
   tags: ["wood"],
-  id: "cave_crate",
   preferredTool: "pickaxe",
   materials: "variants",
   redstoneConductor: true,
-  displayName: "洞穴板条箱",
+  name: "洞穴板条箱",
   texture: "textures/blocks/cave_crate_locked",
   light: 0,
   destroyTime: 2.2,
   explosionResistance: 10,
-  states: {
+  state: {
     is_unlocked: [0, 1],
   },
   variants: [
     {
-      when: {
-        is_unlocked: 0,
-      },
+      when: self => self.state.is_unlocked === 0,
       texture: "textures/blocks/cave_crate_locked",
       drop: "none",
     },
     {
-      when: {
-        is_unlocked: 1,
-      },
+      when: self => self.state.is_unlocked === 1,
       texture: "textures/blocks/cave_crate",
       drop: "block",
     },
@@ -117,35 +110,30 @@ export const block_cave_crate = defineBlock({
   },
 });
 
-export const block_crate = defineBlock({
+export const block_crate = block("crate", {
   creative: devices,
   mapColor: "#C29D62",
   lightDampening: 15,
   tags: ["wood"],
-  id: "crate",
   preferredTool: "axe",
   materials: "variants",
   redstoneConductor: true,
-  displayName: "板条箱",
+  name: "板条箱",
   texture: "textures/blocks/crate_locked",
   light: 0,
   destroyTime: 2,
   explosionResistance: 10,
-  states: {
+  state: {
     is_unlocked: [0, 1],
   },
   variants: [
     {
-      when: {
-        is_unlocked: 0,
-      },
+      when: self => self.state.is_unlocked === 0,
       texture: "textures/blocks/crate_locked",
       drop: "none",
     },
     {
-      when: {
-        is_unlocked: 1,
-      },
+      when: self => self.state.is_unlocked === 1,
       texture: "textures/blocks/crate",
       drop: "block",
     },
@@ -169,21 +157,20 @@ export const block_crate = defineBlock({
   },
 });
 
-export const block_dirt_ghost_block = defineBlock({
+export const block_dirt_ghost_block = block("dirt_ghost_block", {
   creative: devices,
   mapColor: "#704527",
   lightDampening: 0,
   opacity: "translucent",
-  id: "dirt_ghost_block",
   redstoneConductor: false,
-  displayName: "幽魂土块",
+  name: "幽魂土块",
   texture: "textures/blocks/dirt_ghost_block",
   light: 0,
   destroyTime: 0.01,
   explosionResistance: 0,
   dropsSelf: false,
   tickInterval: 80,
-  tickRanges: [{ when: {}, range: [80, 140] }],
+  tickRanges: [{ range: [80, 140] }],
   loot: l_empty,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
@@ -192,15 +179,14 @@ export const block_dirt_ghost_block = defineBlock({
   },
 });
 
-export const block_eye_of_nature_log = defineBlock({
+export const block_eye_of_nature_log = block("eye_of_nature_log", {
   creative: devices,
   mapColor: "#4C3D26",
   lightDampening: 15,
   opacity: "cutout",
-  id: "eye_of_nature_log",
   preferredTool: "axe",
   redstoneConductor: true,
-  displayName: "自然之眼木",
+  name: "自然之眼木",
   texture: "textures/blocks/eye_of_nature_log",
   light: 0,
   destroyTime: 3,
@@ -223,19 +209,18 @@ export const block_eye_of_nature_log = defineBlock({
   },
 });
 
-export const block_flesh_block = defineBlock({
+export const block_flesh_block = block("flesh_block", {
   creative: devices,
   mapColor: "#A2FFFF",
   lightDampening: 15,
   opacity: "cutout",
-  id: "flesh_block",
   redstoneConductor: true,
-  displayName: "肉块",
+  name: "肉块",
   texture: "textures/blocks/flesh_block",
   light: 0,
   destroyTime: 1,
   explosionResistance: 0,
-  states: {
+  state: {
     age: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
   },
   dropsSelf: false,
@@ -275,22 +260,21 @@ export const block_flesh_block = defineBlock({
   },
 });
 
-export const block_flower_ghost_block = defineBlock({
+export const block_flower_ghost_block = block(refs.block_flower_ghost_block, {
   creative: devices,
   mapColor: "#1C92D6",
   lightDampening: 0,
   opacity: "translucent",
-  ...refs.block_flower_ghost_block,
   pistonReaction: "destroy",
   redstoneConductor: false,
-  displayName: "幽魂花团",
+  name: "幽魂花团",
   texture: "textures/blocks/flower_ghost_block",
   light: 0,
   destroyTime: 0.01,
   explosionResistance: 0,
   dropsSelf: false,
   tickInterval: 20,
-  tickRanges: [{ when: {}, range: [20, 40] }],
+  tickRanges: [{ range: [20, 40] }],
   loot: l_empty,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
@@ -299,121 +283,60 @@ export const block_flower_ghost_block = defineBlock({
   },
 });
 
-export const block_flowing_block = defineBlock({
+export const block_flowing_block = block("flowing_block", {
   creative: devices,
   mapColor: "#130672",
   lightDampening: 15,
   tags: ["stone"],
-  id: "flowing_block",
   preferredTool: "pickaxe",
   // 各能量阶段只改变侧面纹理和亮度，顶面、底面保持一致。
   materials: "variants",
   redstoneConductor: true,
-  displayName: "流动块",
+  name: "流动块",
   texture: "textures/blocks/flowing_block_side_0",
   light: 0,
   destroyTime: 3,
   explosionResistance: 100,
-  states: {
+  state: {
     energy: [0, 1, 2, 3, 4],
   },
-  variants: [
-    {
-      when: {
-        energy: 0,
-      },
-      texture: "textures/blocks/flowing_block_side_0",
-      light: 0,
+  render(self) {
+    const energy = self.state.energy;
+    const side = `textures/blocks/flowing_block_side_${energy}` as const;
+    return {
+      texture: side,
+      light: energy * 2,
       materials: {
         north: "sides", south: "sides", east: "sides", west: "sides",
-        sides: { texture: "textures/blocks/flowing_block_side_0" },
+        sides: { texture: side },
         up: { texture: "textures/blocks/flowing_block_up" },
         down: { texture: "textures/blocks/flowing_block_down" },
       },
-    },
-    {
-      when: {
-        energy: 1,
-      },
-      texture: "textures/blocks/flowing_block_side_1",
-      light: 2,
-      materials: {
-        north: "sides", south: "sides", east: "sides", west: "sides",
-        sides: { texture: "textures/blocks/flowing_block_side_1" },
-        up: { texture: "textures/blocks/flowing_block_up" },
-        down: { texture: "textures/blocks/flowing_block_down" },
-      },
-    },
-    {
-      when: {
-        energy: 2,
-      },
-      texture: "textures/blocks/flowing_block_side_2",
-      light: 4,
-      materials: {
-        north: "sides", south: "sides", east: "sides", west: "sides",
-        sides: { texture: "textures/blocks/flowing_block_side_2" },
-        up: { texture: "textures/blocks/flowing_block_up" },
-        down: { texture: "textures/blocks/flowing_block_down" },
-      },
-    },
-    {
-      when: {
-        energy: 3,
-      },
-      texture: "textures/blocks/flowing_block_side_3",
-      light: 6,
-      materials: {
-        north: "sides", south: "sides", east: "sides", west: "sides",
-        sides: { texture: "textures/blocks/flowing_block_side_3" },
-        up: { texture: "textures/blocks/flowing_block_up" },
-        down: { texture: "textures/blocks/flowing_block_down" },
-      },
-    },
-    {
-      when: {
-        energy: 4,
-      },
-      texture: "textures/blocks/flowing_block_side_4",
-      light: 8,
-      materials: {
-        north: "sides", south: "sides", east: "sides", west: "sides",
-        sides: { texture: "textures/blocks/flowing_block_side_4" },
-        up: { texture: "textures/blocks/flowing_block_up" },
-        down: { texture: "textures/blocks/flowing_block_down" },
-      },
-    },
-  ],
+    };
+  },
   dropsSelf: true,
-  onInteract(block, player) {
-    const { dimension: dim, position: pos } = block;
-    const states = dim.getBlock(pos)?.states;
-    if (!states) return;
+  onInteract(self, player) {
+    const { dimension: dim, position: pos } = self;
     const stack = player.equipment.get("mainhand");
     const held = stack?.typeId.split(":").at(-1);
-    if ([0, 1, 2, 3].includes(Number(states.energy)) && held === "magic_article") {
+    if (self.state.energy < 4 && held === "magic_article") {
       sound(dim, pos, vanillaSounds["block.conduit.activate"]);
       if (stack) consume(player, stack.typeId);
-      dim.setBlock(pos, block, {
-        ...states,
-        energy: Number(states.energy) < 4 ? Number(states.energy) + 1 : 4,
-      });
-      return;
+      self.state.energy++;
     }
   },
 });
 
-export const block_frozen_cage = defineBlock({
+export const block_frozen_cage = block("frozen_cage", {
   creative: devices,
   mapColor: "#BBDBFF",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "frozen_cage",
   preferredTool: "pickaxe",
   friction: 0.45,
   redstoneConductor: true,
-  displayName: "极寒牢笼",
+  name: "极寒牢笼",
   texture: "textures/blocks/frozen_cage",
   light: 0,
   destroyTime: 3.2,
@@ -428,28 +351,25 @@ export const block_frozen_cage = defineBlock({
   },
 });
 
-export const block_frozen_crate = defineBlock({
+export const block_frozen_crate = block("frozen_crate", {
   creative: devices,
   mapColor: "#FFFFFF",
   lightDampening: 15,
   tags: ["wood"],
-  id: "frozen_crate",
   preferredTool: "axe",
   materials: "variants",
   redstoneConductor: true,
-  displayName: "冰冻板条箱",
+  name: "冰冻板条箱",
   texture: "textures/blocks/frozen_crate_locked",
   light: 0,
   destroyTime: 2,
   explosionResistance: 10,
-  states: {
+  state: {
     is_unlocked: [0, 1],
   },
   variants: [
     {
-      when: {
-        is_unlocked: 0,
-      },
+      when: self => self.state.is_unlocked === 0,
       texture: "textures/blocks/frozen_crate_locked",
       drop: "none",
       materials: {
@@ -460,9 +380,7 @@ export const block_frozen_crate = defineBlock({
       },
     },
     {
-      when: {
-        is_unlocked: 1,
-      },
+      when: self => self.state.is_unlocked === 1,
       texture: "textures/blocks/frozen_crate",
       drop: "block",
       materials: {
@@ -492,23 +410,22 @@ export const block_frozen_crate = defineBlock({
   },
 });
 
-export const block_ghost_ice = defineBlock({
+export const block_ghost_ice = block(refs.block_ghost_ice, {
   creative: devices,
   mapColor: "#99C1FF",
   lightDampening: 0,
   opacity: "translucent",
-  ...refs.block_ghost_ice,
   preferredTool: "pickaxe",
   pistonReaction: "destroy",
   redstoneConductor: false,
-  displayName: "幽魂冰",
+  name: "幽魂冰",
   texture: "textures/blocks/ghost_ice",
   light: 0,
   destroyTime: 1,
   explosionResistance: 10,
   dropsSelf: false,
   tickInterval: 40,
-  tickRanges: [{ when: {}, range: [40, 80] }],
+  tickRanges: [{ range: [40, 80] }],
   loot: l_empty,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
@@ -516,42 +433,35 @@ export const block_ghost_ice = defineBlock({
   },
 });
 
-export const block_ice_rope_block = defineBlock({
+export const block_ice_rope_block = block(refs.block_ice_rope_block, {
   creative: devices,
   mapColor: "#500B28",
   lightDampening: 7,
   opacity: "translucent",
-  ...refs.block_ice_rope_block,
   redstoneConductor: true,
-  displayName: "冰绳块",
+  name: "冰绳块",
   texture: "textures/blocks/ice_rope_block_0",
   light: 0,
   destroyTime: 0.01,
   explosionResistance: 0,
-  states: {
+  state: {
     stage: [0, 1, 2],
   },
   variants: [
     {
-      when: {
-        stage: 0,
-      },
+      when: self => self.state.stage === 0,
       texture: "textures/blocks/ice_rope_block_0",
       light: 7,
       destroyTime: 1,
     },
     {
-      when: {
-        stage: 1,
-      },
+      when: self => self.state.stage === 1,
       texture: "textures/blocks/ice_rope_block_1",
       light: 5,
       destroyTime: 0.5,
     },
     {
-      when: {
-        stage: 2,
-      },
+      when: self => self.state.stage === 2,
       texture: "textures/blocks/ice_rope_block_2",
       light: 3,
       destroyTime: 0.01,
@@ -561,9 +471,9 @@ export const block_ice_rope_block = defineBlock({
   tickInterval: 400,
   // 冰绳逐段融化，每一阶段都从原区间重新抽取等待时间。
   tickRanges: [
-    { when: { stage: 0 }, range: [400, 600] },
-    { when: { stage: 1 }, range: [200, 400] },
-    { when: { stage: 2 }, range: [100, 200] },
+    { when: self => self.state.stage === 0, range: [400, 600] },
+    { when: self => self.state.stage === 1, range: [200, 400] },
+    { when: self => self.state.stage === 2, range: [100, 200] },
   ],
   loot: l_empty,
   onTick(block) {
@@ -584,7 +494,7 @@ export const block_ice_rope_block = defineBlock({
   },
 });
 
-export const block_item_picker = defineBlock({
+export const block_item_picker = block("item_picker", {
   creative: devices,
   mapColor: "#858585",
   lightDampening: 15,
@@ -598,10 +508,9 @@ export const block_item_picker = defineBlock({
     up: { texture: "textures/blocks/item_picker_up" },
     down: { texture: "textures/blocks/item_picker_down" },
   },
-  id: "item_picker",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "物品捡拾机",
+  name: "物品捡拾机",
   texture: "textures/blocks/item_picker_side",
   light: 0,
   destroyTime: 3,
@@ -619,17 +528,16 @@ export const block_item_picker = defineBlock({
   },
 });
 
-export const block_lurk_mushroom_lit = defineBlock({
+export const block_lurk_mushroom_lit = block("lurk_mushroom_lit", {
   creative: devices,
   mapColor: "#00847D",
   lightDampening: 0,
   opacity: "cutout",
-  id: "lurk_mushroom_lit",
   ...wildflower,
   pistonReaction: "destroy",
   redstoneConductor: false,
   support: { face: "up", blocks: ["minecraft:end_stone", block_lurk_end_stone] },
-  displayName: "发光的潜影蘑菇",
+  name: "发光的潜影蘑菇",
   texture: "textures/blocks/lurk_mushroom_lit",
   light: 6,
   collision: false,
@@ -640,7 +548,7 @@ export const block_lurk_mushroom_lit = defineBlock({
   destroyTime: 0.001,
   dropsSelf: false,
   tickInterval: 60,
-  tickRanges: [{ when: {}, range: [60, 100] }],
+  tickRanges: [{ range: [60, 100] }],
   loot: l_blocks_lurk_mushroom,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
@@ -648,11 +556,10 @@ export const block_lurk_mushroom_lit = defineBlock({
   },
 });
 
-export const block_mine = defineBlock({
+export const block_mine = block("mine", {
   creative: devices,
   mapColor: "#8E6045",
   lightDampening: 15,
-  id: "mine",
   preferredTool: "pickaxe",
   materials: {
     north: "sides", south: "sides", east: "sides", west: "sides",
@@ -661,7 +568,7 @@ export const block_mine = defineBlock({
     down: { texture: "textures/blocks/mine" },
   },
   redstoneConductor: true,
-  displayName: "地雷",
+  name: "地雷",
   texture: "textures/blocks/mine",
   light: 0,
   destroyTime: 1.2,
@@ -670,7 +577,7 @@ export const block_mine = defineBlock({
   loot: l_blocks_radiate_dirt,
 });
 
-export const block_mining_machine = defineBlock({
+export const block_mining_machine = block("mining_machine", {
   creative: devices,
   mapColor: "#3C3B3B",
   lightDampening: 15,
@@ -684,10 +591,9 @@ export const block_mining_machine = defineBlock({
     up: { texture: "textures/blocks/mining_machine_up" },
     down: { texture: "textures/blocks/mining_machine_down" },
   },
-  id: "mining_machine",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "挖掘机器",
+  name: "挖掘机器",
   texture: "textures/blocks/mining_machine_side",
   light: 0,
   destroyTime: 3,
@@ -705,12 +611,11 @@ export const block_mining_machine = defineBlock({
   },
 });
 
-export const block_monitor_activated = defineBlock({
+export const block_monitor_activated = block("monitor_activated", {
   creative: devices,
   mapColor: "#27C3C2",
   lightDampening: 15,
   tags: ["wood"],
-  id: "monitor_activated",
   preferredTool: "axe",
   materials: {
     north: "sides", south: "sides", east: "sides", west: "sides",
@@ -719,14 +624,14 @@ export const block_monitor_activated = defineBlock({
     down: { texture: "textures/blocks/lurk_log_up" },
   },
   redstoneConductor: true,
-  displayName: "激活的监察者",
+  name: "激活的监察者",
   texture: "textures/blocks/monitor_activated",
   light: 5,
   destroyTime: 3,
   explosionResistance: 50,
   dropsSelf: false,
   tickInterval: 40,
-  tickRanges: [{ when: {}, range: [40, 80] }],
+  tickRanges: [{ range: [40, 80] }],
   loot: l_blocks_monitor,
   onTick(block) {
     const { dimension: dim, position: pos } = block;
@@ -736,14 +641,13 @@ export const block_monitor_activated = defineBlock({
   },
 });
 
-export const block_nightmare_block = defineBlock({
+export const block_nightmare_block = block(refs.block_nightmare_block, {
   creative: devices,
   mapColor: "#000000",
   lightDampening: 0,
   opacity: "translucent",
-  ...refs.block_nightmare_block,
   redstoneConductor: false,
-  displayName: "夜魔块",
+  name: "夜魔块",
   texture: "textures/blocks/nightmare_block",
   light: 3,
   destroyTime: 1,
@@ -758,7 +662,7 @@ export const block_nightmare_block = defineBlock({
   },
 });
 
-export const block_nuke_block = defineBlock({
+export const block_nuke_block = block("nuke_block", {
   creative: devices,
   mapColor: "#B11527",
   lightDampening: 15,
@@ -771,9 +675,8 @@ export const block_nuke_block = defineBlock({
     up: { texture: "textures/blocks/tnt_up" },
     down: { texture: "textures/blocks/tnt_down" },
   },
-  id: "nuke_block",
   redstoneConductor: true,
-  displayName: "核弹",
+  name: "核弹",
   texture: "textures/blocks/nuke_side",
   light: 0,
   destroyTime: 1,
@@ -793,14 +696,13 @@ export const block_nuke_block = defineBlock({
   },
 });
 
-export const block_radiate_dirt = defineBlock({
+export const block_radiate_dirt = block(refs.block_radiate_dirt, {
   creative: devices,
   mapColor: "#8E6045",
   lightDampening: 15,
   opacity: "cutout",
-  ...refs.block_radiate_dirt,
   redstoneConductor: true,
-  displayName: "辐射土",
+  name: "辐射土",
   texture: "textures/blocks/radiate_dirt",
   light: 0,
   destroyTime: 1,
@@ -809,16 +711,15 @@ export const block_radiate_dirt = defineBlock({
   loot: l_blocks_radiate_dirt,
 });
 
-export const block_radiate_stone = defineBlock({
+export const block_radiate_stone = block(refs.block_radiate_stone, {
   creative: devices,
   mapColor: "#747474",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  ...refs.block_radiate_stone,
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "辐射石头",
+  name: "辐射石头",
   texture: "textures/blocks/radiate_stone",
   light: 0,
   destroyTime: 1.5,
@@ -827,16 +728,15 @@ export const block_radiate_stone = defineBlock({
   loot: l_blocks_radiate_stone,
 });
 
-export const block_radiate_stonebrick = defineBlock({
+export const block_radiate_stonebrick = block("radiate_stonebrick", {
   creative: devices,
   mapColor: "#747474",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "radiate_stonebrick",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "辐射石砖",
+  name: "辐射石砖",
   texture: "textures/blocks/radiate_stonebrick",
   light: 0,
   destroyTime: 1.5,

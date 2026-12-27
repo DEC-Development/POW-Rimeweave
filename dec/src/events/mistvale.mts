@@ -75,9 +75,9 @@ export function tickMist(player: Player) {
   const { x, y, z } = player.position;
   const region = sampleRegion(regions, x, z);
   const [name, fog] = land[region.biome as keyof typeof land];
-  // 在两片林地的交界留一段浅雾。跨界后走进内侧才切换，避免沿界行走时闪烁。
+  // 混生带用浅雾，走进另一片群系后再换色，避免沿界行走时闪烁。
   const cave = fog !== hollow && fog !== mind && y < (previous === underground.id ? 51 : 47);
-  const edge = region.gap < (previous === haze.id ? 18 : 10);
+  const edge = region.gap < (previous === haze.id ? 108 : 76);
   const next = cave ? underground : edge ? haze : fog;
   if (previous === next.id) return;
   player.setFog?.("mistvale", next);

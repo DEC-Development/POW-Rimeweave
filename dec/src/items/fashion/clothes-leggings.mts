@@ -1,4 +1,4 @@
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { clothes_leggings } from "../../creative.mts";
 import { clothingRepair, woolRepair } from "../wearable-presets.mts";
 
@@ -14,11 +14,10 @@ const clothesLeggingsEquipment = {
   geometry: "models/armor/legs_geometry.clothes.geo.json",
 } as const;
 
-export const item_black_shorts = defineItem({
+export const item_black_shorts = item("black_shorts", {
   ...clothesLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 10 },
-  id: "black_shorts",
-  displayName: "黑短裤",
+  name: "黑短裤",
   texture: "textures/items/black_shorts",
   durabilityDamageChance: { min: 50, max: 100 },
   durability: 202,
@@ -31,11 +30,10 @@ export const item_black_shorts = defineItem({
   repair: clothingRepair,
 });
 
-export const item_es_pants = defineItem({
+export const item_es_pants = item("es_pants", {
   ...clothesLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 20 },
-  id: "es_pants",
-  displayName: "ES裤子",
+  name: "ES裤子",
   texture: "textures/items/es_pants",
   durability: 424,
   equipment: {
@@ -47,11 +45,10 @@ export const item_es_pants = defineItem({
   repair: clothingRepair,
 });
 
-export const item_formal_style_pants = defineItem({
+export const item_formal_style_pants = item("formal_style_pants", {
   ...clothesLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 10 },
-  id: "formal_style_pants",
-  displayName: "西装裤子",
+  name: "西装裤子",
   texture: "textures/items/formal_style_pants",
   durabilityDamageChance: { min: 90, max: 100 },
   durability: 276,
@@ -64,11 +61,10 @@ export const item_formal_style_pants = defineItem({
   repair: clothingRepair,
 });
 
-export const item_glamor_pants = defineItem({
+export const item_glamor_pants = item("glamor_pants", {
   ...clothesLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 30 },
-  id: "glamor_pants",
-  displayName: "嫵裤子",
+  name: "嫵裤子",
   texture: "textures/items/glamor_pants",
   durability: 401,
   equipment: {
@@ -80,11 +76,10 @@ export const item_glamor_pants = defineItem({
   repair: clothingRepair,
 });
 
-export const item_hanyi_pants = defineItem({
+export const item_hanyi_pants = item("hanyi_pants", {
   ...clothesLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 35 },
-  id: "hanyi_pants",
-  displayName: "寒翼裤子",
+  name: "寒翼裤子",
   texture: "textures/items/hanyi_pants",
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 265,
@@ -97,11 +92,10 @@ export const item_hanyi_pants = defineItem({
   repair: clothingRepair,
 });
 
-export const item_jiuzhi_pants = defineItem({
+export const item_jiuzhi_pants = item("jiuzhi_pants", {
   ...clothesLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 25 },
-  id: "jiuzhi_pants",
-  displayName: "玖治裤子",
+  name: "玖治裤子",
   texture: "textures/items/jiuzhi_pants",
   durability: 265,
   equipment: {
@@ -113,11 +107,10 @@ export const item_jiuzhi_pants = defineItem({
   repair: clothingRepair,
 });
 
-export const item_lester_pants = defineItem({
+export const item_lester_pants = item("lester_pants", {
   ...clothesLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 40 },
-  id: "lester_pants",
-  displayName: "里斯特裤子",
+  name: "里斯特裤子",
   texture: "textures/items/lester_pants",
   durabilityDamageChance: { min: 80, max: 100 },
   durability: 593,
@@ -130,12 +123,11 @@ export const item_lester_pants = defineItem({
   repair: clothingRepair,
 });
 
-export const item_stray_leggings = defineItem({
+export const item_stray_leggings = item("stray_leggings", {
   ...clothesLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 10 },
   durabilityDamageChance: "default",
-  id: "stray_leggings",
-  displayName: "流浪者护腿",
+  name: "流浪者护腿",
   texture: "textures/items/stray_leggings",
   durability: 84,
   equipment: {
@@ -147,11 +139,10 @@ export const item_stray_leggings = defineItem({
   repair: woolRepair,
 });
 
-export const item_striped_pants = defineItem({
+export const item_striped_pants = item("striped_pants", {
   ...clothesLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 15 },
-  id: "striped_pants",
-  displayName: "条纹裤",
+  name: "条纹裤",
   texture: "textures/items/striped_pants",
   durabilityDamageChance: { min: 40, max: 100 },
   durability: 197,
@@ -164,11 +155,10 @@ export const item_striped_pants = defineItem({
   repair: woolRepair,
 });
 
-export const item_uniform_pants = defineItem({
+export const item_uniform_pants = item("uniform_pants", {
   ...clothesLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 10 },
-  id: "uniform_pants",
-  displayName: "校服裤子",
+  name: "校服裤子",
   texture: "textures/items/uniform_pants",
   durability: 431,
   equipment: {

@@ -1,8 +1,16 @@
-import { defineEntity } from "@dec-development/rimeweave/entity";
+import { entity } from "@dec-development/rimeweave/entity";
 import { scheduleWave } from "../events/night-waves.mts";
 
-export const entity_event_cold_wave = defineEntity({
-  id: "event_cold_wave",
+const waveEventDefaults = {
+  gravity: false,
+  canClimb: false,
+  knockbackResistance: 1,
+  spawnable: false,
+  navigation: "walk",
+  appearance: { model: "layer", layer: "invisible" },
+} as const;
+
+export const entity_event_cold_wave = entity("event_cold_wave", {
   on: {
     load(self, scope) {
       scheduleWave(self, scope, "cold");
@@ -10,17 +18,11 @@ export const entity_event_cold_wave = defineEntity({
   },
   health: 100000,
   size: { width: 0.01, height: 0.01 },
-  gravity: false,
-  canClimb: false,
-  knockbackResistance: 1,
-  spawnable: false,
-  navigation: "walk",
-  appearance: { model: "layer", layer: "invisible" },
+  base: waveEventDefaults,
   behaviors: [],
 });
 
-export const entity_event_halloween = defineEntity({
-  id: "event_halloween",
+export const entity_event_halloween = entity("event_halloween", {
   on: {
     load(self, scope) {
       scheduleWave(self, scope, "halloween");
@@ -28,17 +30,11 @@ export const entity_event_halloween = defineEntity({
   },
   health: 100000,
   size: { width: 0.01, height: 0.01 },
-  gravity: false,
-  canClimb: false,
-  knockbackResistance: 1,
-  spawnable: false,
-  navigation: "walk",
-  appearance: { model: "layer", layer: "invisible" },
+  base: waveEventDefaults,
   behaviors: [],
 });
 
-export const entity_event_shadow_night = defineEntity({
-  id: "event_shadow_night",
+export const entity_event_shadow_night = entity("event_shadow_night", {
   on: {
     load(self, scope) {
       scheduleWave(self, scope, "shadow");
@@ -46,17 +42,11 @@ export const entity_event_shadow_night = defineEntity({
   },
   health: 100000,
   size: { width: 0.01, height: 0.01 },
-  gravity: false,
-  canClimb: false,
-  knockbackResistance: 1,
-  spawnable: false,
-  navigation: "walk",
-  appearance: { model: "layer", layer: "invisible" },
+  base: waveEventDefaults,
   behaviors: [],
 });
 
-export const entity_event_silent_night = defineEntity({
-  id: "event_silent_night",
+export const entity_event_silent_night = entity("event_silent_night", {
   on: {
     load(self, scope) {
       scheduleWave(self, scope, "silent");
@@ -64,17 +54,11 @@ export const entity_event_silent_night = defineEntity({
   },
   health: 100000,
   size: { width: 0.01, height: 0.01 },
-  gravity: false,
-  canClimb: false,
-  knockbackResistance: 1,
-  spawnable: false,
-  navigation: "walk",
-  appearance: { model: "layer", layer: "invisible" },
+  base: waveEventDefaults,
   behaviors: [],
 });
 
-export const entity_event_skeleton_wave = defineEntity({
-  id: "event_skeleton_wave",
+export const entity_event_skeleton_wave = entity("event_skeleton_wave", {
   on: {
     load(self, scope) {
       scheduleWave(self, scope, "skeleton");
@@ -82,17 +66,11 @@ export const entity_event_skeleton_wave = defineEntity({
   },
   health: 100000,
   size: { width: 0.01, height: 0.01 },
-  gravity: false,
-  canClimb: false,
-  knockbackResistance: 1,
-  spawnable: false,
-  navigation: "walk",
-  appearance: { model: "layer", layer: "invisible" },
+  base: waveEventDefaults,
   behaviors: [],
 });
 
-export const entity_event_zombie_wave = defineEntity({
-  id: "event_zombie_wave",
+export const entity_event_zombie_wave = entity("event_zombie_wave", {
   on: {
     load(self, scope) {
       scheduleWave(self, scope, "zombie");
@@ -100,11 +78,6 @@ export const entity_event_zombie_wave = defineEntity({
   },
   health: 100000,
   size: { width: 0.01, height: 0.01 },
-  gravity: false,
-  canClimb: false,
-  knockbackResistance: 1,
-  spawnable: false,
-  navigation: "walk",
-  appearance: { model: "layer", layer: "invisible" },
+  base: waveEventDefaults,
   behaviors: [],
 });

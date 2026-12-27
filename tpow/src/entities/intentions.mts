@@ -1,11 +1,11 @@
-import { ai, defineEntity } from "@dec-development/rimeweave/entity";
-import { events, world } from "@dec-development/rimeweave/runtime";
+import { ai, entity } from "@dec-development/rimeweave/entity";
+import { entityRef } from "@dec-development/rimeweave/resource";
 import { mindLoot } from "../loot/ruin-bosses.mts";
 import { otherMobFamilies } from "./combat.mts";
 import { mindFirstVisual, mindSecondVisual, mindThirdVisual } from "./ruin-visuals.mts";
 import { mindCombat } from "./intentions-skills.mts";
-import { swordCue } from "./intentions-duel.mts";
-import { duelClient, sweepLight, dropLight, wake, slashFrame, returnFrame, dropFrame } from "./intentions-motion.mts";
+import { mindSize, swordCue, sweepWarning, cleaveWarning } from "./intentions-duel.mts";
+import { duelClient, sweepLight, dropLight, wake, contactFrame, roarFrame } from "./intentions-motion.mts";
 import { mindGas, mindFireball } from "./intentions-projectiles.mts";
 
 const targeting = [
@@ -19,17 +19,18 @@ const patrol = [...targeting, ai.wander(6)];
 const mind = {
   health: 1700,
   attackDamage: 50,
-  size: { width: 0.9, height: 1.8 },
+  size: mindSize,
   followRange: 64,
   knockbackResistance: 1,
-  damageResistance: { fire: 1, fall: 1, explosion: 1 },
+  damageResistance: { fire: 1 },
   bossBar: { name: "念", range: 128, darkenSky: true },
 };
 
-export const entity_intentions_first = defineEntity({
+export const entity_intentions_first = entity("intentions_first", {
   ...mind,
   ...mindFirstVisual,
-  id: "intentions_first",
+  transform: { on: "fatalDamage", into: entityRef("intentions_second") },
+  damageResistance: { fire: 1, fall: 1 },
   spawnable: true,
   movement: 0.23,
   navigation: "walk",
@@ -48,10 +49,10 @@ export const entity_intentions_first = defineEntity({
 });
 
 const flying = [...targeting, ai.float(0), ai.wander(6)];
-export const entity_intentions_second = defineEntity({
+export const entity_intentions_second = entity("intentions_second", {
   ...mind,
   ...mindSecondVisual,
-  id: "intentions_second",
+  transform: { on: "fatalDamage", into: entityRef("intentions_third") },
   spawnable: false,
   movement: 0.007,
   navigation: "fly",
@@ -74,11 +75,11 @@ export const entity_intentions_second = defineEntity({
 
 const duelist = [ai.nearestTarget(1, { targets: ["player"], mustSee: false }), ai.lookAtTarget(5)];
 const planted = { movement: 0, behaviors: [] };
-export const entity_intentions_third = defineEntity({
+const prepare = { movement: 0, behaviors: duelist, play: ["aura", "summon"], attachments: wake };
+export const entity_intentions_third = entity("intentions_third", {
   ...mind,
   ...mindThirdVisual,
   client: duelClient,
-  id: "intentions_third",
   spawnable: false,
   movement: 0.33,
   navigation: "walk",
@@ -93,30 +94,22 @@ export const entity_intentions_third = defineEntity({
     awaken: { ...planted, play: ["aura", "summon"], attachments: wake },
     attack_d: { play: ["aura", "summon"], behaviors: duelist, attachments: wake },
     big: { play: ["aura", "guard"], behaviors: duelist },
+    pre_a: prepare,
+    pre_b: prepare,
+    pre_c: prepare,
     advance: { play: ["aura", "advance"], behaviors: [...duelist, ai.moveTowardsTarget(4, { distance: 64 })], blendTicks: 1 },
     attack_a: {
       ...planted, play: ["aura", "slash"], layers: sweepLight, attachments: wake,
-      timeline: [{ tick: slashFrame - 6, run: swordCue }, { tick: slashFrame, run: swordCue }, { tick: slashFrame + 10, run: swordCue }],
+      timeline: [{ tick: contactFrame - sweepWarning, run: swordCue }, { tick: contactFrame, run: swordCue }, { tick: roarFrame, run: swordCue }],
     },
     attack_b: {
       ...planted, play: ["aura", "reverse"], layers: sweepLight, attachments: wake,
-      timeline: [{ tick: returnFrame - 6, run: swordCue }, { tick: returnFrame, run: swordCue }, { tick: returnFrame + 10, run: swordCue }],
+      timeline: [{ tick: contactFrame - sweepWarning, run: swordCue }, { tick: contactFrame, run: swordCue }, { tick: roarFrame, run: swordCue }],
     },
     attack_c: {
       ...planted, play: ["aura", "cleave"], layers: dropLight, attachments: wake,
-      timeline: [{ tick: dropFrame - 10, run: swordCue }, { tick: dropFrame, run: swordCue }, { tick: dropFrame + 10, run: swordCue }],
+      timeline: [{ tick: contactFrame - cleaveWarning, run: swordCue }, { tick: contactFrame, run: swordCue }, { tick: roarFrame, run: swordCue }],
     },
     recoil: { ...planted, play: ["aura", "recoil"] },
   },
-});
-
-if (events.entity.death.supported) events.entity.death.subscribe(({ entity, cause, position, dimensionId }) => {
-  if (cause === "selfDestruct") return;
-  const next = world.matchesType(entity, entity_intentions_first) ? entity_intentions_second
-    : world.matchesType(entity, entity_intentions_second) ? entity_intentions_third : undefined;
-  if (!next) return;
-  const previous = world.getEntity(entity.id);
-  const location = position ?? previous?.position;
-  const dimension = dimensionId ? world.getDimension(dimensionId) : previous?.dimension;
-  if (location && dimension) dimension.spawnEntity(next, location, previous);
 });

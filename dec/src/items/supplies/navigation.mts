@@ -8,7 +8,7 @@ import {
   projectile_levitation_dirt_wall,
 } from "../../entities/projectiles.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { score, setScore } from "../../player/stats.mts";
 import { sound } from "../../effects.mts";
 import { place, consume } from "../use.mts";
@@ -16,21 +16,19 @@ import { wall } from "../../blocks/terrain.mts";
 import { navigation } from "../../creative.mts";
 import { useScroll } from "../../quests/scroll-menu.mts";
 
-export const item_fire_heart = defineItem({
+export const item_fire_heart = item(refs.item_fire_heart, {
   creative: navigation,
-  ...refs.item_fire_heart,
-  displayName: "烈火之心",
+  name: "烈火之心",
   texture: "textures/items/fire_heart",
   maxStackSize: 1,
   allowOffhand: true,
 });
 
-export const item_ghost_dirt_wall = defineItem({
+export const item_ghost_dirt_wall = item(refs.item_ghost_dirt_wall, {
   creative: navigation,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  ...refs.item_ghost_dirt_wall,
   cooldownCategory: "place_block",
-  displayName: "鬼魂土墙",
+  name: "鬼魂土墙",
   texture: "textures/items/ghost_dirt_wall",
   maxStackSize: 64,
   cooldown: 1200,
@@ -41,11 +39,10 @@ export const item_ghost_dirt_wall = defineItem({
   },
 });
 
-export const item_hook_rope = defineItem({
+export const item_hook_rope = item(refs.item_hook_rope, {
   creative: navigation,
-  ...refs.item_hook_rope,
   cooldownCategory: "hook_rope",
-  displayName: "钩锁",
+  name: "钩锁",
   texture: "textures/items/hook_rope",
   maxStackSize: 64,
   cooldown: 600,
@@ -53,11 +50,10 @@ export const item_hook_rope = defineItem({
   throwable: {},
 });
 
-export const item_ice_hook_rope = defineItem({
+export const item_ice_hook_rope = item(refs.item_ice_hook_rope, {
   creative: navigation,
-  ...refs.item_ice_hook_rope,
   cooldownCategory: "hook_rope",
-  displayName: "极寒钩锁",
+  name: "极寒钩锁",
   texture: "textures/items/ice_hook_rope",
   maxStackSize: 64,
   cooldown: 400,
@@ -65,11 +61,10 @@ export const item_ice_hook_rope = defineItem({
   throwable: {},
 });
 
-export const item_levitation_dirt_wall = defineItem({
+export const item_levitation_dirt_wall = item("levitation_dirt_wall", {
   creative: navigation,
-  id: "levitation_dirt_wall",
   cooldownCategory: "place_block",
-  displayName: "飘浮土墙",
+  name: "飘浮土墙",
   texture: "textures/items/levitation_dirt_wall",
   maxStackSize: 64,
   cooldown: 1200,
@@ -77,14 +72,13 @@ export const item_levitation_dirt_wall = defineItem({
   throwable: {},
 });
 
-export const item_magic_crystal = defineItem({
+export const item_magic_crystal = item("magic_crystal", {
   creative: navigation,
   stackedByData: false,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  id: "magic_crystal",
   glint: true,
   cooldownCategory: "magic_nucleus",
-  displayName: "魔法水晶",
+  name: "魔法水晶",
   texture: "textures/items/magic_crystal",
   maxStackSize: 64,
   cooldown: 6,
@@ -100,12 +94,11 @@ export const item_magic_crystal = defineItem({
   },
 });
 
-export const item_magic_scroll_blue = defineItem({
+export const item_magic_scroll_blue = item(refs.item_magic_scroll_blue, {
   creative: navigation,
   stackedByData: false,
-  ...refs.item_magic_scroll_blue,
   glint: false,
-  displayName: "蓝魔法卷轴",
+  name: "蓝魔法卷轴",
   texture: "textures/items/magic_scroll_blue",
   maxStackSize: 1,
   data: { orders: "", page: 0 },
@@ -114,25 +107,23 @@ export const item_magic_scroll_blue = defineItem({
   },
 });
 
-export const item_paraffin_bucket = defineItem({
+export const item_paraffin_bucket = item("paraffin_bucket", {
   creative: navigation,
   stackedByData: false,
   durabilityDamageChance: "default",
-  id: "paraffin_bucket",
   fuelTicks: 2000,
-  displayName: "煤油桶",
+  name: "煤油桶",
   texture: "textures/items/paraffin_bucket",
   maxStackSize: 1,
   durability: 20,
   handEquipped: false,
 });
 
-export const item_scarecrow = defineItem({
+export const item_scarecrow = item("scarecrow", {
   creative: navigation,
   stackedByData: false,
   entityPlacer: { entity: entity_scarecrow },
-  id: "scarecrow",
-  displayName: "稻草人",
+  name: "稻草人",
   texture: "textures/items/scarecrow",
   maxStackSize: 1,
   onUseOnBlock(self, player, { block }) {
@@ -140,12 +131,11 @@ export const item_scarecrow = defineItem({
   },
 });
 
-export const item_simple_car = defineItem({
+export const item_simple_car = item(refs.item_simple_car, {
   creative: navigation,
   stackedByData: false,
   entityPlacer: { entity: entity_simple_car },
-  ...refs.item_simple_car,
-  displayName: "简单小车",
+  name: "简单小车",
   texture: "textures/items/simple_car",
   maxStackSize: 1,
   onUseOnBlock(self, player, { block }) {
@@ -153,12 +143,11 @@ export const item_simple_car = defineItem({
   },
 });
 
-export const item_simple_glider = defineItem({
+export const item_simple_glider = item(refs.item_simple_glider, {
   creative: navigation,
   stackedByData: false,
   entityPlacer: { entity: entity_simple_glider },
-  ...refs.item_simple_glider,
-  displayName: "简单滑翔机",
+  name: "简单滑翔机",
   texture: "textures/items/simple_glider",
   maxStackSize: 1,
   onUseOnBlock(self, player, { block }) {

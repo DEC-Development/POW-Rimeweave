@@ -2,11 +2,10 @@ import * as refs from "../references.mts";
 import * as riders from "../riders.mts";
 import * as entities from "../../loot/entities.mts";
 import { golemPursuit, otherMobFamilies, visibleTargetWithin } from "../behaviors.mts";
-import { ai, defineEntity } from "@dec-development/rimeweave/entity";
+import { ai, entity } from "@dec-development/rimeweave/entity";
 import * as lifecycle from "../lifecycle.mts";
 
-export const entity_bomber = defineEntity({
-  id: "bomber",
+export const entity_bomber = entity("bomber", {
   health: 18,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -52,8 +51,7 @@ const chestMonsterGoals = [
   ai.nearestTarget(2, { targets: ["player", "villager"], mustSee: true }),
 ];
 
-export const entity_chest_monster = defineEntity({
-  id: "chest_monster",
+export const entity_chest_monster = entity("chest_monster", {
   health: 30,
   size: { width: 1, height: 1 },
   movement: 0.4,
@@ -84,8 +82,7 @@ export const entity_chest_monster = defineEntity({
   },
 });
 
-export const entity_chester = defineEntity({
-  id: "chester",
+export const entity_chester = entity("chester", {
   health: 20,
   size: { width: 0.56, height: 0.56 },
   movement: 0.3,
@@ -98,8 +95,7 @@ export const entity_chester = defineEntity({
   behaviors: [ai.float(0)],
 });
 
-export const entity_gargoyle = defineEntity({
-  id: "gargoyle",
+export const entity_gargoyle = entity("gargoyle", {
   on: {
     load(self, scope) {
       lifecycle.dive(self, scope, 2, 40, 40);
@@ -120,8 +116,7 @@ export const entity_gargoyle = defineEntity({
   loot: entities.l_entities_gargoyle,
 });
 
-export const entity_mushroom_monster = defineEntity({
-  id: "mushroom_monster",
+export const entity_mushroom_monster = entity("mushroom_monster", {
   health: 2,
   size: { width: 0.2, height: 0.2 },
   movement: 0.25,
@@ -168,8 +163,7 @@ export const entity_mushroom_monster = defineEntity({
   ],
 });
 
-export const entity_pumpkin_slime = defineEntity({
-  id: "pumpkin_slime",
+export const entity_pumpkin_slime = entity("pumpkin_slime", {
   health: 20,
   size: { width: 0.5, height: 0.5 },
   movement: 0.3,
@@ -188,8 +182,7 @@ export const entity_pumpkin_slime = defineEntity({
   ],
 });
 
-export const entity_radiate_creeper = defineEntity({
-  id: "radiate_creeper",
+export const entity_radiate_creeper = entity("radiate_creeper", {
   actions: {
     idle: {},
     armed: { duration: 20, movement: 0, behaviors: [ai.float(0)], next: "explode" },
@@ -245,8 +238,7 @@ const radiateEndermanGoals = [
   ai.lookAtPlayer(9, { distance: 8, probability: 1 }),
 ];
 
-export const entity_radiate_enderman = defineEntity({
-  id: "radiate_enderman",
+export const entity_radiate_enderman = entity("radiate_enderman", {
   health: 40,
   size: { width: 0.6, height: 2.9 },
   movement: 0.32,
@@ -286,8 +278,7 @@ export const entity_radiate_enderman = defineEntity({
   loot: entities.l_entities_radiate_enderman,
 });
 
-export const entity_stone_golem = defineEntity({
-  id: "stone_golem",
+export const entity_stone_golem = entity("stone_golem", {
   health: 60,
   size: { width: 1.4, height: 2.9 },
   movement: 0.28,
@@ -305,8 +296,7 @@ export const entity_stone_golem = defineEntity({
   loot: entities.l_entities_stone_golem,
 });
 
-export const entity_tnt_creeper = defineEntity({
-  id: "tnt_creeper",
+export const entity_tnt_creeper = entity("tnt_creeper", {
   health: 28,
   size: { width: 0.6, height: 1.8 },
   movement: 0.5,
@@ -341,8 +331,7 @@ export const entity_tnt_creeper = defineEntity({
   loot: entities.l_entities_tnt_creeper,
 });
 
-export const entity_watcher = defineEntity({
-  ...refs.entity_watcher,
+export const entity_watcher = entity(refs.entity_watcher, {
   health: 40,
   size: { width: 0.6, height: 1.9 },
   movement: 0.23,

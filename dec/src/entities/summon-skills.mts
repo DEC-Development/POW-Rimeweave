@@ -1,10 +1,11 @@
 import { entityRef } from "@dec-development/rimeweave/resource";
-import { system, vec, world, type Entity, type Vector3 } from "@dec-development/rimeweave/runtime";
+import { events, system, vec, world, type Entity, type EntityResources, type Vector3 } from "@dec-development/rimeweave/runtime";
 import { ashSwordPhantomParticle, batDustSpurtParticle, everlastingWinterExplodeParticle } from "../particles/bursts.mts";
 import { entity_ash_sword_phantom } from "./creatures/nether-and-end.mts";
 import { entity_elf_of_ash, entity_elf_of_chaos } from "./creatures/spirits.mts";
 import * as winter from "./creatures/winter.mts";
 import { entity_blackstone_thorn, entity_everlasting_winter_crystal, entity_frozen_laser_small, entity_ice_thorn } from "./devices.mts";
+import { projectile_ice_block, projectile_ice_fallblock, projectile_blizzard_by_laser } from "./projectiles.mts";
 import { distance, moveTo, nearbyPlayers } from "./lifecycle.mts";
 import { entity_ash_bomb, entity_ash_knight, entity_frozen_heart } from "./references.mts";
 
@@ -23,8 +24,20 @@ export function ashAlly(target: Entity) {
   return ash.some(type => world.matchesType(target, type));
 }
 
-export function winterAlly(target: Entity) {
+export function winterAlly(target: Pick<Entity, "typeId">) {
   return frozen.some(type => world.matchesType(target, type));
+}
+
+// The horse head ignores damage from both frozen mobs and their frozen projectiles.
+export function ashHorseHeadProtection(self: Entity, scope: EntityResources) {
+  const before = events.entity.hurt.before;
+  if (!before.supported) return;
+  scope.own(before.subscribe(event => {
+    const { entity, source } = event;
+    if (entity.id !== self.id || !source) return;
+    if (winterAlly(source) || world.matchesType(source, projectile_ice_block) ||
+        world.matchesType(source, projectile_ice_fallblock) || world.matchesType(source, projectile_blizzard_by_laser)) event.cancel();
+  }));
 }
 
 // Lifetimes belong to the summons and may outlast the action that created them.

@@ -2,8 +2,8 @@ import { definePlayerAnimation, motion, surface } from "@dec-development/rimewea
 import { defineParticle } from "@dec-development/rimeweave/particles";
 import { mindThirdVisual } from "./ruin-visuals.mts";
 
-// The contact keys are also the server's damage cues. Grip, blade and light share a pivot.
-export const slashFrame = 16, returnFrame = 13, dropFrame = 22;
+// WPB delayed_attack hits at 100% of 1.2 s. The subsequent roar releases at 0.8 s.
+export const contactFrame = 24, roarFrame = contactFrame + 16;
 const sweepStrips = ["arc_0", "arc_1", "arc_2", "arc_3", "arc_4", "arc_5", "arc_6", "arc_7"];
 const dropStrips = ["drop_0", "drop_1", "drop_2", "drop_3", "drop_4", "drop_5", "drop_6", "drop_7"];
 const light = "textures/entity/intentions_duel";
@@ -42,54 +42,54 @@ const summon = motion.hold(motion.clip(40,
   motion.scale("sigil", motion.at(0, 0.5, 1, 0.5), motion.smooth(17, 1.8, 1, 1.8), motion.smooth(40, 1, 1, 1)),
 ));
 
-const outward = motion.rotate("sword", motion.at(0, 0, -15, 0), motion.at(8, 0, -77, 0),
-  motion.at(12, 0, -94, 0), motion.at(13, 0, -86, 0), motion.at(14, 0, -65, 0), motion.at(15, 0, -33, 0),
-  motion.at(slashFrame, 0, 10, 0), motion.at(17, 0, 49, 0), motion.at(18, 0, 76, 0), motion.at(19, 0, 91, 0),
-  motion.at(22, 0, 91, 0), motion.at(30, 0, 0, 0));
-const slash = motion.clip(30, outward,
-  ...motion.ribbon(outward, { axis: "y", strips: sweepStrips, stripWidth: 16, radius: 48, start: 12, end: 19, lifetime: 3 }),
-  motion.rotate("body", motion.at(0, 14, -20, -6), motion.smooth(8, -5, -42, -8), motion.at(12, 0, 0, 0), motion.at(22, 0, 0, 0), motion.at(25, 9, 24, 6), motion.smooth(30, 0, -12, 0)),
-  motion.rotate("head", motion.at(0, -12, 20, 4), motion.at(8, 5, 39, 5), motion.at(13, 0, 0, 0), motion.at(25, -7, -20, -4), motion.at(30, 0, 12, 0)),
-  motion.rotate("rightArm", motion.at(0, 29, -12, -16), motion.at(8, -42, -21, -34), motion.at(12, -62, 0, -10), motion.at(22, -62, 0, -10), motion.smooth(30, -34, -10, -13)),
-  motion.rotate("wrist", motion.at(0, -29, -73, 0), motion.at(12, 62, 0, 0), motion.at(22, 62, 0, 0), motion.smooth(30, 36, -14, 0)),
-  motion.rotate("steel", motion.at(0, 0, 0, 0), motion.at(12, 0, 0, 72), motion.at(22, 0, 0, 72), motion.at(30, 0, 0, 0)),
-  motion.rotate("leftArm", motion.at(0, -70, 20, 18), motion.smooth(11, -79, 32, 16), motion.at(19, 34, 0, 27), motion.smooth(30, -24, 12, 9)),
-  motion.move("root", motion.at(0, 0, -1, 0), motion.at(10, -1, -2, 0), motion.at(12, 0, -1, 0), motion.at(22, 0, -1, 0), motion.at(30, 0, 0, 0)),
-  motion.rotate("rightLeg", motion.at(0, 8, 0, -6), motion.at(12, -23, 0, -8), motion.at(23, -23, 0, -8), motion.at(30, -6, 0, -4)),
-  motion.rotate("leftLeg", motion.at(0, -8, 0, 6), motion.at(12, 20, 0, 8), motion.at(23, 20, 0, 8), motion.at(30, 6, 0, 4)),
+const outward = motion.rotate("sword", motion.at(0, 0, -15, 0), motion.at(16, 0, -77, 0),
+  motion.at(20, 0, -94, 0), motion.at(21, 0, -86, 0), motion.at(22, 0, -65, 0), motion.at(23, 0, -33, 0),
+  motion.at(contactFrame, 0, 10, 0), motion.at(25, 0, 49, 0), motion.at(26, 0, 76, 0), motion.at(27, 0, 91, 0),
+  motion.at(30, 0, 91, 0), motion.at(roarFrame, 0, 0, 0));
+const slash = motion.clip(roarFrame, outward,
+  ...motion.ribbon(outward, { axis: "y", strips: sweepStrips, stripWidth: 16, radius: 48, start: 20, end: 27, lifetime: 3 }),
+  motion.rotate("body", motion.at(0, 14, -20, -6), motion.smooth(16, -5, -42, -8), motion.at(20, 0, 0, 0), motion.at(30, 0, 0, 0), motion.at(33, 9, 24, 6), motion.smooth(roarFrame, 0, -12, 0)),
+  motion.rotate("head", motion.at(0, -12, 20, 4), motion.at(16, 5, 39, 5), motion.at(21, 0, 0, 0), motion.at(33, -7, -20, -4), motion.at(roarFrame, 0, 12, 0)),
+  motion.rotate("rightArm", motion.at(0, 29, -12, -16), motion.at(16, -42, -21, -34), motion.at(20, -62, 0, -10), motion.at(30, -62, 0, -10), motion.smooth(roarFrame, -34, -10, -13)),
+  motion.rotate("wrist", motion.at(0, -29, -73, 0), motion.at(20, 62, 0, 0), motion.at(30, 62, 0, 0), motion.smooth(roarFrame, 36, -14, 0)),
+  motion.rotate("steel", motion.at(0, 0, 0, 0), motion.at(20, 0, 0, 72), motion.at(30, 0, 0, 72), motion.at(roarFrame, 0, 0, 0)),
+  motion.rotate("leftArm", motion.at(0, -70, 20, 18), motion.smooth(19, -79, 32, 16), motion.at(27, 34, 0, 27), motion.smooth(roarFrame, -24, 12, 9)),
+  motion.move("root", motion.at(0, 0, -1, 0), motion.at(18, -1, -2, 0), motion.at(20, 0, -1, 0), motion.at(30, 0, -1, 0), motion.at(roarFrame, 0, 0, 0)),
+  motion.rotate("rightLeg", motion.at(0, 8, 0, -6), motion.at(20, -23, 0, -8), motion.at(31, -23, 0, -8), motion.at(roarFrame, -6, 0, -4)),
+  motion.rotate("leftLeg", motion.at(0, -8, 0, 6), motion.at(20, 20, 0, 8), motion.at(31, 20, 0, 8), motion.at(roarFrame, 6, 0, 4)),
 );
 
-const backhand = motion.rotate("sword", motion.at(0, 0, 0, 0), motion.at(7, 0, 86, 0), motion.at(9, 0, 96, 0),
-  motion.at(10, 0, 90, 0), motion.at(11, 0, 74, 0), motion.at(12, 0, 46, 0), motion.at(returnFrame, 0, 8, 0),
-  motion.at(14, 0, -34, 0), motion.at(15, 0, -63, 0), motion.at(16, 0, -85, 0), motion.at(19, 0, -85, 0), motion.at(27, 0, 0, 0));
-const reverse = motion.clip(27, backhand,
-  ...motion.ribbon(backhand, { axis: "y", strips: sweepStrips, stripWidth: 16, radius: 48, start: 9, end: 16, lifetime: 3 }),
-  motion.rotate("body", motion.at(0, 14, -20, -6), motion.at(6, 6, 40, 8), motion.at(9, 0, 0, 0), motion.at(19, 0, 0, 0), motion.at(22, -6, -26, -6), motion.at(27, 0, -12, 0)),
-  motion.rotate("head", motion.at(0, -12, 20, 4), motion.at(6, -5, -36, -6), motion.at(10, 0, 0, 0), motion.at(22, 6, 22, 5), motion.at(27, 0, 12, 0)),
-  motion.rotate("rightArm", motion.at(0, 29, -12, -16), motion.at(6, -72, 39, 17), motion.at(9, -62, 0, 10), motion.at(19, -62, 0, 10), motion.smooth(27, -34, -10, -13)),
-  motion.rotate("wrist", motion.at(0, -29, -88, 0), motion.at(9, 62, 0, 0), motion.at(19, 62, 0, 0), motion.smooth(27, 36, -14, 0)),
-  motion.rotate("steel", motion.at(0, 0, 0, 0), motion.at(9, 0, 0, -70), motion.at(19, 0, 0, -70), motion.at(27, 0, 0, 0)),
-  motion.rotate("leftArm", motion.at(0, -70, 20, 18), motion.at(9, 21, -8, 39), motion.at(17, -68, 24, 16), motion.smooth(27, -24, 12, 9)),
-  motion.move("root", motion.at(0, 0, -1, 0), motion.at(7, 1, -2, 0), motion.at(9, 0, -1, 0), motion.at(19, 0, -1, 0), motion.at(27, 0, 0, 0)),
-  motion.rotate("leftLeg", motion.at(0, 6, 0, 4), motion.at(9, -21, 0, 9), motion.at(19, -21, 0, 9), motion.at(27, 6, 0, 4)),
-  motion.rotate("rightLeg", motion.at(0, -6, 0, -4), motion.at(9, 20, 0, -8), motion.at(19, 20, 0, -8), motion.at(27, -6, 0, -4)),
+const backhand = motion.rotate("sword", motion.at(0, 0, 0, 0), motion.at(18, 0, 86, 0), motion.at(20, 0, 96, 0),
+  motion.at(21, 0, 90, 0), motion.at(22, 0, 74, 0), motion.at(23, 0, 46, 0), motion.at(contactFrame, 0, 8, 0),
+  motion.at(25, 0, -34, 0), motion.at(26, 0, -63, 0), motion.at(27, 0, -85, 0), motion.at(30, 0, -85, 0), motion.at(roarFrame, 0, 0, 0));
+const reverse = motion.clip(roarFrame, backhand,
+  ...motion.ribbon(backhand, { axis: "y", strips: sweepStrips, stripWidth: 16, radius: 48, start: 20, end: 27, lifetime: 3 }),
+  motion.rotate("body", motion.at(0, 14, -20, -6), motion.at(17, 6, 40, 8), motion.at(20, 0, 0, 0), motion.at(30, 0, 0, 0), motion.at(33, -6, -26, -6), motion.at(roarFrame, 0, -12, 0)),
+  motion.rotate("head", motion.at(0, -12, 20, 4), motion.at(17, -5, -36, -6), motion.at(21, 0, 0, 0), motion.at(33, 6, 22, 5), motion.at(roarFrame, 0, 12, 0)),
+  motion.rotate("rightArm", motion.at(0, 29, -12, -16), motion.at(17, -72, 39, 17), motion.at(20, -62, 0, 10), motion.at(30, -62, 0, 10), motion.smooth(roarFrame, -34, -10, -13)),
+  motion.rotate("wrist", motion.at(0, -29, -88, 0), motion.at(20, 62, 0, 0), motion.at(30, 62, 0, 0), motion.smooth(roarFrame, 36, -14, 0)),
+  motion.rotate("steel", motion.at(0, 0, 0, 0), motion.at(20, 0, 0, -70), motion.at(30, 0, 0, -70), motion.at(roarFrame, 0, 0, 0)),
+  motion.rotate("leftArm", motion.at(0, -70, 20, 18), motion.at(20, 21, -8, 39), motion.at(28, -68, 24, 16), motion.smooth(roarFrame, -24, 12, 9)),
+  motion.move("root", motion.at(0, 0, -1, 0), motion.at(18, 1, -2, 0), motion.at(20, 0, -1, 0), motion.at(30, 0, -1, 0), motion.at(roarFrame, 0, 0, 0)),
+  motion.rotate("leftLeg", motion.at(0, 6, 0, 4), motion.at(20, -21, 0, 9), motion.at(30, -21, 0, 9), motion.at(roarFrame, 6, 0, 4)),
+  motion.rotate("rightLeg", motion.at(0, -6, 0, -4), motion.at(20, 20, 0, -8), motion.at(30, 20, 0, -8), motion.at(roarFrame, -6, 0, -4)),
 );
 
-const overhand = motion.rotate("sword", motion.at(0, 0, 0, 0), motion.at(13, -105, 0, 0), motion.at(16, -119, 0, 0),
-  motion.at(17, -112, 0, 0), motion.at(18, -101, 0, 0), motion.at(19, -83, 0, 0), motion.at(20, -60, 0, 0),
-  motion.at(21, -28, 0, 0), motion.at(dropFrame, 1, 0, 0), motion.at(23, 19, 0, 0), motion.at(24, 22, 0, 0),
-  motion.at(29, 22, 0, 0), motion.at(40, 0, 0, 0));
-const cleave = motion.clip(40, overhand,
-  ...motion.ribbon(overhand, { axis: "x", strips: dropStrips, stripWidth: 16, radius: 48, start: 16, end: 24, lifetime: 3 }),
-  motion.rotate("body", motion.at(0, 14, -20, -6), motion.smooth(10, -18, -12, -6), motion.at(16, 0, 8, 0), motion.at(27, 0, 8, 0), motion.at(30, 19, 9, -5), motion.smooth(40, 0, -12, 0)),
-  motion.rotate("head", motion.at(0, -12, 20, 4), motion.at(10, 13, 12, 0), motion.at(17, 0, -8, 0), motion.at(30, -10, -9, 0), motion.at(40, 0, 12, 0)),
-  motion.rotate("rightArm", motion.at(0, 29, -12, -16), motion.smooth(11, -149, 10, -12), motion.at(16, -77, 0, 0), motion.at(27, -77, 0, 0), motion.at(30, -39, 0, 0), motion.smooth(40, -34, -10, -13)),
-  motion.rotate("wrist", motion.at(0, -29, -88, 0), motion.at(11, 127, 0, 0), motion.at(16, 77, 0, 0), motion.at(27, 77, 0, 0), motion.at(40, 36, -14, 0)),
-  motion.rotate("leftArm", motion.at(0, -70, 20, 18), motion.smooth(11, -140, 38, 18), motion.at(16, -77, -54, -20), motion.at(24, -64, -54, -20), motion.at(30, -25, 6, 26), motion.smooth(40, -24, 12, 9)),
-  motion.move("root", motion.at(0, 0, -1, 0), motion.smooth(12, 0, 0, 0), motion.at(16, 0, -2, 0), motion.at(30, 0, -2, 0), motion.smooth(40, 0, 0, 0)),
-  motion.rotate("rightLeg", motion.at(0, -6, 0, -4), motion.at(16, -26, 0, -14), motion.at(30, -26, 0, -14), motion.at(40, -6, 0, -4)),
-  motion.rotate("leftLeg", motion.at(0, 6, 0, 4), motion.at(16, 26, 0, 14), motion.at(30, 26, 0, 14), motion.at(40, 6, 0, 4)),
-  motion.scale("sigil", motion.at(0, 1, 1, 1), motion.at(21, 0.46, 1, 0.46), motion.at(26, 2, 1, 2), motion.smooth(40, 1, 1, 1)),
+const overhand = motion.rotate("sword", motion.at(0, 0, 0, 0), motion.at(15, -105, 0, 0), motion.at(18, -119, 0, 0),
+  motion.at(19, -112, 0, 0), motion.at(20, -101, 0, 0), motion.at(21, -83, 0, 0), motion.at(22, -60, 0, 0),
+  motion.at(23, -28, 0, 0), motion.at(contactFrame, 1, 0, 0), motion.at(25, 19, 0, 0), motion.at(26, 22, 0, 0),
+  motion.at(31, 22, 0, 0), motion.at(roarFrame, 0, 0, 0));
+const cleave = motion.clip(roarFrame, overhand,
+  ...motion.ribbon(overhand, { axis: "x", strips: dropStrips, stripWidth: 16, radius: 48, start: 18, end: 26, lifetime: 3 }),
+  motion.rotate("body", motion.at(0, 14, -20, -6), motion.smooth(12, -18, -12, -6), motion.at(18, 0, 8, 0), motion.at(29, 0, 8, 0), motion.at(32, 19, 9, -5), motion.smooth(roarFrame, 0, -12, 0)),
+  motion.rotate("head", motion.at(0, -12, 20, 4), motion.at(12, 13, 12, 0), motion.at(19, 0, -8, 0), motion.at(32, -10, -9, 0), motion.at(roarFrame, 0, 12, 0)),
+  motion.rotate("rightArm", motion.at(0, 29, -12, -16), motion.smooth(13, -149, 10, -12), motion.at(18, -77, 0, 0), motion.at(29, -77, 0, 0), motion.at(32, -39, 0, 0), motion.smooth(roarFrame, -34, -10, -13)),
+  motion.rotate("wrist", motion.at(0, -29, -88, 0), motion.at(13, 127, 0, 0), motion.at(18, 77, 0, 0), motion.at(29, 77, 0, 0), motion.at(roarFrame, 36, -14, 0)),
+  motion.rotate("leftArm", motion.at(0, -70, 20, 18), motion.smooth(13, -140, 38, 18), motion.at(18, -77, -54, -20), motion.at(26, -64, -54, -20), motion.at(32, -25, 6, 26), motion.smooth(roarFrame, -24, 12, 9)),
+  motion.move("root", motion.at(0, 0, -1, 0), motion.smooth(14, 0, 0, 0), motion.at(18, 0, -2, 0), motion.at(32, 0, -2, 0), motion.smooth(roarFrame, 0, 0, 0)),
+  motion.rotate("rightLeg", motion.at(0, -6, 0, -4), motion.at(18, -26, 0, -14), motion.at(32, -26, 0, -14), motion.at(roarFrame, -6, 0, -4)),
+  motion.rotate("leftLeg", motion.at(0, 6, 0, 4), motion.at(18, 26, 0, 14), motion.at(32, 26, 0, 14), motion.at(roarFrame, 6, 0, 4)),
+  motion.scale("sigil", motion.at(0, 1, 1, 1), motion.at(23, 0.46, 1, 0.46), motion.at(28, 2, 1, 2), motion.smooth(roarFrame, 1, 1, 1)),
 );
 
 // Hold both blades together for three ticks before breaking the stance.

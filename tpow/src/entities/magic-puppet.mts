@@ -1,4 +1,4 @@
-import { ai, defineEntity, motion } from "@dec-development/rimeweave/entity";
+import { ai, entity, motion } from "@dec-development/rimeweave/entity";
 import { defineLootTable } from "@dec-development/rimeweave/loot";
 import { vec, world, type Entity, type Vector3 } from "@dec-development/rimeweave/runtime";
 import { vanillaEntities, vanillaItems, vanillaSounds } from "@dec-development/rimeweave/vanilla";
@@ -82,8 +82,7 @@ function fang(self: Entity, at: Vector3) {
   bedrockFangs = true;
 }
 
-export const entity_magic_puppet = defineEntity({
-  id: "magic_puppet",
+export const entity_magic_puppet = entity("magic_puppet", {
   spawnable: true,
   health: 120,
   size: { width: 1.4, height: 2.9 },

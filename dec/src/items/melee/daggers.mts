@@ -16,7 +16,7 @@ import {
   item_steel_nugget,
 } from "../supplies/nuggets.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { mana, setScore } from "../../player/stats.mts";
 import { sound, particle } from "../../effects.mts";
 import { stab, nearby } from "../../combat/melee.mts";
@@ -24,21 +24,28 @@ import { shoot } from "../../combat/ranged.mts";
 import { daggers } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-export const item_amethyst_dagger = defineItem({
+const daggerDefaults = {
   creative: daggers,
   weaponClass: { family: "melee", style: "dagger" },
-  movementBonus: { walking: 0.013 },
-  enchantable: { slot: "sword", value: 20 },
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "amethyst_dagger",
   cooldownCategory: "dagger",
-  displayName: "紫水晶短剑",
-  texture: "textures/items/amethyst_dagger",
   maxStackSize: 1,
-  durability: 78,
   handEquipped: true,
+  wear: {
+    onHit: 1,
+    onMine: 1,
+  },
+} as const;
+
+export const item_amethyst_dagger = item("amethyst_dagger", {
+  base: daggerDefaults,
+  movementBonus: { walking: 0.013 },
+  enchantable: { slot: "sword", value: 20 },
+  name: "紫水晶短剑",
+  texture: "textures/items/amethyst_dagger",
+  durability: 78,
   cooldown: 60,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -49,10 +56,6 @@ export const item_amethyst_dagger = defineItem({
   },
   weapon: {
     attackDamage: 5,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -75,21 +78,13 @@ export const item_amethyst_dagger = defineItem({
   },
 });
 
-export const item_copper_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_copper_dagger = item("copper_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.01 },
   enchantable: { slot: "sword", value: 15 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "copper_dagger",
-  cooldownCategory: "dagger",
-  displayName: "铜短剑",
+  name: "铜短剑",
   texture: "textures/items/copper_dagger",
-  maxStackSize: 1,
   durability: 343,
-  handEquipped: true,
   cooldown: 80,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -100,10 +95,6 @@ export const item_copper_dagger = defineItem({
   },
   weapon: {
     attackDamage: 5,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -119,23 +110,15 @@ export const item_copper_dagger = defineItem({
   },
 });
 
-export const item_dead_wood_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_dead_wood_dagger = item("dead_wood_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.01 },
   enchantable: { slot: "sword", value: 4 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
   repair: { items: [] },
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "dead_wood_dagger",
   fuelTicks: 80,
-  cooldownCategory: "dagger",
-  displayName: "枯蔓",
+  name: "枯蔓",
   texture: "textures/items/dead_wood_dagger",
-  maxStackSize: 1,
   durability: 281,
-  handEquipped: true,
   cooldown: 60,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -147,10 +130,6 @@ export const item_dead_wood_dagger = defineItem({
   weapon: {
     attackDamage: 7,
   },
-  wear: {
-    onHit: 1,
-    onMine: 1,
-  },
   onUse(self, player) {
     player.playAnimation(gestures.sprint);
     for (const enemy of stab(player, 14)) {
@@ -161,21 +140,13 @@ export const item_dead_wood_dagger = defineItem({
   },
 });
 
-export const item_diamond_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_diamond_dagger = item("diamond_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.01 },
   enchantable: { slot: "sword", value: 10 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "diamond_dagger",
-  cooldownCategory: "dagger",
-  displayName: "钻石短剑",
+  name: "钻石短剑",
   texture: "textures/items/diamond_dagger",
-  maxStackSize: 1,
   durability: 1712,
-  handEquipped: true,
   cooldown: 60,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -186,10 +157,6 @@ export const item_diamond_dagger = defineItem({
   },
   weapon: {
     attackDamage: 7,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -205,21 +172,13 @@ export const item_diamond_dagger = defineItem({
   },
 });
 
-export const item_emerald_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_emerald_dagger = item("emerald_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.015 },
   enchantable: { slot: "sword", value: 20 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "emerald_dagger",
-  cooldownCategory: "dagger",
-  displayName: "绿宝石短剑",
+  name: "绿宝石短剑",
   texture: "textures/items/emerald_dagger",
-  maxStackSize: 1,
   durability: 395,
-  handEquipped: true,
   cooldown: 40,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -230,10 +189,6 @@ export const item_emerald_dagger = defineItem({
   },
   weapon: {
     attackDamage: 7,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -249,21 +204,13 @@ export const item_emerald_dagger = defineItem({
   },
 });
 
-export const item_everlasting_winter_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_everlasting_winter_dagger = item("everlasting_winter_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.01 },
   enchantable: { slot: "sword", value: 5 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "everlasting_winter_dagger",
-  cooldownCategory: "dagger",
-  displayName: "永冬短剑",
+  name: "永冬短剑",
   texture: "textures/items/everlasting_winter_dagger",
-  maxStackSize: 1,
   durability: 1823,
-  handEquipped: true,
   cooldown: 80,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -274,10 +221,6 @@ export const item_everlasting_winter_dagger = defineItem({
   },
   weapon: {
     attackDamage: 8,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -299,21 +242,13 @@ export const item_everlasting_winter_dagger = defineItem({
   },
 });
 
-export const item_ghost_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_ghost_dagger = item("ghost_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.01 },
   enchantable: { slot: "sword", value: 15 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "ghost_dagger",
-  cooldownCategory: "dagger",
-  displayName: "灵魂突击者",
+  name: "灵魂突击者",
   texture: "textures/items/ghost_dagger",
-  maxStackSize: 1,
   durability: 4095,
-  handEquipped: true,
   cooldown: 60,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -324,10 +259,6 @@ export const item_ghost_dagger = defineItem({
   },
   weapon: {
     attackDamage: 12,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -345,21 +276,13 @@ export const item_ghost_dagger = defineItem({
   },
 });
 
-export const item_golden_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_golden_dagger = item("golden_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.017 },
   enchantable: { slot: "sword", value: 22 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "golden_dagger",
-  cooldownCategory: "dagger",
-  displayName: "金短剑",
+  name: "金短剑",
   texture: "textures/items/golden_dagger",
-  maxStackSize: 1,
   durability: 52,
-  handEquipped: true,
   cooldown: 60,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -370,10 +293,6 @@ export const item_golden_dagger = defineItem({
   },
   weapon: {
     attackDamage: 5,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -389,21 +308,13 @@ export const item_golden_dagger = defineItem({
   },
 });
 
-export const item_iron_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_iron_dagger = item("iron_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.01 },
   enchantable: { slot: "sword", value: 15 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "iron_dagger",
-  cooldownCategory: "dagger",
-  displayName: "铁短剑",
+  name: "铁短剑",
   texture: "textures/items/iron_dagger",
-  maxStackSize: 1,
   durability: 312,
-  handEquipped: true,
   cooldown: 60,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -414,10 +325,6 @@ export const item_iron_dagger = defineItem({
   },
   weapon: {
     attackDamage: 6,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -433,21 +340,13 @@ export const item_iron_dagger = defineItem({
   },
 });
 
-export const item_lapis_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_lapis_dagger = item("lapis_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.019 },
   enchantable: { slot: "sword", value: 30 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "lapis_dagger",
-  cooldownCategory: "dagger",
-  displayName: "青金石短剑",
+  name: "青金石短剑",
   texture: "textures/items/lapis_dagger",
-  maxStackSize: 1,
   durability: 143,
-  handEquipped: true,
   cooldown: 60,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -458,10 +357,6 @@ export const item_lapis_dagger = defineItem({
   },
   weapon: {
     attackDamage: 5,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -477,21 +372,13 @@ export const item_lapis_dagger = defineItem({
   },
 });
 
-export const item_leaves_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_leaves_dagger = item("leaves_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.01 },
   enchantable: { slot: "sword", value: 15 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "leaves_dagger",
-  cooldownCategory: "dagger",
-  displayName: "绿叶短刀",
+  name: "绿叶短刀",
   texture: "textures/items/leaves_dagger",
-  maxStackSize: 1,
   durability: 341,
-  handEquipped: true,
   cooldown: 10,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -502,10 +389,6 @@ export const item_leaves_dagger = defineItem({
   },
   weapon: {
     attackDamage: 7,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -537,21 +420,13 @@ export const item_leaves_dagger = defineItem({
   },
 });
 
-export const item_netherite_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_netherite_dagger = item("netherite_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.01 },
   enchantable: { slot: "sword", value: 15 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "netherite_dagger",
-  cooldownCategory: "dagger",
-  displayName: "下界合金短剑",
+  name: "下界合金短剑",
   texture: "textures/items/netherite_dagger",
-  maxStackSize: 1,
   durability: 2321,
-  handEquipped: true,
   cooldown: 60,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -562,10 +437,6 @@ export const item_netherite_dagger = defineItem({
   },
   weapon: {
     attackDamage: 8,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -580,21 +451,13 @@ export const item_netherite_dagger = defineItem({
   },
 });
 
-export const item_steel_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_steel_dagger = item("steel_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.01 },
   enchantable: { slot: "sword", value: 15 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "steel_dagger",
-  cooldownCategory: "dagger",
-  displayName: "钢短剑",
+  name: "钢短剑",
   texture: "textures/items/steel_dagger",
-  maxStackSize: 1,
   durability: 742,
-  handEquipped: true,
   cooldown: 60,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -605,10 +468,6 @@ export const item_steel_dagger = defineItem({
   },
   weapon: {
     attackDamage: 7,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -624,21 +483,13 @@ export const item_steel_dagger = defineItem({
   },
 });
 
-export const item_stone_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_stone_dagger = item("stone_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.01 },
   enchantable: { slot: "sword", value: 10 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "stone_dagger",
-  cooldownCategory: "dagger",
-  displayName: "石短剑",
+  name: "石短剑",
   texture: "textures/items/stone_dagger",
-  maxStackSize: 1,
   durability: 152,
-  handEquipped: true,
   cooldown: 60,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -649,10 +500,6 @@ export const item_stone_dagger = defineItem({
   },
   weapon: {
     attackDamage: 5,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -677,20 +524,12 @@ export const item_stone_dagger = defineItem({
   },
 });
 
-export const item_void_whispering_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_void_whispering_dagger = item("void_whispering_dagger", {
+  base: daggerDefaults,
   enchantable: { slot: "sword", value: 15 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "void_whispering_dagger",
-  cooldownCategory: "dagger",
-  displayName: "虚空之低语",
+  name: "虚空之低语",
   texture: "textures/items/void_whispering_dagger",
-  maxStackSize: 1,
   durability: 562,
-  handEquipped: true,
   cooldown: 40,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -701,10 +540,6 @@ export const item_void_whispering_dagger = defineItem({
   },
   weapon: {
     attackDamage: 6,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -725,21 +560,13 @@ export const item_void_whispering_dagger = defineItem({
   },
 });
 
-export const item_wind_dagger = defineItem({
-  creative: daggers,
-  weaponClass: { family: "melee", style: "dagger" },
+export const item_wind_dagger = item("wind_dagger", {
+  base: daggerDefaults,
   movementBonus: { walking: 0.015 },
   enchantable: { slot: "sword", value: 20 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "wind_dagger",
-  cooldownCategory: "dagger",
-  displayName: "冽风",
+  name: "冽风",
   texture: "textures/items/wind_dagger",
-  maxStackSize: 1,
   durability: 128,
-  handEquipped: true,
   cooldown: 20,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -750,10 +577,6 @@ export const item_wind_dagger = defineItem({
   },
   weapon: {
     attackDamage: 6,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [
@@ -768,22 +591,15 @@ export const item_wind_dagger = defineItem({
   },
 });
 
-export const item_wooden_dagger = defineItem({
-  creative: daggers,
+export const item_wooden_dagger = item("wooden_dagger", {
+  base: daggerDefaults,
   weaponClass: { family: "melee" },
   movementBonus: { walking: 0.01 },
   enchantable: { slot: "sword", value: 15 },
-  canDestroyInCreative: false,
-  durabilityDamageChance: "default",
-  use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "wooden_dagger",
   fuelTicks: 100,
-  cooldownCategory: "dagger",
-  displayName: "木短剑",
+  name: "木短剑",
   texture: "textures/items/wooden_dagger",
-  maxStackSize: 1,
   durability: 75,
-  handEquipped: true,
   cooldown: 60,
   tool: {
     effectiveAgainst: [["minecraft:bamboo", 15], [block_christmas_gift_block, 15]],
@@ -794,10 +610,6 @@ export const item_wooden_dagger = defineItem({
   },
   weapon: {
     attackDamage: 4,
-  },
-  wear: {
-    onHit: 1,
-    onMine: 1,
   },
   repair: {
     rates: [

@@ -1,74 +1,65 @@
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { ingots } from "../../creative.mts";
 
-export const item_coral_ingot = defineItem({
+export const item_coral_ingot = item("coral_ingot", {
   creative: ingots,
-  id: "coral_ingot",
-  displayName: "珊瑚锭",
+  name: "珊瑚锭",
   texture: "textures/items/coral_ingot",
   maxStackSize: 64,
 });
 
-export const item_everlasting_winter_ingot = defineItem({
+export const item_everlasting_winter_ingot = item("everlasting_winter_ingot", {
   creative: ingots,
-  id: "everlasting_winter_ingot",
-  displayName: "永冬锭",
+  name: "永冬锭",
   texture: "textures/items/everlasting_winter_ingot",
   maxStackSize: 64,
 });
 
-export const item_ghost_ingot = defineItem({
+export const item_ghost_ingot = item("ghost_ingot", {
   creative: ingots,
-  id: "ghost_ingot",
-  displayName: "幽魂锭",
+  name: "幽魂锭",
   texture: "textures/items/ghost_ingot",
   maxStackSize: 64,
 });
 
-export const item_glass_ingot = defineItem({
+export const item_glass_ingot = item("glass_ingot", {
   creative: ingots,
-  id: "glass_ingot",
-  displayName: "玻璃锭",
+  name: "玻璃锭",
   texture: "textures/items/glass_ingot",
   maxStackSize: 64,
 });
 
-export const item_ice_brick = defineItem({
+export const item_ice_brick = item("ice_brick", {
   creative: ingots,
-  id: "ice_brick",
-  displayName: "冰砖",
+  name: "冰砖",
   texture: "textures/items/ice_brick",
   maxStackSize: 64,
 });
 
-export const item_ice_ingot = defineItem({
+export const item_ice_ingot = item("ice_ingot", {
   creative: ingots,
-  id: "ice_ingot",
-  displayName: "冰锭",
+  name: "冰锭",
   texture: "textures/items/ice_ingot",
   maxStackSize: 64,
 });
 
-export const item_lava_ingot = defineItem({
+export const item_lava_ingot = item("lava_ingot", {
   creative: ingots,
-  id: "lava_ingot",
-  displayName: "岩浆锭",
+  name: "岩浆锭",
   texture: "textures/items/lava_ingot",
   maxStackSize: 64,
 });
 
-export const item_pure_ingot = defineItem({
+export const item_pure_ingot = item("pure_ingot", {
   creative: ingots,
-  id: "pure_ingot",
-  displayName: "纯洁之锭",
+  name: "纯洁之锭",
   texture: "textures/items/pure_ingot",
   maxStackSize: 64,
 });
 
-export const item_steel_ingot = defineItem({
+export const item_steel_ingot = item("steel_ingot", {
   creative: ingots,
-  id: "steel_ingot",
-  displayName: "钢锭",
+  name: "钢锭",
   texture: "textures/items/steel_ingot",
   maxStackSize: 64,
 });

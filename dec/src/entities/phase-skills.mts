@@ -1,13 +1,13 @@
 import { entityRef } from "@dec-development/rimeweave/resource";
 import { vec, world, type Entity, type EntityResources, type EntityType, type Vector3 } from "@dec-development/rimeweave/runtime";
-import { vanillaEntities } from "@dec-development/rimeweave/vanilla";
+import { vanillaEntities, vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import { hostOfDeepSpawnParticle, hostOfDeepTipParticle } from "../particles/bursts.mts";
 import { witherWakeBallParticle } from "../particles/trails.mts";
 import * as equipment from "./creatures/summons.mts";
 import { entity_elf_of_deep, entity_real_soul, entity_shadow_of_deep, entity_soul, entity_soul_soldier } from "./creatures/spirits.mts";
 import { distance, moveTo, ownedSpawn } from "./lifecycle.mts";
 import { combatPlayers } from "./summon-skills.mts";
-import { projectile_deep_cloud } from "./projectiles.mts";
+import { projectile_deep_cloud, projectile_mind_controller } from "./projectiles.mts";
 
 // Each batch expires independently of the current attack and also leaves with its caster.
 function stageSummons(self: Entity, scope: EntityResources) {
@@ -84,15 +84,16 @@ function castSummons(self: Entity, scope: EntityResources, spells: Spell[], enab
   const spawn = stageSummons(self, scope);
   const available = (spell: Spell) => spell.weapon === "axe" ? room(self, spell.type, 30, 6) : room(self, spell.type);
   let spell: Spell | undefined, wait = 0, secondSword = false;
+  const reset = () => {
+    spell = undefined;
+    wait = 0;
+    secondSword = false;
+  };
   scope.interval(() => {
+    if (!enabled()) return reset();
+    if (!spell && wait > 0) { wait--; return; }
     const target = self.attackTarget;
-    if (!enabled() || !target?.isAlive || distance(self.position, target.position) > range) {
-      spell = undefined;
-      wait = 0;
-      secondSword = false;
-      return;
-    }
-    if (wait > 0 && --wait > 0) return;
+    if (!target?.isAlive || distance(self.position, target.position) > range) return reset();
     if (!spell) {
       let total = 0;
       for (const option of spells) {
@@ -100,14 +101,17 @@ function castSummons(self: Entity, scope: EntityResources, spells: Spell[], enab
         total += option.weight;
         if (Math.random() * total < option.weight) spell = option;
       }
-      wait = spell?.delay ?? 10;
-      return;
+      if (!spell) { wait = 9; return; }
+      wait = spell.delay;
+      if (spell.weapon === "sword") self.dimension.playSound(vanillaSounds["entity.evoker.cast_spell"], self.position);
     }
+    if (--wait > 0) return;
     if (spell.weapon === "sword") {
       spawn(spell.type, ahead(self, target, secondSword ? 2 : 1), spell.life);
       secondSword = !secondSword;
       if (secondSword) { wait = 20; return; }
     } else {
+      self.dimension.playSound(vanillaSounds["entity.evoker.prepare_summon"], self.position);
       circle(spawn, spell.type, self.position, Math.min(spell.count, available(spell)), spell.radius, spell.life);
       if (spell.type === equipment.entity_ghost_diamond_axe)
         circle(spawn, spell.type, self.position, Math.min(3, available(spell)), 2, 600);
@@ -115,6 +119,7 @@ function castSummons(self: Entity, scope: EntityResources, spells: Spell[], enab
     wait = spell.cooldown;
     spell = undefined;
   }, 1);
+  return reset;
 }
 
 export function entitySoul(self: Entity, scope: EntityResources) {
@@ -122,36 +127,82 @@ export function entitySoul(self: Entity, scope: EntityResources) {
 }
 
 export function enchantSummons(self: Entity, scope: EntityResources, diamond: boolean, enabled: () => boolean) {
-  castSummons(self, scope, equipmentSpells(diamond), enabled, 64);
+  return castSummons(self, scope, equipmentSpells(diamond), enabled, 64);
 }
 
 const deepFamily = [entityRef("host_of_deep"), entityRef("host_of_deep_1"), entityRef("host_of_deep_2"),
   entity_shadow_of_deep, entity_elf_of_deep];
 
 // The last shrinking rings extend past the six-second summon mode. Finish an ongoing cast once.
-function fangWave(self: Entity, target: Entity, spawn: Spawn, tick: number) {
-  if (tick >= 50 && tick <= 78 && tick % 2 === 0)
+function fangWave(self: Entity, target: Entity | undefined, spawn: Spawn, tick: number) {
+  if (tick === 1) self.dimension.playSound(vanillaSounds["entity.evoker.cast_spell"], self.position);
+  if (tick === 50 || tick === 78 || tick === 142) self.dimension.playSound(vanillaSounds["entity.evoker.prepare_attack"], self.position);
+  if (target?.isAlive && tick >= 50 && tick <= 78 && tick % 2 === 0)
     spawn(vanillaEntities.evoker_fangs, ahead(self, target, (tick - 48) / 2), 22);
   if (tick < 78 || tick > 142 || (tick - 78) % 4) return;
   const radius = 10 - Math.abs(tick - 110) / 4;
   circle(spawn, vanillaEntities.evoker_fangs, self.position, Math.min(23, 4 * radius - 1), radius, 22);
 }
 
+// The elf rolls its attack once, unlike the shadow which changes modes on a timer.
+function deepElf(elf: Entity, scope: EntityResources) {
+  const ranged = Math.random() < 0.5;
+  let cooldown: number | undefined;
+  const stop = scope.interval(() => {
+    if (!elf.isAlive) { stop(); return; }
+    if (cooldown) cooldown--;
+    const target = elf.attackTarget;
+    if (!target?.isAlive || distance(elf.position, target.position) > 70) return;
+    const delta = vec.subtract(target.eyePosition, elf.eyePosition);
+    const range = vec.length(delta);
+    const aim = vec.normalize(delta);
+    elf.lookAt(target.eyePosition);
+    if (range > (ranged ? 15 : 1.5)) {
+      elf.velocity = vec.scale(aim, ranged ? 1 : 2);
+      return;
+    }
+    elf.velocity = vec.of(0, 0, 0);
+    // Use the ranged goal's 1–3 s interval between the near and far ends of its 15-block reach.
+    const interval = 20 + Math.floor(40 * range / 15);
+    if (cooldown === undefined) cooldown = ranged ? interval - 1 : 0;
+    if (cooldown || (range && elf.dimension.raycastBlock(elf.eyePosition, aim, range))) return;
+    if (ranged) {
+      const shot = elf.dimension.spawnEntity(projectile_mind_controller, vec.add(elf.eyePosition, aim), elf);
+      shot.velocity = vec.scale(aim, projectile_mind_controller.speed ?? 2);
+      cooldown = interval;
+    } else {
+      target.damage(1, { source: elf, cause: "melee" });
+      cooldown = 20;
+    }
+  }, 1);
+}
+
 function deepShadow(shadow: Entity, scope: EntityResources, spawn: Spawn) {
   const id = shadow.id;
-  let ranged = Math.random() < 0.5, age = 0;
+  let ranged = Math.random() < 0.5, age = 0, wave = 0;
   const cast: Spawn = (type, position, lifetime) => spawn(type, position, lifetime, shadow);
   const stop = scope.interval(() => {
     if (!world.getEntity(id)?.isAlive) { stop(); return; }
-    if (++age > (ranged ? 120 : 242)) {
+    // Ranged lasts 6 s. Melee lasts 5 s and then enables summons for 6 s.
+    if (++age > (ranged ? 120 : 220)) {
       age = 1;
       ranged = Math.random() < 0.5;
+      if (wave < 50) wave = 0;
     }
     const target = shadow.attackTarget;
-    if (!target?.isAlive || distance(shadow.position, target.position) > 64) return;
+    if (wave >= 50) {
+      fangWave(shadow, target, cast, ++wave);
+      if (wave === 142) wave = 0;
+    }
+    if (!target?.isAlive || distance(shadow.position, target.position) > 64) {
+      if (wave < 50) wave = 0;
+      return;
+    }
+    const sight = vec.subtract(target.eyePosition, shadow.eyePosition);
+    const visible = () => !vec.length(sight) || !shadow.dimension.raycastBlock(shadow.eyePosition, sight, vec.length(sight));
     if (ranged) {
-      if (age > 100 || age % 20) return;
-      const aim = vec.normalize(vec.subtract(target.eyePosition, shadow.eyePosition));
+      if (age > 100 || age % 20 || !visible()) return;
+      const aim = vec.normalize(sight);
       const shot = cast(projectile_deep_cloud, vec.add(shadow.eyePosition, aim), 100);
       shot.velocity = vec.scale(aim, 0.22);
     } else if (age <= 100) {
@@ -160,11 +211,12 @@ function deepShadow(shadow: Entity, scope: EntityResources, spawn: Spawn) {
       if (vec.length(delta) > 2) {
         const step = vec.scale(vec.normalize(vec.of(delta.x, 0, delta.z)), 0.3);
         shadow.velocity = { ...step, y: shadow.velocity.y };
-      } else if (age % 20 === 0 && !shadow.dimension.raycastBlock(shadow.eyePosition,
-        vec.subtract(target.eyePosition, shadow.eyePosition), distance(shadow.eyePosition, target.eyePosition))) {
+      } else if (age % 20 === 0 && visible()) {
         target.damage(7, { source: shadow, cause: "melee" });
       }
-    } else if (distance(shadow.position, target.position) <= 10) fangWave(shadow, target, cast, age - 100);
+    } else if (wave < 50 && (wave || distance(shadow.position, target.position) <= 10)) {
+      fangWave(shadow, target, cast, ++wave);
+    }
   }, 1);
 }
 
@@ -200,7 +252,7 @@ function deepTeleport(self: Entity, scope: EntityResources, third: boolean, spaw
       if (!target.isAlive || target.health === undefined || distance(target.position, self.position) < 1.5) continue;
       if (!deepFamily.some(type => world.matchesType(target, type))) target.addEffect("minecraft:wither", { duration: 120 });
     }
-  }, 10);
+  }, 1);
 }
 
 export function hostOfDeep(self: Entity, scope: EntityResources, stage: 1 | 2 | 3) {
@@ -211,24 +263,30 @@ export function hostOfDeep(self: Entity, scope: EntityResources, stage: 1 | 2 | 
   if (stage !== 1) deepTeleport(self, scope, stage === 3, spawn);
   let elapsed = 0, cooldown = 0, fangs = false;
   scope.interval(() => {
-    if (cooldown > 0) { cooldown--; return; }
-    if (elapsed === 0 && self.state !== "idle") return;
-    const target = self.attackTarget;
-    if (!target?.isAlive || distance(self.position, target.position) > 64) { elapsed = 0; return; }
-    if (!elapsed) {
-      const ready = space() > 0;
-      fangs = distance(self.position, target.position) <= 10 && (!ready || Math.random() < 2 / 3);
-      if (!fangs && !ready) { cooldown = 10; return; }
+    // Removing summon_mode cancels a pending cast. Only a launched fang wave can outlast it.
+    if (self.state !== "idle" && !(fangs && elapsed >= 50)) {
+      elapsed = cooldown = 0;
+      return;
     }
-    elapsed++;
-    if (fangs) {
-      fangWave(self, target, spawn, elapsed);
+    if (cooldown > 0) { cooldown--; return; }
+    const target = self.attackTarget;
+    if (fangs && elapsed >= 50) {
+      fangWave(self, target, spawn, ++elapsed);
       if (elapsed < 142) return;
     } else {
-      if (elapsed < 80) return;
+      if (!target?.isAlive || distance(self.position, target.position) > 64) { elapsed = 0; return; }
+      if (!elapsed) {
+        const ready = space() > 0;
+        fangs = distance(self.position, target.position) <= 10 && (!ready || Math.random() < 2 / 3);
+        if (!fangs && !ready) { cooldown = 9; return; }
+      }
+      if (fangs) return fangWave(self, target, spawn, ++elapsed);
+      if (++elapsed < 80) return;
       if (space() > 0) {
+        self.dimension.playSound(vanillaSounds["entity.evoker.prepare_summon"], self.position);
         const child = spawn(type, vec.add(target.position, vec.of(radius, 0, 0)), stage === 1 ? 600 : 1200);
-        if (stage !== 1) deepShadow(child, scope, spawn);
+        if (stage === 1) deepElf(child, scope);
+        else deepShadow(child, scope, spawn);
       }
     }
     elapsed = 0;

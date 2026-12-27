@@ -1,4 +1,4 @@
-import { ai, defineEntity } from "@dec-development/rimeweave/entity";
+import { ai, entity } from "@dec-development/rimeweave/entity";
 import { caveLoot, ancientLoot } from "../loot/ruin-bosses.mts";
 import { otherMobFamilies } from "./combat.mts";
 import { headlessVisual, ancientVisual, cannonVisual } from "./ruin-visuals.mts";
@@ -11,8 +11,19 @@ const guardTarget = [
   ai.lookAtTarget(5, { distance: 64 }),
 ];
 
-export const entity_headless_guard = defineEntity({
-  id: "headless_guard",
+// The attack spawns a separate roar at the swing position. It outlives the swing and its caster.
+export const entity_ball_headless_guard_a = entity("ball_headless_guard_a", {
+  health: 10000,
+  size: { width: 0.1, height: 0.1 },
+  gravity: false,
+  knockbackResistance: 1,
+  spawnable: false,
+  appearance: { model: "layer", layer: "invisible" },
+  fuse: { ticks: 30, explosion: { power: 0, fire: true, breaksBlocks: false, mobGriefing: true } },
+  actions: { idle: { timeline: [{ tick: 10, run: skills.guardImpact }] } },
+});
+
+export const entity_headless_guard = entity("headless_guard", {
   ...headlessVisual,
   health: 1512,
   attackDamage: 40,
@@ -26,12 +37,17 @@ export const entity_headless_guard = defineEntity({
   experience: [141, 165],
   loot: caveLoot,
   behaviors: [...guardTarget, ai.wander(6, { speedMultiplier: 0.8 }), ai.lookAtPlayer(7, { distance: 6 }), ai.randomLook(9)],
-  on: { load: skills.guardCombat, hit: skills.guardImpact },
+  on: {
+    load: skills.guardCombat,
+    hit(self) { self.dimension.spawnEntity(entity_ball_headless_guard_a, self.position); },
+  },
   actions: {
     idle: { play: "stance" },
+    attack: { play: "stance" },
+    prepare_cast: { play: "stance" },
     melee: {
       play: "stance",
-      duration: 60,
+      duration: 60, next: "attack",
       behaviors: [...guardTarget, ai.leapAtTarget(2, { height: 0.35 }), ai.meleeAttack(3, { speedMultiplier: 1.5, trackTarget: false })],
     },
     range: {
@@ -42,12 +58,13 @@ export const entity_headless_guard = defineEntity({
       })],
     },
     barrage: { play: "charged", duration: 140, behaviors: guardTarget, run: skills.stoneBarrage },
-    cast: { play: "summon", duration: 100, behaviors: guardTarget, run: skills.fangCast },
+    cast: { play: "summon", duration: 40, next: "jump", behaviors: guardTarget, run: skills.fangCast },
+    // The guard commits to the vault until the recovery pose ends, even when the player dodges.
+    jump: { play: "vault", duration: 44, next: "attack", movement: 0, behaviors: [], run: skills.guardVault },
   },
 });
 
-export const entity_cannon_ancient_stone = defineEntity({
-  id: "cannon_ancient_stone",
+export const entity_cannon_ancient_stone = entity("cannon_ancient_stone", {
   ...cannonVisual,
   health: 1100,
   size: { width: 0.1, height: 0.1 },
@@ -63,11 +80,11 @@ export const entity_cannon_ancient_stone = defineEntity({
     free: {
       movement: 0.01,
       behaviors: [
-        ai.float(0), ai.nearestTarget(3, { targets: otherMobFamilies, mustSee: true }),
+        ai.float(0), ai.retaliate(2), ai.nearestTarget(3, { targets: otherMobFamilies, mustSee: true }),
         ai.rangedAttack(4, {
           projectile: cannonShot, interval: 20, maxInterval: 30, distance: 64, burstShots: 3, burstInterval: 6,
         }),
-        ai.wander(5),
+        ai.wander(2), ai.lookAtPlayer(7, { distance: 6 }), ai.randomLook(8),
       ],
     },
   },
@@ -95,8 +112,7 @@ const farShot = { interval: 20, maxInterval: 30, distance: 128 };
 const doubleShot = { interval: 20, maxInterval: 30, distance: 15, burstShots: 2, burstInterval: 10 };
 
 // The fatal hit replaces the first statue without a death roll. Only the successor dies normally.
-export const entity_ancient_stone_1 = defineEntity({
-  id: "ancient_stone_1",
+export const entity_ancient_stone_1 = entity("ancient_stone_1", {
   loot: ancientLoot,
   ...stone,
   spawnable: false,
@@ -106,9 +122,9 @@ export const entity_ancient_stone_1 = defineEntity({
   actions: {
     idle: { play: "stance" },
     awaken: { play: ["base", "sword"], duration: 80, behaviors: stoneTarget, run: skills.awaken },
-    charge: { play: "stance", duration: 80, next: "shoot", onEnter: skills.storm },
+    charge: { play: "stance", duration: 80, next: "shoot", onEnter: skills.storm, onExit: skills.clearCannonShots },
     shoot: { play: "stance",
-      duration: 120, onEnter: skills.secondStorm,
+      duration: 120, onEnter: skills.secondStorm, onExit: skills.clearCannonShots,
       behaviors: [...pursuit, ai.rangedAttack(2, { projectile: magma, ...doubleShot })],
     },
     charge_big: { play: ["base", "spell"], duration: 80, next: "big" },
@@ -118,8 +134,7 @@ export const entity_ancient_stone_1 = defineEntity({
   },
 });
 
-export const entity_ancient_stone = defineEntity({
-  id: "ancient_stone",
+export const entity_ancient_stone = entity("ancient_stone", {
   ...stone,
   spawnable: true,
   movement: 0.05,
@@ -128,10 +143,10 @@ export const entity_ancient_stone = defineEntity({
   on: { load(self, scope) { skills.stoneCombat(self, scope, false); } },
   actions: {
     idle: { play: "stance" },
-    charge: { play: "stance", duration: 80, next: "shoot", onEnter: skills.storm },
+    charge: { play: "stance", duration: 80, next: "shoot", onEnter: skills.storm, onExit: skills.clearCannonShots },
     shoot: { play: "stance", duration: 120, behaviors: [...patrol, ai.rangedAttack(1, { projectile: magma, ...farShot })] },
     charge_big: { play: ["base", "spell"], duration: 80, next: "big" },
     big: { play: ["base", "spell"], duration: 80, behaviors: [...patrol, ai.rangedAttack(1, { projectile: heavyShot, ...farShot })] },
-    summon: { play: "stance", duration: 120, run: skills.summonCannons },
+    summon: { play: "stance", duration: 120, onExit: skills.clearCannonShots },
   },
 });

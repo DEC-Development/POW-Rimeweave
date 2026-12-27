@@ -7,7 +7,7 @@ import {
   item_lava_nugget,
   item_steel_nugget,
 } from "../supplies/nuggets.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { leggings } from "../../creative.mts";
 import {
   amethystRepair,
@@ -24,11 +24,10 @@ const armorLeggingsDefaults = {
   durabilityDamageChance: { min: 60, max: 100 },
 } as const;
 
-export const item_amethyst_leggings = defineItem({
+export const item_amethyst_leggings = item("amethyst_leggings", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 30 },
-  id: "amethyst_leggings",
-  displayName: "紫水晶护腿",
+  name: "紫水晶护腿",
   texture: "textures/items/amethyst_leggings",
   durability: 157,
   equipment: {
@@ -42,11 +41,10 @@ export const item_amethyst_leggings = defineItem({
   repair: amethystRepair,
 });
 
-export const item_camouflage_pants = defineItem({
+export const item_camouflage_pants = item("camouflage_pants", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 25 },
-  id: "camouflage_pants",
-  displayName: "迷彩裤",
+  name: "迷彩裤",
   texture: "textures/items/camouflage_pants",
   durabilityDamageChance: { min: 80, max: 100 },
   durability: 352,
@@ -61,11 +59,10 @@ export const item_camouflage_pants = defineItem({
   repair: clothingRepair,
 });
 
-export const item_crying_leggings = defineItem({
+export const item_crying_leggings = item("crying_leggings", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 15 },
-  id: "crying_leggings",
-  displayName: "曜泣护腿",
+  name: "曜泣护腿",
   texture: "textures/items/crying_leggings",
   durability: 864,
   equipment: {
@@ -80,12 +77,11 @@ export const item_crying_leggings = defineItem({
   repair: cryingObsidianRepair,
 });
 
-export const item_dirt_leggings = defineItem({
+export const item_dirt_leggings = item("dirt_leggings", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 15 },
   durabilityDamageChance: "default",
-  id: "dirt_leggings",
-  displayName: "泥土护腿",
+  name: "泥土护腿",
   texture: "textures/items/dirt_leggings",
   durability: 42,
   equipment: {
@@ -105,11 +101,10 @@ export const item_dirt_leggings = defineItem({
   },
 });
 
-export const item_emerald_leggings = defineItem({
+export const item_emerald_leggings = item("emerald_leggings", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 30 },
-  id: "emerald_leggings",
-  displayName: "绿宝石护腿",
+  name: "绿宝石护腿",
   texture: "textures/items/emerald_leggings",
   durability: 153,
   equipment: {
@@ -131,11 +126,10 @@ export const item_emerald_leggings = defineItem({
   },
 });
 
-export const item_everlasting_winter_leggings = defineItem({
+export const item_everlasting_winter_leggings = item("everlasting_winter_leggings", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 10 },
-  id: "everlasting_winter_leggings",
-  displayName: "永冬护腿",
+  name: "永冬护腿",
   texture: "textures/items/everlasting_winter_leggings",
   durability: 2242,
   equipment: {
@@ -158,11 +152,10 @@ export const item_everlasting_winter_leggings = defineItem({
   },
 });
 
-export const item_frozen_leggings = defineItem({
+export const item_frozen_leggings = item("frozen_leggings", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 20 },
-  id: "frozen_leggings",
-  displayName: "霜冻护腿",
+  name: "霜冻护腿",
   texture: "textures/items/frozen_leggings",
   durability: 387,
   equipment: {
@@ -185,11 +178,10 @@ export const item_frozen_leggings = defineItem({
   },
 });
 
-export const item_lava_leggings = defineItem({
+export const item_lava_leggings = item("lava_leggings", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 7 },
-  id: "lava_leggings",
-  displayName: "狱岩护腿",
+  name: "狱岩护腿",
   texture: "textures/items/lava_leggings",
   durability: 230,
   equipment: {
@@ -211,11 +203,10 @@ export const item_lava_leggings = defineItem({
   },
 });
 
-export const item_piglin_leggings = defineItem({
+export const item_piglin_leggings = item("piglin_leggings", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 15 },
-  id: "piglin_leggings",
-  displayName: "猪灵护腿",
+  name: "猪灵护腿",
   texture: "textures/items/piglin_leggings",
   durability: 396,
   equipment: {
@@ -230,11 +221,10 @@ export const item_piglin_leggings = defineItem({
   },
 });
 
-export const item_rupert_leggings = defineItem({
+export const item_rupert_leggings = item("rupert_leggings", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 15 },
-  id: "rupert_leggings",
-  displayName: "鲁伯特护腿",
+  name: "鲁伯特护腿",
   texture: "textures/items/rupert_leggings",
   durability: 380,
   equipment: {
@@ -248,11 +238,10 @@ export const item_rupert_leggings = defineItem({
   repair: rupertRepair,
 });
 
-export const item_steel_leggings = defineItem({
+export const item_steel_leggings = item("steel_leggings", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 10 },
-  id: "steel_leggings",
-  displayName: "钢护腿",
+  name: "钢护腿",
   texture: "textures/items/steel_leggings",
   durability: 411,
   equipment: {
@@ -273,11 +262,10 @@ export const item_steel_leggings = defineItem({
   },
 });
 
-export const item_stone_leggings = defineItem({
+export const item_stone_leggings = item("stone_leggings", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 15 },
-  id: "stone_leggings",
-  displayName: "石头护腿",
+  name: "石头护腿",
   texture: "textures/items/stone_leggings",
   durabilityDamageChance: { min: 95, max: 100 },
   durability: 60,
@@ -306,11 +294,10 @@ export const item_stone_leggings = defineItem({
   },
 });
 
-export const item_turtle_leggings = defineItem({
+export const item_turtle_leggings = item("turtle_leggings", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 9 },
-  id: "turtle_leggings",
-  displayName: "海龟腿",
+  name: "海龟腿",
   texture: "textures/items/turtle_leggings",
   durability: 332,
   equipment: {
@@ -324,12 +311,11 @@ export const item_turtle_leggings = defineItem({
   repair: turtleScuteRepair,
 });
 
-export const item_wood_leggings = defineItem({
+export const item_wood_leggings = item("wood_leggings", {
   ...armorLeggingsDefaults,
   enchantable: { slot: "armor_legs", value: 20 },
-  id: "wood_leggings",
   fuelTicks: 200,
-  displayName: "木叶护腿",
+  name: "木叶护腿",
   texture: "textures/items/wood_leggings",
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 197,

@@ -5,7 +5,7 @@ import { projectile_blizzard_energy } from "../../entities/projectiles.mts";
 import { item_ice_brick, item_ice_ingot } from "../supplies/ingots.mts";
 import { item_health_nugget, item_ice_nugget } from "../supplies/nuggets.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { mana, combo, setScore } from "../../player/stats.mts";
 import { sound, particle } from "../../effects.mts";
 import { sweep, ahead } from "../../combat/melee.mts";
@@ -13,7 +13,7 @@ import { shoot } from "../../combat/ranged.mts";
 import { katanas } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-export const item_absolute_zero = defineItem({
+export const item_absolute_zero = item("absolute_zero", {
   creative: katanas,
   weaponClass: { family: "melee", style: "sword" },
   movementBonus: { walking: 0.03 },
@@ -22,9 +22,8 @@ export const item_absolute_zero = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "absolute_zero",
   cooldownCategory: "katana",
-  displayName: "绝对零度",
+  name: "绝对零度",
   texture: "textures/items/absolute_zero",
   maxStackSize: 1,
   durability: 2098,
@@ -80,7 +79,7 @@ export const item_absolute_zero = defineItem({
   },
 });
 
-export const item_bamboo_katana = defineItem({
+export const item_bamboo_katana = item("bamboo_katana", {
   creative: katanas,
   weaponClass: { family: "melee", style: "katana" },
   stackedByData: false,
@@ -88,10 +87,9 @@ export const item_bamboo_katana = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "bamboo_katana",
   fuelTicks: 140,
   cooldownCategory: "katana",
-  displayName: "竹太刀",
+  name: "竹太刀",
   texture: "textures/items/bamboo_katana",
   maxStackSize: 1,
   durability: 157,
@@ -136,7 +134,7 @@ export const item_bamboo_katana = defineItem({
   },
 });
 
-export const item_blood_mare = defineItem({
+export const item_blood_mare = item("blood_mare", {
   creative: katanas,
   weaponClass: { family: "melee", style: "katana" },
   stackedByData: false,
@@ -144,9 +142,8 @@ export const item_blood_mare = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "blood_mare",
   cooldownCategory: "katana",
-  displayName: "血魔",
+  name: "血魔",
   texture: "textures/items/blood_mare",
   maxStackSize: 1,
   durability: 376,
@@ -208,7 +205,7 @@ export const item_blood_mare = defineItem({
   },
 });
 
-export const item_hard_bamboo_katana = defineItem({
+export const item_hard_bamboo_katana = item("hard_bamboo_katana", {
   creative: katanas,
   weaponClass: { family: "melee", style: "katana" },
   stackedByData: false,
@@ -216,10 +213,9 @@ export const item_hard_bamboo_katana = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "hard_bamboo_katana",
   fuelTicks: 280,
   cooldownCategory: "katana",
-  displayName: "硬化竹太刀",
+  name: "硬化竹太刀",
   texture: "textures/items/hard_bamboo_katana",
   maxStackSize: 1,
   durability: 273,
@@ -264,7 +260,7 @@ export const item_hard_bamboo_katana = defineItem({
   },
 });
 
-export const item_illager_sword = defineItem({
+export const item_illager_sword = item("illager_sword", {
   creative: katanas,
   weaponClass: { family: "melee", style: "katana" },
   movementBonus: { walking: 0.015 },
@@ -273,9 +269,8 @@ export const item_illager_sword = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "illager_sword",
   cooldownCategory: "katana",
-  displayName: "绝望长剑",
+  name: "绝望长剑",
   texture: "textures/items/illager_sword",
   maxStackSize: 1,
   durability: 513,
@@ -319,7 +314,7 @@ export const item_illager_sword = defineItem({
   },
 });
 
-export const item_the_blade = defineItem({
+export const item_the_blade = item("the_blade", {
   creative: katanas,
   weaponClass: { family: "melee", style: "katana" },
   stackedByData: false,
@@ -327,9 +322,8 @@ export const item_the_blade = defineItem({
   canDestroyInCreative: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "the_blade",
   cooldownCategory: "katana",
-  displayName: "刃",
+  name: "刃",
   texture: "textures/items/the_blade",
   maxStackSize: 1,
   durability: 312,

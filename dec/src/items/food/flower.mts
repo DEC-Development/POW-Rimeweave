@@ -1,15 +1,14 @@
 import { block_ash, block_lurk_block, block_lurk_end_stone } from "../../blocks/construction.mts";
 import * as refs from "../references.mts";
 import * as crops from "../../blocks/crops.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { place } from "../use.mts";
 import { flower } from "../../creative.mts";
 
-export const item_baby_blue_eyes_flower = defineItem({
+export const item_baby_blue_eyes_flower = item(refs.item_baby_blue_eyes_flower, {
   creative: flower,
   blockPlacer: crops.block_baby_blue_eyes_flower_crop,
-  ...refs.item_baby_blue_eyes_flower,
-  displayName: "喜林草",
+  name: "喜林草",
   texture: "textures/items/baby_blue_eyes_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -20,11 +19,10 @@ export const item_baby_blue_eyes_flower = defineItem({
   },
 });
 
-export const item_balloon_flower = defineItem({
+export const item_balloon_flower = item(refs.item_balloon_flower, {
   creative: flower,
   blockPlacer: crops.block_balloon_flower_crop,
-  ...refs.item_balloon_flower,
-  displayName: "桔梗花",
+  name: "桔梗花",
   texture: "textures/items/balloon_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -38,11 +36,10 @@ export const item_balloon_flower = defineItem({
   },
 });
 
-export const item_breeze_flower = defineItem({
+export const item_breeze_flower = item(refs.item_breeze_flower, {
   creative: flower,
   blockPlacer: crops.block_breeze_flower_crop,
-  ...refs.item_breeze_flower,
-  displayName: "微风之歌",
+  name: "微风之歌",
   texture: "textures/items/breeze_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -54,11 +51,10 @@ export const item_breeze_flower = defineItem({
   },
 });
 
-export const item_butter_flower = defineItem({
+export const item_butter_flower = item(refs.item_butter_flower, {
   creative: flower,
   blockPlacer: crops.block_butter_flower_crop,
-  ...refs.item_butter_flower,
-  displayName: "黄油郁金香",
+  name: "黄油郁金香",
   texture: "textures/items/butter_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -66,11 +62,10 @@ export const item_butter_flower = defineItem({
   },
 });
 
-export const item_butterfly_pea = defineItem({
+export const item_butterfly_pea = item(refs.item_butterfly_pea, {
   creative: flower,
   blockPlacer: crops.block_butterfly_pea_crop,
-  ...refs.item_butterfly_pea,
-  displayName: "蝴蝶豌豆花",
+  name: "蝴蝶豌豆花",
   texture: "textures/items/butterfly_pea",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -78,11 +73,10 @@ export const item_butterfly_pea = defineItem({
   },
 });
 
-export const item_cloud_flower = defineItem({
+export const item_cloud_flower = item(refs.item_cloud_flower, {
   creative: flower,
   blockPlacer: crops.block_cloud_flower_crop,
-  ...refs.item_cloud_flower,
-  displayName: "坠云",
+  name: "坠云",
   texture: "textures/items/cloud_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -96,11 +90,10 @@ export const item_cloud_flower = defineItem({
   },
 });
 
-export const item_crinum = defineItem({
+export const item_crinum = item(refs.item_crinum, {
   creative: flower,
   blockPlacer: crops.block_crinum_crop,
-  ...refs.item_crinum,
-  displayName: "海百合",
+  name: "海百合",
   texture: "textures/items/crinum",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -108,11 +101,10 @@ export const item_crinum = defineItem({
   },
 });
 
-export const item_dandelion = defineItem({
+export const item_dandelion = item(refs.item_dandelion, {
   creative: flower,
   blockPlacer: crops.block_dandelion_crop,
-  ...refs.item_dandelion,
-  displayName: "蒲公英花苞",
+  name: "蒲公英花苞",
   texture: "textures/items/dandelion",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -120,11 +112,10 @@ export const item_dandelion = defineItem({
   },
 });
 
-export const item_deep_dandelion = defineItem({
+export const item_deep_dandelion = item(refs.item_deep_dandelion, {
   creative: flower,
   blockPlacer: crops.block_deep_dandelion_crop,
-  ...refs.item_deep_dandelion,
-  displayName: "深渊蒲公英",
+  name: "深渊蒲公英",
   texture: "textures/items/deep_dandelion",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -136,11 +127,10 @@ export const item_deep_dandelion = defineItem({
   },
 });
 
-export const item_depart_grass = defineItem({
+export const item_depart_grass = item(refs.item_depart_grass, {
   creative: flower,
   blockPlacer: crops.block_depart_grass_crop,
-  ...refs.item_depart_grass,
-  displayName: "相思草",
+  name: "相思草",
   texture: "textures/items/depart_grass",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -152,11 +142,10 @@ export const item_depart_grass = defineItem({
   },
 });
 
-export const item_desert_fan_flower = defineItem({
+export const item_desert_fan_flower = item(refs.item_desert_fan_flower, {
   creative: flower,
   blockPlacer: crops.block_desert_fan_flower_crop,
-  ...refs.item_desert_fan_flower,
-  displayName: "沙扇花",
+  name: "沙扇花",
   texture: "textures/items/desert_fan_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -169,11 +158,10 @@ export const item_desert_fan_flower = defineItem({
   },
 });
 
-export const item_fan_flower = defineItem({
+export const item_fan_flower = item(refs.item_fan_flower, {
   creative: flower,
   blockPlacer: crops.block_fan_flower_crop,
-  ...refs.item_fan_flower,
-  displayName: "扇叶菊",
+  name: "扇叶菊",
   texture: "textures/items/fan_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -186,11 +174,10 @@ export const item_fan_flower = defineItem({
   },
 });
 
-export const item_frozen_mirror_flower = defineItem({
+export const item_frozen_mirror_flower = item(refs.item_frozen_mirror_flower, {
   creative: flower,
   blockPlacer: crops.block_frozen_mirror_flower_crop,
-  ...refs.item_frozen_mirror_flower,
-  displayName: "冰镜花",
+  name: "冰镜花",
   texture: "textures/items/frozen_mirror_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -202,11 +189,10 @@ export const item_frozen_mirror_flower = defineItem({
   },
 });
 
-export const item_gold_flower = defineItem({
+export const item_gold_flower = item("gold_flower", {
   creative: flower,
   blockPlacer: crops.block_gold_flower_crop,
-  id: "gold_flower",
-  displayName: "金钱子",
+  name: "金钱子",
   texture: "textures/items/gold_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -218,11 +204,10 @@ export const item_gold_flower = defineItem({
   },
 });
 
-export const item_hammer_flower = defineItem({
+export const item_hammer_flower = item(refs.item_hammer_flower, {
   creative: flower,
   blockPlacer: crops.block_hammer_flower_crop,
-  ...refs.item_hammer_flower,
-  displayName: "碧十字",
+  name: "碧十字",
   texture: "textures/items/hammer_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -234,11 +219,10 @@ export const item_hammer_flower = defineItem({
   },
 });
 
-export const item_lamp_flower = defineItem({
+export const item_lamp_flower = item(refs.item_lamp_flower, {
   creative: flower,
   blockPlacer: crops.block_lamp_flower_crop,
-  ...refs.item_lamp_flower,
-  displayName: "灯笼花",
+  name: "灯笼花",
   texture: "textures/items/lamp_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -246,11 +230,10 @@ export const item_lamp_flower = defineItem({
   },
 });
 
-export const item_leaves_flower = defineItem({
+export const item_leaves_flower = item(refs.item_leaves_flower, {
   creative: flower,
   blockPlacer: crops.block_leaves_flower_crop,
-  ...refs.item_leaves_flower,
-  displayName: "绿叶花",
+  name: "绿叶花",
   texture: "textures/items/leaves_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -263,11 +246,10 @@ export const item_leaves_flower = defineItem({
   },
 });
 
-export const item_lurk_bud = defineItem({
+export const item_lurk_bud = item(refs.item_lurk_bud, {
   creative: flower,
   blockPlacer: crops.block_lurk_bud_crop,
-  ...refs.item_lurk_bud,
-  displayName: "潜声芽",
+  name: "潜声芽",
   texture: "textures/items/lurk_bud",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -279,11 +261,10 @@ export const item_lurk_bud = defineItem({
   },
 });
 
-export const item_lurk_fruit = defineItem({
+export const item_lurk_fruit = item(refs.item_lurk_fruit, {
   creative: flower,
   blockPlacer: crops.block_lurk_fruit_crop,
-  ...refs.item_lurk_fruit,
-  displayName: "潜声果",
+  name: "潜声果",
   texture: "textures/items/lurk_fruit",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -295,11 +276,10 @@ export const item_lurk_fruit = defineItem({
   },
 });
 
-export const item_lurk_orchid = defineItem({
+export const item_lurk_orchid = item(refs.item_lurk_orchid, {
   creative: flower,
   blockPlacer: crops.block_lurk_orchid_crop,
-  ...refs.item_lurk_orchid,
-  displayName: "潜声兰",
+  name: "潜声兰",
   texture: "textures/items/lurk_orchid",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -311,11 +291,10 @@ export const item_lurk_orchid = defineItem({
   },
 });
 
-export const item_maple_flower = defineItem({
+export const item_maple_flower = item(refs.item_maple_flower, {
   creative: flower,
   blockPlacer: crops.block_maple_flower_crop,
-  ...refs.item_maple_flower,
-  displayName: "绫枫花",
+  name: "绫枫花",
   texture: "textures/items/maple_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -327,11 +306,10 @@ export const item_maple_flower = defineItem({
   },
 });
 
-export const item_mock_strawberry = defineItem({
+export const item_mock_strawberry = item(refs.item_mock_strawberry, {
   creative: flower,
   blockPlacer: crops.block_mock_strawberry_crop,
-  ...refs.item_mock_strawberry,
-  displayName: "蛇莓",
+  name: "蛇莓",
   texture: "textures/items/mock_strawberry",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -344,11 +322,10 @@ export const item_mock_strawberry = defineItem({
   },
 });
 
-export const item_mouth_flower = defineItem({
+export const item_mouth_flower = item(refs.item_mouth_flower, {
   creative: flower,
   blockPlacer: crops.block_mouth_flower_crop,
-  ...refs.item_mouth_flower,
-  displayName: "嘴唇花",
+  name: "嘴唇花",
   texture: "textures/items/mouth_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -356,11 +333,10 @@ export const item_mouth_flower = defineItem({
   },
 });
 
-export const item_nether_dandelion = defineItem({
+export const item_nether_dandelion = item("nether_dandelion", {
   creative: flower,
   blockPlacer: crops.block_nether_dandelion_crop,
-  id: "nether_dandelion",
-  displayName: "地狱蒲公英",
+  name: "地狱蒲公英",
   texture: "textures/items/nether_dandelion",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -372,11 +348,10 @@ export const item_nether_dandelion = defineItem({
   },
 });
 
-export const item_nether_stick_flower = defineItem({
+export const item_nether_stick_flower = item("nether_stick_flower", {
   creative: flower,
   blockPlacer: crops.block_nether_stick_flower_crop,
-  id: "nether_stick_flower",
-  displayName: "矮棍花",
+  name: "矮棍花",
   texture: "textures/items/nether_stick_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -388,11 +363,10 @@ export const item_nether_stick_flower = defineItem({
   },
 });
 
-export const item_pink_dandelion = defineItem({
+export const item_pink_dandelion = item(refs.item_pink_dandelion, {
   creative: flower,
   blockPlacer: crops.block_pink_dandelion_crop,
-  ...refs.item_pink_dandelion,
-  displayName: "星云蒲公英",
+  name: "星云蒲公英",
   texture: "textures/items/pink_dandelion",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -400,11 +374,10 @@ export const item_pink_dandelion = defineItem({
   },
 });
 
-export const item_pink_fan_flower = defineItem({
+export const item_pink_fan_flower = item(refs.item_pink_fan_flower, {
   creative: flower,
   blockPlacer: crops.block_pink_fan_flower_crop,
-  ...refs.item_pink_fan_flower,
-  displayName: "粉扇花",
+  name: "粉扇花",
   texture: "textures/items/pink_fan_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -412,12 +385,11 @@ export const item_pink_fan_flower = defineItem({
   },
 });
 
-export const item_red_spider_lily = defineItem({
+export const item_red_spider_lily = item(refs.item_red_spider_lily, {
   creative: flower,
   blockPlacer: crops.block_red_spider_lily_crop,
   use: { animation: "eat" },
-  ...refs.item_red_spider_lily,
-  displayName: "绽金彼岸",
+  name: "绽金彼岸",
   texture: "textures/items/red_spider_lily",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -429,11 +401,10 @@ export const item_red_spider_lily = defineItem({
   },
 });
 
-export const item_rosemary = defineItem({
+export const item_rosemary = item(refs.item_rosemary, {
   creative: flower,
   blockPlacer: crops.block_rosemary_crop,
-  ...refs.item_rosemary,
-  displayName: "迷迭香",
+  name: "迷迭香",
   texture: "textures/items/rosemary",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -445,11 +416,10 @@ export const item_rosemary = defineItem({
   },
 });
 
-export const item_russet_grass = defineItem({
+export const item_russet_grass = item(refs.item_russet_grass, {
   creative: flower,
   blockPlacer: crops.block_russet_grass_crop,
-  ...refs.item_russet_grass,
-  displayName: "赤褐草",
+  name: "赤褐草",
   texture: "textures/items/russet_grass",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -462,11 +432,10 @@ export const item_russet_grass = defineItem({
   },
 });
 
-export const item_snow_flower = defineItem({
+export const item_snow_flower = item(refs.item_snow_flower, {
   creative: flower,
   blockPlacer: crops.block_snow_flower_crop,
-  ...refs.item_snow_flower,
-  displayName: "雪地圣女",
+  name: "雪地圣女",
   texture: "textures/items/snow_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -478,12 +447,11 @@ export const item_snow_flower = defineItem({
   },
 });
 
-export const item_snow_lotus = defineItem({
+export const item_snow_lotus = item(refs.item_snow_lotus, {
   creative: flower,
   blockPlacer: crops.block_snow_lotus_crop,
   use: { animation: "eat" },
-  ...refs.item_snow_lotus,
-  displayName: "雪莲花",
+  name: "雪莲花",
   texture: "textures/items/snow_lotus",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -497,11 +465,10 @@ export const item_snow_lotus = defineItem({
   },
 });
 
-export const item_spark_flower = defineItem({
+export const item_spark_flower = item(refs.item_spark_flower, {
   creative: flower,
   blockPlacer: crops.block_spark_flower_crop,
-  ...refs.item_spark_flower,
-  displayName: "庭院丁香",
+  name: "庭院丁香",
   texture: "textures/items/spark_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -513,11 +480,10 @@ export const item_spark_flower = defineItem({
   },
 });
 
-export const item_spell_flower = defineItem({
+export const item_spell_flower = item(refs.item_spell_flower, {
   creative: flower,
   blockPlacer: crops.block_spell_flower_crop,
-  ...refs.item_spell_flower,
-  displayName: "印法花",
+  name: "印法花",
   texture: "textures/items/spell_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -530,11 +496,10 @@ export const item_spell_flower = defineItem({
   },
 });
 
-export const item_star_flower = defineItem({
+export const item_star_flower = item("star_flower", {
   creative: flower,
   blockPlacer: crops.block_star_flower_crop,
-  id: "star_flower",
-  displayName: "星星花",
+  name: "星星花",
   texture: "textures/items/star_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -548,11 +513,10 @@ export const item_star_flower = defineItem({
   },
 });
 
-export const item_stick_flower = defineItem({
+export const item_stick_flower = item(refs.item_stick_flower, {
   creative: flower,
   blockPlacer: crops.block_stick_flower_crop,
-  ...refs.item_stick_flower,
-  displayName: "点星花棒",
+  name: "点星花棒",
   texture: "textures/items/stick_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -560,11 +524,10 @@ export const item_stick_flower = defineItem({
   },
 });
 
-export const item_thyme = defineItem({
+export const item_thyme = item(refs.item_thyme, {
   creative: flower,
   blockPlacer: crops.block_thyme_crop,
-  ...refs.item_thyme,
-  displayName: "百里香",
+  name: "百里香",
   texture: "textures/items/thyme",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -576,11 +539,10 @@ export const item_thyme = defineItem({
   },
 });
 
-export const item_wither_cone = defineItem({
+export const item_wither_cone = item(refs.item_wither_cone, {
   creative: flower,
   blockPlacer: crops.block_wither_cone_crop,
-  ...refs.item_wither_cone,
-  displayName: "枯萎锥",
+  name: "枯萎锥",
   texture: "textures/items/wither_cone",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {
@@ -593,11 +555,10 @@ export const item_wither_cone = defineItem({
   },
 });
 
-export const item_yellow_butterfly_flower = defineItem({
+export const item_yellow_butterfly_flower = item(refs.item_yellow_butterfly_flower, {
   creative: flower,
   blockPlacer: crops.block_yellow_butterfly_flower_crop,
-  ...refs.item_yellow_butterfly_flower,
-  displayName: "黄蝴蝶花",
+  name: "黄蝴蝶花",
   texture: "textures/items/yellow_butterfly_flower",
   maxStackSize: 64,
   onUseOnBlock(self, player, { block }) {

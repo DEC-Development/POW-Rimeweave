@@ -6,7 +6,7 @@ import * as entitiesRefs from "../../entities/references.mts";
 import { item_ghost_ingot, item_ice_brick, item_ice_ingot, item_lava_ingot } from "../supplies/ingots.mts";
 import { item_emerald_nugget, item_ice_nugget } from "../supplies/nuggets.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { vec } from "@dec-development/rimeweave/runtime";
 import { mana, combo, setScore } from "../../player/stats.mts";
 import { sound, particle } from "../../effects.mts";
@@ -15,15 +15,14 @@ import { shoot } from "../../combat/ranged.mts";
 import { staffs } from "../../creative.mts";
 import * as gestures from "../../player/gestures.mts";
 
-export const item_amethyst_ray_staff = defineItem({
+export const item_amethyst_ray_staff = item("amethyst_ray_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 20 },
   durabilityDamageChance: "default",
-  id: "amethyst_ray_staff",
   cooldownCategory: "staff",
-  displayName: "紫水晶射线杖",
+  name: "紫水晶射线杖",
   texture: "textures/items/amethyst_ray_staff",
   maxStackSize: 1,
   durability: 354,
@@ -48,15 +47,14 @@ export const item_amethyst_ray_staff = defineItem({
   },
 });
 
-export const item_bat_staff = defineItem({
+export const item_bat_staff = item("bat_staff", {
   creative: staffs,
   weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 10 },
   durabilityDamageChance: "default",
-  id: "bat_staff",
   cooldownCategory: "staff",
-  displayName: "蝙蝠杖",
+  name: "蝙蝠杖",
   texture: "textures/items/bat_staff",
   maxStackSize: 1,
   durability: 98,
@@ -84,15 +82,14 @@ export const item_bat_staff = defineItem({
   },
 });
 
-export const item_blaze_staff = defineItem({
+export const item_blaze_staff = item("blaze_staff", {
   creative: staffs,
   weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 15 },
   durabilityDamageChance: "default",
-  id: "blaze_staff",
   cooldownCategory: "staff",
-  displayName: "烈焰法杖",
+  name: "烈焰法杖",
   texture: "textures/items/blaze_staff",
   maxStackSize: 1,
   durability: 346,
@@ -120,15 +117,14 @@ export const item_blaze_staff = defineItem({
   },
 });
 
-export const item_blizzard_staff = defineItem({
+export const item_blizzard_staff = item("blizzard_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 24 },
   durabilityDamageChance: "default",
-  id: "blizzard_staff",
   cooldownCategory: "staff",
-  displayName: "暴风雪法杖",
+  name: "暴风雪法杖",
   texture: "textures/items/blizzard_staff",
   maxStackSize: 1,
   durability: 855,
@@ -153,15 +149,14 @@ export const item_blizzard_staff = defineItem({
   },
 });
 
-export const item_chaos_staff = defineItem({
+export const item_chaos_staff = item("chaos_staff", {
   creative: staffs,
   weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 5 },
   durabilityDamageChance: "default",
-  id: "chaos_staff",
   cooldownCategory: "staff",
-  displayName: "混沌召唤杖",
+  name: "混沌召唤杖",
   texture: "textures/items/chaos_staff",
   maxStackSize: 1,
   durability: 268,
@@ -189,15 +184,14 @@ export const item_chaos_staff = defineItem({
   },
 });
 
-export const item_chicken_staff = defineItem({
+export const item_chicken_staff = item("chicken_staff", {
   creative: staffs,
   weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 5 },
   durabilityDamageChance: "default",
-  id: "chicken_staff",
   cooldownCategory: "staff",
-  displayName: "小鸡法杖",
+  name: "小鸡法杖",
   texture: "textures/items/chicken_staff",
   maxStackSize: 1,
   durability: 34,
@@ -225,15 +219,14 @@ export const item_chicken_staff = defineItem({
   },
 });
 
-export const item_deep_staff = defineItem({
+export const item_deep_staff = item("deep_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 17 },
   durabilityDamageChance: "default",
-  id: "deep_staff",
   cooldownCategory: "staff",
-  displayName: "深渊之魔",
+  name: "深渊之魔",
   texture: "textures/items/deep_staff",
   maxStackSize: 1,
   durability: 1045,
@@ -250,15 +243,14 @@ export const item_deep_staff = defineItem({
   },
 });
 
-export const item_diamond_staff = defineItem({
+export const item_diamond_staff = item("diamond_staff", {
   creative: staffs,
   tags: ["use_skill_count"],
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  id: "diamond_staff",
-  displayName: "钻石法杖",
+  name: "钻石法杖",
   texture: "textures/items/diamond_staff",
   maxStackSize: 1,
   durability: 1671,
@@ -286,15 +278,14 @@ export const item_diamond_staff = defineItem({
   },
 });
 
-export const item_dust_staff = defineItem({
+export const item_dust_staff = item("dust_staff", {
   creative: staffs,
   weaponClass: { family: "summon", style: "summon_staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 19 },
   durabilityDamageChance: "default",
-  id: "dust_staff",
   cooldownCategory: "staff",
-  displayName: "尘埃召唤杖",
+  name: "尘埃召唤杖",
   texture: "textures/items/dust_staff",
   maxStackSize: 1,
   durability: 268,
@@ -322,15 +313,14 @@ export const item_dust_staff = defineItem({
   },
 });
 
-export const item_emerald_staff = defineItem({
+export const item_emerald_staff = item("emerald_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 27 },
   durabilityDamageChance: "default",
-  id: "emerald_staff",
   cooldownCategory: "staff",
-  displayName: "绿宝石法杖",
+  name: "绿宝石法杖",
   texture: "textures/items/emerald_staff",
   maxStackSize: 1,
   durability: 326,
@@ -354,15 +344,14 @@ export const item_emerald_staff = defineItem({
   },
 });
 
-export const item_energy_ray_staff = defineItem({
+export const item_energy_ray_staff = item("energy_ray_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 14 },
   durabilityDamageChance: "default",
-  id: "energy_ray_staff",
   cooldownCategory: "staff",
-  displayName: "能量射线杖",
+  name: "能量射线杖",
   texture: "textures/items/energy_ray_staff",
   maxStackSize: 1,
   durability: 75,
@@ -385,15 +374,14 @@ export const item_energy_ray_staff = defineItem({
   },
 });
 
-export const item_everlasting_winter_staff = defineItem({
+export const item_everlasting_winter_staff = item("everlasting_winter_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 27 },
   durabilityDamageChance: "default",
-  id: "everlasting_winter_staff",
   cooldownCategory: "staff",
-  displayName: "永冬法杖",
+  name: "永冬法杖",
   texture: "textures/items/everlasting_winter_staff",
   maxStackSize: 1,
   durability: 1700,
@@ -418,15 +406,14 @@ export const item_everlasting_winter_staff = defineItem({
   },
 });
 
-export const item_frozen_ray_staff = defineItem({
+export const item_frozen_ray_staff = item("frozen_ray_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 15 },
   durabilityDamageChance: "default",
-  id: "frozen_ray_staff",
   cooldownCategory: "staff",
-  displayName: "冰能量射线杖",
+  name: "冰能量射线杖",
   texture: "textures/items/frozen_ray_staff",
   maxStackSize: 1,
   durability: 476,
@@ -451,15 +438,14 @@ export const item_frozen_ray_staff = defineItem({
   },
 });
 
-export const item_frozen_staff = defineItem({
+export const item_frozen_staff = item("frozen_staff", {
   creative: staffs,
   tags: ["use_skill_count"],
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   use: { durationTicks: 200, movementModifier: 0.7 },
   durabilityDamageChance: "default",
-  id: "frozen_staff",
-  displayName: "冰法杖",
+  name: "冰法杖",
   texture: "textures/items/frozen_staff",
   maxStackSize: 1,
   durability: 436,
@@ -494,15 +480,14 @@ export const item_frozen_staff = defineItem({
   },
 });
 
-export const item_ghost_summoner = defineItem({
+export const item_ghost_summoner = item("ghost_summoner", {
   creative: staffs,
   weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 27 },
   durabilityDamageChance: "default",
-  id: "ghost_summoner",
   cooldownCategory: "staff",
-  displayName: "唤魂者",
+  name: "唤魂者",
   texture: "textures/items/ghost_summoner",
   maxStackSize: 1,
   durability: 2144,
@@ -530,15 +515,14 @@ export const item_ghost_summoner = defineItem({
   },
 });
 
-export const item_giant_ivy = defineItem({
+export const item_giant_ivy = item("giant_ivy", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 25 },
   durabilityDamageChance: "default",
-  id: "giant_ivy",
   cooldownCategory: "staff",
-  displayName: "巨藤",
+  name: "巨藤",
   texture: "textures/items/giant_ivy",
   maxStackSize: 1,
   durability: 288,
@@ -555,15 +539,14 @@ export const item_giant_ivy = defineItem({
   },
 });
 
-export const item_god_of_sun = defineItem({
+export const item_god_of_sun = item("god_of_sun", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 24 },
   durabilityDamageChance: "default",
-  id: "god_of_sun",
   cooldownCategory: "staff",
-  displayName: "太阳神",
+  name: "太阳神",
   texture: "textures/items/god_of_sun",
   maxStackSize: 1,
   durability: 356,
@@ -586,15 +569,14 @@ export const item_god_of_sun = defineItem({
   },
 });
 
-export const item_golden_staff = defineItem({
+export const item_golden_staff = item("golden_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 35 },
   durabilityDamageChance: "default",
-  id: "golden_staff",
   cooldownCategory: "staff",
-  displayName: "黄金法杖",
+  name: "黄金法杖",
   texture: "textures/items/golden_staff",
   maxStackSize: 1,
   durability: 33,
@@ -611,15 +593,14 @@ export const item_golden_staff = defineItem({
   },
 });
 
-export const item_iron_staff = defineItem({
+export const item_iron_staff = item("iron_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 17 },
   durabilityDamageChance: "default",
-  id: "iron_staff",
   cooldownCategory: "staff",
-  displayName: "铁法杖",
+  name: "铁法杖",
   texture: "textures/items/iron_staff",
   maxStackSize: 1,
   durability: 251,
@@ -643,15 +624,14 @@ export const item_iron_staff = defineItem({
   },
 });
 
-export const item_jellyfish_staff = defineItem({
+export const item_jellyfish_staff = item("jellyfish_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 32 },
   durabilityDamageChance: "default",
-  id: "jellyfish_staff",
   cooldownCategory: "staff",
-  displayName: "水母杖",
+  name: "水母杖",
   texture: "textures/items/jellyfish_staff",
   maxStackSize: 1,
   durability: 275,
@@ -668,15 +648,14 @@ export const item_jellyfish_staff = defineItem({
   },
 });
 
-export const item_lapis_staff = defineItem({
+export const item_lapis_staff = item("lapis_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 40 },
   durabilityDamageChance: "default",
-  id: "lapis_staff",
   cooldownCategory: "staff",
-  displayName: "青金石法杖",
+  name: "青金石法杖",
   texture: "textures/items/lapis_staff",
   maxStackSize: 1,
   durability: 121,
@@ -693,16 +672,15 @@ export const item_lapis_staff = defineItem({
   },
 });
 
-export const item_natural_spear = defineItem({
+export const item_natural_spear = item("natural_spear", {
   creative: staffs,
   weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 15 },
   durabilityDamageChance: "default",
-  id: "natural_spear",
   fuelTicks: 300,
   cooldownCategory: "staff",
-  displayName: "自然之矛",
+  name: "自然之矛",
   texture: "textures/items/natural_spear",
   maxStackSize: 1,
   durability: 103,
@@ -742,15 +720,14 @@ export const item_natural_spear = defineItem({
   },
 });
 
-export const item_nightmare = defineItem({
+export const item_nightmare = item("nightmare", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 27 },
   durabilityDamageChance: "default",
-  id: "nightmare",
   cooldownCategory: "staff",
-  displayName: "夜魔",
+  name: "夜魔",
   texture: "textures/items/nightmare",
   maxStackSize: 1,
   durability: 3442,
@@ -767,15 +744,14 @@ export const item_nightmare = defineItem({
   },
 });
 
-export const item_radiate_spreader = defineItem({
+export const item_radiate_spreader = item("radiate_spreader", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 11 },
   durabilityDamageChance: "default",
-  id: "radiate_spreader",
   cooldownCategory: "staff",
-  displayName: "堕落之神",
+  name: "堕落之神",
   texture: "textures/items/radiate_spreader",
   maxStackSize: 1,
   durability: 647,
@@ -792,15 +768,14 @@ export const item_radiate_spreader = defineItem({
   },
 });
 
-export const item_soul_staff = defineItem({
+export const item_soul_staff = item("soul_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 14 },
   durabilityDamageChance: "default",
-  id: "soul_staff",
   cooldownCategory: "staff",
-  displayName: "灵魂之息",
+  name: "灵魂之息",
   texture: "textures/items/soul_staff",
   maxStackSize: 1,
   durability: 189,
@@ -817,15 +792,14 @@ export const item_soul_staff = defineItem({
   },
 });
 
-export const item_spider_staff = defineItem({
+export const item_spider_staff = item("spider_staff", {
   creative: staffs,
   weaponClass: { family: "summon" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 5 },
   durabilityDamageChance: "default",
-  id: "spider_staff",
   cooldownCategory: "staff",
-  displayName: "蜘蛛法杖",
+  name: "蜘蛛法杖",
   texture: "textures/items/spider_staff",
   maxStackSize: 1,
   durability: 34,
@@ -853,15 +827,14 @@ export const item_spider_staff = defineItem({
   },
 });
 
-export const item_storm_staff = defineItem({
+export const item_storm_staff = item("storm_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 24 },
   durabilityDamageChance: "default",
-  id: "storm_staff",
   cooldownCategory: "staff",
-  displayName: "暴风",
+  name: "暴风",
   texture: "textures/items/storm_staff",
   maxStackSize: 1,
   durability: 434,
@@ -884,15 +857,14 @@ export const item_storm_staff = defineItem({
   },
 });
 
-export const item_thunder_staff = defineItem({
+export const item_thunder_staff = item("thunder_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 1 },
   durabilityDamageChance: "default",
-  id: "thunder_staff",
   cooldownCategory: "staff",
-  displayName: "雷云之杖",
+  name: "雷云之杖",
   texture: "textures/items/thunder_staff",
   maxStackSize: 1,
   durability: 34,
@@ -909,16 +881,15 @@ export const item_thunder_staff = defineItem({
   },
 });
 
-export const item_wooden_staff = defineItem({
+export const item_wooden_staff = item("wooden_staff", {
   creative: staffs,
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
   enchantable: { slot: "flintsteel", value: 15 },
   durabilityDamageChance: "default",
-  id: "wooden_staff",
   fuelTicks: 200,
   cooldownCategory: "staff",
-  displayName: "木法杖",
+  name: "木法杖",
   texture: "textures/items/wooden_staff",
   maxStackSize: 1,
   durability: 60,

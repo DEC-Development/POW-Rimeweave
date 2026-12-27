@@ -1,10 +1,9 @@
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { rawFood } from "../../creative.mts";
 
-export const item_a_piece_of_salmon = defineItem({
+export const item_a_piece_of_salmon = item("a_piece_of_salmon", {
   creative: rawFood,
-  id: "a_piece_of_salmon",
-  displayName: "三文鱼片",
+  name: "三文鱼片",
   texture: "textures/items/a_piece_of_salmon",
   maxStackSize: 64,
   food: {
@@ -18,10 +17,9 @@ export const item_a_piece_of_salmon = defineItem({
   },
 });
 
-export const item_blood_worm = defineItem({
+export const item_blood_worm = item("blood_worm", {
   creative: rawFood,
-  id: "blood_worm",
-  displayName: "血蠕虫",
+  name: "血蠕虫",
   texture: "textures/items/blood_worm",
   maxStackSize: 64,
   food: {
@@ -38,10 +36,9 @@ export const item_blood_worm = defineItem({
   },
 });
 
-export const item_blue_jellyfish = defineItem({
+export const item_blue_jellyfish = item("blue_jellyfish", {
   creative: rawFood,
-  id: "blue_jellyfish",
-  displayName: "蓝水母",
+  name: "蓝水母",
   texture: "textures/items/blue_jellyfish",
   maxStackSize: 64,
   food: {
@@ -63,11 +60,10 @@ export const item_blue_jellyfish = defineItem({
   },
 });
 
-export const item_coal_fish = defineItem({
+export const item_coal_fish = item("coal_fish", {
   creative: rawFood,
-  id: "coal_fish",
   fuelTicks: 1600,
-  displayName: "煤炭鱼",
+  name: "煤炭鱼",
   texture: "textures/items/coal_fish",
   maxStackSize: 64,
   food: {
@@ -81,10 +77,9 @@ export const item_coal_fish = defineItem({
   },
 });
 
-export const item_crab_leg = defineItem({
+export const item_crab_leg = item("crab_leg", {
   creative: rawFood,
-  id: "crab_leg",
-  displayName: "螃蟹腿",
+  name: "螃蟹腿",
   texture: "textures/items/crab_leg",
   maxStackSize: 64,
   food: {
@@ -98,10 +93,9 @@ export const item_crab_leg = defineItem({
   },
 });
 
-export const item_diamond_fish = defineItem({
+export const item_diamond_fish = item("diamond_fish", {
   creative: rawFood,
-  id: "diamond_fish",
-  displayName: "钻石鱼",
+  name: "钻石鱼",
   texture: "textures/items/diamond_fish",
   maxStackSize: 64,
   food: {
@@ -115,10 +109,9 @@ export const item_diamond_fish = defineItem({
   },
 });
 
-export const item_emerald_fish = defineItem({
+export const item_emerald_fish = item("emerald_fish", {
   creative: rawFood,
-  id: "emerald_fish",
-  displayName: "绿宝石鱼",
+  name: "绿宝石鱼",
   texture: "textures/items/emerald_fish",
   maxStackSize: 64,
   food: {
@@ -132,11 +125,10 @@ export const item_emerald_fish = defineItem({
   },
 });
 
-export const item_ender_fish = defineItem({
+export const item_ender_fish = item("ender_fish", {
   creative: rawFood,
-  id: "ender_fish",
   cooldownCategory: "ender_fish",
-  displayName: "末影鱼",
+  name: "末影鱼",
   texture: "textures/items/ender_fish",
   maxStackSize: 64,
   cooldown: 100,
@@ -152,10 +144,9 @@ export const item_ender_fish = defineItem({
   },
 });
 
-export const item_frozen_fish = defineItem({
+export const item_frozen_fish = item("frozen_fish", {
   creative: rawFood,
-  id: "frozen_fish",
-  displayName: "冰霜鱼",
+  name: "冰霜鱼",
   texture: "textures/items/frozen_fish",
   maxStackSize: 64,
   food: {
@@ -172,10 +163,9 @@ export const item_frozen_fish = defineItem({
   },
 });
 
-export const item_gold_fish = defineItem({
+export const item_gold_fish = item("gold_fish", {
   creative: rawFood,
-  id: "gold_fish",
-  displayName: "金矿鱼",
+  name: "金矿鱼",
   texture: "textures/items/gold_fish",
   maxStackSize: 64,
   food: {
@@ -189,10 +179,9 @@ export const item_gold_fish = defineItem({
   },
 });
 
-export const item_intestine = defineItem({
+export const item_intestine = item("intestine", {
   creative: rawFood,
-  id: "intestine",
-  displayName: "肠子",
+  name: "肠子",
   texture: "textures/items/intestine",
   maxStackSize: 64,
   food: {
@@ -217,10 +206,9 @@ export const item_intestine = defineItem({
   },
 });
 
-export const item_iron_fish = defineItem({
+export const item_iron_fish = item("iron_fish", {
   creative: rawFood,
-  id: "iron_fish",
-  displayName: "铁矿鱼",
+  name: "铁矿鱼",
   texture: "textures/items/iron_fish",
   maxStackSize: 64,
   food: {
@@ -234,10 +222,9 @@ export const item_iron_fish = defineItem({
   },
 });
 
-export const item_lamprey = defineItem({
+export const item_lamprey = item("lamprey", {
   creative: rawFood,
-  id: "lamprey",
-  displayName: "七鳃鳗",
+  name: "七鳃鳗",
   texture: "textures/items/lamprey",
   maxStackSize: 64,
   food: {
@@ -256,10 +243,9 @@ export const item_lamprey = defineItem({
   },
 });
 
-export const item_moon_jellyfish = defineItem({
+export const item_moon_jellyfish = item("moon_jellyfish", {
   creative: rawFood,
-  id: "moon_jellyfish",
-  displayName: "海月水母",
+  name: "海月水母",
   texture: "textures/items/moon_jellyfish",
   maxStackSize: 64,
   food: {
@@ -281,10 +267,9 @@ export const item_moon_jellyfish = defineItem({
   },
 });
 
-export const item_muddy_fish = defineItem({
+export const item_muddy_fish = item("muddy_fish", {
   creative: rawFood,
-  id: "muddy_fish",
-  displayName: "泥鱼",
+  name: "泥鱼",
   texture: "textures/items/muddy_fish",
   maxStackSize: 64,
   food: {
@@ -303,11 +288,10 @@ export const item_muddy_fish = defineItem({
   },
 });
 
-export const item_nautilus_alive = defineItem({
+export const item_nautilus_alive = item("nautilus_alive", {
   creative: rawFood,
   stackedByData: true,
-  id: "nautilus_alive",
-  displayName: "活的鹦鹉螺",
+  name: "活的鹦鹉螺",
   texture: "textures/items/nautilus_alive",
   maxStackSize: 64,
   food: {
@@ -322,10 +306,9 @@ export const item_nautilus_alive = defineItem({
   },
 });
 
-export const item_perch = defineItem({
+export const item_perch = item("perch", {
   creative: rawFood,
-  id: "perch",
-  displayName: "鲈鱼",
+  name: "鲈鱼",
   texture: "textures/items/perch",
   maxStackSize: 64,
   food: {
@@ -339,10 +322,9 @@ export const item_perch = defineItem({
   },
 });
 
-export const item_pink_jellyfish = defineItem({
+export const item_pink_jellyfish = item("pink_jellyfish", {
   creative: rawFood,
-  id: "pink_jellyfish",
-  displayName: "粉水母",
+  name: "粉水母",
   texture: "textures/items/pink_jellyfish",
   maxStackSize: 64,
   food: {
@@ -361,10 +343,9 @@ export const item_pink_jellyfish = defineItem({
   },
 });
 
-export const item_poison_fish = defineItem({
+export const item_poison_fish = item("poison_fish", {
   creative: rawFood,
-  id: "poison_fish",
-  displayName: "剧毒鱼",
+  name: "剧毒鱼",
   texture: "textures/items/poison_fish",
   maxStackSize: 64,
   food: {
@@ -383,10 +364,9 @@ export const item_poison_fish = defineItem({
   },
 });
 
-export const item_sardine = defineItem({
+export const item_sardine = item("sardine", {
   creative: rawFood,
-  id: "sardine",
-  displayName: "沙丁鱼",
+  name: "沙丁鱼",
   texture: "textures/items/sardine",
   maxStackSize: 64,
   food: {
@@ -400,11 +380,10 @@ export const item_sardine = defineItem({
   },
 });
 
-export const item_sea_urchin = defineItem({
+export const item_sea_urchin = item("sea_urchin", {
   creative: rawFood,
   stackedByData: false,
-  id: "sea_urchin",
-  displayName: "海胆",
+  name: "海胆",
   texture: "textures/items/sea_urchin",
   maxStackSize: 64,
   handEquipped: false,
@@ -423,10 +402,9 @@ export const item_sea_urchin = defineItem({
   },
 });
 
-export const item_skeleton_fish = defineItem({
+export const item_skeleton_fish = item("skeleton_fish", {
   creative: rawFood,
-  id: "skeleton_fish",
-  displayName: "骷髅鱼",
+  name: "骷髅鱼",
   texture: "textures/items/skeleton_fish",
   maxStackSize: 64,
   food: {
@@ -442,10 +420,9 @@ export const item_skeleton_fish = defineItem({
   },
 });
 
-export const item_snailfish = defineItem({
+export const item_snailfish = item("snailfish", {
   creative: rawFood,
-  id: "snailfish",
-  displayName: "狮子鱼",
+  name: "狮子鱼",
   texture: "textures/items/snailfish",
   maxStackSize: 64,
   food: {
@@ -464,10 +441,9 @@ export const item_snailfish = defineItem({
   },
 });
 
-export const item_tropical_fish = defineItem({
+export const item_tropical_fish = item("tropical_fish", {
   creative: rawFood,
-  id: "tropical_fish",
-  displayName: "热带鱼",
+  name: "热带鱼",
   texture: "textures/items/tropical_fish",
   maxStackSize: 64,
   food: {
@@ -481,10 +457,9 @@ export const item_tropical_fish = defineItem({
   },
 });
 
-export const item_yellow_jellyfish = defineItem({
+export const item_yellow_jellyfish = item("yellow_jellyfish", {
   creative: rawFood,
-  id: "yellow_jellyfish",
-  displayName: "黄水母",
+  name: "黄水母",
   texture: "textures/items/yellow_jellyfish",
   maxStackSize: 64,
   food: {
@@ -503,10 +478,9 @@ export const item_yellow_jellyfish = defineItem({
   },
 });
 
-export const item_zombie_brain = defineItem({
+export const item_zombie_brain = item("zombie_brain", {
   creative: rawFood,
-  id: "zombie_brain",
-  displayName: "僵尸大脑",
+  name: "僵尸大脑",
   texture: "textures/items/zombie_brain",
   maxStackSize: 64,
   food: {
@@ -528,10 +502,9 @@ export const item_zombie_brain = defineItem({
   },
 });
 
-export const item_zombie_fish = defineItem({
+export const item_zombie_fish = item("zombie_fish", {
   creative: rawFood,
-  id: "zombie_fish",
-  displayName: "僵尸鱼",
+  name: "僵尸鱼",
   texture: "textures/items/zombie_fish",
   maxStackSize: 64,
   food: {

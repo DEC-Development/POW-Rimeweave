@@ -1,11 +1,10 @@
 import { projectile_firefly_bottle } from "../../entities/projectiles.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { out } from "../../creative.mts";
 
-export const item_firefly_bottle = defineItem({
+export const item_firefly_bottle = item("firefly_bottle", {
   creative: out,
-  id: "firefly_bottle",
-  displayName: "萤火虫瓶",
+  name: "萤火虫瓶",
   texture: "textures/items/firefly_bottle",
   maxStackSize: 64,
   projectile: projectile_firefly_bottle,

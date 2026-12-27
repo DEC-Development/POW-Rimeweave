@@ -26,6 +26,22 @@ export const headlessVisual = {
       // A pivot at the feet keeps both clients at the original visual scale.
       scale: motion.loop(motion.clip(20, motion.scale("root", 1.5, 1.5, 1.5))),
       hide_blocks: motion.loop(motion.clip(20, motion.scale("blocks", 0, 0, 0))),
+      // Feet leave the ground at tick 10. The arms drive down just before impact on tick 26.
+      vault: motion.hold(motion.clip(44,
+        motion.scale("blocks", 0, 0, 0),
+        motion.move("ALIFANGZHE", motion.at(0, 0, 0, 0), motion.smooth(9, 0, -5, 0), motion.at(12, 0, 1, 0),
+          motion.at(25, 0, 0, 0), motion.at(27, 0, -6, 0), motion.smooth(33, 0, -3, 0), motion.at(44, 0, 0, 0)),
+        motion.rotate("ALIFANG", motion.at(0, 0, 0, 0), motion.smooth(9, 18, 0, 0), motion.at(17, -16, 0, 0),
+          motion.at(22, -12, 0, 0), motion.at(26, 23, 0, 0), motion.smooth(34, 13, 0, 0), motion.at(44, 0, 0, 0)),
+        motion.rotate("ZHE", motion.at(0, 0, 0, 0), motion.smooth(9, 28, 0, 14), motion.at(17, -127, 0, 24),
+          motion.at(22, -139, 0, 17), motion.at(26, -38, 0, 8), motion.at(33, -33, 0, 8), motion.smooth(44, 0, 0, 0)),
+        motion.rotate("ZHE5", motion.at(0, 0, 0, 0), motion.smooth(9, 28, 0, -14), motion.at(17, -127, 0, -24),
+          motion.at(22, -139, 0, -17), motion.at(26, -38, 0, -8), motion.at(33, -33, 0, -8), motion.smooth(44, 0, 0, 0)),
+        motion.rotate("rightleg1", motion.at(10, 0, 0, 0), motion.smooth(18, -38, 0, -8), motion.at(26, 0, 0, 0)),
+        motion.rotate("rightleg2", motion.at(10, 0, 0, 0), motion.smooth(18, 67, 0, 0), motion.at(26, 0, 0, 0)),
+        motion.rotate("leftleg3", motion.at(10, 0, 0, 0), motion.smooth(18, -26, 0, 8), motion.at(26, 0, 0, 0)),
+        motion.rotate("leftleg4", motion.at(10, 0, 0, 0), motion.smooth(18, 53, 0, 0), motion.at(26, 0, 0, 0)),
+      )),
     },
     controllers: {
       proportions: motion.controller("active", { active: { play: ["scale"] } }),
@@ -193,12 +209,43 @@ export const mindShadowVisual = {
 } as const;
 
 const guardWalking = motion.controller("active", {
-  active: { play: ["look", { clip: "walk", weight: state => state.speed }] },
+  active: { play: ["look", { clip: "walk", weight: state => state.behavior === "windup" || state.behavior === "dash" ? 0 : state.speed }] },
 });
 const guardClient = {
   geometry: "geometry.god_of_guard",
   render: { layers: [{ ...briefFlash, texture: "textures/entity/god_of_guard_flash" }] },
-  clips: { look },
+  clips: {
+    look,
+    // Plant the front foot and draw the sword back. Hold the pose until the path is locked.
+    windup: motion.hold(motion.clip(10,
+      motion.move("AllBody", motion.at(0, 0, 0, 0), motion.smooth(7, 0, -2.25, 1), motion.at(10, 0, -2, 0)),
+      motion.rotate("upbody", motion.at(0, 0, 0, 0), motion.smooth(8, 20, -28, -6)),
+      motion.rotate("head", motion.at(0, 0, 0, 0), motion.smooth(8, -15, 28, 4)),
+      motion.rotate("rightArm", motion.at(0, 0, 0, 0), motion.smooth(8, 44, -8, -31)),
+      motion.rotate("rightarm_lower", motion.at(0, 0, 0, 0), motion.smooth(8, -45, -25, -9)),
+      motion.rotate("leftArm", motion.at(0, 0, 0, 0), motion.smooth(8, -82, 17, 16)),
+      motion.rotate("leftLeg", motion.at(0, 0, 0, 0), motion.smooth(7, -37, 0, 8)),
+      motion.rotate("leftleg_lower", motion.at(0, 0, 0, 0), motion.smooth(7, 40, 0, 0)),
+      motion.rotate("rightLeg", motion.at(0, 0, 0, 0), motion.smooth(7, 23, 0, -10)),
+      motion.rotate("rightwing", motion.at(0, 0, 0, 0), motion.smooth(9, -12, -31, 26)),
+      motion.rotate("leftwing", motion.at(0, 0, 0, 0), motion.smooth(9, -12, 31, -26)),
+    )),
+    dash: motion.hold(motion.clip(8,
+      motion.move("AllBody", motion.at(0, 0, -2, 0), motion.smooth(4, 0, 0, 0)),
+      motion.rotate("upbody", motion.at(0, 20, -28, -6), motion.at(3, 33, 12, 6), motion.smooth(8, 24, 18, 5)),
+      motion.rotate("head", motion.at(0, -15, 28, 4), motion.at(3, -27, -12, -4), motion.at(8, -20, -18, -4)),
+      motion.rotate("rightArm", motion.at(0, 44, -8, -31), motion.at(3, -66, 7, -15), motion.at(8, -59, 9, -12)),
+      motion.rotate("rightarm_lower", motion.at(0, -45, -25, -9), motion.at(3, -35, -9, 4)),
+      motion.rotate("leftArm", motion.at(0, -82, 17, 16), motion.smooth(5, 37, 3, 27)),
+      motion.rotate("leftLeg", motion.at(0, -37, 0, 8), motion.smooth(5, 18, 0, 6)),
+      motion.rotate("leftleg_lower", motion.at(0, 40, 0, 0), motion.smooth(5, 29, 0, 0)),
+      motion.rotate("rightLeg", motion.at(0, 23, 0, -10), motion.smooth(5, -21, 0, -8)),
+      motion.rotate("rightleg_lower", motion.at(0, 0, 0, 0), motion.smooth(5, 35, 0, 0)),
+      motion.rotate("rightwing", motion.at(0, -12, -31, 26), motion.at(4, 18, 58, -12), motion.at(8, 12, 46, -8)),
+      motion.rotate("leftwing", motion.at(0, -12, 31, -26), motion.at(4, 18, -58, 12), motion.at(8, 12, -46, 8)),
+      motion.rotate("down_cloak_upper", motion.at(0, 0, 0, 0), motion.smooth(5, 52, 0, 0)),
+    )),
+  },
   animations: {
     walk: "animation.god_of_guard.walk",
     staff: "animation.god_of_guard.staff",
@@ -219,6 +266,20 @@ export const guardVisual = {
       stance: motion.controller("ready", {
         ready: { play: ["staff"], transitions: [{ to: "strike", when: startStrike }] },
         strike: { play: ["melee_attack"], transitions: [{ to: "ready", when: endStrike }] },
+      }),
+    },
+  },
+} as const;
+
+// The staff phase has no sword actions. Its movement controller only uses the walk cycle.
+export const guardFirstVisual = {
+  ...guardVisual,
+  client: {
+    ...guardVisual.client,
+    controllers: {
+      ...guardVisual.client.controllers,
+      walking: motion.controller("active", {
+        active: { play: ["look", { clip: "walk", weight: state => state.speed }] },
       }),
     },
   },

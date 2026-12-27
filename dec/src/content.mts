@@ -3,6 +3,7 @@ import "./loot/index.mts";
 import "./entities/index.mts";
 import "./blocks/index.mts";
 import "./items/index.mts";
+import "./items/food/artificial-meat.mts";
 import "./recipes/index.mts";
 import "./worldgen/index.mts";
 import "./particles/manual.mts";

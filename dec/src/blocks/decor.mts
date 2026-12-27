@@ -6,26 +6,26 @@ import {
   l_blocks_magic_letter_box_magic_scroll_blue,
 } from "../loot/blocks.mts";
 import { l_empty } from "../loot/empty.mts";
-import { defineBlock } from "@dec-development/rimeweave/block";
+import { block } from "@dec-development/rimeweave/block";
 import { decor } from "../creative.mts";
 
 // 同一组水平朝向用于书架和书架框架。
+type ShelfView = { readonly state: { readonly facing: "south" | "north" | "east" | "west" } };
 const shelfRotations = [
-  { when: { facing: "north" }, rotation: [0, 0, 0] },
-  { when: { facing: "south" }, rotation: [0, 180, 0] },
-  { when: { facing: "west" }, rotation: [0, 90, 0] },
-  { when: { facing: "east" }, rotation: [0, -90, 0] },
+  { when: (self: ShelfView) => self.state.facing === "north", rotation: [0, 0, 0] },
+  { when: (self: ShelfView) => self.state.facing === "south", rotation: [0, 180, 0] },
+  { when: (self: ShelfView) => self.state.facing === "west", rotation: [0, 90, 0] },
+  { when: (self: ShelfView) => self.state.facing === "east", rotation: [0, -90, 0] },
 ] as const;
 
-export const block_amethyst_lantern = defineBlock({
+export const block_amethyst_lantern = block("amethyst_lantern", {
   creative: decor,
   mapColor: "#A36FD5",
   lightDampening: 0,
   opacity: "cutout",
-  id: "amethyst_lantern",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "紫水晶灯",
+  name: "紫水晶灯",
   texture: "textures/blocks/amethyst_lantern",
   light: 15,
   destroyTime: 2,
@@ -33,7 +33,7 @@ export const block_amethyst_lantern = defineBlock({
   dropsSelf: true,
 });
 
-export const block_crimson_lamp = defineBlock({
+export const block_crimson_lamp = block("crimson_lamp", {
   creative: decor,
   mapColor: "#FFA271",
   lightDampening: 15,
@@ -47,9 +47,8 @@ export const block_crimson_lamp = defineBlock({
     up: { texture: "textures/blocks/crimson_lamp_top" },
     down: { texture: "textures/blocks/crimson_lamp_bottom" },
   },
-  id: "crimson_lamp",
   redstoneConductor: true,
-  displayName: "绯红之灯",
+  name: "绯红之灯",
   texture: "textures/blocks/crimson_lamp_side",
   light: 15,
   destroyTime: 2.3,
@@ -57,12 +56,11 @@ export const block_crimson_lamp = defineBlock({
   dropsSelf: true,
 });
 
-export const block_golden_bookshelf = defineBlock({
+export const block_golden_bookshelf = block(refs.block_golden_bookshelf, {
   creative: decor,
   mapColor: "#7D5A39",
   lightDampening: 15,
   tags: ["planks","axe_diggable"],
-  ...refs.block_golden_bookshelf,
   materials: {
     north: "front", south: "back", east: "sides", west: "sides",
     sides: { texture: "textures/blocks/golden_bookshelf_side" },
@@ -73,12 +71,12 @@ export const block_golden_bookshelf = defineBlock({
   },
   redstoneConductor: true,
   flammability: { spread: 10, burn: 10 },
-  displayName: "流金书架",
+  name: "流金书架",
   texture: "textures/blocks/golden_bookshelf_side",
   light: 3,
   destroyTime: 1.5,
   explosionResistance: 30,
-  states: {
+  state: {
     facing: ["south", "north", "east", "west"],
   },
   variants: shelfRotations,
@@ -86,12 +84,11 @@ export const block_golden_bookshelf = defineBlock({
   loot: l_blocks_golden_bookshelf_frame,
 });
 
-export const block_golden_bookshelf_frame = defineBlock({
+export const block_golden_bookshelf_frame = block(refs.block_golden_bookshelf_frame, {
   creative: decor,
   mapColor: "#7D5A39",
   lightDampening: 15,
   tags: ["planks","axe_diggable"],
-  ...refs.block_golden_bookshelf_frame,
   materials: {
     north: "front", south: "back", east: "sides", west: "sides",
     sides: { texture: "textures/blocks/golden_bookshelf_frame_side" },
@@ -102,19 +99,19 @@ export const block_golden_bookshelf_frame = defineBlock({
   },
   redstoneConductor: true,
   flammability: { spread: 10, burn: 10 },
-  displayName: "流金书架框架",
+  name: "流金书架框架",
   texture: "textures/blocks/golden_bookshelf_frame_side",
   light: 0,
   destroyTime: 1.5,
   explosionResistance: 30,
-  states: {
+  state: {
     facing: ["south", "north", "east", "west"],
   },
   variants: shelfRotations,
   dropsSelf: true,
 });
 
-export const block_golden_chain = defineBlock({
+export const block_golden_chain = block("golden_chain", {
   creative: decor,
   mapColor: "#252C3D",
   lightDampening: 0,
@@ -122,16 +119,15 @@ export const block_golden_chain = defineBlock({
   opacity: "cutout",
   mesh: "golden_chain",
   variants: [
-    { when: { facing: "vertical_0" }, rotation: [0,0,0] },
-    { when: { facing: "vertical_1" }, rotation: [90,90,90] },
-    { when: { facing: "south_north_0" }, rotation: [90,0,0] },
-    { when: { facing: "south_north_1" }, rotation: [90,0,90] },
-    { when: { facing: "east_west_0" }, rotation: [90,90,0] },
-    { when: { facing: "east_west_1" }, rotation: [0,0,90] },
+    { when: self => self.state.facing === "vertical_0", rotation: [0,0,0] },
+    { when: self => self.state.facing === "vertical_1", rotation: [90,90,90] },
+    { when: self => self.state.facing === "south_north_0", rotation: [90,0,0] },
+    { when: self => self.state.facing === "south_north_1", rotation: [90,0,90] },
+    { when: self => self.state.facing === "east_west_0", rotation: [90,90,0] },
+    { when: self => self.state.facing === "east_west_1", rotation: [0,0,90] },
   ],
-  id: "golden_chain",
   redstoneConductor: false,
-  displayName: "流金锁链",
+  name: "流金锁链",
   texture: "textures/blocks/golden_chain",
   light: 0,
   collision: {
@@ -144,7 +140,7 @@ export const block_golden_chain = defineBlock({
   },
   destroyTime: 1.7,
   explosionResistance: 40,
-  states: {
+  state: {
     facing: [
       "vertical_0",
       "vertical_1",
@@ -157,30 +153,27 @@ export const block_golden_chain = defineBlock({
   dropsSelf: true,
 });
 
-export const block_golden_fence_block = defineBlock({
+export const block_golden_fence_block = block("golden_fence_block", {
   creative: decor,
   mapColor: "#7D5A39",
   lightDampening: 0,
   tags: ["metal"],
-  id: "golden_fence_block",
   materials: "variants",
   mesh: "variants",
   opacity: "cutout",
   redstoneConductor: false,
-  displayName: "流金栏杆",
+  name: "流金栏杆",
   texture: "textures/blocks/golden_fence_block",
   light: 0,
   destroyTime: 2,
   explosionResistance: 30,
-  states: {
+  state: {
     location: [0, 1],
     facing: ["south", "north", "east", "west"],
   },
   variants: [
     {
-      when: {
-        location: 0,
-      },
+      when: self => self.state.location === 0,
       texture: "textures/blocks/golden_fence_block",
       mesh: "golden_fence_block",
       collision: {
@@ -193,9 +186,7 @@ export const block_golden_fence_block = defineBlock({
       },
     },
     {
-      when: {
-        location: 1,
-      },
+      when: self => self.state.location === 1,
       texture: "textures/blocks/empty",
       mesh: "golden_fence_block",
       collision: {
@@ -207,16 +198,16 @@ export const block_golden_fence_block = defineBlock({
         to: [16, 9, 10],
       },
     },
-    { when: { facing: "north" }, rotation: [0, 0, 0] },
-    { when: { facing: "south" }, rotation: [0, 180, 0] },
-    { when: { facing: "west" }, rotation: [0, 90, 0] },
-    { when: { facing: "east" }, rotation: [0, -90, 0] },
+    { when: self => self.state.facing === "north", rotation: [0, 0, 0] },
+    { when: self => self.state.facing === "south", rotation: [0, 180, 0] },
+    { when: self => self.state.facing === "west", rotation: [0, 90, 0] },
+    { when: self => self.state.facing === "east", rotation: [0, -90, 0] },
   ],
   dropsSelf: false,
   loot: l_blocks_golden_fence_block,
 });
 
-export const block_golden_lamp = defineBlock({
+export const block_golden_lamp = block("golden_lamp", {
   creative: decor,
   mapColor: "#FFE798",
   lightDampening: 7,
@@ -230,9 +221,8 @@ export const block_golden_lamp = defineBlock({
     up: { texture: "textures/blocks/golden_lamp_top" },
     down: { texture: "textures/blocks/golden_lamp_bottom" },
   },
-  id: "golden_lamp",
   redstoneConductor: true,
-  displayName: "流金之灯",
+  name: "流金之灯",
   texture: "textures/blocks/golden_lamp_side",
   light: 15,
   destroyTime: 1.5,
@@ -240,57 +230,55 @@ export const block_golden_lamp = defineBlock({
   dropsSelf: true,
 });
 
-export const block_lace_block_black = defineBlock({
+export const block_lace_block_black = block("lace_block_black", {
   creative: decor,
   mapColor: "#4F0608",
   lightDampening: 15,
   tags: ["wool"],
   opacity: "cutout",
   variants: [
-    { when: { facing: "vertical" }, rotation: [0,0,0] },
-    { when: { facing: "south_north" }, rotation: [90,0,0] },
-    { when: { facing: "east_west" }, rotation: [90,90,0] },
+    { when: self => self.state.facing === "vertical", rotation: [0,0,0] },
+    { when: self => self.state.facing === "south_north", rotation: [90,0,0] },
+    { when: self => self.state.facing === "east_west", rotation: [90,90,0] },
   ],
-  id: "lace_block_black",
   redstoneConductor: true,
   flammability: { spread: 4, burn: 5 },
-  displayName: "深红蕾丝块",
+  name: "深红蕾丝块",
   texture: "textures/blocks/lace_block_black_side",
   light: 0,
   destroyTime: 1,
   explosionResistance: 0,
-  states: {
+  state: {
     facing: ["vertical", "south_north", "east_west"],
   },
   dropsSelf: true,
 });
 
-export const block_lace_block_light_red = defineBlock({
+export const block_lace_block_light_red = block("lace_block_light_red", {
   creative: decor,
   mapColor: "#4F0608",
   lightDampening: 15,
   tags: ["wool"],
   opacity: "cutout",
   variants: [
-    { when: { facing: "vertical" }, rotation: [0,0,0] },
-    { when: { facing: "south_north" }, rotation: [90,0,0] },
-    { when: { facing: "east_west" }, rotation: [90,90,0] },
+    { when: self => self.state.facing === "vertical", rotation: [0,0,0] },
+    { when: self => self.state.facing === "south_north", rotation: [90,0,0] },
+    { when: self => self.state.facing === "east_west", rotation: [90,90,0] },
   ],
-  id: "lace_block_light_red",
   redstoneConductor: true,
   flammability: { spread: 4, burn: 5 },
-  displayName: "浅红蕾丝块",
+  name: "浅红蕾丝块",
   texture: "textures/blocks/lace_block_light_red_side",
   light: 0,
   destroyTime: 1,
   explosionResistance: 0,
-  states: {
+  state: {
     facing: ["vertical", "south_north", "east_west"],
   },
   dropsSelf: true,
 });
 
-export const block_lampshade = defineBlock({
+export const block_lampshade = block("lampshade", {
   creative: decor,
   mapColor: "#7C8193",
   lightDampening: 0,
@@ -298,17 +286,16 @@ export const block_lampshade = defineBlock({
   opacity: "cutout",
   mesh: "lampshade",
   variants: [
-    { when: { facing: "up" }, rotation: [90,0,0] },
-    { when: { facing: "down" }, rotation: [-90,0,0] },
-    { when: { facing: "north" }, rotation: [0,0,0] },
-    { when: { facing: "south" }, rotation: [0,180,0] },
-    { when: { facing: "west" }, rotation: [0,90,0] },
-    { when: { facing: "east" }, rotation: [0,-90,0] },
+    { when: self => self.state.facing === "up", rotation: [90,0,0] },
+    { when: self => self.state.facing === "down", rotation: [-90,0,0] },
+    { when: self => self.state.facing === "north", rotation: [0,0,0] },
+    { when: self => self.state.facing === "south", rotation: [0,180,0] },
+    { when: self => self.state.facing === "west", rotation: [0,90,0] },
+    { when: self => self.state.facing === "east", rotation: [0,-90,0] },
   ],
-  id: "lampshade",
   pistonReaction: "destroy",
   redstoneConductor: false,
-  displayName: "灯罩",
+  name: "灯罩",
   texture: "textures/blocks/lampshade",
   light: 0,
   collision: {
@@ -321,22 +308,21 @@ export const block_lampshade = defineBlock({
   },
   destroyTime: 1,
   explosionResistance: 20,
-  states: {
+  state: {
     facing: ["up", "down", "south", "north", "east", "west"],
   },
   dropsSelf: true,
 });
 
-export const block_light_obsidian = defineBlock({
+export const block_light_obsidian = block("light_obsidian", {
   creative: decor,
   mapColor: "#59516C",
   lightDampening: 15,
   tags: ["stone"],
   opacity: "cutout",
-  id: "light_obsidian",
   preferredTool: "pickaxe",
   redstoneConductor: true,
-  displayName: "轻质黑曜石",
+  name: "轻质黑曜石",
   texture: "textures/blocks/light_obsidian",
   light: 0,
   destroyTime: 2,
@@ -344,33 +330,30 @@ export const block_light_obsidian = defineBlock({
   dropsSelf: true,
 });
 
-export const block_magic_letter_box = defineBlock({
+export const block_magic_letter_box = block(refs.block_magic_letter_box, {
   creative: decor,
   mapColor: "#AF8F55",
   lightDampening: 15,
   tags: ["planks","axe_diggable"],
-  ...refs.block_magic_letter_box,
   materials: "variants",
   redstoneConductor: true,
   flammability: { spread: 5, burn: 5 },
-  displayName: "魔法信箱",
+  name: "魔法信箱",
   texture: "textures/blocks/magic_letter_box_side",
   light: 0,
   destroyTime: 1,
   explosionResistance: 30,
-  states: {
+  state: {
     state: ["empty", "magic_scroll_blue"],
     facing: ["south", "north", "east", "west"],
   },
   variants: [
-    { when: { facing: "north" }, rotation: [0, 0, 0] },
-    { when: { facing: "south" }, rotation: [0, 180, 0] },
-    { when: { facing: "west" }, rotation: [0, 90, 0] },
-    { when: { facing: "east" }, rotation: [0, -90, 0] },
+    { when: self => self.state.facing === "north", rotation: [0, 0, 0] },
+    { when: self => self.state.facing === "south", rotation: [0, 180, 0] },
+    { when: self => self.state.facing === "west", rotation: [0, 90, 0] },
+    { when: self => self.state.facing === "east", rotation: [0, -90, 0] },
     {
-      when: {
-        state: "empty",
-      },
+      when: self => self.state.state === "empty",
       texture: "textures/blocks/magic_letter_box_side",
       materials: {
         north: "front", south: "sides", east: "sides", west: "sides",
@@ -381,9 +364,7 @@ export const block_magic_letter_box = defineBlock({
       },
     },
     {
-      when: {
-        state: "magic_scroll_blue",
-      },
+      when: self => self.state.state === "magic_scroll_blue",
       texture: "textures/blocks/magic_letter_box_side",
       materials: {
         north: "front", south: "sides", east: "sides", west: "sides",
@@ -419,15 +400,14 @@ export const block_magic_letter_box = defineBlock({
   },
 });
 
-export const block_red_lantern = defineBlock({
+export const block_red_lantern = block(refs.block_red_lantern, {
   creative: decor,
   mapColor: "#FF544F",
   lightDampening: 0,
   opacity: "cutout",
   mesh: "red_lantern",
-  ...refs.block_red_lantern,
   redstoneConductor: true,
-  displayName: "红灯笼",
+  name: "红灯笼",
   texture: "textures/blocks/red_lantern",
   light: 15,
   collision: {
@@ -442,15 +422,14 @@ export const block_red_lantern = defineBlock({
   dropsSelf: true,
 });
 
-export const block_thin_rope_block = defineBlock({
+export const block_thin_rope_block = block(refs.block_thin_rope_block, {
   creative: decor,
   mapColor: "#662D11",
   lightDampening: 7,
   opacity: "cutout",
-  ...refs.block_thin_rope_block,
   redstoneConductor: true,
   flammability: { spread: 500, burn: 20 },
-  displayName: "细绳块",
+  name: "细绳块",
   texture: "textures/blocks/thin_rope_block",
   light: 0,
   destroyTime: 0.01,

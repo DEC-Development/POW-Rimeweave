@@ -1,18 +1,17 @@
 import * as refs from "../references.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import { isNight } from "../../events/night.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { world } from "@dec-development/rimeweave/runtime";
 import { sound } from "../../effects.mts";
 import { consume } from "../use.mts";
 import { night_event_items } from "../../creative.mts";
 
-export const item_blood_meat = defineItem({
+export const item_blood_meat = item("blood_meat", {
   creative: night_event_items,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  id: "blood_meat",
   cooldownCategory: "night_event",
-  displayName: "血腥肉块",
+  name: "血腥肉块",
   texture: "textures/items/blood_meat",
   maxStackSize: 64,
   cooldown: 200,
@@ -32,12 +31,11 @@ export const item_blood_meat = defineItem({
   },
 });
 
-export const item_everlasting_winter_heart = defineItem({
+export const item_everlasting_winter_heart = item(refs.item_everlasting_winter_heart, {
   creative: night_event_items,
   use: { animation: "eat", durationTicks: 200, movementModifier: 0.7 },
-  ...refs.item_everlasting_winter_heart,
   cooldownCategory: "night_event",
-  displayName: "永冬之心",
+  name: "永冬之心",
   texture: "textures/items/everlasting_winter_heart",
   maxStackSize: 64,
   cooldown: 200,

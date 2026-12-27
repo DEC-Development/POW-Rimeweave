@@ -4,7 +4,7 @@ import * as bosses from "../entities/bosses.mts";
 import { entity_chester } from "../entities/creatures/monsters.mts";
 import { l_empty } from "../loot/empty.mts";
 import { vanillaBlocks, vanillaItems, vanillaParticles, vanillaSounds } from "@dec-development/rimeweave/vanilla";
-import { defineBlock } from "@dec-development/rimeweave/block";
+import { block } from "@dec-development/rimeweave/block";
 import { world, vec, type EntityRef, type ItemType, type Player, type ScriptBlock } from "@dec-development/rimeweave/runtime";
 import { sound, particle } from "../effects.mts";
 import { item_iron_key, item_pulse_stone } from "../items/supplies/decorations.mts";
@@ -87,58 +87,66 @@ function useSummoner(block: ScriptBlock, player: Player, ritual: {
   return boss;
 }
 
-export const block_abyssal_summoner = defineBlock({
-  creative: summoners,
-  mapColor: "#A2FFFF",
+const summonerProperties = {
   lightDampening: 15,
-  materials: "variants",
-  id: "abyssal_summoner",
-  pistonReaction: "block",
-  redstoneConductor: true,
-  displayName: "深海召唤者",
-  texture: "textures/blocks/abyssal_summoner_locked",
-  light: 0,
   destroyTime: 3,
   explosionResistance: 100,
-  states: {
-    state: ["locked", "empty", "activated"],
-  },
-  variants: [
-    {
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "locked",
-      },
-      texture: "textures/blocks/abyssal_summoner_locked",
-      light: 0,
-    },
-    {
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "empty",
-      },
-      texture: "textures/blocks/abyssal_summoner",
-      light: 0,
-    },
-    {
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "activated",
-      },
-      texture: "textures/blocks/abyssal_summoner_activated",
-      light: 7,
-    },
-  ],
-  dropsSelf: false,
+} as const;
+
+const summonerBase = {
+  ...summonerProperties,
+  creative: summoners,
+  redstoneConductor: true,
+  light: 0,
+  dropsSelf: true,
+} as const;
+
+const lockedState = { state: ["locked", "empty", "activated"] } as const;
+type SummonerState = (typeof lockedState.state)[number];
+
+const ritualBase = {
+  ...summonerBase,
+  materials: "variants",
+  pistonReaction: "block",
   tickInterval: 12000,
-  tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
+  tickRanges: [{
+    when: (self: { state: { state: SummonerState } }) => self.state.state === "empty",
+    range: [12000, 24000],
+  }],
+  onTick: activateNaturally,
+} as const;
+
+const ritualSummoner = {
+  ...ritualBase,
+  state: { state: ["empty", "activated"] },
+  dropsSelf: false,
   loot: l_empty,
+} as const;
+
+const lockedSummoner = { ...ritualSummoner, state: lockedState } as const;
+const sideFaces = { north: "sides", south: "sides", east: "sides", west: "sides" } as const;
+const activatedColor = { mapColor: "#897053" } as const;
+
+function summonerView(name: string, state: SummonerState, changingFace?: "side" | "up") {
+  const base = `textures/blocks/${name}_summoner` as const;
+  const texture = state === "empty" ? base : `${base}_${state}` as const;
+  const sides = { texture: `${changingFace === "side" ? texture : base}_side` } as const;
+  const cap = { texture: `${changingFace === "up" ? texture : base}_up` } as const;
+  return {
+    ...summonerProperties,
+    ...(changingFace ? { materials: { ...sideFaces, sides, up: cap, down: cap } } : {}),
+    texture: changingFace ? sides.texture : texture,
+    light: state === "activated" ? 7 : 0,
+  } as const;
+}
+
+export const block_abyssal_summoner = block("abyssal_summoner", {
+  base: lockedSummoner,
+  name: "深海召唤者",
+  mapColor: "#A2FFFF",
+  render(self) {
+    return summonerView("abyssal", self.state.state);
+  },
   onInteract(block, player) {
     useSummoner(block, player, {
       unlock: item_iron_key, charge: item_dark_stone,
@@ -146,61 +154,15 @@ export const block_abyssal_summoner = defineBlock({
       message: "§e深海牢笼已被召唤",
     });
   },
-  onTick: activateNaturally,
 });
 
-export const block_ash_summoner = defineBlock({
-  creative: summoners,
+export const block_ash_summoner = block("ash_summoner", {
+  base: lockedSummoner,
+  name: "灰烬召唤者",
   mapColor: "#7D3E34",
-  lightDampening: 15,
-  materials: "variants",
-  id: "ash_summoner",
-  pistonReaction: "block",
-  redstoneConductor: true,
-  displayName: "灰烬召唤者",
-  texture: "textures/blocks/ash_summoner_locked",
-  light: 0,
-  destroyTime: 3,
-  explosionResistance: 100,
-  states: {
-    state: ["locked", "empty", "activated"],
+  render(self) {
+    return summonerView("ash", self.state.state);
   },
-  variants: [
-    {
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "locked",
-      },
-      texture: "textures/blocks/ash_summoner_locked",
-      light: 0,
-    },
-    {
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "empty",
-      },
-      texture: "textures/blocks/ash_summoner",
-      light: 0,
-    },
-    {
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "activated",
-      },
-      texture: "textures/blocks/ash_summoner_activated",
-      light: 7,
-    },
-  ],
-  dropsSelf: false,
-  tickInterval: 12000,
-  tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: l_empty,
   onInteract(block, player) {
     const boss = useSummoner(block, player, {
       unlock: item_ash_key, charge: item_challenge_of_ash,
@@ -212,51 +174,15 @@ export const block_ash_summoner = defineBlock({
     boss.ride(dim.spawnEntity(bosses.entity_ash_horse, boss.position));
     particle(dim, vec.add(pos, vec.of(0, 1, 0)), ashSpawnParticle);
   },
-  onTick: activateNaturally,
 });
 
-export const block_bat_summoner = defineBlock({
-  creative: summoners,
+export const block_bat_summoner = block("bat_summoner", {
+  base: ritualSummoner,
+  name: "蝙蝠召唤者",
   mapColor: "#63513C",
-  lightDampening: 15,
-  materials: "variants",
-  id: "bat_summoner",
-  pistonReaction: "block",
-  redstoneConductor: true,
-  displayName: "蝙蝠召唤者",
-  texture: "textures/blocks/bat_summoner",
-  light: 0,
-  destroyTime: 3,
-  explosionResistance: 100,
-  states: {
-    state: ["empty", "activated"],
+  render(self) {
+    return summonerView("bat", self.state.state);
   },
-  variants: [
-    {
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "empty",
-      },
-      texture: "textures/blocks/bat_summoner",
-      light: 0,
-    },
-    {
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "activated",
-      },
-      texture: "textures/blocks/bat_summoner_activated",
-      light: 7,
-    },
-  ],
-  dropsSelf: false,
-  tickInterval: 12000,
-  tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: l_empty,
   onInteract(block, player) {
     const boss = useSummoner(block, player, {
       charge: item_bat_bait, height: 15,
@@ -268,52 +194,19 @@ export const block_bat_summoner = defineBlock({
     particle(dim, pos, batDustRisingParticle);
     particle(dim, vec.add(pos, vec.of(0, 15, 0)), batDustSpurtBigParticle);
   },
-  onTick: activateNaturally,
 });
 
-export const block_deep_summoner = defineBlock({
-  creative: summoners,
+export const block_deep_summoner = block("deep_summoner", {
+  base: ritualSummoner,
+  name: "深渊召唤者",
   mapColor: "#63513C",
-  lightDampening: 15,
-  materials: "variants",
-  id: "deep_summoner",
-  pistonReaction: "block",
-  redstoneConductor: true,
-  displayName: "深渊召唤者",
-  texture: "textures/blocks/deep_summoner",
-  light: 0,
-  destroyTime: 3,
-  explosionResistance: 100,
-  states: {
-    state: ["empty", "activated"],
+  render(self) {
+    const state = self.state.state;
+    return {
+      ...(state === "activated" ? activatedColor : {}),
+      ...summonerView("deep", state),
+    };
   },
-  variants: [
-    {
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "empty",
-      },
-      texture: "textures/blocks/deep_summoner",
-      light: 0,
-    },
-    {
-      mapColor: "#897053",
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "activated",
-      },
-      texture: "textures/blocks/deep_summoner_activated",
-      light: 7,
-    },
-  ],
-  dropsSelf: false,
-  tickInterval: 12000,
-  tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: l_empty,
   onInteract(block, player) {
     const boss = useSummoner(block, player, {
       charge: item_book_of_deep,
@@ -334,71 +227,20 @@ export const block_deep_summoner = defineBlock({
     clearArea(dim, pos, [0, 1, 0], [0, 5, 0]);
     clearArea(dim, pos, [-1, -1, -1], [1, -1, 1], vanillaBlocks.crimson_nylium);
   },
-  onTick: activateNaturally,
 });
 
-export const block_enchanted_summoner = defineBlock({
-  creative: summoners,
+export const block_enchanted_summoner = block("enchanted_summoner", {
+  base: ritualSummoner,
+  name: "附魔召唤者",
   mapColor: "#63513C",
-  lightDampening: 15,
-  materials: "variants",
-  id: "enchanted_summoner",
   preferredTool: "axe",
-  pistonReaction: "block",
-  redstoneConductor: true,
-  displayName: "附魔召唤者",
-  texture: "textures/blocks/enchanted_summoner_side",
-  light: 0,
-  destroyTime: 3,
-  explosionResistance: 100,
-  states: {
-    state: ["empty", "activated"],
+  render(self) {
+    const state = self.state.state;
+    return {
+      ...(state === "activated" ? activatedColor : {}),
+      ...summonerView("enchanted", state, "side"),
+    };
   },
-  variants: [
-    {
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      materials: {
-        north: "sides",
-        south: "sides",
-        east: "sides",
-        west: "sides",
-        sides: { texture: "textures/blocks/enchanted_summoner_side" },
-        up: { texture: "textures/blocks/enchanted_summoner_up" },
-        down: { texture: "textures/blocks/enchanted_summoner_up" },
-      },
-      when: {
-        state: "empty",
-      },
-      texture: "textures/blocks/enchanted_summoner_side",
-      light: 0,
-    },
-    {
-      mapColor: "#897053",
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      materials: {
-        north: "sides",
-        south: "sides",
-        east: "sides",
-        west: "sides",
-        sides: { texture: "textures/blocks/enchanted_summoner_activated_side" },
-        up: { texture: "textures/blocks/enchanted_summoner_up" },
-        down: { texture: "textures/blocks/enchanted_summoner_up" },
-      },
-      when: {
-        state: "activated",
-      },
-      texture: "textures/blocks/enchanted_summoner_activated_side",
-      light: 7,
-    },
-  ],
-  dropsSelf: false,
-  tickInterval: 12000,
-  tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: l_empty,
   onInteract(block, player) {
     const boss = useSummoner(block, player, {
       charge: item_dark_pearl,
@@ -413,60 +255,16 @@ export const block_enchanted_summoner = defineBlock({
     clearArea(dim, pos, [0, 0, -1], [0, 5, -2]);
     clearArea(dim, pos, [0, 1, 0], [0, 5, 0]);
   },
-  onTick: activateNaturally,
 });
 
-export const block_everlasting_winter_summoner = defineBlock({
-  creative: summoners,
+export const block_everlasting_winter_summoner = block("everlasting_winter_summoner", {
+  base: ritualBase,
+  name: "永冬召唤者",
   mapColor: "#BBDBFF",
-  lightDampening: 15,
-  materials: "variants",
-  id: "everlasting_winter_summoner",
-  pistonReaction: "block",
-  redstoneConductor: true,
-  displayName: "永冬召唤者",
-  texture: "textures/blocks/everlasting_winter_summoner_locked",
-  light: 0,
-  destroyTime: 3,
-  explosionResistance: 100,
-  states: {
-    state: ["locked", "empty", "activated"],
+  state: lockedState,
+  render(self) {
+    return summonerView("everlasting_winter", self.state.state);
   },
-  variants: [
-    {
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "locked",
-      },
-      texture: "textures/blocks/everlasting_winter_summoner_locked",
-      light: 0,
-    },
-    {
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "empty",
-      },
-      texture: "textures/blocks/everlasting_winter_summoner",
-      light: 0,
-    },
-    {
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "activated",
-      },
-      texture: "textures/blocks/everlasting_winter_summoner_activated",
-      light: 7,
-    },
-  ],
-  dropsSelf: true,
-  tickInterval: 12000,
-  tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
   onInteract(block, player) {
     const boss = useSummoner(block, player, {
       unlock: item_frozen_power, charge: item_ice_ingot,
@@ -477,53 +275,19 @@ export const block_everlasting_winter_summoner = defineBlock({
     const { dimension: dim, position: pos } = block;
     clearArea(dim, pos, [-4, -1, -4], [4, -1, 4], vanillaBlocks.snow_block);
   },
-  onTick: activateNaturally,
 });
 
-export const block_forest_summoner = defineBlock({
-  creative: summoners,
+export const block_forest_summoner = block("forest_summoner", {
+  base: ritualSummoner,
+  name: "深林召唤者",
   mapColor: "#081908",
-  lightDampening: 15,
-  materials: "variants",
-  id: "forest_summoner",
-  pistonReaction: "block",
-  redstoneConductor: true,
-  displayName: "深林召唤者",
-  texture: "textures/blocks/forest_summoner",
-  light: 0,
-  destroyTime: 3,
-  explosionResistance: 100,
-  states: {
-    state: ["empty", "activated"],
+  render(self) {
+    const state = self.state.state;
+    return {
+      mapColor: state === "activated" ? "#153F15" : "#081908",
+      ...summonerView("forest", state),
+    };
   },
-  variants: [
-    {
-      mapColor: "#081908",
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "empty",
-      },
-      texture: "textures/blocks/forest_summoner",
-      light: 0,
-    },
-    {
-      mapColor: "#153F15",
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "activated",
-      },
-      texture: "textures/blocks/forest_summoner_activated",
-      light: 7,
-    },
-  ],
-  dropsSelf: false,
-  tickInterval: 12000,
-  tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: l_empty,
   onInteract(block, player) {
     const boss = useSummoner(block, player, {
       charge: item_nature_essence,
@@ -539,101 +303,50 @@ export const block_forest_summoner = defineBlock({
     clearArea(dim, pos, [-3, 1, -3], [3, 1, 3]);
     clearArea(dim, pos, [-5, 2, -5], [5, 6, 5]);
   },
-  onTick: activateNaturally,
 });
 
-export const block_lightning_summoner = defineBlock({
-  creative: summoners,
+const weatherSummoner = {
+  ...summonerBase,
   mapColor: "#ECECEC",
-  lightDampening: 15,
   tags: ["stone"],
-  materials: {
-    north: "sides",
-    south: "sides",
-    east: "sides",
-    west: "sides",
-    sides: { texture: "textures/blocks/lightning_summoner" },
-    up: { texture: "textures/blocks/weather_console_up" },
-    down: { texture: "textures/blocks/weather_console_down" },
-  },
-  id: "lightning_summoner",
   preferredTool: "pickaxe",
-  redstoneConductor: true,
-  displayName: "雷电召唤者",
-  texture: "textures/blocks/lightning_summoner",
-  light: 0,
-  destroyTime: 3,
   explosionResistance: 10,
-  dropsSelf: true,
+} as const;
+
+const weatherCaps = {
+  up: { texture: "textures/blocks/weather_console_up" },
+  down: { texture: "textures/blocks/weather_console_down" },
+} as const;
+
+const weatherSides = {
+  lightning: { texture: "textures/blocks/lightning_summoner" },
+  raining: { texture: "textures/blocks/raining_summoner" },
+  sunny: { texture: "textures/blocks/sunny_summoner" },
+} as const;
+
+export const block_lightning_summoner = block("lightning_summoner", {
+  base: weatherSummoner,
+  name: "雷电召唤者",
+  texture: weatherSides.lightning.texture,
+  materials: { ...sideFaces, sides: weatherSides.lightning, ...weatherCaps },
   onInteract(block, player) {
     const dim = block.dimension;
     if (dim.setWeather && consumeSummonItem(player, item_pulse_stone)) dim.setWeather("thunder");
   },
 });
 
-export const block_plain_tower_summoner = defineBlock({
-  creative: summoners,
+export const block_plain_tower_summoner = block("plain_tower_summoner", {
+  base: ritualSummoner,
+  name: "平原塔召唤者",
   mapColor: "#719EF2",
-  lightDampening: 15,
-  materials: "variants",
-  id: "plain_tower_summoner",
   preferredTool: "axe",
-  pistonReaction: "block",
-  redstoneConductor: true,
-  displayName: "平原塔召唤者",
-  texture: "textures/blocks/plain_tower_summoner_side",
-  light: 0,
-  destroyTime: 3,
-  explosionResistance: 100,
-  states: {
-    state: ["empty", "activated"],
+  render(self) {
+    const state = self.state.state;
+    return {
+      mapColor: state === "activated" ? "#719EF2" : "#2E539C",
+      ...summonerView("plain_tower", state, "up"),
+    };
   },
-  variants: [
-    {
-      mapColor: "#2E539C",
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      materials: {
-        north: "sides",
-        south: "sides",
-        east: "sides",
-        west: "sides",
-        sides: { texture: "textures/blocks/plain_tower_summoner_side" },
-        up: { texture: "textures/blocks/plain_tower_summoner_up" },
-        down: { texture: "textures/blocks/plain_tower_summoner_up" },
-      },
-      when: {
-        state: "empty",
-      },
-      texture: "textures/blocks/plain_tower_summoner_side",
-      light: 0,
-    },
-    {
-      mapColor: "#719EF2",
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      materials: {
-        north: "sides",
-        south: "sides",
-        east: "sides",
-        west: "sides",
-        sides: { texture: "textures/blocks/plain_tower_summoner_side" },
-        up: { texture: "textures/blocks/plain_tower_summoner_activated_up" },
-        down: { texture: "textures/blocks/plain_tower_summoner_activated_up" },
-      },
-      when: {
-        state: "activated",
-      },
-      texture: "textures/blocks/plain_tower_summoner_side",
-      light: 7,
-    },
-  ],
-  dropsSelf: false,
-  tickInterval: 12000,
-  tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: l_empty,
   onInteract(block, player) {
     const boss = useSummoner(block, player, {
       charge: vanillaItems.lapis_lazuli, key: item_mysterious_key,
@@ -648,14 +361,20 @@ export const block_plain_tower_summoner = defineBlock({
     clearArea(dim, pos, [0, 0, -1], [0, 9, -4]);
     clearArea(dim, pos, [0, 1, 0], [0, 9, 0]);
   },
-  onTick: activateNaturally,
 });
 
-export const block_purpur_summoner = defineBlock({
-  creative: summoners,
+const purpurSide = { texture: "textures/blocks/purpur_summoner_side" } as const;
+const purpurCap = { texture: "textures/blocks/purpur_summoner_up" } as const;
+
+export const block_purpur_summoner = block(purpurSummoner, {
+  base: summonerBase,
+  name: "紫铂召唤者",
   mapColor: "#270E3C",
-  lightDampening: 15,
-  ...purpurSummoner,
+  preferredTool: "axe",
+  pistonReaction: "block",
+  destroyTime: 5,
+  texture: purpurSide.texture,
+  materials: { ...sideFaces, sides: purpurSide, up: purpurCap, down: purpurCap },
   beforeInteract(event) {
     const { block, player } = event;
     const held = world.getPlayer(player.id)?.equipment.get("mainhand");
@@ -663,96 +382,30 @@ export const block_purpur_summoner = defineBlock({
     const dim = world.getDimension(block.dimensionId);
     if (crystalAt(dim, vec.of(block.x, block.y + 1, block.z), entity_shadow_crystal).length) event.cancel();
   },
-  preferredTool: "axe",
-  materials: {
-    north: "sides", south: "sides", east: "sides", west: "sides",
-    sides: { texture: "textures/blocks/purpur_summoner_side" },
-    up: { texture: "textures/blocks/purpur_summoner_up" },
-    down: { texture: "textures/blocks/purpur_summoner_up" },
-  },
-  pistonReaction: "block",
-  redstoneConductor: true,
-  displayName: "紫铂召唤者",
-  texture: "textures/blocks/purpur_summoner_side",
-  light: 0,
-  destroyTime: 5,
-  explosionResistance: 100,
-  dropsSelf: true,
 });
 
-export const block_raining_summoner = defineBlock({
-  creative: summoners,
-  mapColor: "#ECECEC",
-  lightDampening: 15,
-  tags: ["stone"],
-  materials: {
-    north: "sides",
-    south: "sides",
-    east: "sides",
-    west: "sides",
-    sides: { texture: "textures/blocks/raining_summoner" },
-    up: { texture: "textures/blocks/weather_console_up" },
-    down: { texture: "textures/blocks/weather_console_down" },
-  },
-  id: "raining_summoner",
-  preferredTool: "pickaxe",
-  redstoneConductor: true,
-  displayName: "求雨者",
-  texture: "textures/blocks/raining_summoner",
-  light: 0,
-  destroyTime: 3,
-  explosionResistance: 10,
-  dropsSelf: true,
+export const block_raining_summoner = block("raining_summoner", {
+  base: weatherSummoner,
+  name: "求雨者",
+  texture: weatherSides.raining.texture,
+  materials: { ...sideFaces, sides: weatherSides.raining, ...weatherCaps },
   onInteract(block, player) {
     const dim = block.dimension;
     if (dim.setWeather && consumeSummonItem(player, item_pulse_stone)) dim.setWeather("rain");
   },
 });
 
-export const block_soul_summoner = defineBlock({
-  creative: summoners,
+export const block_soul_summoner = block("soul_summoner", {
+  base: ritualSummoner,
+  name: "灵魂召唤者",
   mapColor: "#27221C",
-  lightDampening: 15,
-  materials: "variants",
-  id: "soul_summoner",
-  pistonReaction: "block",
-  redstoneConductor: true,
-  displayName: "灵魂召唤者",
-  texture: "textures/blocks/soul_summoner",
-  light: 0,
-  destroyTime: 3,
-  explosionResistance: 100,
-  states: {
-    state: ["empty", "activated"],
+  render(self) {
+    const state = self.state.state;
+    return {
+      mapColor: "#27221C",
+      ...summonerView("soul", state),
+    };
   },
-  variants: [
-    {
-      mapColor: "#27221C",
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "empty",
-      },
-      texture: "textures/blocks/soul_summoner",
-      light: 0,
-    },
-    {
-      mapColor: "#27221C",
-      lightDampening: 15,
-      destroyTime: 3,
-      explosionResistance: 100,
-      when: {
-        state: "activated",
-      },
-      texture: "textures/blocks/soul_summoner_activated",
-      light: 7,
-    },
-  ],
-  dropsSelf: false,
-  tickInterval: 12000,
-  tickRanges: [{ when: { state: "empty" }, range: [12000, 24000] }],
-  loot: l_empty,
   onInteract(block, player) {
     const boss = useSummoner(block, player, {
       charge: item_entity_soul, key: item_soul_key,
@@ -777,22 +430,16 @@ export const block_soul_summoner = defineBlock({
     clearArea(dim, vec.add(pos, vec.of(17, 3, -17)), [-1, 0, -1], [1, 6, 1]);
     clearArea(dim, vec.add(pos, vec.of(-17, 3, 17)), [-1, 0, -1], [1, 6, 1]);
   },
-  onTick: activateNaturally,
 });
 
-export const block_summoner = defineBlock({
-  creative: summoners,
+export const block_summoner = block("summoner", {
+  base: summonerBase,
+  name: "召唤者",
   mapColor: "#79553A",
-  lightDampening: 15,
   opacity: "cutout",
-  id: "summoner",
-  redstoneConductor: true,
-  displayName: "召唤者",
   texture: "textures/blocks/summoner",
-  light: 0,
   destroyTime: 1,
   explosionResistance: 5,
-  dropsSelf: true,
   onInteract(block, player) {
     const { dimension: dim, position: pos } = block;
     const held = player.equipment.get("mainhand");
@@ -808,29 +455,11 @@ export const block_summoner = defineBlock({
   },
 });
 
-export const block_sunny_summoner = defineBlock({
-  creative: summoners,
-  mapColor: "#ECECEC",
-  lightDampening: 15,
-  tags: ["stone"],
-  materials: {
-    north: "sides",
-    south: "sides",
-    east: "sides",
-    west: "sides",
-    sides: { texture: "textures/blocks/sunny_summoner" },
-    up: { texture: "textures/blocks/weather_console_up" },
-    down: { texture: "textures/blocks/weather_console_down" },
-  },
-  id: "sunny_summoner",
-  preferredTool: "pickaxe",
-  redstoneConductor: true,
-  displayName: "晴天召唤者",
-  texture: "textures/blocks/sunny_summoner",
-  light: 0,
-  destroyTime: 3,
-  explosionResistance: 10,
-  dropsSelf: true,
+export const block_sunny_summoner = block("sunny_summoner", {
+  base: weatherSummoner,
+  name: "晴天召唤者",
+  texture: weatherSides.sunny.texture,
+  materials: { ...sideFaces, sides: weatherSides.sunny, ...weatherCaps },
   onInteract(block, player) {
     const dim = block.dimension;
     if (dim.setWeather && consumeSummonItem(player, item_pulse_stone)) dim.setWeather("clear");

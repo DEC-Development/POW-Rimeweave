@@ -1,6 +1,6 @@
 import { creative } from "@dec-development/rimeweave/creative";
-import { defineEntity } from "@dec-development/rimeweave/entity";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { entity } from "@dec-development/rimeweave/entity";
+import { item } from "@dec-development/rimeweave/item";
 import { defineParticle } from "@dec-development/rimeweave/particles";
 import { entityRef, itemRef, projectileRef } from "@dec-development/rimeweave/resource";
 import { vec, world, type Player } from "@dec-development/rimeweave/runtime";
@@ -15,91 +15,83 @@ const mineral = {
   hoverTextColor: "light_purple",
 } as const;
 
-export const item_element_flame = defineItem({
+export const item_element_flame = item("element_flame", {
   ...mineral,
-  id: "element_flame",
-  displayName: "火之能量",
+  name: "火之能量",
   texture: "textures/items/element_flame",
   creative: "nature",
   glint: true,
 });
 
-export const item_mineral_magic_equipment = defineItem({
+export const item_mineral_magic_equipment = item("mineral_magic_equipment", {
   ...mineral,
-  id: "mineral_magic_equipment",
-  displayName: "魔能锭§9§o[普通]",
+  name: "魔能锭§9§o[普通]",
   texture: "textures/items/mineral_magic_equipment",
 });
 
-export const item_mineral_magic_barrier = defineItem({
+export const item_mineral_magic_barrier = item("mineral_magic_barrier", {
   ...mineral,
-  id: "mineral_magic_barrier",
-  displayName: "结界精华§9§o[普通]",
+  name: "结界精华§9§o[普通]",
   texture: "textures/items/mineral_magic_barrier",
 });
 
-export const item_mineral_energy_boundary = defineItem({
+export const item_mineral_energy_boundary = item("mineral_energy_boundary", {
   ...mineral,
-  id: "mineral_energy_boundary",
-  displayName: "朱红锭§9§o[普通]",
+  name: "朱红锭§9§o[普通]",
   texture: "textures/items/mineral_energy_boundary",
 });
 
-export const item_mineral_energy_water = defineItem({
+export const item_mineral_energy_water = item("mineral_energy_water", {
   ...mineral,
-  id: "mineral_energy_water",
-  displayName: "水源精华§9§o[普通]",
+  name: "水源精华§9§o[普通]",
   texture: "textures/items/mineral_energy_water",
 });
 
-export const item_mineral_magic_forget = defineItem({
+export const item_mineral_magic_forget = item("mineral_magic_forget", {
   ...mineral,
-  id: "mineral_magic_forget",
-  displayName: "遗忘精华§9§o[普通]",
+  name: "遗忘精华§9§o[普通]",
   texture: "textures/items/mineral_magic_forget",
 });
 
-export const item_mineral_magic_ink = defineItem({
+export const item_mineral_magic_ink = item("mineral_magic_ink", {
   ...mineral,
-  id: "mineral_magic_ink",
-  displayName: "魔墨锭§9§o[普通]",
+  name: "魔墨锭§9§o[普通]",
   texture: "textures/items/mineral_magic_ink",
 });
 
-export const item_mineral_senior_boundary = defineItem({
+export const item_mineral_senior_boundary = item("mineral_senior_boundary", {
   ...mineral,
-  id: "mineral_senior_boundary",
-  displayName: "朱红锭§9§o[高级]",
+  name: "朱红锭§9§o[高级]",
   texture: "textures/items/mineral_senior_boundary",
 });
 
-export const item_mineral_senior_equipment = defineItem({
+export const item_mineral_senior_equipment = item("mineral_senior_equipment", {
   ...mineral,
-  id: "mineral_senior_equipment",
-  displayName: "魔能锭§9§o[高级]",
+  name: "魔能锭§9§o[高级]",
   texture: "textures/items/mineral_senior_equipment",
 });
 
-export const item_mineral_senior_forget = defineItem({
+export const item_mineral_senior_forget = item("mineral_senior_forget", {
   ...mineral,
-  id: "mineral_senior_forget",
-  displayName: "遗忘精华§9§o[高级]",
+  name: "遗忘精华§9§o[高级]",
   texture: "textures/items/mineral_senior_forget",
 });
 
-export const item_mineral_senior_ink = defineItem({
+export const item_mineral_senior_ink = item("mineral_senior_ink", {
   ...mineral,
-  id: "mineral_senior_ink",
-  displayName: "魔墨锭§9§o[高级]",
+  name: "魔墨锭§9§o[高级]",
   texture: "textures/items/mineral_senior_ink",
 });
 
-export const item_mineral_senior_water = defineItem({
+export const item_mineral_senior_water = item("mineral_senior_water", {
   ...mineral,
-  id: "mineral_senior_water",
-  displayName: "水源精华§9§o[高级]",
+  name: "水源精华§9§o[高级]",
   texture: "textures/items/mineral_senior_water",
 });
+
+import { definePlayerAnimation, motion } from "@dec-development/rimeweave/entity";
+import { defineProjectile } from "@dec-development/rimeweave/item";
+import { vanillaDamageTypes } from "@dec-development/rimeweave/vanilla";
 
 const sweep = defineParticle("wb:intension_sweep_a", {}, {
   texture: "textures/particle/intension_sweep_a",
@@ -123,11 +115,38 @@ const sweep = defineParticle("wb:intension_sweep_a", {}, {
   },
 });
 
+// 1cd25382 的主动横扫用 WPR/particles/player/sweep_a.json，和被动横扫共用贴图。
+const releaseSweep = defineParticle("wb:sweep_a", {}, {
+  ...sweep.definition,
+  emitter: { ...sweep.definition.emitter, duration: 0.2 },
+  particle: {
+    ...sweep.definition.particle,
+    motion: { acceleration: [0, 0.02, 0] },
+    appearance: { size: [2, 1], facing: "lookat_xyz", uv: sweep.definition.particle.appearance.uv },
+  },
+});
+
+// WPR 的 sweep_damage2 仅显示手持剑。将 animation.sweep.damagea 的右臂轨道绑定到持剑玩家。
+const releaseMotion = definePlayerAnimation("intentions_sweep", motion.clip(0.36 * 20,
+  motion.rotate("rightArm", motion.at(0.01 * 20, -105, -5, 120), motion.at(0.35 * 20, 40, -5, 120)),
+));
+
+// WPB/entities/wb/damage/damage_execute 是寿命 0.3 秒的无重力伤害源。
+// 原 geometry.spell_fire 没有可见方块，投射物使用 WPR/textures/wb/damage/base.png 全透明贴图。
+const execute = defineProjectile({
+  id: "damage_execute",
+  texture: "textures/entity/damage_execute",
+  damage: 1,
+  speed: 1.7,
+  gravity: 0,
+  inertia: 1,
+  lifetimeTicks: 6,
+});
+
 // 念的落剑和二阶段远程幻影已由首领模块注册。该模块也会装备本剑，使用前向引用。
 const fallingSword = projectileRef("intentions_sword");
 const phantom = entityRef("intentions_guard");
-const blast = defineEntity({
-  id: "damage_blast1",
+const blast = entity("damage_blast1", {
   spawnable: false,
   health: 500,
   size: { width: 0.1, height: 0.1 },
@@ -164,10 +183,9 @@ function swordFrame(player: Player) {
 }
 
 const intentions = itemRef("sword_intentions");
-export const item_sword_intentions = defineItem({
-  ...intentions,
+export const item_sword_intentions = item(intentions, {
   creative: creative.vanilla("swords"),
-  displayName: "极念狂想§o§c[横扫][箭雨][爆破][极念狂想]§r",
+  name: "极念狂想§o§c[横扫][箭雨][爆破][极念狂想]§r",
   texture: "textures/items/sword_intentions",
   tags: ["comp:equipment_type:melee_weapon"],
   // WPB 的附加伤害为 20，SDK 的攻击力包含玩家基础 1 点。
@@ -200,7 +218,8 @@ export const item_sword_intentions = defineItem({
       if (protectedTeam && target.tags.includes("wbmsyh")) continue;
       const offset = vec.subtract(target.position, origin);
       if (vec.length(offset) <= 5 && Math.abs(vec.dot(offset, up)) <= 3 && vec.dot(offset, forward) >= 0) {
-        target.damage(20, { source: player, cause: "generic" });
+        // SimpleItemUseFunc 使用 contact。Java 以接触伤害结算，避免带玩家来源的 generic 变成近战。
+        target.damage(20, { source: player, cause: "generic", damageType: vanillaDamageTypes.cactus });
       }
     }
     world.spawnParticle(sweep, { dimension: player.dimension.id, ...at(0, 1, 3) });
@@ -213,12 +232,9 @@ export const item_sword_intentions = defineItem({
     const { dimension } = player;
     const { origin, at } = swordFrame(player);
     if (sneaking && energy >= 20) {
+      // shadow_intentions_second 的 8 秒寿命由 intentions_guard 自带的引信处理。
       for (const [x, z] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) {
-        const shadow = dimension.spawnEntity(phantom, vec.add(origin, vec.of(x, 0, z)), player);
-        shadow.run(async actor => {
-          await actor.waitTicks(160);
-          if (actor.isAlive) actor.remove();
-        });
+        dimension.spawnEntity(phantom, vec.add(origin, vec.of(x, 0, z)));
       }
       player.addEffect(vanillaEffects.invisibility, { duration: 160, amplifier: 1, showParticles: false });
       player.data.set("wbnldx", energy - 20);
@@ -226,24 +242,31 @@ export const item_sword_intentions = defineItem({
     }
     if (sneaking && energy < 12) {
       for (const [x, y, z] of rain) {
-        const sword = dimension.spawnEntity(fallingSword, at(x, y, z), player);
+        const sword = dimension.spawnEntity(fallingSword, at(x, y, z));
         sword.velocity = vec.of(0, 0, 0);
       }
       player.data.set("wbnldx", energy - 6);
       return;
     }
-    // 原控制器在前方 4 格、上方 1 格处判定，普通横扫引爆中心，爆破引爆每个目标。
     const center = at(0, 1, 4);
-    const targets = dimension.getEntities({ location: center, radius: 3 });
     if (!sneaking) {
-      world.spawnParticle(sweep, { dimension: dimension.id, ...center });
-      dimension.spawnEntity(blast, center, player);
+      world.spawnParticle(releaseSweep, { dimension: dimension.id, ...center });
+      dimension.spawnEntity(blast, center);
     }
-    for (const target of targets) {
-      const position = target.position;
-      target.damage(sneaking ? 60 : 20, { source: player, cause: "melee" });
-      if (sneaking) dimension.spawnEntity(blast, position, player);
+    dimension.spawnEntity(execute, center).velocity = vec.of(0, 0, 0);
+    // 原命令由玩家 5 格内的每个 damage_execute 向自身 3 格内结算，爆破逐目标引爆。
+    for (const source of player.nearbyEntities(5, { typeId: execute })) {
+      const area = { location: source.position, radius: 3 };
+      for (const target of dimension.getEntities(area)) {
+        if (target.health) target.damage(sneaking ? 60 : 20, {
+          source, cause: "melee", damageType: vanillaDamageTypes.mob_attack,
+        });
+      }
+      if (sneaking) {
+        for (const target of dimension.getEntities(area)) dimension.spawnEntity(blast, target.position);
+      }
     }
     player.data.set("wbnldx", sneaking ? energy - 12 : Math.min(20, energy + 1));
+    if (!sneaking) player.playAnimation(releaseMotion);
   },
 });

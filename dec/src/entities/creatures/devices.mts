@@ -1,10 +1,9 @@
 import * as refs from "../references.mts";
 import { projectile_ender_breath, projectile_saucer_ray } from "../projectiles.mts";
 import { l_entities_saucer, l_entities_simple_car, l_entities_simple_glider } from "../../loot/entities.mts";
-import { ai, defineEntity } from "@dec-development/rimeweave/entity";
+import { ai, entity } from "@dec-development/rimeweave/entity";
 
-export const entity_dragon_head = defineEntity({
-  id: "dragon_head",
+export const entity_dragon_head = entity("dragon_head", {
   health: 48,
   size: { width: 0.6, height: 0.6 },
   followRange: 64,
@@ -42,8 +41,7 @@ export const entity_dragon_head = defineEntity({
   ],
 });
 
-export const entity_fire_storm = defineEntity({
-  ...refs.entity_fire_storm,
+export const entity_fire_storm = entity(refs.entity_fire_storm, {
   health: 20,
   size: { width: 0.25, height: 0.9 },
   movement: 0.23,
@@ -78,8 +76,7 @@ export const entity_fire_storm = defineEntity({
   ],
 });
 
-export const entity_pumpkin_bomb = defineEntity({
-  ...refs.entity_pumpkin_bomb,
+export const entity_pumpkin_bomb = entity(refs.entity_pumpkin_bomb, {
   health: 1,
   size: { width: 0.5, height: 0.5 },
   canClimb: false,
@@ -100,8 +97,7 @@ export const entity_pumpkin_bomb = defineEntity({
   behaviors: [ai.float(0)],
 });
 
-export const entity_saucer = defineEntity({
-  id: "saucer",
+export const entity_saucer = entity("saucer", {
   health: 5,
   size: { width: 1, height: 1 },
   movement: 0.015,
@@ -127,8 +123,7 @@ export const entity_saucer = defineEntity({
   loot: l_entities_saucer,
 });
 
-export const entity_simple_car = defineEntity({
-  id: "simple_car",
+export const entity_simple_car = entity("simple_car", {
   health: 40,
   size: { width: 0.98, height: 0.7 },
   movement: 0.2,
@@ -145,8 +140,7 @@ export const entity_simple_car = defineEntity({
   loot: l_entities_simple_car,
 });
 
-export const entity_simple_glider = defineEntity({
-  id: "simple_glider",
+export const entity_simple_glider = entity("simple_glider", {
   health: 20,
   size: { width: 0.98, height: 0.7 },
   movement: 0.2,

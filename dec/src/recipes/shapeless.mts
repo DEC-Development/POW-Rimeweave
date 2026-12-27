@@ -2,13 +2,21 @@ import { block_ash } from "../blocks/construction.mts";
 import { item_heart_egg, item_spurt_egg } from "../items/magic/heart-eggs.mts";
 import { item_bomber_bullet } from "../items/ranged/bullets.mts";
 import { item_dragon_fireball_by_player, item_sticky_ash } from "../items/ranged/thrown-sundries.mts";
-import { item_ender_breath, item_frozen_power_debris } from "../items/supplies/decorations.mts";
+import { item_echo_shard, item_ender_breath, item_frozen_power_debris } from "../items/supplies/decorations.mts";
 import { item_everlasting_winter_ingot } from "../items/supplies/ingots.mts";
 import { item_lava_nugget } from "../items/supplies/nuggets.mts";
 import { item_everlasting_winter_stick, item_ice_rod } from "../items/supplies/sticks-and-rods.mts";
 import { item_frozen_power } from "../items/supplies/summon-items.mts";
 import { vanillaItems } from "@dec-development/rimeweave/vanilla";
 import { defineRecipe } from "@dec-development/rimeweave/recipe";
+
+// WPB 只有任务引用，未提供物品来源。沿用监守者掉落物，以 1:1 加工取得，保留原掉落表。
+defineRecipe({
+  id: "r_echo_shard",
+  kind: "shapeless",
+  ingredients: [vanillaItems.echo_shard],
+  result: item_echo_shard,
+});
 
 defineRecipe({
   id: "r_bomber_bullet",

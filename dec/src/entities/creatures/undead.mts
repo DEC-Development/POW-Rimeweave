@@ -10,10 +10,9 @@ import * as entities from "../../loot/entities.mts";
 import { illusionZombieMount, meleeHunter, skeletonKnightMount, visibleTargetWithin } from "../behaviors.mts";
 import { vec, type Entity, type EntityResources, type EntityType } from "@dec-development/rimeweave/runtime";
 import * as summons from "../summons.mts";
-import { ai, defineEntity } from "@dec-development/rimeweave/entity";
+import { ai, entity } from "@dec-development/rimeweave/entity";
 
-export const entity_blood_zombie = defineEntity({
-  ...refs.entity_blood_zombie,
+export const entity_blood_zombie = entity(refs.entity_blood_zombie, {
   health: 28,
   size: { width: 0.6, height: 1.6 },
   movement: 0.15,
@@ -40,8 +39,7 @@ export const entity_blood_zombie = defineEntity({
   loot: entities.l_entities_blood_zombie,
 });
 
-export const entity_illusion_zombie = defineEntity({
-  ...refs.entity_illusion_zombie,
+export const entity_illusion_zombie = entity(refs.entity_illusion_zombie, {
   health: 20,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -58,8 +56,7 @@ export const entity_illusion_zombie = defineEntity({
   behaviors: [illusionZombieMount, ...meleeHunter],
 });
 
-export const entity_lurk_skeleton = defineEntity({
-  ...refs.entity_lurk_skeleton,
+export const entity_lurk_skeleton = entity(refs.entity_lurk_skeleton, {
   health: 60,
   size: { width: 0.6, height: 1.8 },
   movement: 0.2,
@@ -82,8 +79,7 @@ export const entity_lurk_skeleton = defineEntity({
   ],
 });
 
-export const entity_lurk_zombie = defineEntity({
-  ...refs.entity_lurk_zombie,
+export const entity_lurk_zombie = entity(refs.entity_lurk_zombie, {
   health: 70,
   size: { width: 0.6, height: 1.9 },
   movement: 0.3,
@@ -107,8 +103,7 @@ export const entity_lurk_zombie = defineEntity({
   loot: entities.l_entities_lurk_zombie,
 });
 
-export const entity_mummy = defineEntity({
-  ...refs.entity_mummy,
+export const entity_mummy = entity(refs.entity_mummy, {
   health: 28,
   size: { width: 0.6, height: 1.9 },
   movement: 0.1,
@@ -159,8 +154,7 @@ export const entity_mummy = defineEntity({
   loot: entities.l_entities_mummy,
 });
 
-export const entity_mummy_skeleton = defineEntity({
-  ...refs.entity_mummy_skeleton,
+export const entity_mummy_skeleton = entity(refs.entity_mummy_skeleton, {
   health: 18,
   size: { width: 0.6, height: 1.9 },
   movement: 0.23,
@@ -204,8 +198,7 @@ export const entity_mummy_skeleton = defineEntity({
   loot: entities.l_entities_mummy_skeleton,
 });
 
-export const entity_mushroom_zombie = defineEntity({
-  ...refs.entity_mushroom_zombie,
+export const entity_mushroom_zombie = entity(refs.entity_mushroom_zombie, {
   health: 18,
   size: { width: 0.6, height: 1.9 },
   movement: 0.23,
@@ -266,8 +259,7 @@ export const entity_mushroom_zombie = defineEntity({
   loot: entities.l_entities_zombie,
 });
 
-export const entity_mystical_skeleton = defineEntity({
-  ...refs.entity_mystical_skeleton,
+export const entity_mystical_skeleton = entity(refs.entity_mystical_skeleton, {
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 0.23,
@@ -311,8 +303,7 @@ export const entity_mystical_skeleton = defineEntity({
   loot: entities.l_entities_mystical_skeleton,
 });
 
-export const entity_radiate_skeleton = defineEntity({
-  ...refs.entity_radiate_skeleton,
+export const entity_radiate_skeleton = entity(refs.entity_radiate_skeleton, {
   health: 28,
   size: { width: 0.6, height: 1.8 },
   movement: 0.2,
@@ -382,8 +373,7 @@ function summonShadowPuppets(self: Entity, scope: EntityResources, type: EntityT
   }, 1);
 }
 
-export const entity_shadow_skeleton = defineEntity({
-  ...refs.entity_shadow_skeleton,
+export const entity_shadow_skeleton = entity(refs.entity_shadow_skeleton, {
   on: {
     load(self, scope) {
       summonShadowPuppets(self, scope, refs.entity_shadow_skeleton_puppet);
@@ -414,8 +404,7 @@ export const entity_shadow_skeleton = defineEntity({
   loot: entities.l_entities_shadow_skeleton,
 });
 
-export const entity_shadow_zombie = defineEntity({
-  ...refs.entity_shadow_zombie,
+export const entity_shadow_zombie = entity(refs.entity_shadow_zombie, {
   on: {
     load(self, scope) {
       summonShadowPuppets(self, scope, refs.entity_shadow_zombie_puppet);
@@ -446,8 +435,7 @@ export const entity_shadow_zombie = defineEntity({
   loot: entities.l_entities_shadow_zombie,
 });
 
-export const entity_skeleton_assassin = defineEntity({
-  ...refs.entity_skeleton_assassin,
+export const entity_skeleton_assassin = entity(refs.entity_skeleton_assassin, {
   health: 38,
   size: { width: 0.6, height: 1.9 },
   movement: 0.35,
@@ -543,8 +531,7 @@ const skeletonKnightGoals = [
   ai.lookAtPlayer(7, { distance: 8 }),
 ];
 
-export const entity_skeleton_knight = defineEntity({
-  ...refs.entity_skeleton_knight,
+export const entity_skeleton_knight = entity(refs.entity_skeleton_knight, {
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 0.27,
@@ -592,8 +579,7 @@ export const entity_skeleton_knight = defineEntity({
   },
 });
 
-export const entity_skeleton_warrior = defineEntity({
-  ...refs.entity_skeleton_warrior,
+export const entity_skeleton_warrior = entity(refs.entity_skeleton_warrior, {
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -630,8 +616,7 @@ export const entity_skeleton_warrior = defineEntity({
   ],
 });
 
-export const entity_skeleton_wizard = defineEntity({
-  ...refs.entity_skeleton_wizard,
+export const entity_skeleton_wizard = entity(refs.entity_skeleton_wizard, {
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -675,8 +660,7 @@ export const entity_skeleton_wizard = defineEntity({
   loot: entities.l_entities_skeleton_wizard,
 });
 
-export const entity_soul_skeleton = defineEntity({
-  ...refs.entity_soul_skeleton,
+export const entity_soul_skeleton = entity(refs.entity_soul_skeleton, {
   health: 22,
   size: { width: 0.6, height: 1.9 },
   movement: 0.25,
@@ -714,8 +698,7 @@ export const entity_soul_skeleton = defineEntity({
   ],
 });
 
-export const entity_soul_zombie = defineEntity({
-  ...refs.entity_soul_zombie,
+export const entity_soul_zombie = entity(refs.entity_soul_zombie, {
   health: 18,
   size: { width: 0.6, height: 1.8 },
   movement: 0.25,
@@ -750,8 +733,7 @@ const swampDrownedGoals = [
   ai.randomLook(9),
 ];
 
-export const entity_swamp_drowned = defineEntity({
-  ...refs.entity_swamp_drowned,
+export const entity_swamp_drowned = entity(refs.entity_swamp_drowned, {
   health: 18,
   size: { width: 0.6, height: 1.9 },
   movement: 0.2,
@@ -812,8 +794,7 @@ export const entity_swamp_drowned = defineEntity({
   },
 });
 
-export const entity_zombie_fish = defineEntity({
-  ...refs.entity_zombie_fish,
+export const entity_zombie_fish = entity(refs.entity_zombie_fish, {
   health: 6,
   size: { width: 0.5, height: 0.5 },
   movement: 0.12,
@@ -853,8 +834,7 @@ export const entity_zombie_fish = defineEntity({
   loot: entities.l_entities_zombie_fish_normal,
 });
 
-export const entity_zombie_summoner = defineEntity({
-  ...refs.entity_zombie_summoner,
+export const entity_zombie_summoner = entity(refs.entity_zombie_summoner, {
   health: 18,
   size: { width: 0.6, height: 1.9 },
   movement: 0.2,
@@ -891,8 +871,7 @@ export const entity_zombie_summoner = defineEntity({
   loot: entities.l_entities_zombie,
 });
 
-export const entity_zombie_warrior = defineEntity({
-  ...refs.entity_zombie_warrior,
+export const entity_zombie_warrior = entity(refs.entity_zombie_warrior, {
   health: 18,
   size: { width: 0.6, height: 1.8 },
   movement: 0.23,

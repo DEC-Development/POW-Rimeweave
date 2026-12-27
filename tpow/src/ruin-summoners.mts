@@ -1,4 +1,4 @@
-import { defineBlock } from "@dec-development/rimeweave/block";
+import { block } from "@dec-development/rimeweave/block";
 import { hud, vec, world, type EntityRef, type Player, type ScriptBlock, type SlotExchange } from "@dec-development/rimeweave/runtime";
 import { At, Stack, Text } from "@dec-development/rimeweave/ui";
 import { dec } from "./dec.mts";
@@ -102,22 +102,22 @@ const altar = {
   texture: "textures/blocks/boss_keeper_block", mapColor: "#FCBA46", light: 15, lightDampening: 15,
   dropsSelf: false, explosionResistance: 3600000, destroyTime: 100000, pistonReaction: "block",
 } as const;
-export const caveAltar = defineBlock({
-  ...altar, id: "headless_cave_summoner", displayName: "无头守卫祭台",
+export const caveAltar = block("headless_cave_summoner", {
+  ...altar, name: "无头守卫祭台",
   onInteract(block, player) { return challenge(block, player, "无头守卫", ruinStages.cave); },
 });
-export const ancientAltar = defineBlock({
-  ...altar, id: "ancient_temple_summoner", displayName: "远古石像祭台",
+export const ancientAltar = block("ancient_temple_summoner", {
+  ...altar, name: "远古石像祭台",
   onInteract(block, player) { return challenge(block, player, "远古石像", ruinStages.ancient); },
 });
-export const mindAltar = defineBlock({
-  ...altar, id: "mind_sanctuary_summoner", displayName: "念之祭台",
+export const mindAltar = block("mind_sanctuary_summoner", {
+  ...altar, name: "念之祭台",
   onInteract(block, player) {
     return challenge(block, player, "念", ruinStages.mind);
   },
 });
-export const guardAltar = defineBlock({
-  ...altar, id: "desert_labyrinth_summoner", displayName: "守卫战神祭台",
+export const guardAltar = block("desert_labyrinth_summoner", {
+  ...altar, name: "守卫战神祭台",
   onInteract(block, player) {
     return challenge(block, player, "守卫战神", ruinStages.guard);
   },

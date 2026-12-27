@@ -7,7 +7,7 @@ import {
   item_lava_nugget,
   item_steel_nugget,
 } from "../supplies/nuggets.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { chestplate } from "../../creative.mts";
 import {
   amethystRepair,
@@ -23,11 +23,10 @@ const armorChestplateDefaults = {
   durabilityDamageChance: { min: 60, max: 100 },
 } as const;
 
-export const item_amethyst_chestplate = defineItem({
+export const item_amethyst_chestplate = item("amethyst_chestplate", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 30 },
-  id: "amethyst_chestplate",
-  displayName: "紫水晶胸甲",
+  name: "紫水晶胸甲",
   texture: "textures/items/amethyst_chestplate",
   durability: 237,
   equipment: {
@@ -41,11 +40,10 @@ export const item_amethyst_chestplate = defineItem({
   repair: amethystRepair,
 });
 
-export const item_crying_chestplate = defineItem({
+export const item_crying_chestplate = item("crying_chestplate", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 15 },
-  id: "crying_chestplate",
-  displayName: "曜泣胸甲",
+  name: "曜泣胸甲",
   texture: "textures/items/crying_chestplate",
   durability: 996,
   equipment: {
@@ -60,12 +58,11 @@ export const item_crying_chestplate = defineItem({
   repair: cryingObsidianRepair,
 });
 
-export const item_dirt_chestplate = defineItem({
+export const item_dirt_chestplate = item("dirt_chestplate", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 15 },
   durabilityDamageChance: "default",
-  id: "dirt_chestplate",
-  displayName: "泥土胸甲",
+  name: "泥土胸甲",
   texture: "textures/items/dirt_chestplate",
   durability: 60,
   equipment: {
@@ -85,11 +82,10 @@ export const item_dirt_chestplate = defineItem({
   },
 });
 
-export const item_emerald_chestplate = defineItem({
+export const item_emerald_chestplate = item("emerald_chestplate", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 30 },
-  id: "emerald_chestplate",
-  displayName: "绿宝石胸甲",
+  name: "绿宝石胸甲",
   texture: "textures/items/emerald_chestplate",
   durability: 233,
   equipment: {
@@ -111,11 +107,10 @@ export const item_emerald_chestplate = defineItem({
   },
 });
 
-export const item_everlasting_winter_chestplate = defineItem({
+export const item_everlasting_winter_chestplate = item("everlasting_winter_chestplate", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 10 },
-  id: "everlasting_winter_chestplate",
-  displayName: "永冬胸甲",
+  name: "永冬胸甲",
   texture: "textures/items/everlasting_winter_chestplate",
   durability: 2050,
   equipment: {
@@ -138,11 +133,10 @@ export const item_everlasting_winter_chestplate = defineItem({
   },
 });
 
-export const item_frozen_chestplate = defineItem({
+export const item_frozen_chestplate = item("frozen_chestplate", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 20 },
-  id: "frozen_chestplate",
-  displayName: "霜冻甲",
+  name: "霜冻甲",
   texture: "textures/items/frozen_chestplate",
   durability: 321,
   equipment: {
@@ -165,11 +159,10 @@ export const item_frozen_chestplate = defineItem({
   },
 });
 
-export const item_lava_chestplate = defineItem({
+export const item_lava_chestplate = item("lava_chestplate", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 7 },
-  id: "lava_chestplate",
-  displayName: "狱岩胸甲",
+  name: "狱岩胸甲",
   texture: "textures/items/lava_chestplate",
   durability: 460,
   equipment: {
@@ -191,11 +184,10 @@ export const item_lava_chestplate = defineItem({
   },
 });
 
-export const item_piglin_chestplate = defineItem({
+export const item_piglin_chestplate = item("piglin_chestplate", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 15 },
-  id: "piglin_chestplate",
-  displayName: "猪灵护甲",
+  name: "猪灵护甲",
   texture: "textures/items/piglin_chestplate",
   durability: 414,
   equipment: {
@@ -210,11 +202,10 @@ export const item_piglin_chestplate = defineItem({
   },
 });
 
-export const item_rupert_chestplate = defineItem({
+export const item_rupert_chestplate = item("rupert_chestplate", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 15 },
-  id: "rupert_chestplate",
-  displayName: "鲁伯特胸甲",
+  name: "鲁伯特胸甲",
   texture: "textures/items/rupert_chestplate",
   durability: 420,
   equipment: {
@@ -228,11 +219,10 @@ export const item_rupert_chestplate = defineItem({
   repair: rupertRepair,
 });
 
-export const item_steel_chestplate = defineItem({
+export const item_steel_chestplate = item("steel_chestplate", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 10 },
-  id: "steel_chestplate",
-  displayName: "钢胸甲",
+  name: "钢胸甲",
   texture: "textures/items/steel_chestplate",
   durability: 620,
   equipment: {
@@ -253,11 +243,10 @@ export const item_steel_chestplate = defineItem({
   },
 });
 
-export const item_stone_chestplate = defineItem({
+export const item_stone_chestplate = item("stone_chestplate", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 15 },
-  id: "stone_chestplate",
-  displayName: "石头胸甲",
+  name: "石头胸甲",
   texture: "textures/items/stone_chestplate",
   durabilityDamageChance: { min: 95, max: 100 },
   durability: 65,
@@ -286,11 +275,10 @@ export const item_stone_chestplate = defineItem({
   },
 });
 
-export const item_turtle_chestplate = defineItem({
+export const item_turtle_chestplate = item("turtle_chestplate", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 9 },
-  id: "turtle_chestplate",
-  displayName: "海龟甲",
+  name: "海龟甲",
   texture: "textures/items/turtle_chestplate",
   durability: 570,
   equipment: {
@@ -304,11 +292,10 @@ export const item_turtle_chestplate = defineItem({
   repair: turtleScuteRepair,
 });
 
-export const item_wings_from_deep = defineItem({
+export const item_wings_from_deep = item("wings_from_deep", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 5 },
-  id: "wings_from_deep",
-  displayName: "深渊之翼",
+  name: "深渊之翼",
   texture: "textures/items/wings_from_deep",
   durability: 420,
   equipment: {
@@ -328,12 +315,11 @@ export const item_wings_from_deep = defineItem({
   },
 });
 
-export const item_wood_chestplate = defineItem({
+export const item_wood_chestplate = item("wood_chestplate", {
   ...armorChestplateDefaults,
   enchantable: { slot: "armor_torso", value: 20 },
-  id: "wood_chestplate",
   fuelTicks: 200,
-  displayName: "木叶衣甲",
+  name: "木叶衣甲",
   texture: "textures/items/wood_chestplate",
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 204,

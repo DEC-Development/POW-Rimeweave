@@ -7,7 +7,7 @@ import {
   item_lava_nugget,
   item_steel_nugget,
 } from "../supplies/nuggets.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { boots } from "../../creative.mts";
 import {
   amethystRepair,
@@ -23,11 +23,10 @@ const armorBootsDefaults = {
   durabilityDamageChance: { min: 60, max: 100 },
 } as const;
 
-export const item_amethyst_boots = defineItem({
+export const item_amethyst_boots = item("amethyst_boots", {
   ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 30 },
-  id: "amethyst_boots",
-  displayName: "紫水晶靴子",
+  name: "紫水晶靴子",
   texture: "textures/items/amethyst_boots",
   durability: 180,
   equipment: {
@@ -41,11 +40,10 @@ export const item_amethyst_boots = defineItem({
   repair: amethystRepair,
 });
 
-export const item_crying_boots = defineItem({
+export const item_crying_boots = item("crying_boots", {
   ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 15 },
-  id: "crying_boots",
-  displayName: "曜泣之靴",
+  name: "曜泣之靴",
   texture: "textures/items/crying_boots",
   durability: 802,
   equipment: {
@@ -60,12 +58,11 @@ export const item_crying_boots = defineItem({
   repair: cryingObsidianRepair,
 });
 
-export const item_dirt_boots = defineItem({
+export const item_dirt_boots = item("dirt_boots", {
   ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 15 },
   durabilityDamageChance: "default",
-  id: "dirt_boots",
-  displayName: "泥土靴子",
+  name: "泥土靴子",
   texture: "textures/items/dirt_boots",
   durability: 36,
   equipment: {
@@ -85,11 +82,10 @@ export const item_dirt_boots = defineItem({
   },
 });
 
-export const item_emerald_boots = defineItem({
+export const item_emerald_boots = item("emerald_boots", {
   ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 30 },
-  id: "emerald_boots",
-  displayName: "绿宝石靴子",
+  name: "绿宝石靴子",
   texture: "textures/items/emerald_boots",
   durability: 143,
   equipment: {
@@ -111,11 +107,10 @@ export const item_emerald_boots = defineItem({
   },
 });
 
-export const item_everlasting_winter_boots = defineItem({
+export const item_everlasting_winter_boots = item("everlasting_winter_boots", {
   ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 10 },
-  id: "everlasting_winter_boots",
-  displayName: "永冬靴",
+  name: "永冬靴",
   texture: "textures/items/everlasting_winter_boots",
   durability: 951,
   equipment: {
@@ -138,11 +133,10 @@ export const item_everlasting_winter_boots = defineItem({
   },
 });
 
-export const item_frozen_boots = defineItem({
+export const item_frozen_boots = item("frozen_boots", {
   ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 20 },
-  id: "frozen_boots",
-  displayName: "霜冻靴",
+  name: "霜冻靴",
   texture: "textures/items/frozen_boots",
   durability: 289,
   equipment: {
@@ -165,11 +159,10 @@ export const item_frozen_boots = defineItem({
   },
 });
 
-export const item_lava_boots = defineItem({
+export const item_lava_boots = item("lava_boots", {
   ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 7 },
-  id: "lava_boots",
-  displayName: "狱岩靴子",
+  name: "狱岩靴子",
   texture: "textures/items/lava_boots",
   durability: 360,
   equipment: {
@@ -191,11 +184,10 @@ export const item_lava_boots = defineItem({
   },
 });
 
-export const item_rupert_boots = defineItem({
+export const item_rupert_boots = item("rupert_boots", {
   ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 15 },
-  id: "rupert_boots",
-  displayName: "鲁伯特靴",
+  name: "鲁伯特靴",
   texture: "textures/items/rupert_boots",
   durability: 420,
   equipment: {
@@ -209,11 +201,10 @@ export const item_rupert_boots = defineItem({
   repair: rupertRepair,
 });
 
-export const item_steel_boots = defineItem({
+export const item_steel_boots = item("steel_boots", {
   ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 10 },
-  id: "steel_boots",
-  displayName: "钢靴",
+  name: "钢靴",
   texture: "textures/items/steel_boots",
   durability: 265,
   equipment: {
@@ -234,11 +225,10 @@ export const item_steel_boots = defineItem({
   },
 });
 
-export const item_stone_boots = defineItem({
+export const item_stone_boots = item("stone_boots", {
   ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 15 },
-  id: "stone_boots",
-  displayName: "石头靴子",
+  name: "石头靴子",
   texture: "textures/items/stone_boots",
   durabilityDamageChance: { min: 95, max: 100 },
   durability: 40,
@@ -267,11 +257,10 @@ export const item_stone_boots = defineItem({
   },
 });
 
-export const item_turtle_boots = defineItem({
+export const item_turtle_boots = item("turtle_boots", {
   ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 9 },
-  id: "turtle_boots",
-  displayName: "海龟脚",
+  name: "海龟脚",
   texture: "textures/items/turtle_boots",
   durability: 455,
   equipment: {
@@ -285,12 +274,11 @@ export const item_turtle_boots = defineItem({
   repair: turtleScuteRepair,
 });
 
-export const item_wood_boots = defineItem({
+export const item_wood_boots = item("wood_boots", {
   ...armorBootsDefaults,
   enchantable: { slot: "armor_feet", value: 20 },
-  id: "wood_boots",
   fuelTicks: 200,
-  displayName: "木叶战靴",
+  name: "木叶战靴",
   texture: "textures/items/wood_boots",
   durabilityDamageChance: { min: 70, max: 100 },
   durability: 126,

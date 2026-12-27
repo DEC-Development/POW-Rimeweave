@@ -1,14 +1,13 @@
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { excavate } from "../../blocks/terrain.mts";
 import { destroy_staffs } from "../../creative.mts";
 
-export const item_destroy_staff = defineItem({
+export const item_destroy_staff = item("destroy_staff", {
   creative: destroy_staffs,
   stackedByData: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "destroy_staff",
-  displayName: "破坏神杖",
+  name: "破坏神杖",
   texture: "textures/items/destroy_staff",
   maxStackSize: 1,
   durability: 5651,
@@ -42,13 +41,12 @@ export const item_destroy_staff = defineItem({
   },
 });
 
-export const item_god_of_destroy = defineItem({
+export const item_god_of_destroy = item("god_of_destroy", {
   creative: destroy_staffs,
   stackedByData: false,
   durabilityDamageChance: "default",
   use: { durationTicks: 200, movementModifier: 0.7 },
-  id: "god_of_destroy",
-  displayName: "破坏之神",
+  name: "破坏之神",
   texture: "textures/items/god_of_destroy",
   maxStackSize: 1,
   durability: 12310,

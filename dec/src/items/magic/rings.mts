@@ -4,7 +4,7 @@ import {
   projectile_pure_energy_ball,
   projectile_stream_energy_ball,
 } from "../../entities/projectiles.mts";
-import { defineItem } from "@dec-development/rimeweave/item";
+import { item } from "@dec-development/rimeweave/item";
 import { rings } from "../../creative.mts";
 import { world, type Player } from "@dec-development/rimeweave/runtime";
 import { shoot } from "../../combat/ranged.mts";
@@ -56,81 +56,73 @@ export function triggerRing(player: Player) {
   player.equipment.damage("offhand", 1);
 }
 
-export const item_diamond_ring = defineItem({
+export const item_diamond_ring = item("diamond_ring", {
   creative: rings,
   durabilityDamageChance: "default",
-  id: "diamond_ring",
-  displayName: "钻石戒",
+  name: "钻石戒",
   texture: "textures/items/diamond_ring",
   maxStackSize: 1,
   durability: 1652,
   allowOffhand: true,
 });
 
-export const item_dust_ring = defineItem({
+export const item_dust_ring = item("dust_ring", {
   creative: rings,
-  id: "dust_ring",
-  displayName: "尘埃戒",
+  name: "尘埃戒",
   texture: "textures/items/dust_ring",
   maxStackSize: 1,
   allowOffhand: true,
 });
 
-export const item_emerald_ring = defineItem({
+export const item_emerald_ring = item("emerald_ring", {
   creative: rings,
   durabilityDamageChance: "default",
-  id: "emerald_ring",
-  displayName: "绿宝石戒",
+  name: "绿宝石戒",
   texture: "textures/items/emerald_ring",
   maxStackSize: 1,
   durability: 395,
   allowOffhand: true,
 });
 
-export const item_ender_ring = defineItem({
+export const item_ender_ring = item("ender_ring", {
   creative: rings,
-  id: "ender_ring",
-  displayName: "末影戒",
+  name: "末影戒",
   texture: "textures/items/ender_ring",
   maxStackSize: 1,
   allowOffhand: true,
 });
 
-export const item_fire_ring = defineItem({
+export const item_fire_ring = item("fire_ring", {
   creative: rings,
-  id: "fire_ring",
-  displayName: "烈焰戒",
+  name: "烈焰戒",
   texture: "textures/items/fire_ring",
   maxStackSize: 1,
   allowOffhand: true,
 });
 
-export const item_gold_ring = defineItem({
+export const item_gold_ring = item("gold_ring", {
   creative: rings,
   durabilityDamageChance: "default",
-  id: "gold_ring",
-  displayName: "金戒",
+  name: "金戒",
   texture: "textures/items/gold_ring",
   maxStackSize: 1,
   durability: 152,
   allowOffhand: true,
 });
 
-export const item_heart_ring = defineItem({
+export const item_heart_ring = item("heart_ring", {
   creative: rings,
   durabilityDamageChance: "default",
-  id: "heart_ring",
-  displayName: "生命戒",
+  name: "生命戒",
   texture: "textures/items/heart_ring",
   maxStackSize: 1,
   durability: 394,
   allowOffhand: true,
 });
 
-export const item_natural_ring = defineItem({
+export const item_natural_ring = item("natural_ring", {
   creative: rings,
-  id: "natural_ring",
-  displayName: "自然戒",
+  name: "自然戒",
   texture: "textures/items/natural_ring",
   maxStackSize: 1,
   allowOffhand: true,
