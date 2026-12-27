@@ -32,7 +32,7 @@ export function openGuide(self: ScriptItem, player: Player) {
   const target = world.data.get<Target>("dec.hunter");
   const progress = player.data.get<number>("dec.unknow_book") ?? 0;
   const known = Object.entries(pages).filter(([key]) => Number(key) <= progress);
-  const rows = [{ label: "篇目", choices: ["生存", "魔力", "任务", "首领", "手记"], selected: 0 }];
+  const rows = [{ label: "篇目", choices: ["生存", "魔力", "任务", "首领", "手记", "雾境"], selected: 0 }];
   if (known.length) rows.push({ label: "手记", choices: known.map(([n]) => n), selected: known.length - 1 });
   return browse(self, player, {
     title: "指引之书",
@@ -64,6 +64,14 @@ export function openGuide(self: ScriptItem, player: Player) {
             "越界两秒后会被送回战场。",
             "首领变身时，原有队伍继续作战。",
           ]);
+        case 5:
+          return bookPage("textures/items/magic_crystal.png", "雾境", "归途门 8, 8", "铁钥匙开匣", [
+            "苔石砖围成宽四高五的空门框",
+            "主手持紫水晶碎片穿门往返。",
+            "北行寻围寨与高塔，越山入永冬城。",
+            "西行赤岩蝠洞，东寻古树，西北潟湖、东北秘林。",
+            "南面从西向东是灰烬、亡魂地宫、绯红。",
+          ]);
         case 4: {
           const page = known[index];
           return bookPage("textures/items/unknow_book.png", "旅途手记", `已收集 ${known.length} 页`, page ? `第 ${page[0]} 页` : "尚未解锁",
@@ -79,7 +87,7 @@ export function openGuide(self: ScriptItem, player: Player) {
           ]);
       }
     },
-  }, `§a指引之书\n夜间若起雾，尽量留在屋内。\n魔力 ${current}/${maximum} · 恢复 ${gain}/20`);
+  }, `§a指引之书\n苔石砖搭宽四高五的门框，主手持紫水晶碎片走入雾境。\n魔力 ${current}/${maximum} · 恢复 ${gain}/20`);
 }
 
 export function openHunt(self: ScriptItem, player: Player, target: Target) {

@@ -11,8 +11,8 @@ import {
 
 const bossIds = new Set<string>([vanillaEntities.wither, vanillaEntities.ender_dragon]);
 
-export function registerBosses(...types: EntityRef[]) {
-  for (const type of types) bossIds.add(world.typeId(type));
+export function registerBosses(...types: (EntityRef | `${string}:${string}`)[]) {
+  for (const type of types) bossIds.add(typeof type === "string" ? type : world.typeId(type));
 }
 
 export function isBoss(entity: Entity) {

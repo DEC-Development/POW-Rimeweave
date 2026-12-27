@@ -41,14 +41,11 @@ export function mining(dim: Dimension, pos: Vector3) {
       }
 }
 export function abyssOpen(dim: Dimension, pos: Vector3) {
-  for (const [y, r] of [
-    [53, 3],
-    [47, 2],
-    [41, 3],
-  ])
+  // 深海塔与潟湖神殿的三重封印都随台座高度移动。
+  for (const [depth, r] of [[12, 3], [18, 2], [24, 3]])
     for (const x of [-r, r])
       for (const z of [-r, r])
-        if (world.matchesType(dim.getBlock(vec.of(pos.x + x, y, pos.z + z)), block_scale_block))
+        if (world.matchesType(dim.getBlock(vec.of(pos.x + x, pos.y - depth, pos.z + z)), block_scale_block))
           return false;
   return true;
 }

@@ -1,0 +1,451 @@
+import { blockRef } from "@dec-development/rimeweave/resource";
+import { box, stamp, template } from "@dec-development/rimeweave/worldgen";
+
+// 这些庭院的主入口朝 -Z，地纹嵌在 Y=0。
+const lamp = "minecraft:sea_lantern",
+  white = "minecraft:calcite",
+  paving = "minecraft:polished_diorite";
+
+// 永冬恶魂 · 冰宫中庭
+const ice = "minecraft:packed_ice",
+  blueIce = "minecraft:blue_ice",
+  frostGlass = "minecraft:light_blue_stained_glass",
+  sky = "minecraft:light_blue_concrete";
+
+// 一根主枝和右侧斜枝。场内用混凝土勾线，冰面只铺在墙脚。
+const snowflake = template(
+  "snowflake",
+  box(white, [-2, 0, -19], [2, 0, -1]),
+  box(sky, [0, 0, -15], [0, 0, -1]),
+  box(sky, [-2, 0, -10], [2, 0, -10]),
+  box(sky, [-3, 0, -12], [-2, 0, -11]),
+  box(sky, [2, 0, -12], [3, 0, -11]),
+  box(lamp, [0, 0, -15]),
+  box(white, [1, 0, -4], [4, 0, -1]),
+  box(white, [4, 0, -7], [7, 0, -4]),
+  box(white, [7, 0, -10], [10, 0, -7]),
+  box(sky, [2, 0, -3], [3, 0, -2]),
+  box(sky, [4, 0, -5], [5, 0, -4]),
+  box(sky, [6, 0, -9], [6, 0, -6]),
+  box(sky, [6, 0, -6], [9, 0, -6]),
+  box(lamp, [9, 0, -9]),
+);
+
+const iceNeedle = template(
+  "ice_needle",
+  box(blueIce, [-1, 1, -1], [1, 1, 1]),
+  box(ice, [-1, 2, 0], [1, 3, 0]),
+  box(ice, [0, 2, -1], [0, 3, 1]),
+  box(lamp, [0, 4, 0]),
+  box(blueIce, [0, 5, 0], [0, 6, 0]),
+);
+const lancet = template(
+  "lancet",
+  box(ice, [-2, 1, -3], [2, 9, -3]),
+  box(blueIce, [-2, 0, -4], [2, 2, -3]),
+  box(blueIce, [-2, 3, -3], [-2, 8, -3]),
+  box(blueIce, [2, 3, -3], [2, 8, -3]),
+  box(frostGlass, [-1, 3, -3], [1, 7, -3]),
+  box(frostGlass, [0, 8, -3]),
+  box(lamp, [0, 4, -2], [0, 6, -2]),
+  box(white, [-2, 10, -4], [2, 10, -3]),
+);
+const iceBelfry = template(
+  "ice_belfry",
+  box(ice, [-2, 1, -2], [2, 9, 2]),
+  box(white, [-3, 10, -3], [3, 10, 3]),
+  ...stamp(lancet, [0, 0, 0]),
+  ...stamp(lancet, [0, 0, 0], 1),
+  ...stamp(lancet, [0, 0, 0], 2),
+  ...stamp(lancet, [0, 0, 0], 3),
+);
+const iceSpire = template(
+  "ice_spire",
+  ...stamp(iceBelfry, [0, 0, 0]),
+  box(blueIce, [-2, 11, -2], [2, 13, 2]),
+  box(ice, [-2, 14, -1], [2, 15, 1]),
+  box(ice, [-1, 14, -2], [1, 15, 2]),
+  box(blueIce, [-1, 16, -1], [1, 16, 1]),
+  ...stamp(iceNeedle, [0, 16, 0]),
+  box(ice, [-3, 11, -3], [-3, 15, -3]),
+  box(ice, [3, 11, -3], [3, 15, -3]),
+  box(ice, [-3, 11, 3], [-3, 15, 3]),
+  box(ice, [3, 11, 3], [3, 15, 3]),
+);
+const highSpire = template(
+  "high_spire",
+  ...stamp(iceBelfry, [0, 0, 0]),
+  ...stamp(iceSpire, [0, 10, 0]),
+);
+
+// 外侧高窗与内侧柱列之间留出侧廊，拱门内净宽九格。
+const iceGallery = template(
+  "ice_gallery",
+  box(blueIce, [-3, 1, -1], [3, 2, -1]),
+  box(frostGlass, [-3, 3, -1], [3, 6, -1]),
+  box(ice, [0, 2, -1], [0, 7, -1]),
+  box(white, [0, 1, 2], [0, 6, 2]),
+  box(ice, [-1, 6, 2], [1, 6, 2]),
+  box(ice, [-3, 7, -1], [3, 7, 2]),
+  box(white, [-3, 8, -1], [3, 8, 2]),
+  box(lamp, [0, 5, 2]),
+  ...stamp(iceNeedle, [0, 8, 0]),
+);
+const gatePier = template(
+  "gate_pier",
+  box(blueIce, [-1, 1, -1], [1, 9, 1]),
+  box(white, [0, 2, -2], [0, 8, -2]),
+  box(white, [0, 2, 2], [0, 8, 2]),
+  ...stamp(iceNeedle, [0, 9, 0]),
+);
+const iceGate = template(
+  "ice_gate",
+  ...stamp(iceGallery, [-11, 0, 0]),
+  ...stamp(iceGallery, [11, 0, 0]),
+  ...stamp(gatePier, [-6, 0, 0]),
+  ...stamp(gatePier, [6, 0, 0]),
+  box(ice, [-4, 7, -1], [-4, 10, 1]),
+  box(ice, [4, 7, -1], [4, 10, 1]),
+  box(ice, [-3, 9, -1], [-2, 11, 1]),
+  box(ice, [2, 9, -1], [3, 11, 1]),
+  box(ice, [-1, 10, -1], [1, 12, 1]),
+  box(white, [-2, 12, 0], [2, 12, 0]),
+  box(lamp, [0, 9, 0]),
+  box(blueIce, [0, 7, 0], [0, 8, 0]),
+  ...stamp(iceNeedle, [0, 12, 0]),
+);
+
+export const frostCourt = template(
+  "frost_court",
+  box(blueIce, [-21, 0, -21], [21, 0, 21]),
+  box(paving, [-19, 0, -19], [19, 0, 19]),
+  box(white, [-5, 0, -29], [5, 0, -20]),
+  box(paving, [-2, 0, -29], [2, 0, -20]),
+  ...stamp(snowflake, [0, 0, 0]),
+  ...stamp(snowflake, [0, 0, 0], 1),
+  ...stamp(snowflake, [0, 0, 0], 2),
+  ...stamp(snowflake, [0, 0, 0], 3),
+  ...stamp(iceNeedle, [-4, 0, -26]),
+  ...stamp(iceNeedle, [4, 0, -26]),
+  ...stamp(iceGate, [0, 0, -20]),
+  ...stamp(iceGate, [20, 0, 0], 1),
+  ...stamp(iceGate, [-20, 0, 0], 3),
+  ...stamp(iceGate, [0, 0, 20], 2),
+  // 背面封成高窗，内外两层晶棱把灯芯夹在中间。
+  box(frostGlass, [-4, 1, 21], [4, 9, 21]),
+  box(blueIce, [-4, 1, 19], [4, 2, 21]),
+  box(ice, [-3, 4, 19], [3, 4, 21]),
+  box(ice, [-1, 2, 19], [1, 6, 21]),
+  box(lamp, [0, 3, 19], [0, 5, 21]),
+  ...stamp(iceSpire, [-18, 0, -18]),
+  ...stamp(iceSpire, [18, 0, -18]),
+  ...stamp(highSpire, [-18, 0, 18]),
+  ...stamp(highSpire, [18, 0, 18]),
+  box(blockRef("ice_lantern"), [0, 0, 0]),
+  box(blockRef("mist_cache"), [-13, 1, -13]),
+);
+
+// 掠夺者之王 · 木石围寨
+const stone = "minecraft:cobblestone",
+  brick = "minecraft:stone_bricks",
+  timber = "minecraft:dark_oak_planks",
+  pine = "minecraft:spruce_planks",
+  ember = "minecraft:shroomlight",
+  scarlet = "minecraft:red_wool";
+
+// 垛口朝外，内侧的两格木道在 Y=5 跨过寨门，一直通到主塔两侧。
+const palisade = template(
+  "palisade",
+  box(stone, [-3, 1, 0], [3, 2, 0]),
+  box(pine, [-3, 3, 0], [3, 4, 0]),
+  box(timber, [-3, 5, 0], [3, 5, 2]),
+  box(pine, [-3, 6, 0], [3, 6, 0]),
+  box(timber, [-2, 2, 0], [-2, 7, 0]),
+  box(timber, [2, 2, 0], [2, 7, 0]),
+  box(brick, [0, 0, -1], [0, 2, 1]),
+  box(timber, [0, 3, -1], [0, 8, 0]),
+  box(pine, [0, 3, 1], [0, 4, 1]),
+  box(pine, [0, 4, 2]),
+);
+const flank = template(
+  "fort_flank",
+  ...stamp(palisade, [-10, 0, 0]),
+  ...stamp(palisade, [-3, 0, 0]),
+  ...stamp(palisade, [3, 0, 0]),
+  ...stamp(palisade, [10, 0, 0]),
+);
+const guardPost = template(
+  "guard_post",
+  box(stone, [-2, 1, -2], [2, 3, 2]),
+  box(brick, [-2, 4, -2], [2, 4, 2]),
+  box(pine, [-2, 5, -2], [2, 5, 2]),
+  box(timber, [-2, 6, -2], [2, 6, -2]),
+  box(timber, [-2, 6, -2], [-2, 6, 2]),
+  box(timber, [-2, 2, -2], [-2, 9, -2]),
+  box(timber, [2, 2, -2], [2, 9, -2]),
+  box(timber, [-2, 2, 2], [-2, 9, 2]),
+  box(timber, [2, 2, 2], [2, 9, 2]),
+  box(ember, [0, 9, 0]),
+  box(timber, [-3, 10, -2], [3, 10, 2]),
+  box(timber, [-2, 10, -3], [2, 10, 3]),
+  box(pine, [-2, 11, -2], [2, 11, 2]),
+  box(timber, [-1, 12, -1], [1, 12, 1]),
+  box(scarlet, [0, 13, 0]),
+);
+const gateStandard = template(
+  "gate_standard",
+  box(brick, [-1, 0, -1], [1, 2, 2]),
+  box(timber, [-1, 3, -1], [1, 6, 0]),
+  box(pine, [0, 7, -1], [0, 9, 0]),
+  box(ember, [0, 10, 0]),
+  box(timber, [-1, 11, 0], [1, 11, 0]),
+  box(scarlet, [-1, 4, -2], [1, 7, -2]),
+  box(white, [0, 6, -2]),
+  box(scarlet, [-1, 3, -2]),
+  box(scarlet, [1, 3, -2]),
+);
+
+// 五级实心踏步。塔内两跑折返，楼板的洞口随踏步一起旋转。
+const steps = template(
+  "fort_steps",
+  box(pine, [-2, 1, -2], [-1, 1, 2]),
+  box(pine, [-2, 2, -1], [-1, 2, 2]),
+  box(pine, [-2, 3, 0], [-1, 3, 2]),
+  box(pine, [-2, 4, 1], [-1, 4, 2]),
+  box(pine, [-2, 5, 2], [-1, 5, 2]),
+);
+const stairwell = template(
+  "fort_stairwell",
+  box(pine, [-5, 5, -5], [5, 5, 5]),
+  box("minecraft:air", [-2, 5, -2], [-1, 5, 1]),
+  ...stamp(steps, [0, 0, 0]),
+  box(timber, [0, 1, 0], [0, 4, 0]),
+  box(ember, [0, 4, 0]),
+);
+const towerFace = template(
+  "tower_face",
+  box(stone, [-5, 1, -5], [5, 4, -5]),
+  box(brick, [-5, 4, -5], [5, 4, -5]),
+  box("minecraft:air", [0, 2, -5], [0, 3, -5]),
+  box(pine, [-5, 6, -5], [5, 6, -5]),
+  box(timber, [-5, 9, -5], [5, 9, -5]),
+  box(timber, [-5, 2, -5], [-5, 14, -5]),
+  box(timber, [-3, 5, -5], [-3, 9, -5]),
+  box(timber, [3, 5, -5], [3, 9, -5]),
+  box(timber, [-5, 9, -6], [-4, 9, -6]),
+  box(timber, [4, 9, -6], [5, 9, -6]),
+  box(timber, [-6, 10, -6], [6, 10, -5]),
+  box(pine, [-6, 11, -6], [6, 11, -6]),
+  box(timber, [-5, 14, -5], [5, 14, -5]),
+  box(ember, [0, 14, -5]),
+);
+const roofSlope = template(
+  "tower_roof_slope",
+  box(timber, [-6, 15, -6], [-6, 15, 6]),
+  box(timber, [-5, 15, -6], [-5, 16, 6]),
+  box(timber, [-4, 16, -6], [-4, 17, 6]),
+  box(timber, [-3, 17, -6], [-3, 18, 6]),
+  box(timber, [-2, 18, -6], [-2, 19, 6]),
+  box(pine, [-5, 15, -5], [5, 15, -5]),
+  box(pine, [-4, 16, -5], [4, 16, -5]),
+  box(pine, [-3, 17, -5], [3, 17, -5]),
+  box(pine, [-2, 18, -5], [2, 18, -5]),
+  box(pine, [-1, 19, -5], [1, 19, -5]),
+  box(scarlet, [-2, 16, -6], [2, 17, -6]),
+  box(scarlet, [0, 15, -6], [0, 18, -6]),
+  box(white, [0, 16, -6]),
+);
+const watchTower = template(
+  "watch_tower",
+  box(brick, [-5, 0, -5], [5, 0, 5]),
+  ...stamp(towerFace, [0, 0, 0]),
+  ...stamp(towerFace, [0, 0, 0], 1),
+  ...stamp(towerFace, [0, 0, 0], 2),
+  ...stamp(towerFace, [0, 0, 0], 3),
+  box("minecraft:air", [-2, 1, -5], [2, 3, -5]),
+  box("minecraft:air", [-5, 6, -3], [-5, 8, -2]),
+  box("minecraft:air", [5, 6, -3], [5, 8, -2]),
+  ...stamp(stairwell, [0, 0, 0]),
+  ...stamp(stairwell, [0, 5, 0], 2),
+  ...stamp(roofSlope, [0, 0, 0]),
+  ...stamp(roofSlope, [0, 0, 0], 2),
+  box(timber, [-1, 19, -6], [1, 20, 6]),
+  box(timber, [0, 21, 0], [0, 27, 0]),
+  box(scarlet, [1, 23, 0], [5, 26, 0]),
+  box(scarlet, [6, 26, 0], [8, 26, 0]),
+  box(scarlet, [6, 23, 0], [7, 23, 0]),
+  box(white, [2, 24, 0], [3, 25, 0]),
+);
+
+// 操场的红陶徽记，两柄斧头交叉在寨门内。
+const axe = template(
+  "fort_axe",
+  box(timber, [-4, 0, -4], [-3, 0, -3]),
+  box(timber, [-3, 0, -3], [-2, 0, -2]),
+  box(timber, [-2, 0, -2], [-1, 0, -1]),
+  box(timber, [-1, 0, -1], [1, 0, 1]),
+  box(timber, [1, 0, 1], [2, 0, 2]),
+  box(timber, [2, 0, 2], [3, 0, 3]),
+  box(timber, [3, 0, 3], [4, 0, 4]),
+  box(white, [-6, 0, -4], [-4, 0, -3]),
+  box(white, [-4, 0, -6], [-3, 0, -4]),
+  box(paving, [-5, 0, -5], [-4, 0, -4]),
+);
+export const watchFort = template(
+  "watch_fort",
+  box(stone, [-16, 0, -16], [16, 0, 16]),
+  box("minecraft:coarse_dirt", [-13, 0, -13], [13, 0, 13]),
+  box(pine, [-3, 0, -22], [3, 0, 11]),
+  box("minecraft:packed_mud", [-2, 0, -22], [2, 0, 11]),
+  box(brick, [-7, 0, -5], [7, 0, 5]),
+  box(brick, [-5, 0, -7], [5, 0, 7]),
+  box("minecraft:red_terracotta", [-6, 0, -4], [6, 0, 4]),
+  box("minecraft:red_terracotta", [-4, 0, -6], [4, 0, 6]),
+  ...stamp(axe, [0, 0, 0]),
+  ...stamp(axe, [0, 0, 0], 1),
+  ...stamp(flank, [16, 0, 0], 1),
+  ...stamp(flank, [-16, 0, 0], 3),
+  ...stamp(palisade, [-9, 0, -16]),
+  ...stamp(palisade, [9, 0, -16]),
+  ...stamp(palisade, [-9, 0, 16], 2),
+  ...stamp(palisade, [9, 0, 16], 2),
+  ...stamp(guardPost, [-14, 0, -14]),
+  ...stamp(guardPost, [14, 0, -14], 1),
+  ...stamp(guardPost, [14, 0, 14], 2),
+  ...stamp(guardPost, [-14, 0, 14], 3),
+  ...stamp(gateStandard, [-4, 0, -16]),
+  ...stamp(gateStandard, [4, 0, -16]),
+  box(timber, [-5, 5, -16], [5, 5, -14]),
+  box(pine, [-5, 6, -16], [5, 6, -16]),
+  box(ember, [0, 4, -16]),
+  ...stamp(steps, [14, 0, 0]),
+  ...stamp(steps, [-14, 0, 0], 2),
+  ...stamp(watchTower, [0, 0, 17]),
+  box(blockRef("mist_cache"), [-12, 1, -10]),
+  box(blockRef("mist_cache"), [12, 1, 11]),
+);
+
+// 深海牢笼 · 潟湖海晶神殿
+const reef = "minecraft:prismarine",
+  seaBrick = "minecraft:prismarine_bricks",
+  deep = "minecraft:dark_prismarine",
+  sand = "minecraft:smooth_sandstone";
+
+// 四股回流围着中心的白色贝珠。外圈的小灯台位于两条通路之间。
+const current = template(
+  "tide_current",
+  box(deep, [0, 0, -6], [1, 0, -2]),
+  box(deep, [1, 0, -8], [3, 0, -6]),
+  box(deep, [3, 0, -9], [7, 0, -8]),
+  box(deep, [7, 0, -8], [9, 0, -7]),
+  box(deep, [9, 0, -7], [10, 0, -4]),
+  box(deep, [6, 0, -4], [9, 0, -3]),
+  box(deep, [5, 0, -6], [6, 0, -4]),
+  box(lamp, [6, 0, -6]),
+  box(white, [4, 0, -11], [9, 0, -11]),
+  box(white, [9, 0, -10], [11, 0, -10]),
+  box(white, [11, 0, -9], [12, 0, -8]),
+  box(lamp, [12, 0, -7]),
+  box(deep, [13, 0, -18], [18, 0, -13]),
+  box(reef, [14, 1, -17], [17, 1, -14]),
+  box(lamp, [15, 2, -16], [16, 3, -15]),
+  box(seaBrick, [14, 4, -17], [17, 4, -14]),
+);
+
+// 临海两翼的肋柱向外弯，再向场内卷回。两道卷浪之间是侧门。
+const breaker = template(
+  "tide_breaker",
+  box(reef, [-2, 0, -4], [5, 0, 4]),
+  box(deep, [-2, 1, -3], [4, 1, 3]),
+  box(seaBrick, [-1, 2, -2], [3, 3, 2]),
+  box(deep, [0, 4, -2], [4, 4, 2]),
+  box(reef, [1, 5, -2], [4, 6, 2]),
+  box(reef, [3, 7, -2], [5, 10, 2]),
+  box(seaBrick, [1, 10, -2], [4, 12, 2]),
+  box(seaBrick, [-2, 11, -1], [1, 13, 1]),
+  box(white, [-3, 10, -1], [-2, 12, 1]),
+  box(lamp, [-3, 9, 0]),
+  box(deep, [5, 5, -1], [5, 11, 1]),
+  box(deep, [2, 12, -1], [4, 13, 1]),
+  box(lamp, [0, 3, -1], [0, 5, 1]),
+  box(seaBrick, [1, 6, -1], [2, 8, 1]),
+);
+const tideWing = template(
+  "tide_wing",
+  box(deep, [-2, 0, -4], [6, 0, 4]),
+  box(sand, [-3, 0, -2], [7, 0, 2]),
+  ...stamp(breaker, [0, 0, -8]),
+  ...stamp(breaker, [0, 0, 8]),
+  box(deep, [3, 8, -6], [4, 9, 6]),
+  box(seaBrick, [2, 10, -6], [5, 10, 6]),
+  box(reef, [3, 7, -5], [4, 7, -4]),
+  box(reef, [3, 7, 4], [4, 7, 5]),
+  box(lamp, [3, 7, -1], [3, 7, 1]),
+);
+
+// 后殿的环框以天空为底，透空处显出三叉戟的轮廓。
+const halfHalo = template(
+  "tide_half_halo",
+  box(seaBrick, [4, 5, -1], [6, 7, 1]),
+  box(seaBrick, [6, 7, -1], [8, 9, 1]),
+  box(seaBrick, [8, 9, -1], [9, 11, 1]),
+  box(seaBrick, [9, 11, -1], [10, 17, 1]),
+  box(seaBrick, [8, 17, -1], [9, 19, 1]),
+  box(seaBrick, [6, 19, -1], [8, 21, 1]),
+  box(seaBrick, [4, 21, -1], [6, 23, 1]),
+  box(deep, [10, 10, 0], [11, 18, 0]),
+  box(white, [8, 13, -1], [9, 15, 1]),
+  box(lamp, [9, 14, -1], [10, 14, 1]),
+  box(lamp, [6, 7, -1], [6, 7, 1]),
+  box(lamp, [6, 21, -1], [6, 21, 1]),
+  box(deep, [3, 11, 0], [4, 12, 0]),
+  box(deep, [4, 12, 0], [4, 15, 0]),
+  box(white, [4, 15, 0], [5, 16, 0]),
+  box(lamp, [5, 17, 0]),
+);
+const tideAltar = template(
+  "tide_altar",
+  box(deep, [-12, 0, -6], [12, 1, 3]),
+  box(reef, [-11, 2, -5], [11, 2, 2]),
+  box(seaBrick, [-10, 3, -4], [10, 3, 2]),
+  box(deep, [-9, 4, -3], [9, 4, 2]),
+  box(seaBrick, [-4, 5, -1], [4, 6, 1]),
+  box(seaBrick, [-4, 22, -1], [4, 24, 1]),
+  ...stamp(halfHalo, [0, 0, 0]),
+  ...stamp(halfHalo, [0, 0, 0], 2),
+  box(deep, [0, 6, 0], [0, 18, 0]),
+  box(deep, [-3, 10, 0], [3, 11, 0]),
+  box(white, [-1, 17, 0], [1, 18, 0]),
+  box(lamp, [0, 19, 0]),
+  box(white, [-1, 22, -1], [1, 25, 1]),
+  box(lamp, [0, 23, -1], [0, 24, 1]),
+);
+
+export const tideShrine = template(
+  "tide_shrine",
+  box(deep, [-20, 0, -12], [20, 0, 12]),
+  box(deep, [-12, 0, -20], [12, 0, 20]),
+  box(deep, [-16, 0, -16], [16, 0, 16]),
+  box(seaBrick, [-18, 0, -11], [18, 0, 11]),
+  box(seaBrick, [-11, 0, -18], [11, 0, 18]),
+  box(seaBrick, [-15, 0, -15], [15, 0, 15]),
+  ...stamp(current, [0, 0, 0]),
+  ...stamp(current, [0, 0, 0], 1),
+  ...stamp(current, [0, 0, 0], 2),
+  ...stamp(current, [0, 0, 0], 3),
+  box(white, [-1, 0, -1], [1, 0, 1]),
+  ...stamp(tideAltar, [0, 0, 23]),
+  ...stamp(tideWing, [20, 0, 0]),
+  ...stamp(tideWing, [-20, 0, 0], 2),
+  // 引道与岛面齐平，向海一端展宽，保留两侧的自然岸坡。
+  box(deep, [-4, 0, -30], [4, 0, -16]),
+  box(reef, [-7, 0, -29], [7, 0, -26]),
+  box(sand, [-2, 0, -30], [2, 0, -14]),
+  box(seaBrick, [0, 0, -29], [0, 0, -15]),
+  box(lamp, [-6, 0, -28], [-5, 0, -27]),
+  box(lamp, [5, 0, -28], [6, 0, -27]),
+  box(lamp, [0, 0, -25]),
+  box(lamp, [0, 0, -19]),
+  ...stamp(breaker, [-8, 0, -20], 3),
+  ...stamp(breaker, [8, 0, -20], 3),
+);

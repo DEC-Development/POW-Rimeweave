@@ -1,3 +1,4 @@
+import { mistvale } from "./mistvale.mts";
 import type { StructureSet } from "@dec-development/rimeweave/worldgen";
 
 export const structureSets: readonly StructureSet[] = [
@@ -5,12 +6,12 @@ export const structureSets: readonly StructureSet[] = [
   { id: "altar", salt: 66448902, separation: 20, spacing: 48 },
   { id: "ash_castle", salt: 44212249, separation: 20, spacing: 48 },
   { id: "bamboo_raft", salt: 9550393, separation: 30, spacing: 64 },
-  { id: "bat_cave", salt: 95450282, separation: 20, spacing: 48 },
+  { id: "bat_cave", fallbackFor: mistvale, salt: 95450282, separation: 20, spacing: 48 },
   { id: "camp_fire", salt: 55481199, separation: 20, spacing: 48 },
   { id: "cemetery", salt: 48877951, separation: 120, spacing: 256 },
   { id: "challenger_tower", salt: 65027947, separation: 60, spacing: 128 },
   { id: "deep_garden", salt: 26657797, separation: 20, spacing: 48 },
-  { id: "enchanted_house", salt: 42710334, separation: 20, spacing: 48 },
+  { id: "enchanted_house", fallbackFor: mistvale, salt: 42710334, separation: 20, spacing: 48 },
   { id: "end_vestiges", salt: 1336022, separation: 20, spacing: 48 },
   { id: "end_witch_house", salt: 65087541, separation: 20, spacing: 48 },
   { id: "everlasting_winter_city", salt: 92428639, separation: 30, spacing: 64 },
@@ -19,7 +20,7 @@ export const structureSets: readonly StructureSet[] = [
   { id: "haunted_house", salt: 33956524, separation: 20, spacing: 48 },
   { id: "hunter_house", salt: 77565006, separation: 20, spacing: 48 },
   { id: "illusioner_house", salt: 98507013, separation: 20, spacing: 48 },
-  { id: "magic_forest", salt: 33055621, separation: 20, spacing: 48 },
+  { id: "magic_forest", fallbackFor: mistvale, salt: 33055621, separation: 20, spacing: 48 },
   { id: "muddy_altar", salt: 72511111, separation: 20, spacing: 48 },
   { id: "nether_library", salt: 4238477, separation: 20, spacing: 48 },
   { id: "pirate_fleet_dark_oak", salt: 14782413, separation: 120, spacing: 256 },

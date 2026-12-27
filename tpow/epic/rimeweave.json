@@ -1,0 +1,19 @@
+{
+  "id": "epic",
+  "name": "The Poetry of Winter - Epic",
+  "version": "1.6.0",
+  "mode": "runtime",
+  "dependencies": {
+    "dec": "1.10.1"
+  },
+  "minecraft": {
+    "bedrock": "1.26.70"
+  },
+  "entry": "src/main.mts",
+  "targets": [
+    "fabric",
+    "neoforge",
+    "forge",
+    "bedrock"
+  ]
+}

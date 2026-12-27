@@ -2,6 +2,7 @@
 import "./content.mts";
 import { events, hud, system, world } from "@dec-development/rimeweave/runtime";
 import { heldTotems } from "./items/magic/totems.mts";
+import { tickMist, forgetMist } from "./events/mistvale.mts";
 import { tickNight } from "./events/night.mts";
 import { hurtArmor } from "./player/equipment.mts";
 import { magicHud } from "./player/hud.mts";
@@ -13,7 +14,7 @@ import { onDeath, onMeleeHit } from "./entities/combat.mts";
 hud.mount(magicHud);
 const barriers = bossBarriers(world);
 if (events.entity.load.supported) events.entity.load.subscribe(barriers.watch);
-else if (events.entity.spawn.supported) events.entity.spawn.subscribe(barriers.watch);
+if (events.entity.spawn.supported) events.entity.spawn.subscribe(barriers.watch);
 if (events.entity.death.supported) {
   events.entity.death.subscribe(({ entity, cause }) =>
     barriers.death(entity.id, entity.typeId, cause),
@@ -31,7 +32,10 @@ if (events.player.join.supported)
 events.block.place.after.subscribe(({ player, block }) => {
   if (world.isLocalType(block.typeId)) orientBlock(block, world.getPlayer(player.id));
 });
-events.player.leave.subscribe(({ player }) => forgetPlayer(player.id));
+events.player.leave.subscribe(({ player }) => {
+  forgetPlayer(player.id);
+  forgetMist(player.id);
+});
 events.entity.hurt.after.subscribe(({ entity }) => {
   const player = world.getPlayer(entity.id);
   if (player) hurtArmor(player);
@@ -44,6 +48,7 @@ system.runInterval(() => {
   if (tick % 100 === 0) tickNight(tick);
   for (const player of world.getPlayers()) {
     tickPlayer(player, tick);
+    if (tick % 10 === 0) tickMist(player);
     if (tick % 20 === 0) heldTotems(player, tick);
   }
 }, 1);

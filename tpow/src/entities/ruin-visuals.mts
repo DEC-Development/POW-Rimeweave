@@ -1,0 +1,241 @@
+import { motion, type AnimationPredicate, type EntityRenderLayer, type EntityRendering } from "@dec-development/rimeweave/entity";
+
+const appearance = { model: "geometry" } as const;
+const look = motion.loop(motion.clip(20,
+  motion.rotate("head", state => state.lookPitch, state => state.lookYaw, 0),
+));
+
+// Without actions, stance runs automatically. Bind idle.play to "stance" when
+// using action clips so that a skill replaces the idle pose and weapon visibility.
+const startStrike: AnimationPredicate = state => state.attackProgress > 0;
+const endStrike: AnimationPredicate = state => state.finished && state.attackProgress === 0;
+
+export const headlessVisual = {
+  appearance,
+  client: {
+    geometry: "geometry.headless_guard",
+    texture: "textures/entity/headless_guard",
+    animations: {
+      move: "animation.headless_guard.move",
+      attack: "animation.headless_guard.attack",
+      summon: "animation.headless_guard.summon",
+      roaring: "animation.headless_guard.roaring",
+      charged: "animation.headless_guard.charged",
+    },
+    clips: {
+      // A pivot at the feet keeps both clients at the original visual scale.
+      scale: motion.loop(motion.clip(20, motion.scale("root", 1.5, 1.5, 1.5))),
+      hide_blocks: motion.loop(motion.clip(20, motion.scale("blocks", 0, 0, 0))),
+    },
+    controllers: {
+      proportions: motion.controller("active", { active: { play: ["scale"] } }),
+      stance: motion.controller("ready", {
+        ready: {
+          play: ["hide_blocks", { clip: "move", weight: state => state.speed }],
+          transitions: [{ to: "strike", when: startStrike }],
+        },
+        strike: { play: ["attack"], transitions: [{ to: "ready", when: endStrike }] },
+      }),
+    },
+  },
+} as const;
+
+export const ancientVisual = {
+  appearance,
+  client: {
+    geometry: "geometry.ancient_stone",
+    texture: "textures/entity/ancient_stone",
+    animations: {
+      base: "animation.ancient_stone.base",
+      attack: "animation.ancient_stone.attack",
+      spell: "animation.ancient_stone.spell",
+      chopping: "animation.ancient_stone.chopping",
+      sword: "animation.ancient_stone.sword",
+      swordx: "animation.ancient_stone.swordx",
+    },
+    clips: { look },
+    controllers: {
+      facing: motion.controller("active", { active: { play: ["look"] } }),
+      stance: motion.controller("ready", {
+        ready: { play: ["base"], transitions: [{ to: "strike", when: startStrike }] },
+        strike: {
+          play: ["base", "attack"],
+          transitions: [{ to: "ready", when: state => state.elapsed >= 0.4 && state.attackProgress === 0 }],
+        },
+      }),
+    },
+  },
+} as const;
+
+// Both beam meshes sample an empty texel on the cannon skin. Only the glowing
+// layer paints them. The narrow guide stays visible between firing windows.
+const cannonRender: EntityRendering = {
+  visibility: {
+    headx: state => state.baby ? state.attackProgress > 0 : (state.age > 1 && state.age < 1.5) || state.age > 3.5,
+  },
+  layers: [{
+    texture: "textures/entity/ball_green",
+    bones: ["headx", "headxx"],
+    material: { blend: "additive", emissive: true },
+  }],
+};
+
+export const cannonVisual = {
+  appearance,
+  client: {
+    geometry: "geometry.cannon_ancient_stone",
+    texture: "textures/entity/cannon_ancient_stone",
+    render: cannonRender,
+    clips: {
+      look,
+      scale: motion.loop(motion.clip(20, motion.scale("root", 0.7, 0.7, 0.7))),
+    },
+    controllers: { pose: motion.controller("active", { active: { play: ["scale", "look"] } }) },
+  },
+} as const;
+
+// The original border_fugitive stride is shared with the three intentions forms.
+const stride = motion.loop(motion.clip(20,
+  motion.rotate("leftArm", state => Math.cos(state.distanceMoved * 38.17 * Math.PI / 180) * 57.3, 0, 0),
+  motion.rotate("rightArm", state => -Math.cos(state.distanceMoved * 38.17 * Math.PI / 180) * 57.3, 0, 0),
+  motion.rotate("leftLeg", state => -Math.cos(state.distanceMoved * 38.17 * Math.PI / 180) * 57.3 * 1.4, 0, 0),
+  motion.rotate("rightLeg", state => Math.cos(state.distanceMoved * 38.17 * Math.PI / 180) * 57.3 * 1.4, 0, 0),
+));
+const walking = motion.controller("active", {
+  active: { play: ["look", { clip: "stride", weight: state => state.speed }] },
+});
+const shield = motion.loop(motion.clip(20, motion.rotate("dun", 0, state => state.age * 60, 0)));
+const unshielded = motion.loop(motion.clip(20, motion.scale("dun", 0, 0, 0)));
+
+// WPR uses a 10 s white overlay for the first form and 0.5 s for later forms.
+const firstFlash: EntityRenderLayer = {
+  texture: "textures/entity/intentions_flash",
+  when: state => state.age < 10,
+  material: { blend: "translucent", emissive: true, tint: [1, 1, 1, state => 1 - state.age * 0.1] },
+};
+const briefFlash: EntityRenderLayer = {
+  texture: "textures/entity/intentions_flash",
+  when: state => state.age < 0.5,
+  material: { blend: "translucent", emissive: true, tint: [1, 1, 1, state => 1 - state.age * 2] },
+};
+
+export const mindFirstVisual = {
+  appearance,
+  client: {
+    geometry: "geometry.intentions_first",
+    texture: "textures/entity/intentions_first",
+    render: { layers: [firstFlash] },
+    clips: {
+      look, stride, shield,
+      attack: motion.loop(motion.clip(20,
+        motion.scale("dun", 0, 0, 0),
+        motion.rotate("rightArm", state => Math.abs(Math.sin(state.attackProgress * Math.PI) * 90), 0, 0),
+      )),
+    },
+    controllers: {
+      walking,
+      stance: motion.controller("ready", { ready: { play: ["attack"] } }),
+    },
+  },
+} as const;
+
+export const mindSecondVisual = {
+  appearance,
+  client: { ...mindFirstVisual.client, render: { layers: [briefFlash] } },
+} as const;
+
+// The third form combines the 128x64 skin and the original 256x256 sword UVs.
+const thirdRender: EntityRendering = {
+  visibility: { sword: state => state.age > 0.5 },
+  layers: [
+    { ...briefFlash, material: { ...briefFlash.material, uv: { scale: [2, 8] } } },
+    { texture: "textures/entity/intentions_third", bones: ["sword"], material: { emissive: true } },
+  ],
+};
+
+export const mindThirdVisual = {
+  appearance,
+  client: {
+    geometry: "geometry.intentions_third",
+    texture: "textures/entity/intentions_third",
+    render: thirdRender,
+    animations: {
+      pre: "animation.intentions_third.pre",
+      roaring: "animation.intentions_third.roaring",
+      delayed_attacking: "animation.intentions_third.delayed_attacking",
+    },
+    clips: {
+      look, stride, shield, unshielded,
+      blade: motion.loop(motion.clip(20,
+        motion.rotate("rightArmx", state => -Math.cos(state.distanceMoved * 38.17 * Math.PI / 180) * 57.3 * state.speed, 0, 0),
+        motion.rotate("swordb", 45, 0, 0),
+      )),
+    },
+    controllers: {
+      walking,
+      weapon: motion.controller("active", { active: { play: ["blade"] } }),
+      stance: motion.controller("ready", {
+        ready: { play: ["unshielded"], transitions: [{ to: "strike", when: startStrike }] },
+        strike: { play: ["delayed_attacking"], transitions: [{ to: "ready", when: endStrike }] },
+      }),
+    },
+  },
+} as const;
+
+export const mindShadowVisual = {
+  appearance,
+  client: {
+    geometry: "geometry.border_fugitive",
+    texture: "textures/entity/shadow_intentions_first",
+    clips: { look, stride },
+    controllers: { walking },
+  },
+} as const;
+
+const guardWalking = motion.controller("active", {
+  active: { play: ["look", { clip: "walk", weight: state => state.speed }] },
+});
+const guardClient = {
+  geometry: "geometry.god_of_guard",
+  render: { layers: [{ ...briefFlash, texture: "textures/entity/god_of_guard_flash" }] },
+  clips: { look },
+  animations: {
+    walk: "animation.god_of_guard.walk",
+    staff: "animation.god_of_guard.staff",
+    sword: "animation.god_of_guard.sword",
+    shoot: "animation.god_of_guard.staff_effect_only",
+    melee_attack: "animation.god_of_guard.melee_attack",
+  },
+} as const;
+
+export const guardVisual = {
+  appearance,
+  client: {
+    ...guardClient,
+    texture: "textures/entity/god_of_guard",
+    animations: { ...guardClient.animations, melee_skill_all: "animation.god_of_guard.melee_skill_all" },
+    controllers: {
+      walking: guardWalking,
+      stance: motion.controller("ready", {
+        ready: { play: ["staff"], transitions: [{ to: "strike", when: startStrike }] },
+        strike: { play: ["melee_attack"], transitions: [{ to: "ready", when: endStrike }] },
+      }),
+    },
+  },
+} as const;
+
+export const guardShadowVisual = {
+  appearance,
+  client: {
+    ...guardClient,
+    texture: "textures/entity/god_of_guard_shadow",
+    animations: { ...guardClient.animations, shadow_melee_skill: "animation.god_of_guard.shadow_melee_skill" },
+    controllers: {
+      walking: guardWalking,
+      stance: motion.controller("ready", {
+        ready: { play: ["sword"], transitions: [{ to: "strike", when: startStrike }] },
+        strike: { play: ["shadow_melee_skill"], transitions: [{ to: "ready", when: endStrike }] },
+      }),
+    },
+  },
+} as const;

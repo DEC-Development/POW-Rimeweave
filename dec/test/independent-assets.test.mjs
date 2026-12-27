@@ -31,7 +31,9 @@ test("project assets and declared special recipes do not use the source director
     assert.equal(pool.description.identifier, start.start_pool);
     assert.equal(pool.elements[0].weight, 1);
     mergeBedrockLocales(files, "RP/");
-    assert.equal(Object.keys(files).filter(path => path.startsWith("BP/structures/")).length, 179);
+    const structuresInPack = Object.keys(files).filter(path => path.startsWith("BP/structures/"));
+    assert.equal(structuresInPack.length, 179);
+    assert.ok(!structuresInPack.some(path => path.includes("/mistvale_desert/") || path.includes("/mistvale_endgame/")));
     assert.equal(Object.keys(files).filter(path => path.startsWith("BP/recipes/")).length, 4);
     assert.equal(Object.keys(files).filter(path => path.startsWith("BP/features/")).length, 92);
     assert.equal(Object.keys(files).filter(path => path.startsWith("BP/feature_rules/")).length, 67);
