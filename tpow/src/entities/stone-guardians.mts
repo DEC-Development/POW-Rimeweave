@@ -1,7 +1,7 @@
 import { ai, entity } from "@dec-development/rimeweave/entity";
 import { caveLoot, ancientLoot } from "../loot/ruin-bosses.mts";
 import { otherMobFamilies } from "./combat.mts";
-import { headlessVisual, ancientVisual, cannonVisual } from "./ruin-visuals.mts";
+import { headlessVisual, ancientFirstVisual, ancientVisual, cannonVisual } from "./ruin-visuals.mts";
 import { boulder, cannonShot, heavyShot, magma } from "./stone-guardians-projectiles.mts";
 import * as skills from "./stone-guardians-skills.mts";
 
@@ -98,7 +98,6 @@ const stoneTarget = [
 const patrol = [...stoneTarget, ai.wander(6), ai.lookAtPlayer(7, { distance: 6 }), ai.randomLook(8)];
 const pursuit = [...patrol, ai.meleeAttack(3, { trackTarget: false })];
 const stone = {
-  ...ancientVisual,
   health: 1500,
   attackDamage: 90,
   size: { width: 1.8, height: 3.8 },
@@ -113,6 +112,7 @@ const doubleShot = { interval: 20, maxInterval: 30, distance: 15, burstShots: 2,
 
 // The fatal hit replaces the first statue without a death roll. Only the successor dies normally.
 export const entity_ancient_stone_1 = entity("ancient_stone_1", {
+  ...ancientVisual,
   loot: ancientLoot,
   ...stone,
   spawnable: false,
@@ -135,6 +135,7 @@ export const entity_ancient_stone_1 = entity("ancient_stone_1", {
 });
 
 export const entity_ancient_stone = entity("ancient_stone", {
+  ...ancientFirstVisual,
   ...stone,
   spawnable: true,
   movement: 0.05,

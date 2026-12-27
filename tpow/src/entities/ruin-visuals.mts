@@ -83,6 +83,20 @@ export const ancientVisual = {
   },
 } as const;
 
+// Only the first form folds its arm and hides the sword. Stacking two zero-scale
+// tracks would mirror the sword on Java during casting or the draw animation.
+export const ancientFirstVisual = {
+  ...ancientVisual,
+  client: {
+    ...ancientVisual.client,
+    animations: { ...ancientVisual.client.animations, unarmed: "animation.ancient_stone.unarmed" },
+    controllers: {
+      ...ancientVisual.client.controllers,
+      weapon: motion.controller("active", { active: { play: ["unarmed"] } }),
+    },
+  },
+} as const;
+
 // Both beam meshes sample an empty texel on the cannon skin. Only the glowing
 // layer paints them. The narrow guide stays visible between firing windows.
 const cannonRender: EntityRendering = {

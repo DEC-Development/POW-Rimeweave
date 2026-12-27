@@ -8,6 +8,7 @@ import { hurtArmor } from "./player/equipment.mts";
 import { magicHud } from "./player/hud.mts";
 import { tickPlayer, forgetPlayer } from "./player/tick.mts";
 import { orientBlock } from "./blocks/contact.mts";
+import { useMistGate } from "./blocks/mist-portal.mts";
 import { bossBarriers } from "./entities/boss-barrier.mts";
 import { onDeath, onMeleeHit } from "./entities/combat.mts";
 
@@ -27,6 +28,8 @@ if (events.player.join.supported)
     const joined = world.getPlayer(player.id);
     if (joined) barriers.join(joined);
   });
+
+if (events.block.interact.before.supported) events.block.interact.before.subscribe(useMistGate);
 
 // 放置事件携带真正的玩家，朝向计算不会选到旁观者。
 events.block.place.after.subscribe(({ player, block }) => {

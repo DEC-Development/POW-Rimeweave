@@ -67,7 +67,7 @@ export function openGuide(self: ScriptItem, player: Player) {
         case 5:
           return bookPage("textures/items/magic_crystal.png", "雾境", "归途门 8, 8", "铁钥匙开匣", [
             "苔石砖围成宽四高五的空门框",
-            "主手持紫水晶碎片穿门往返。",
+            "用紫水晶碎片点亮门框，穿门往返。",
             "北行寻围寨与高塔，越山入永冬城。",
             "西行赤岩蝠洞，东寻古树，西北潟湖、东北秘林。",
             "南面从西向东是灰烬、亡魂地宫、绯红。",
@@ -87,7 +87,7 @@ export function openGuide(self: ScriptItem, player: Player) {
           ]);
       }
     },
-  }, `§a指引之书\n苔石砖搭宽四高五的门框，主手持紫水晶碎片走入雾境。\n魔力 ${current}/${maximum} · 恢复 ${gain}/20`);
+  }, `§a指引之书\n苔石砖搭宽四高五的门框，用紫水晶碎片点亮门框后走入雾境。\n魔力 ${current}/${maximum} · 恢复 ${gain}/20`);
 }
 
 export function openHunt(self: ScriptItem, player: Player, target: Target) {

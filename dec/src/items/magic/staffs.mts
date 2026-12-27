@@ -243,12 +243,17 @@ export const item_deep_staff = item("deep_staff", {
   },
 });
 
+// 按住每 5 刻推进一次，松手保留进度。这个状态只在当前玩家会话中有效。
+const diamondStaffSteps = new Map<string, number>();
+export function resetDiamondStaff(id: string) {
+  diamondStaffSteps.delete(id);
+}
+
 export const item_diamond_staff = item("diamond_staff", {
   creative: staffs,
-  tags: ["use_skill_count"],
   weaponClass: { family: "magic", style: "staff" },
   stackedByData: false,
-  use: { durationTicks: 200, movementModifier: 0.7 },
+  use: { durationTicks: 200, movementModifier: 0.7, repeatTicks: 5 },
   durabilityDamageChance: "default",
   name: "钻石法杖",
   texture: "textures/items/diamond_staff",
@@ -256,25 +261,21 @@ export const item_diamond_staff = item("diamond_staff", {
   durability: 1671,
   handEquipped: true,
   onUse(self, player) {
-    if (mana(player) < 3) {
-      setScore(player, "skill_count", 0);
+    const available = mana(player);
+    if (available < 3) {
+      resetDiamondStaff(player.id);
+      return;
     }
-    if (mana(player) >= 3) {
-      if (combo(player) < 6) {
-        setScore(player, "skill_count", combo(player) + 1);
-        if (player.gameMode !== "creative") self.damage(1);
-      }
-      if (combo(player) >= 5) {
-        sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
-        player.playAnimation(gestures.staff_use);
-        setScore(player, "magicpoint", mana(player) - 3);
-        shoot(player, projectiles.projectile_stream_energy_ball, 1.45, 1.3);
-        if (player.gameMode !== "creative") self.damage(1);
-      }
-      if (combo(player) >= 6) {
-        setScore(player, "skill_count", 0);
-      }
+    const step = (diamondStaffSteps.get(player.id) ?? 0) + 1;
+    if (step === 6) resetDiamondStaff(player.id);
+    else diamondStaffSteps.set(player.id, step);
+    if (step >= 5) {
+      sound(player.dimension, player.position, vanillaSounds["block.amethyst_block.break"]);
+      player.playAnimation(gestures.staff_use);
+      setScore(player, "magicpoint", available - 3);
+      shoot(player, projectiles.projectile_stream_energy_ball, 1.45, 1.3);
     }
+    if (player.gameMode !== "creative") self.damage(step >= 5 ? 2 : 1);
   },
 });
 

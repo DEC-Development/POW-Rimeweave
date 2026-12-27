@@ -1,7 +1,7 @@
 {
   "format_version": "1.8.0",
   "animations": {
-    "animation.ancient_stone.base": {
+    "animation.ancient_stone.unarmed": {
       "loop": true,
       "bones": {
         "sword": { "scale": 0 },
@@ -9,7 +9,15 @@
           "rotation": [-32.5, 0, 15]
         },
         "rightArm2": {
-          "rotation": [-98.8895, 41.07469, -86.0952]
+          "rotation": [-98.8895, 0, -86.0952]
+        }
+      }
+    },
+    "animation.ancient_stone.base": {
+      "loop": true,
+      "bones": {
+        "rightArm2": {
+          "rotation": [0, 41.07469, 0]
         },
         "head": {
           "rotation": [0, 7.5, 0]
@@ -52,7 +60,6 @@
     "animation.ancient_stone.spell": {
       "loop": true,
       "bones": {
-        "sword": { "scale": 0 },
         "leftArm3": {
           "rotation": [10, 0, -80]
         }

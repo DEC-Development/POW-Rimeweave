@@ -2,6 +2,7 @@ import { events, world, type Player } from "@dec-development/rimeweave/runtime";
 import { combo, mana, score, setScore, recoveryDelay } from "./stats.mts";
 import { reduceEquippedCooldowns } from "./accessories.mts";
 import { tickRing, forgetRing } from "../items/magic/rings.mts";
+import { resetDiamondStaff } from "../items/magic/staffs.mts";
 import { stopStrikes } from "../combat/melee.mts";
 import { periodicArmor } from "./equipment.mts";
 import { restoreHeartLevel } from "./hearts.mts";
@@ -20,6 +21,7 @@ const clocks = new Map<string, PlayerClock>();
 export function forgetPlayer(id: string) {
   clocks.delete(id);
   forgetRing(id);
+  resetDiamondStaff(id);
   stopStrikes(id);
 }
 
@@ -52,7 +54,10 @@ export function tickPlayer(p: Player, tick: number) {
     clock.mode = mode;
   }
   const hand = p.selectedSlot + "/" + (p.equipment.get("mainhand")?.typeId ?? "air");
-  if (clock.hand !== hand && combo(p) !== 0) setScore(p, "skill_count", 0);
+  if (clock.hand !== hand) {
+    resetDiamondStaff(p.id);
+    if (combo(p) !== 0) setScore(p, "skill_count", 0);
+  }
   clock.hand = hand;
   tickRing(p.id);
   if (tick % 20 === 0) reduceEquippedCooldowns(p);

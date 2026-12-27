@@ -88,7 +88,7 @@
             {"origin": [-6, 63, -3], "size": [12, 14, 11], "inflate": 1, "uv": [66, 118]}
           ]
         },
-        {"name": "sword", "parent": "rightArm2", "pivot": [-25, 26, -34.4],
+        {"name": "sword", "parent": "rightArm2", "pivot": [-25, 26.5, -2],
           "cubes": [
             {"origin": [-26.5, 25, -14.5], "size": [3, 3, 20], "uv": [256, 0]},
             {"origin": [-26.5, 20, -15.5], "size": [3, 12, 2], "uv": [256, 0]}
