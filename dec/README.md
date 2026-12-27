@@ -1,6 +1,6 @@
 # DecIsland 1.10.1 迁移工程
 
-框架由仓库根目录的 `framework/` 子模块提供。请按[根目录说明](../README.md)安装和构建。下文原六端核查结果及安装包信息均为旧工具链的历史记录，当前基岩版、Fabric 和 LeviLamina 已出包，最新平台状态见[迁移进度](../README.md#迁移进度)。
+框架由仓库根目录的 `framework/` 子模块提供。请按[根目录说明](../README.md)安装和构建。当前提供国际基岩版、Fabric、Forge、NeoForge 和 LeviLamina 安装包，平台状态见[迁移进度](../README.md#迁移进度)。六端核查记录来自旧工具链。
 
 **历史交付记录。** 已做六端构建、静态数值核对、离线场景模拟、解包审计和 Fabric 数据加载验证。尚未在六个游戏环境中加载存档。计数反映注册覆盖范围，完整行为等价仍待验证。
 
@@ -20,7 +20,7 @@
 | 国际基岩版 | 1.26.32，清单依赖 @minecraft/server 1.16.0 | 导入 [MCAddon](./dist/dec-1.10.1-mc1.26.32-bedrock.mcaddon)，同时启用行为包和资源包。需要匹配该模块的客户端版本 |
 | 国际基岩版（较新版本） | 1.26.70，清单依赖 @minecraft/server 2.12.0 | 导入 [MCAddon](./dist/dec-1.10.1-mc1.26.70-bedrock.mcaddon)，同时启用行为包和资源包。已通过解包审计，尚未在游戏中验证；与 1.26.32 包使用相同 UUID，应选择一个版本安装 |
 | LeviLamina | BDS 1.21.120、LeviLamina 1.7.5、LegacyScriptEngine Node.js 0.16.1 | 解开 [服务端 ZIP](./dist/dec-1.10.1-levilamina.zip)，安装 plugins/dec，再为世界安装并启用 dec.mcaddon 的两份包。玩法在配套包的 Script API 中运行 |
-| 网易版 | Rimeweave 1.19.50 规则后端，Python ModSDK | 解开 [网易规则包](./dist/dec-1.10.1-netease-rules.zip)，将 behavior_pack 与 resource_pack 配对导入开发环境。旧版兼容性和 Python 事件接口待实机确认 |
+| 网易版 | Rimeweave 1.19.50 规则后端，Python ModSDK | 当前后端尚未支持本项目所需的 TypeScript 运行时，本批次未提供安装包 |
 
 当前三个 Java 包内嵌面向 Windows x64 的 AOT 原生库，不能直接用于 Linux 或其他架构。国际基岩版、LeviLamina 与三个 Java 加载器共用 Rimeweave 物品及方块回调。国际基岩版和 LeviLamina 都保留原生实体、结构、动画与世界生成。若目标版本要求拼图实验选项，请在新建测试世界时一并开启。网易 1.19.50 使用独立的 Python ModSDK 回调。
 
@@ -86,7 +86,7 @@ npm run build -- bedrock --minecraft 1.26.70
 | 工具与材料 | [supplies](./src/items/supplies) | [夜间事件物品](./src/items/supplies/night-event-items.mts)、[战斧](./src/items/supplies/axe.mts) |
 | 方块 | [blocks](./src/blocks) | [种植与收获](./src/blocks/crops.mts)、[召唤台](./src/blocks/summoners.mts)、[机关](./src/blocks/devices.mts) |
 
-修改物品时先按 ID 查找 `defineItem`，直接调整属性或对应方法。例子见 [绝对零度](./src/items/melee/katanas.mts)。主动技能在 `onUse` 中校验魔力、挥砍、扣费和发射冰弹，普攻概率和范围在 `onHitEntity` 中。蓄力完成使用 `onUseComplete`。新增文件要在 [物品入口](./src/items/index.mts) 或 [方块入口](./src/blocks/index.mts) 中静态导入。时间单位为游戏刻，每秒 20 刻。破旧的亚特兰蒂斯没有原生耐久组件，使用工具定义的 `unbreakable` 禁用材料赋予的磨损。Java 内部仍有铁剑的材料上限，玩家持有时没有耐久条。
+修改物品时按 ID 查找 `item` 声明，直接调整属性或对应方法。例子见 [绝对零度](./src/items/melee/katanas.mts)。主动技能在 `onUse` 中校验魔力、挥砍、扣费和发射冰弹，普攻概率和范围在 `onHitEntity` 中。蓄力完成使用 `onUseComplete`。新增文件要在 [物品入口](./src/items/index.mts) 或 [方块入口](./src/blocks/index.mts) 中静态导入。时间单位为游戏刻，每秒 20 刻。破旧的亚特兰蒂斯没有原生耐久组件，使用工具定义的 `unbreakable` 禁用材料赋予的磨损。Java 内部仍有铁剑的材料上限，玩家持有时没有耐久条。
 
 - [主入口](./src/main.mts) 绑定事件和周期任务。[玩家更新](./src/player/tick.mts) 负责每刻检查，[玩家属性](./src/player/stats.mts) 管理魔力与连击，[物品使用](./src/items/use.mts) 处理消耗和放置。
 - [任务数据](./src/quests/orders.mts) 从原包脚本提取 114 条任务。蓝魔法卷轴首次使用显示当前任务，再次使用翻页，潜行使用提交。提交时会一次性检查并扣除材料和当前卷轴，使用原生掉落表发奖。猎人之书的坐标在世界内共享。网易版猎人之书使用独立 Python 回调，蓝魔法卷轴使用共享任务表，网易实现已在模拟宿主逐项检查。

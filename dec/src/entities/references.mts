@@ -48,4 +48,5 @@ export const entity_zombie_fish = entityRef("zombie_fish");
 export const entity_zombie_summoner = entityRef("zombie_summoner");
 export const entity_zombie_warrior = entityRef("zombie_warrior");
 export const entity_ash_bomb = entityRef("ash_bomb");
+export const entity_ash_sword_phantom = entityRef("ash_sword_phantom");
 export const entity_end_stone_golem = entityRef("end_stone_golem");

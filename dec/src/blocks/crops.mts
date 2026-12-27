@@ -50,10 +50,9 @@ import {
 } from "../loot/blocks.mts";
 import { vanillaSounds } from "@dec-development/rimeweave/vanilla";
 import { wildflower, fieldPlant, wildCrop, fieldCrop } from "./plants.mts";
-import { block } from "@dec-development/rimeweave/block";
-import { world, system, vec, type Dimension, type Player, type ScriptBlock, type Vector3 } from "@dec-development/rimeweave/runtime";
+import { block, type BlockInteraction } from "@dec-development/rimeweave/block";
+import { world, system, vec, type Dimension, type ScriptBlock, type Vector3 } from "@dec-development/rimeweave/runtime";
 import { sound, particle } from "../effects.mts";
-import { consume } from "../items/use.mts";
 import { vines } from "./growth.mts";
 import { crops } from "../creative.mts";
 
@@ -194,18 +193,12 @@ export const block_bizarre_chilli_crop = block("bizarre_chilli_crop", {
     };
   },
   loot: l_blocks_bizarre_chilli_crop,
-  onInteract(self, player) {
-    const stack = player.equipment.get("mainhand");
-    const held = stack?.typeId.split(":").at(-1);
-    if (self.state.growth_stage <= 5 && held === "bone_meal") {
-      fertilizeCrop(self, player, stack?.typeId);
+  onInteract(self, player, event) {
+    if (self.state.growth_stage <= 5 && fertilizeCrop(self, event.item)) {
       tryGrowCrop(self, 6, 4 / 5);
-      return;
-    }
-    if (self.state.growth_stage === 6) {
+    } else if (self.state.growth_stage === 6) {
       player.giveLoot(l_blocks_bizarre_chilli_crop);
       self.state.growth_stage = 5;
-      return;
     }
   },
   onRandomTick(self) {
@@ -315,7 +308,7 @@ export const block_corn_crop = block("corn_crop", {
     };
   },
   loot: l_blocks_corn_crop,
-  onInteract(block, player) {
+  onInteract(block, player, event) {
     const states = block.dimension.getBlock(block.position)?.states;
     if (!states) return;
     const max = states.crop_location === 0 ? 4 : 3;
@@ -324,9 +317,8 @@ export const block_corn_crop = block("corn_crop", {
       block.dimension.setBlock(block.position, block, { ...states, growth_stage: max - 1 });
       return;
     }
-    if (Number(states.growth_stage) > max || player.equipment.get("mainhand")?.typeId !== "minecraft:bone_meal") return;
-    fertilizeCrop(block, player, "minecraft:bone_meal");
-    growCorn(block);
+    if (Number(states.growth_stage) > max) return;
+    if (fertilizeCrop(block, event.item)) growCorn(block);
   },
   onRandomTick(block) {
     growCorn(block);
@@ -436,14 +428,8 @@ export const block_experience_flower_crop = block("experience_flower_crop", {
       world.getPlayer(player.id)?.addExperience(Math.random() < 0.5 ? 15 : 12);
     }, 1);
   },
-  onInteract(self, player) {
-    const stack = player.equipment.get("mainhand");
-    const held = stack?.typeId.split(":").at(-1);
-    if (held === "bone_meal") {
-      fertilizeCrop(self, player, stack?.typeId);
-      tryGrowCrop(self, 2, 1 / 2);
-      return;
-    }
+  onInteract(self, _player, event) {
+    if (fertilizeCrop(self, event.item)) tryGrowCrop(self, 2, 1 / 2);
   },
   onRandomTick(self) {
     tryGrowCrop(self, 2, 1 / 2);
@@ -488,18 +474,12 @@ export const block_fritillary_crop = block("fritillary_crop", {
     };
   },
   loot: l_blocks_fritillary_crop,
-  onInteract(self, player) {
-    const stack = player.equipment.get("mainhand");
-    const held = stack?.typeId.split(":").at(-1);
-    if (self.state.growth_stage <= 3 && held === "bone_meal") {
-      fertilizeCrop(self, player, stack?.typeId);
+  onInteract(self, player, event) {
+    if (self.state.growth_stage <= 3 && fertilizeCrop(self, event.item)) {
       tryGrowCrop(self, 4, 1 / 2);
-      return;
-    }
-    if (self.state.growth_stage === 4) {
+    } else if (self.state.growth_stage === 4) {
       player.giveLoot(l_blocks_fritillary_crop);
       self.state.growth_stage = 2;
-      return;
     }
   },
   onRandomTick(self) {
@@ -574,14 +554,8 @@ export const block_houttuynia_crop = block("houttuynia_crop", {
     };
   },
   loot: l_blocks_experience_flower_crop,
-  onInteract(self, player) {
-    const stack = player.equipment.get("mainhand");
-    const held = stack?.typeId.split(":").at(-1);
-    if (held === "bone_meal") {
-      fertilizeCrop(self, player, stack?.typeId);
-      tryGrowCrop(self, 3, 1 / 2);
-      return;
-    }
+  onInteract(self, _player, event) {
+    if (fertilizeCrop(self, event.item)) tryGrowCrop(self, 3, 1 / 2);
   },
   onRandomTick(self) {
     tryGrowCrop(self, 3, 1 / 2);
@@ -624,18 +598,12 @@ export const block_lava_flower_crop = block("lava_flower_crop", {
     };
   },
   loot: l_blocks_lava_flower_crop,
-  onInteract(self, player) {
-    const stack = player.equipment.get("mainhand");
-    const held = stack?.typeId.split(":").at(-1);
-    if (self.state.growth_stage <= 3 && held === "bone_meal") {
-      fertilizeCrop(self, player, stack?.typeId);
+  onInteract(self, player, event) {
+    if (self.state.growth_stage <= 3 && fertilizeCrop(self, event.item)) {
       tryGrowCrop(self, 4, 2 / 3);
-      return;
-    }
-    if (self.state.growth_stage === 4) {
+    } else if (self.state.growth_stage === 4) {
       player.giveLoot(l_blocks_lava_flower_crop);
       self.state.growth_stage = 2;
-      return;
     }
   },
   onRandomTick(self) {
@@ -681,18 +649,12 @@ export const block_leek_crop = block("leek_crop", {
     };
   },
   loot: l_blocks_leek_crop,
-  onInteract(self, player) {
-    const stack = player.equipment.get("mainhand");
-    const held = stack?.typeId.split(":").at(-1);
-    if (self.state.growth_stage <= 1 && held === "bone_meal") {
-      fertilizeCrop(self, player, stack?.typeId);
+  onInteract(self, player, event) {
+    if (self.state.growth_stage <= 1 && fertilizeCrop(self, event.item)) {
       tryGrowCrop(self, 2, 1 / 2);
-      return;
-    }
-    if (self.state.growth_stage === 2) {
+    } else if (self.state.growth_stage === 2) {
       player.giveLoot(l_blocks_leek_crop);
       self.state.growth_stage = 0;
-      return;
     }
   },
   onRandomTick(self) {
@@ -802,14 +764,8 @@ export const block_mooli_crop = block("mooli_crop", {
     };
   },
   loot: l_blocks_mooli_crop,
-  onInteract(self, player) {
-    const stack = player.equipment.get("mainhand");
-    const held = stack?.typeId.split(":").at(-1);
-    if (self.state.growth_stage <= 3 && held === "bone_meal") {
-      fertilizeCrop(self, player, stack?.typeId);
-      tryGrowCrop(self, 3, 1 / 4);
-      return;
-    }
+  onInteract(self, _player, event) {
+    if (self.state.growth_stage <= 3 && fertilizeCrop(self, event.item)) tryGrowCrop(self, 3, 1 / 4);
   },
   onRandomTick(self) {
     tryGrowCrop(self, 3, 1 / 4);
@@ -924,14 +880,8 @@ export const block_rice_crop = block("rice_crop", {
     };
   },
   loot: l_blocks_rice_crop,
-  onInteract(self, player) {
-    const stack = player.equipment.get("mainhand");
-    const held = stack?.typeId.split(":").at(-1);
-    if (self.state.growth_stage <= 4 && held === "bone_meal") {
-      fertilizeCrop(self, player, stack?.typeId);
-      tryGrowCrop(self, 5, 1 / 2);
-      return;
-    }
+  onInteract(self, _player, event) {
+    if (self.state.growth_stage <= 4 && fertilizeCrop(self, event.item)) tryGrowCrop(self, 5, 1 / 2);
   },
   onRandomTick(self) {
     tryGrowCrop(self, 5, 1 / 2);
@@ -1018,18 +968,12 @@ export const block_soybean_crop = block("soybean_crop", {
     };
   },
   loot: l_blocks_soybean_crop,
-  onInteract(self, player) {
-    const stack = player.equipment.get("mainhand");
-    const held = stack?.typeId.split(":").at(-1);
-    if (self.state.growth_stage <= 3 && held === "bone_meal") {
-      fertilizeCrop(self, player, stack?.typeId);
+  onInteract(self, player, event) {
+    if (self.state.growth_stage <= 3 && fertilizeCrop(self, event.item)) {
       tryGrowCrop(self, 4, 1 / 2);
-      return;
-    }
-    if (self.state.growth_stage === 4) {
+    } else if (self.state.growth_stage === 4) {
       player.giveLoot(l_blocks_soybean_crop);
       self.state.growth_stage = 0;
-      return;
     }
   },
   onRandomTick(self) {
@@ -1245,14 +1189,14 @@ export const block_trellis = block("trellis", {
       },
     },
   ],
-  onInteract(block, player) {
+  onInteract(block, _player, event) {
     const { dimension: dim, position: pos } = block,
       states = dim.getBlock(pos)?.states;
-    const held = player.equipment.get("mainhand")?.typeId;
-    if (!states || !held) return;
+    const { item } = event;
+    if (!states || !item) return;
     if (states.crop_type === "empty") {
-      if (dim.getBlock(vec.add(pos, vec.of(0, -1, 0)))?.typeId === "minecraft:farmland" && held === "minecraft:apple") {
-        consume(player, held);
+      if (dim.getBlock(vec.add(pos, vec.of(0, -1, 0)))?.typeId === "minecraft:farmland" && item.is("minecraft:apple")) {
+        item.consume();
         dim.setBlock(pos, block, {
           ...states,
           crop_type: "grape",
@@ -1262,15 +1206,12 @@ export const block_trellis = block("trellis", {
       }
       return;
     }
-    if (held === "minecraft:shears") {
+    if (item.is("minecraft:shears")) {
       sound(dim, pos, vanillaSounds["entity.sheep.shear"]);
       vines(dim, pos, "wither", block_trellis, block_trellis_cover);
-      consume(player, held);
+      item.consume();
       dim.setBlock(pos, block, { ...states, crop_type: "empty" });
-    } else if (held === "minecraft:bone_meal") {
-      fertilizeCrop(block, player, held);
-      growVine(block);
-    }
+    } else if (fertilizeCrop(block, item)) growVine(block);
   },
   onRandomTick(block) {
     growVine(block);
@@ -1356,21 +1297,15 @@ export const block_trellis_cover = block("trellis_cover", {
       },
     },
   ],
-  onInteract(block, player) {
+  onInteract(block, _player, event) {
     const { dimension: dim, position: pos } = block,
       states = dim.getBlock(pos)?.states;
-    const held = player.equipment.get("mainhand")?.typeId;
-    if (!states || !held) return;
-    if (states.crop_type === "empty") {
-      return;
-    }
-    if (held === "minecraft:shears") {
-      consume(player, held);
+    const { item } = event;
+    if (!states || !item || states.crop_type === "empty") return;
+    if (item.is("minecraft:shears")) {
+      item.consume();
       dim.setBlock(pos, block, { ...states, crop_type: "empty" });
-    } else if (held === "minecraft:bone_meal") {
-      fertilizeCrop(block, player, held);
-      growVine(block);
-    }
+    } else if (fertilizeCrop(block, item)) growVine(block);
   },
   onRandomTick(block) {
     growVine(block);
@@ -1418,9 +1353,13 @@ function updateTrellisEnds(dim: Dimension, pos: Vector3) {
   }
 }
 
-function fertilizeCrop(block: ScriptBlock, player: Player, itemId: string | undefined) {
-  if (itemId !== undefined) consume(player, itemId);
+type InteractionItem = BlockInteraction["item"];
+
+function fertilizeCrop(block: ScriptBlock, item: InteractionItem) {
+  if (!item?.is("minecraft:bone_meal")) return false;
+  item.consume();
   particle(block.dimension, block.position, "minecraft:crop_growth_emitter");
+  return true;
 }
 
 function tryGrowCrop(self: { state: { growth_stage: number } }, maxStage: number, threshold: number) {

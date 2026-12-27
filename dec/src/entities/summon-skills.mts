@@ -1,13 +1,12 @@
 import { entityRef } from "@dec-development/rimeweave/resource";
 import { events, system, vec, world, type Entity, type EntityResources, type Vector3 } from "@dec-development/rimeweave/runtime";
 import { ashSwordPhantomParticle, batDustSpurtParticle, everlastingWinterExplodeParticle } from "../particles/bursts.mts";
-import { entity_ash_sword_phantom } from "./creatures/nether-and-end.mts";
 import { entity_elf_of_ash, entity_elf_of_chaos } from "./creatures/spirits.mts";
 import * as winter from "./creatures/winter.mts";
 import { entity_blackstone_thorn, entity_everlasting_winter_crystal, entity_frozen_laser_small, entity_ice_thorn } from "./devices.mts";
 import { projectile_ice_block, projectile_ice_fallblock, projectile_blizzard_by_laser } from "./projectiles.mts";
 import { distance, moveTo, nearbyPlayers } from "./lifecycle.mts";
-import { entity_ash_bomb, entity_ash_knight, entity_frozen_heart } from "./references.mts";
+import { entity_ash_bomb, entity_ash_knight, entity_ash_sword_phantom, entity_frozen_heart } from "./references.mts";
 
 // Bosses are declared after their skills. Use resource references for those forward links.
 const ash = [entity_ash_knight, entityRef("ash_horse"), entityRef("ash_knight_head"), entityRef("ash_horse_head"),

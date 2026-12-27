@@ -104,7 +104,7 @@ export const entity_ash_pufferfish = entity("ash_pufferfish", {
   ],
 });
 
-export const entity_ash_sword_phantom = entity("ash_sword_phantom", {
+export const entity_ash_sword_phantom = entity(refs.entity_ash_sword_phantom, {
   health: 8,
   size: { width: 1, height: 1 },
   movement: 4,
