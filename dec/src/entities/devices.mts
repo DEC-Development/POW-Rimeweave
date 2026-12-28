@@ -182,7 +182,7 @@ export const entity_nuke = entity("nuke", {
   canClimb: false,
   spawnable: false,
   navigation: "walk",
-  appearance: { model: "geometry" },
+  appearance: { model: "geometry", scale: 0.5, flash: "tnt" },
   fuse: {
     ticks: 300,
     explosion: {

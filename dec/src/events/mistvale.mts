@@ -6,45 +6,41 @@ const water = {
   color: "#235963", start: 0, end: 26,
   transition: { initialDistance: 7, initialFraction: 0.25, halfwaySeconds: 3, halfwayFraction: 0.8, durationSeconds: 8 },
 };
-const rain = { color: "#879BAA", start: 16, end: 72 };
+// 地表雾跟随玩家视距，只在远景渐显。雨天提前起雾，远端仍到视距边缘。
+const clear = { relativeToRenderDistance: true, start: 0.8, end: 1 };
+const wet = { ...clear, start: 0.65 };
+const rain = { ...wet, color: "#879BAA" };
 const haze = defineFog({
-  id: "mist_meadow", air: { color: "#ACC7C5", start: 74, end: 262 }, weather: rain, water,
+  id: "mist_meadow", air: { ...clear, color: "#ACC7C5" }, weather: rain, water,
 });
 const forest = defineFog({
-  id: "mist_forest", air: { color: "#9389B0", start: 55, end: 193 },
-  weather: { color: "#736988", start: 12, end: 56 }, water,
+  id: "mist_forest", air: { ...clear, color: "#9389B0" }, weather: { ...wet, color: "#736988" }, water,
 });
 const leaves = defineFog({
-  id: "mist_verdant", air: { color: "#86AE91", start: 54, end: 171 },
-  weather: { color: "#647F75", start: 15, end: 61 }, water,
+  id: "mist_verdant", air: { ...clear, color: "#86AE91" }, weather: { ...wet, color: "#647F75" }, water,
 });
 const dust = defineFog({
-  id: "mist_dust", air: { color: "#D7AA83", start: 86, end: 296 },
-  weather: { color: "#B6886B", start: 20, end: 76 }, water,
+  id: "mist_dust", air: { ...clear, color: "#D7AA83" }, weather: { ...wet, color: "#B6886B" }, water,
 });
 const frost = defineFog({
-  id: "mist_frost", air: { color: "#C7DFEB", start: 118, end: 385 },
-  weather: { color: "#D4E3EC", start: 26, end: 112 }, water,
+  id: "mist_frost", air: { ...clear, color: "#C7DFEB" }, weather: { ...wet, color: "#D4E3EC" }, water,
 });
 const smoke = defineFog({
-  id: "mist_cinders", air: { color: "#916D62", start: 57, end: 219 },
-  weather: { color: "#63595D", start: 19, end: 64 }, water,
+  id: "mist_cinders", air: { ...clear, color: "#916D62" }, weather: { ...wet, color: "#63595D" }, water,
 });
 const souls = defineFog({
-  id: "mist_souls", air: { color: "#587886", start: 44, end: 152 },
-  weather: { color: "#485665", start: 15, end: 64 }, water,
+  id: "mist_souls", air: { ...clear, color: "#587886" }, weather: { ...wet, color: "#485665" }, water,
 });
 const spores = defineFog({
-  id: "mist_crimson", air: { color: "#A96675", start: 49, end: 184 },
-  weather: { color: "#724E66", start: 16, end: 61 }, water,
+  id: "mist_crimson", air: { ...clear, color: "#A96675" }, weather: { ...wet, color: "#724E66" }, water,
 });
 const tide = defineFog({
-  id: "mist_lagoon", air: { color: "#85BDCC", start: 83, end: 311 }, weather: rain, water,
+  id: "mist_lagoon", air: { ...clear, color: "#85BDCC" }, weather: rain, water,
 });
-const hollow = defineFog({ id: "mist_hollow", air: { color: "#25004A", start: 43, end: 173 }, water });
-const ancient = defineFog({ id: "mist_ancient", air: { color: "#00AE57", start: 65, end: 235 }, water });
-const mind = defineFog({ id: "mist_mind", air: { color: "#17002F", start: 68, end: 248 }, water });
-const guard = defineFog({ id: "mist_guard", air: { color: "#FFA74F", start: 101, end: 331 }, water });
+const hollow = defineFog({ id: "mist_hollow", air: { ...clear, color: "#25004A" }, water });
+const ancient = defineFog({ id: "mist_ancient", air: { ...clear, color: "#00AE57" }, water });
+const mind = defineFog({ id: "mist_mind", air: { ...clear, color: "#17002F" }, water });
+const guard = defineFog({ id: "mist_guard", air: { ...clear, color: "#FFA74F" }, water });
 const underground = defineFog({
   id: "mist_caves", air: { color: "#383F54", start: 16, end: 60 }, water,
 });

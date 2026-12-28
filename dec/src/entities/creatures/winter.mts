@@ -488,7 +488,7 @@ export const entity_polar_wolf = entity("polar_wolf", {
   canClimb: true,
   spawnable: true,
   navigation: "walk",
-  appearance: { model: "layer", layer: "WOLF", texture: "dec:textures/entity/wolf/polar_wolf.png" },
+  appearance: { model: "layer", layer: "WOLF", scale: 1.5, texture: "dec:textures/entity/wolf/polar_wolf.png" },
   variants: [
     [
       {
@@ -505,6 +505,18 @@ export const entity_polar_wolf = entity("polar_wolf", {
     passengers: riders.zombie,
     seat: [0, 0.675, -0.1],
     control: false,
+    taming: {
+      item: "minecraft:bone",
+      probability: 0.11,
+      growthTicks: 1400 * 20,
+      angerTicks: 25 * 20,
+      seat: [0, 1, -0.2],
+      health: 40,
+      attackDamage: 6,
+      tameTexture: "dec:textures/entity/wolf/polar_wolf_tame.png",
+      angryTexture: "dec:textures/entity/wolf/angry_polar_wolf.png",
+      saddledTexture: "dec:textures/entity/wolf/polar_wolf_saddled.png",
+    },
   },
   behaviors: [
     ai.float(0),
