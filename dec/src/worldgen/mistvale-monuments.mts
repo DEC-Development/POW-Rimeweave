@@ -3,6 +3,7 @@ import { box, compound, stamp, template } from "@dec-development/rimeweave/world
 import { watchFort } from "./mistvale-citadels.mts";
 import { arcaneHall } from "./mistvale-sanctums.mts";
 import { ashKeep, deepGarden } from "./mistvale-nether.mts";
+import { denRifts } from "./mistvale-rifts.mts";
 import { undergrowth } from "./mistvale-flora.mts";
 
 // 按原召唤台的 X、Z 定位主楼。围寨、书院和外堡独立落在楼外，保留旧楼层与机关。
@@ -100,16 +101,19 @@ const tusk = template("den_tusk",
   box("minecraft:calcite", [0, 15, 8], [0, 15, 9]),
 );
 export const predatorDen = compound("predator_den", [
-  { path: "bat_cave", at: [-22, 0, -14], size: [42, 31, 41] },
+  { path: "bat_cave", at: [-22, 34, -14], size: [42, 31, 41] },
 ],
-  ...stamp(approach, [0, 22, 0]), ...stamp(approach, [0, 22, 0], 1),
-  ...stamp(approach, [0, 22, 0], 2), ...stamp(approach, [0, 22, 0], 3),
-  box(air, [-21, 23, 22], [21, 27, 25]),
-  ...stamp(tusk, [-11, 22, -15]), ...stamp(tusk, [11, 22, -15]),
-  ...stamp(tusk, [16, 22, 14], 2), ...stamp(tusk, [-16, 22, 14], 2),
-  box(sand, [-2, 22, -22], [2, 22, -13]), box(air, [-2, 23, -15], [2, 27, -13]),
-  ...stamp(step, [0, 22, -12]), ...stamp(step, [0, 21, -11]), ...stamp(step, [0, 20, -10]),
-  ...stamp(step, [0, 19, -9]), ...stamp(step, [0, 18, -8]), ...stamp(step, [0, 17, -7]),
-  ...stamp(step, [0, 16, -6]), ...stamp(step, [0, 15, -5]), ...stamp(step, [0, 14, -4]),
-  box(cache, [-4, 23, -23]), box(cache, [22, 23, 15]),
+  ...denRifts,
+  ...stamp(template("den_rim",
+    ...stamp(approach, [0, 22, 0]), ...stamp(approach, [0, 22, 0], 1),
+    ...stamp(approach, [0, 22, 0], 2), ...stamp(approach, [0, 22, 0], 3),
+    box(air, [-21, 23, 22], [21, 27, 25]),
+    ...stamp(tusk, [-11, 22, -15]), ...stamp(tusk, [11, 22, -15]),
+    ...stamp(tusk, [16, 22, 14], 2), ...stamp(tusk, [-16, 22, 14], 2),
+    box(sand, [-2, 22, -22], [2, 22, -13]), box(air, [-2, 23, -15], [2, 27, -13]),
+    ...stamp(step, [0, 22, -12]), ...stamp(step, [0, 21, -11]), ...stamp(step, [0, 20, -10]),
+    ...stamp(step, [0, 19, -9]), ...stamp(step, [0, 18, -8]), ...stamp(step, [0, 17, -7]),
+    ...stamp(step, [0, 16, -6]), ...stamp(step, [0, 15, -5]), ...stamp(step, [0, 14, -4]),
+    box(cache, [-4, 23, -23]), box(cache, [22, 23, 15]),
+  ), [0, 34, 0]),
 );

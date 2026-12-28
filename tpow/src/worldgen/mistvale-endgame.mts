@@ -1,6 +1,7 @@
 import { blockRef } from "@dec-development/rimeweave/resource";
 import { box, compound, defineLandmarks, stamp, template } from "@dec-development/rimeweave/worldgen";
 import { desertTiles } from "./mistvale-desert.mts";
+import { undercity } from "./mistvale-undercity.mts";
 import { caveParts, ancientParts, mindParts, guardParts } from "./mistvale-endgame-parts.mts";
 
 const air = "minecraft:air", brick = "minecraft:deepslate_bricks", tile = "minecraft:deepslate_tiles";
@@ -18,7 +19,7 @@ const gate = template("gate",
   box(air, [-2, 1, 0], [2, 5, 2]), box(light, [-3, 4, 0]), box(light, [3, 4, 0]),
   box(light, [0, 6, 0]), box(tile, [-2, 8, 0], [2, 8, 2]),
 );
-const cave = compound("headless_cave", caveParts,
+const oldStairs = template("guard_stairs",
   ...stamp(gate, [-26, 63, -64]),
   ...stamp(descent, [-26, 63, -61]), ...stamp(descent, [-26, 59, -57]),
   ...stamp(descent, [-26, 55, -53]), ...stamp(descent, [-26, 51, -49]),
@@ -30,6 +31,15 @@ const cave = compound("headless_cave", caveParts,
   box(tile, [1, 14, -37], [3, 15, -33]), box(air, [1, 16, -37], [3, 21, -33]),
   box(brick, [-1, 14, -33], [3, 15, -29]), box(air, [-1, 16, -33], [3, 20, -29]),
   box(blockRef("headless_cave_summoner"), [0, 14, 0]),
+);
+
+const cave = compound("headless_cave", caveParts,
+  ...stamp(undercity, [0, 0, -112]),
+  // 西街在折返点接入长阶。石门以上的地表入口和向东下行的祭道都保留。
+  box(brick, [-28, 38, -16], [-24, 39, 1]), box(air, [-28, 40, -16], [-24, 44, 1]),
+  box(tile, [-33, 38, -3], [-29, 39, 15]), box(air, [-33, 40, -3], [-29, 44, 15]),
+  box(light, [-28, 39, -10]), box(light, [-30, 39, -2]), box(light, [-32, 39, 10]),
+  ...stamp(oldStairs, [0, 0, 48]),
 );
 
 const arch = template("stone_arch",

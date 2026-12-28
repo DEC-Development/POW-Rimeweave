@@ -3,6 +3,7 @@ import { vanillaBlocks as blocks, vanillaItems as items } from "@dec-development
 import { mistvaleFlora } from "./mistvale-flora.mts";
 import { mistvaleOutcrops } from "./mistvale-outcrops.mts";
 import { mistvaleRuins } from "./mistvale-ruins.mts";
+import { villageResidents } from "./mistvale-village.mts";
 import { millVillage, lostArchive } from "./mistvale-estates.mts";
 import { observatory, lostHarbor } from "./mistvale-shores.mts";
 import { redQuarry, necropolis } from "./mistvale-wastes.mts";
@@ -93,7 +94,7 @@ export const mistvale = defineDimension(
   "mistvale",
   terrain({
     regions, sea: 64, scale: 1.3, warp: 22, relief: 0.95,
-    caves: 0.068, caverns: 0.19, floor: blocks.bedrock, undergroundDepth: 64,
+    caves: 0.038, caverns: 0.11, floor: blocks.bedrock, undergroundDepth: 64,
     radius: 10, writesPerTick: 24,
   }),
   biome("meadow", blocks.grass_block, bank),
@@ -116,12 +117,13 @@ export const mistvale = defineDimension(
   landmark("deep_garden", { region: "crimson", depth: 2, blend: 36 }, crimsonGarden),
   landmark("soul_labyrinth", { region: "soul_valley", depth: 55, blend: 32 }, soulLabyrinth),
   landmark("ash_keep", { region: "cinders", depth: 6, blend: 42 }, ashCastle),
-  landmark("predator_den", { region: "badlands", depth: 23, blend: 28 }, predatorDen),
+  landmark("predator_den", { region: "badlands", depth: 57, blend: 46 }, predatorDen),
   landmark("tide_shrine", { region: "lagoon", waterDepth: 28, depth: 32, blend: 56 }, deepPrison),
 
   // 附加包持有结构分片与召唤方块。未安装时这些位置保留自然地形。
+  // 沉灯城沿两岸绕过守卫洞窟。外缘按整区块切片，城和洞窟共用一次山地选址。
   landmark("headless_cave", { region: "hollow", depth: 64, blend: 48 },
-    landmarkRef("headless_cave", "wb:headless_cave_summoner", [128, 80, 128])),
+    landmarkRef("headless_cave", "wb:headless_cave_summoner", [400, 96, 304])),
   landmark("ancient_temple", { region: "ancient", depth: 15, blend: 44 },
     landmarkRef("ancient_temple", "wb:ancient_temple_summoner", [128, 64, 128])),
   landmark("mind_sanctuary", { region: "mind", depth: 64, blend: 40 },
@@ -130,14 +132,24 @@ export const mistvale = defineDimension(
     landmarkRef("desert_labyrinth", "wb:desert_labyrinth_summoner", [512, 130, 512])),
 
   // 大遗址先择址，地下城只将入口附近削平，余下空间留给沿途的小遗迹。
-  landmark("mist_mill", { ...settlement, biomes: ["meadow"] }, millVillage),
-  landmark("mist_archive", { ...settlement, biomes: ["mystic_forest", "verdant"] }, lostArchive),
-  landmark("mist_observatory", { ...settlement, biomes: ["frost"] }, observatory),
-  landmark("mist_harbor", { ...settlement, waterDepth: 6, depth: 1, biomes: ["lagoon"] }, lostHarbor),
-  landmark("mist_quarry", { ...settlement, depth: 14, biomes: ["badlands", "cinders"] }, redQuarry),
+  // 水车聚落沿河选址，林地书院偏好避风地，观测营地留在开阔的山肩。
+  landmark("mist_mill", { ...settlement, blend: 36, biomes: ["meadow"], habitat: "bank",
+    residents: villageResidents }, millVillage),
+  landmark("mist_archive", { ...settlement, biomes: ["mystic_forest", "verdant", "ancient"], habitat: "shelter", residents: [
+    { typeId: "dec:doctor", at: [-3, 9, -7] }, { typeId: "minecraft:cat", at: [-6, 9, -7] },
+  ] }, lostArchive),
+  landmark("mist_observatory", { ...settlement, biomes: ["frost", "mind"], habitat: "open", residents: [
+    { typeId: "dec:doctor", at: [0, 9, -6] },
+  ] }, observatory),
+  landmark("mist_harbor", { ...settlement, waterDepth: 6, depth: 1, biomes: ["lagoon"], residents: [
+    { typeId: "minecraft:villager", at: [1, 8, -7] }, { typeId: "minecraft:villager", at: [-4, 8, -6] },
+  ] }, lostHarbor),
+  landmark("mist_quarry", { ...settlement, depth: 14, biomes: ["badlands", "cinders", "guard_desert"], habitat: "slope", residents: [
+    { typeId: "minecraft:villager", at: [-6, 14, 4] }, { typeId: "minecraft:villager", at: [-2, 14, 4] },
+  ] }, redQuarry),
   landmark("mist_necropolis", { ...settlement, depth: 14, biomes: ["soul_valley", "crimson"] }, necropolis),
-  landmark("mist_mines", { ...dungeon, biomes: ["meadow", "badlands", "soul_valley", "cinders", "frost"] }, abandonedMines),
-  landmark("mist_cavern", { ...dungeon, biomes: ["mystic_forest", "verdant", "crimson", "lagoon", "frost"] }, crystalCavern),
+  landmark("mist_mines", { ...dungeon, biomes: ["meadow", "badlands", "soul_valley", "cinders", "frost", "hollow", "guard_desert"] }, abandonedMines),
+  landmark("mist_cavern", { ...dungeon, biomes: ["mystic_forest", "verdant", "crimson", "lagoon", "frost", "mind", "ancient"] }, crystalCavern),
   ...mistvaleRuins,
   ...mistvaleOutcrops,
   ...mistvaleFlora,

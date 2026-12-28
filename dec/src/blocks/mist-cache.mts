@@ -15,6 +15,7 @@ import { block_ash, block_rotten_flesh_block } from "./construction.mts";
 const stores = {
   meadow: defineLootTable({ id: "mist_watch", drops: [parts.item_mysterious_key_debris, vanillaItems.lapis_lazuli] }),
   frost: defineLootTable({ id: "mist_frost", drops: [parts.item_frozen_power_debris, item_ice_ingot] }),
+  hollow: defineLootTable({ id: "mist_hollow", drops: [parts.item_blue_gem_debris, parts.item_red_gem_debris] }),
   badlands: defineLootTable({ id: "mist_den", drops: [parts.item_complete_bat_wing, block_rotten_flesh_block] }),
   mystic_forest: defineLootTable({ id: "mist_hall", pools: [
     { entries: [{ item: parts.item_pollution_algae, count: 4 }] }, { entries: [{ item: vanillaItems.ender_pearl }] },

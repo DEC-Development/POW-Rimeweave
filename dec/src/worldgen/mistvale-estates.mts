@@ -1,3 +1,4 @@
+import { villageStreets } from "./mistvale-village.mts";
 import { blockRef } from "@dec-development/rimeweave/resource";
 import { box, stamp, template } from "@dec-development/rimeweave/worldgen";
 
@@ -513,6 +514,7 @@ export const millVillage = template(
   ...stamp(millHouse, [0, 8, 0]),
   ...stamp(wheel, [-8, 7, 4]),
   ...stamp(flourCellar, [0, 0, 0]),
+  ...villageStreets,
 );
 
 // 林中藏书院。拱廊、主厅夹层和东楼之间的栈桥共用 Y14 的踏面。
