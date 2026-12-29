@@ -8,6 +8,7 @@ DecIsland 1.10.1 已通过 Rimeweave 构建出五个目标的安装包。当前�
 
 | 平台 | 当前结果 |
 | --- | --- |
+| Bedrock 1.26.71 | DEC、Epic 和 WB 已在官方专用服务器 1.26.71.1 上一起加载。脚本正常启动，196 个方块、694 个物品和 332 个实体定义均可查询，已验证雾境维度和六种方块的放置。客户端修订版已解包核对模型、动画和创造栏，显示和交互待实机验证 |
 | Bedrock 1.26.70 | 已出包。解包核对了 53 份自然生成规则、179 个原有结构模板和雾境结构分片 |
 | Fabric 1.21.1 | Windows x64 三包通过隔离服 GameTest，覆盖远古石像和念的三次致命伤转阶段、7 种实体的生命值与存档回读、代表性物品和矿石注册、AMC 合成返还设置。结构转换测试覆盖红石、容器、刷怪笼和村民交易 |
 | LeviLamina | 已出包。服务端与配套包联机行为待验证 |
@@ -62,6 +63,28 @@ DEC 九位首领沿用原来的充能、解锁和结界规则。神秘钥匙需�
 Fabric、Forge、NeoForge 1.21.1 和国际基岩版 1.26.32 及以上使用独立维度 `dec:mistvale`。雾境采用逻辑群系，原生群系查询仍返回平原。主世界新生成区块不再放置蝙蝠洞、附魔屋和魔法森林，已生成建筑保留。原下界建筑仍可挑战。LeviLamina 的 BDS 1.21.120 不支持自定义维度，沿用主世界和下界的原有生成规则。
 
 ## 构建与检查
+
+### 使用仓库锁定的框架构建基岩版 1.26.71
+
+基岩版 1.26.71 的适配已包含在仓库锁定的 `framework` 子模块中。首次构建时，在仓库根目录依次运行 `git submodule update --init -- framework` 和 `npm ci`。
+
+在仓库根目录直接运行框架 CLI 可跳过自动更新，使用锁定的版本。仅安装 DEC 时只需第一条命令。构建 DEC 时框架会从本机基岩版安装读取玩家定义，也可用 [`RIMEWEAVE_BEDROCK_PACK`](framework/docs/render.md#原版纹理) 指定专用服务器的 `resource_packs/vanilla` 目录。
+
+```sh
+node framework/lib/cli.mts build bedrock --project dec --minecraft 1.26.71
+node framework/lib/cli.mts build bedrock --project tpow/epic --minecraft 1.26.71
+node framework/lib/cli.mts build bedrock --project tpow --minecraft 1.26.71
+```
+
+从各自的 `dist/` 目录取出带 `mc1.26.71` 的安装包，依次导入 DEC、Epic、WB。旧版与新版共用 UUID，每个模组只启用一个版本。1.26.71 服务器会提示 `dec:snow_brick_block` 与原版 `minecraft:snow_bricks` 的合成材料相同，实际合成结果待客户端验证。
+
+如果客户端提示重复导入，请先备份世界，退出世界后在游戏的“设置 → 存储”中移除对应的旧行为包和资源包，再导入新版。已有世界可能保留旧资源包副本，建议先在新建的测试世界中核对。
+
+单装 DEC 时，1.26.71 经典界面的创造栏共三页。第 1 页显示原版分类，隐藏已放入 DEC 分页的物品。第 2 页从左到右是近战、远程、魔法、护甲。第 3 页是方块、时装、工具与材料、食物与种植。翻页会保留当前选中的位置，点上方图标可切换分类。放大镜仍能搜索原版和 DEC 的全部可见物品。
+
+测试时可在第 1 页选择“自然”，核对下界疣块后还有其他物品，展开并收起原版分组。到第 2 页选择近战，点带“+”的剑图标，展开后把第一把紫水晶剑放入快捷栏，核对名称。再到第 3 页选择方块，展开分组，对比方块格和快捷栏里的模型。分类和分组图标由框架从模型生成，放在 `textures/ui/rw_dec_blocks.png`。当原版分组展开或混装导致格号无法确认时，页面会提示“请用搜索”。模型由框架按引用分别放入 `models/blocks` 和 `models/entity`，无需手工移动项目素材。
+
+### 使用远端框架构建
 
 ```sh
 git submodule update --init --remote -- framework
