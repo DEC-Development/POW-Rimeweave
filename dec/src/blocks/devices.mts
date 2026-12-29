@@ -688,7 +688,7 @@ export const block_nuke_block = block("nuke_block", {
     const held = stack?.typeId.split(":").at(-1);
     if (held === "flint_and_steel") {
       sound(dim, pos, vanillaSounds["entity.tnt.primed"]);
-      dim.spawnEntity(entity_nuke, pos);
+      dim.spawnEntity(entity_nuke, { x: pos.x + 0.5, y: pos.y, z: pos.z + 0.5 });
       if (stack) consume(player, stack.typeId);
       dim.setBlock(pos, "minecraft:air");
       return;

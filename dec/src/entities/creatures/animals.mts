@@ -43,6 +43,7 @@ export const entity_brown_bear = entity("brown_bear", {
   appearance: {
     model: "layer",
     layer: "POLAR_BEAR",
+    scale: 1.2,
     texture: "dec:textures/entity/brown_bear/brown_bear.png",
   },
   variants: [
@@ -63,6 +64,18 @@ export const entity_brown_bear = entity("brown_bear", {
     passengers: riders.zombie,
     seat: [0, 1.4, 0],
     control: false,
+    taming: {
+      item: "minecraft:salmon",
+      probability: 0.08,
+      babyOnly: true,
+      growthTicks: 1200 * 20,
+      growthFoods: { "minecraft:cod": 0.05, "minecraft:salmon": 0.07 },
+      seat: [0, 1.3, -0.2],
+      bareback: true,
+      health: 50,
+      movement: 0.15,
+      saddledTexture: "dec:textures/entity/brown_bear/brown_bear_saddle.png",
+    },
   },
   behaviors: [
     ai.float(0),

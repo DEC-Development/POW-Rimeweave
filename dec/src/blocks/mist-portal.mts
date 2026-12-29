@@ -11,24 +11,22 @@ const edge = (u: number, v: number) => u === 0 || u === 3 || v === 0 || v === 4;
 function opening(dim: Dimension, at: Vector3, lit: boolean) {
   let unloaded = false;
   for (const alongZ of [false, true]) {
-    for (let a = 0; a < 4; a++) candidate: for (let b = 0; b < 5; b++) {
+    for (let a = 0; a < 4; a++) for (let b = 0; b < 5; b++) {
       if (edge(a, b) === lit) continue;
       const inside: Vector3[] = [];
-      for (let u = 0; u < 4; u++) for (let v = 0; v < 5; v++) {
+      let valid = true;
+      for (let u = 0; u < 4 && valid; u++) for (let v = 0; v < 5; v++) {
         const pos = { x: at.x + (alongZ ? 0 : u - a), y: at.y + v - b, z: at.z + (alongZ ? u - a : 0) };
         const cell = dim.getBlock(pos);
-        if (!cell) {
-          unloaded = true;
-          continue candidate;
+        const frame = edge(u, v);
+        if (!cell || cell.typeId !== (frame ? gate.frame : lit ? gate.surface : vanillaBlocks.air)) {
+          if (!cell) unloaded = true;
+          valid = false;
+          break;
         }
-        if (edge(u, v)) {
-          if (cell.typeId !== gate.frame) continue candidate;
-        } else {
-          if (cell.typeId !== (lit ? gate.surface : vanillaBlocks.air)) continue candidate;
-          inside.push(pos);
-        }
+        if (!frame) inside.push(pos);
       }
-      return { inside, alongZ };
+      if (valid) return { inside, alongZ };
     }
   }
   return unloaded ? undefined : null;
