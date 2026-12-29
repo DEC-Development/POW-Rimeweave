@@ -1,10 +1,10 @@
-import { animate, At, Clip, Column, definePlayerHud, Image, Stack, Text, Visible } from "@dec-development/rimeweave/ui";
+import { animate, At, Clip, definePlayerHud, Image, Stack, Text, Visible } from "@dec-development/rimeweave/ui";
 import { combo, mana, score } from "./stats.mts";
 
 export const magicHud = definePlayerHud({
   id: "magic",
-  anchor: "top_left",
-  offset: [5, 5],
+  anchor: "bottom_center",
+  offset: [0, -52],
   preview: { current: 14, maximum: 20, chain: 3 },
   render(player) {
     const current = mana(player);
@@ -32,6 +32,7 @@ export const magicHud = definePlayerHud({
         width: 39, height: 10, align: "center", color: "#ffe7a6", shadow: false,
       })),
     ]);
-    return Column([meter, Visible(chain > 0, streak)], { gap: 1 });
+    // 连击在上方显隐，保留原有的 HUD 数据顺序和魔法条位置。
+    return Stack([At(0, streak.height + 1, meter), Visible(chain > 0, streak)]);
   },
 });
